@@ -1,0 +1,123 @@
+import React from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import {Checkbox} from 'react-native-paper';
+
+const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
+  const [checked, setChecked] = React.useState(false);
+
+  return (
+    <View style={styles.cardContainer}>
+      {/* Top Section */}
+      <View style={styles.topContainer}>
+        <Checkbox
+          status={checked ? 'checked' : 'unchecked'}
+          onPress={() => setChecked(!checked)}
+          color={checked ? '#2E7D32' : '#000'} // Change color dynamically
+          uncheckedColor="#000" // Color when unchecked
+        />
+        <Text style={styles.invoiceText}>INV-{invoiceNumber}</Text>
+
+        <View style={styles.paidBadge}>
+          <View style={styles.dot} />
+          <Text style={styles.paidText}>{isPaid ? 'Paid' : 'Unpaid'}</Text>
+        </View>
+      </View>
+
+      {/* Bottom Section */}
+      <View style={styles.bottomContainer}>
+        <Text style={styles.companyName}>{companyName}</Text>
+
+        <View style={styles.footer}>
+          <Text style={styles.date}>{date}</Text>
+          <Text style={styles.amount}>₹{amount}</Text>
+        </View>
+
+        {/* Bottom Progress Line */}
+        <View style={styles.bottomLine} />
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  cardContainer: {
+    marginVertical: 8,
+  },
+  topContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F3F4F6', // Light Gray Background
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+  },
+  invoiceText: {
+    fontSize: 14,
+    fontWeight: '600',
+    flex: 1,
+    color: '#2C3E50',
+  },
+  paidBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E6FCF3',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#16C47F',
+  },
+  paidText: {
+    color: '#16C47F',
+    fontWeight: '600',
+    marginLeft: 6,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    backgroundColor: '#16C47F',
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#00A661',
+  },
+  bottomContainer: {
+    backgroundColor: 'white',
+    padding: 12,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    borderTopWidth: 0, // No border on top to merge with upper container
+  },
+  companyName: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#2C3E50',
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 6,
+  },
+  date: {
+    color: '#7D7D7D',
+    fontSize: 12,
+  },
+  amount: {
+    color: '#16C47F',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  bottomLine: {
+    marginTop: 8,
+    height: 4,
+    backgroundColor: 'green',
+    borderRadius: 2,
+    width: '45%',
+  },
+});
+
+export default InvoiceCard;

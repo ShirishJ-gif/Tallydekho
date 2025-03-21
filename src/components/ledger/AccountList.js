@@ -1,0 +1,135 @@
+import React from 'react';
+import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
+import Icon from 'react-native-vector-icons/FontAwesome';
+
+const accounts = [
+  {id: '1', name: 'Account 1', balance: '₹350.00', openingBalance: '₹350.00'},
+  {id: '2', name: 'Account 2', balance: '₹450.50', openingBalance: '₹450.50'},
+  {id: '3', name: 'Account 3', balance: '₹560.75', openingBalance: '₹560.75'},
+];
+
+const AccountList = () => {
+  const formatBalance = amount => {
+    const [whole, decimal] = amount.split('.');
+    return (
+      <Text style={styles.balanceText}>
+        {whole}
+        <Text style={styles.decimalText}>.{decimal}</Text>
+      </Text>
+    );
+  };
+
+  const renderItem = ({item}) => (
+    <View style={styles.card}>
+      {/* Circular Icon Container with Greyish Background */}
+      <View style={styles.iconWrapper}>
+        <Icon name="user-circle" size={30} color="#6C757D" />
+      </View>
+
+      <View style={styles.accountDetails}>
+        <Text style={styles.accountName}>{item.name}</Text>
+        <Text style={styles.openingBalance}>
+          Opening balance:{' '}
+          <Text style={styles.balanceAmount}>{item.openingBalance}</Text>
+        </Text>
+      </View>
+
+      <Text style={styles.balance}>{formatBalance(item.balance)}</Text>
+    </View>
+  );
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.accountBox}>
+        {/* Header with Icon */}
+        <View style={styles.headerContainer}>
+          <Text style={styles.header}>Accounts</Text>
+          <TouchableOpacity>
+            <Icon name="bars" size={20} color="#6C757D" />
+          </TouchableOpacity>
+        </View>
+
+        {/* FlatList inside the same container */}
+        <FlatList
+          removeClippedSubviews={false}
+          data={accounts}
+          keyExtractor={item => item.id}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+        />
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#F8F9FA',
+  },
+  accountBox: {
+    backgroundColor: '#FFF',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  header: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
+  },
+  iconWrapper: {
+    width: 40,
+    height: 40,
+    backgroundColor: '#E0E0E0', // Greyish background
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  accountDetails: {
+    flex: 1,
+  },
+  accountName: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  openingBalance: {
+    fontSize: 14,
+    color: '#6C757D',
+  },
+  balanceAmount: {
+    color: '#16C47F',
+    fontWeight: 'bold',
+  },
+  balanceText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  decimalText: {
+    color: '#8F939E', // Different color for the decimal part
+    fontWeight: 'bold',
+  },
+  balance: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+});
+
+export default AccountList;

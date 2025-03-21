@@ -1,0 +1,483 @@
+// import React, { useState, useEffect } from 'react';
+// import { View, Text, TouchableOpacity, StyleSheet, Modal, FlatList } from 'react-native';
+// import Icon from 'react-native-vector-icons/Feather';
+
+// const QuickActionsModal = ({ visible, onClose }) => {
+//     const [expandedItem, setExpandedItem] = useState(null);
+//     const [selectedAction, setSelectedAction] = useState(null);
+
+//     const quickActions = [
+//         { id: '1', name: 'Invoice', icon: 'file-text', iconBg: '#C8E6C9', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
+//         { id: '2', name: 'Quotations', icon: 'file', iconBg: '#FF9800', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
+//         { id: '3', name: 'Order', icon: 'shopping-cart', iconBg: '#2196F3', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
+//         { id: '4', name: 'Voucher', icon: 'credit-card', iconBg: '#FF9800', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
+//         { id: '5', name: 'Notes', icon: 'clipboard', iconBg: '#673AB7', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
+//     ];
+
+//     useEffect(() => {
+//         if (!visible) {
+//             setExpandedItem(null);
+//             setSelectedAction(null);
+//         }
+//     }, [visible]);
+
+//     const toggleExpand = (id) => {
+//         setExpandedItem(expandedItem === id ? null : id);
+//         setSelectedAction(expandedItem === id ? null : id);
+//     };
+
+//     return (
+//         <Modal visible={visible} animationType="slide" transparent>
+//             <View style={styles.modalContainer}>
+//                 <View style={styles.modalContent}>
+//                     <Text style={styles.headerText}>Quick Actions</Text>
+//                     <FlatList
+//                         data={quickActions}
+//                         keyExtractor={(item) => item.id}
+//                         renderItem={({ item }) => (
+//                             <>
+//                                 {/* Parent Container */}
+//                                 <View
+//                                     style={[
+//                                         styles.actionContainer,
+//                                         selectedAction === item.id ? styles.selectedAction : null,
+//                                     ]}
+//                                 >
+//                                     <TouchableOpacity
+//                                         style={styles.actionItem}
+//                                         onPress={() => toggleExpand(item.id)}
+//                                     >
+//                                         <View style={[styles.iconContainer, { backgroundColor: item.iconBg }]}>
+//                                             <Icon name={item.icon} size={20} color="#fff" />
+//                                         </View>
+//                                         <Text style={styles.actionText}>{item.name}</Text>
+//                                         <Icon name={expandedItem === item.id ? 'chevron-up' : 'chevron-down'} size={20} color="#666" />
+//                                     </TouchableOpacity>
+//                                 </View>
+
+//                                 {/* Separate Child Container */}
+//                                 {expandedItem === item.id && (
+//                                     <View style={styles.subOptionsContainer}>
+//                                         {item.subOptions.map((sub, index) => (
+//                                             <TouchableOpacity key={index} style={styles.subOptionItem}>
+//                                                 <Text style={styles.subOptionText}>{sub}</Text>
+//                                             </TouchableOpacity>
+//                                         ))}
+//                                     </View>
+//                                 )}
+//                             </>
+//                         )}
+//                     />
+//                     <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+//                         <Icon name="x" size={24} color="#fff" />
+//                     </TouchableOpacity>
+//                 </View>
+//             </View>
+//         </Modal>
+//     );
+// };
+
+// const BottomNav = () => {
+//     const [modalVisible, setModalVisible] = useState(false);
+
+//     return (
+//         <View style={styles.container}>
+//             <QuickActionsModal visible={modalVisible} onClose={() => setModalVisible(false)} />
+
+//             <View style={styles.navContainer}>
+//                 <TouchableOpacity style={styles.navItem}>
+//                     <Icon name="home" size={24} color="#000" />
+//                     <Text style={styles.navText}>Home</Text>
+//                 </TouchableOpacity>
+//                 <TouchableOpacity style={styles.navItem}>
+//                     <Icon name="bar-chart-2" size={24} color="#000" />
+//                     <Text style={styles.navText}>Stocks</Text>
+//                 </TouchableOpacity>
+//                 <TouchableOpacity style={styles.plusButton} onPress={() => setModalVisible(true)}>
+//                     <View style={styles.plusIconContainer}>
+//                         <Icon name="plus" size={24} color="#fff" />
+//                     </View>
+//                 </TouchableOpacity>
+//                 <TouchableOpacity style={styles.navItem}>
+//                     <Icon name="settings" size={24} color="#000" />
+//                     <Text style={styles.navText}>Ledger</Text>
+//                 </TouchableOpacity>
+//                 <TouchableOpacity style={styles.navItem}>
+//                     <Icon name="settings" size={24} color="#000" />
+//                     <Text style={styles.navText}>Reports</Text>
+//                 </TouchableOpacity>
+//             </View>
+//         </View>
+//     );
+// };
+
+// const styles = StyleSheet.create({
+//     navContainer: {
+//         flexDirection: 'row',
+//         justifyContent: 'space-around',
+//         alignItems: 'center',
+//         backgroundColor: '#fff',
+//         paddingVertical: 10,
+//         borderColor: '#ddd',
+//     },
+//     navItem: { alignItems: 'center' },
+//     navText: { fontSize: 12, color: '#000' },
+//     plusButton: { justifyContent: 'center', alignItems: 'center' },
+//     plusIconContainer: {
+//         backgroundColor: '#009688',
+//         width: 50,
+//         height: 50,
+//         borderRadius: 25,
+//         justifyContent: 'center',
+//         alignItems: 'center',
+//     },
+//     modalContainer: {
+//         flex: 1,
+//         justifyContent: 'flex-end',
+//         backgroundColor: 'rgba(0, 0, 0, 0.7)',
+//     },
+//     modalContent: {
+//         backgroundColor: '#f8f9fa',
+//         padding: 20,
+//         borderTopLeftRadius: 20,
+//         borderTopRightRadius: 20,
+//     },
+//     headerText: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
+//     actionContainer: {
+//         backgroundColor: '#fff',
+//         borderRadius: 10,
+//         marginVertical: 5,
+//         overflow: 'hidden',
+//     },
+//     selectedAction: {
+//         backgroundColor: '#C8E6C9',
+//         borderWidth: 1,
+//         borderColor: 'green',
+//     },
+//     actionItem: {
+//         flexDirection: 'row',
+//         alignItems: 'center',
+//         padding: 15,
+//     },
+//     iconContainer: {
+//         width: 40,
+//         height: 40,
+//         borderRadius: 20,
+//         justifyContent: 'center',
+//         alignItems: 'center',
+//         marginRight: 10,
+//     },
+//     actionText: { fontSize: 16, color: '#000', flex: 1 },
+
+//     // Child Container (Sub-options)
+//     subOptionsContainer: {
+//         backgroundColor: '#fff',
+//         marginBottom: 5,
+//         borderRadius: 10,
+//         overflow: 'hidden',
+//         paddingVertical: 5,
+//     },
+//     subOptionItem: {
+//         paddingVertical: 10,
+//         paddingLeft: 30,
+//     },
+//     subOptionText: { fontSize: 14, color: '#000' },
+
+//     closeButton: {
+//         alignSelf: 'center',
+//         marginTop: 15,
+//         backgroundColor: '#009688',
+//         padding: 10,
+//         borderRadius: 50,
+//     },
+// });
+
+// export default BottomNav;
+
+import React, {useState, useEffect} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  FlatList,
+  StyleSheet,
+  TouchableWithoutFeedback,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
+import {useNavigation} from '@react-navigation/native';
+
+const QuickActionsModal = ({visible, onClose}) => {
+  const navigation = useNavigation();
+  const [expandedItem, setExpandedItem] = useState(null);
+  const [selectedAction, setSelectedAction] = useState(null);
+
+  const quickActions = [
+    {
+      id: '1',
+      name: 'Invoice',
+      icon: 'file-text',
+      iconBg: '#C8E6C9',
+      subOptions: ['Sales Invoice', 'Purchase Invoice'],
+    },
+    {
+      id: '2',
+      name: 'Quotations',
+      icon: 'file',
+      iconBg: '#FF9800',
+      subOptions: ['Sales Invoice', 'Purchase Invoice'],
+    },
+    {
+      id: '3',
+      name: 'Order',
+      icon: 'shopping-cart',
+      iconBg: '#2196F3',
+      subOptions: ['Sales Orders', 'Purchase Invoice'],
+    },
+    {
+      id: '4',
+      name: 'Voucher',
+      icon: 'credit-card',
+      iconBg: '#FF9800',
+      subOptions: [
+        'Payment Voucher',
+        'Reciept Voucher',
+        'Contra Voucher',
+        'Journal Voucher',
+      ],
+    },
+    {
+      id: '5',
+      name: 'Notes',
+      icon: 'clipboard',
+      iconBg: '#673AB7',
+      subOptions: ['Credit Note', 'Debit Node', 'Delivery Note'],
+    },
+  ];
+
+  useEffect(() => {
+    if (!visible) {
+      setExpandedItem(null);
+      setSelectedAction(null);
+    }
+  }, [visible]);
+
+  const toggleExpand = id => {
+    setExpandedItem(expandedItem === id ? null : id);
+    setSelectedAction(expandedItem === id ? null : id);
+  };
+
+  return (
+    <Modal visible={visible} animationType="slide" transparent>
+      <TouchableWithoutFeedback onPress={onClose}>
+        <View style={styles.modalContainer}>
+          <TouchableWithoutFeedback onPress={() => {}}>
+            <View style={styles.modalContent}>
+              <Text style={styles.headerText}>Quick Actions</Text>
+              <FlatList
+                data={quickActions}
+                // removeClippedSubviews={false}
+                keyExtractor={item => item.id}
+                keyboardShouldPersistTaps="handled"
+                renderItem={({item}) => (
+                  <>
+                    <View
+                      style={[
+                        styles.actionContainer,
+                        selectedAction === item.id
+                          ? styles.selectedAction
+                          : null,
+                      ]}>
+                      <TouchableOpacity
+                        style={styles.actionItem}
+                        onPress={() => toggleExpand(item.id)}>
+                        <View
+                          style={[
+                            styles.iconContainer,
+                            {backgroundColor: item.iconBg},
+                          ]}>
+                          <Icon name={item.icon} size={20} color="#fff" />
+                        </View>
+                        <Text style={styles.actionText}>{item.name}</Text>
+                        <Icon
+                          name={
+                            expandedItem === item.id
+                              ? 'chevron-up'
+                              : 'chevron-down'
+                          }
+                          size={20}
+                          color="#666"
+                        />
+                      </TouchableOpacity>
+                    </View>
+
+                    {expandedItem === item.id && (
+                      <View style={styles.subOptionsContainer}>
+                        {item.subOptions.map((sub, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            style={styles.subOptionItem}
+                            onPress={() => {
+                              onClose(); // Close the modal before navigation
+                              setTimeout(() => {
+                                if (sub === 'Sales Invoice') {
+                                  navigation.navigate('salesInvoice');
+                                } else if (sub === 'Purchase Invoice') {
+                                  navigation.navigate('purchaseInvoice');
+                                } else if (sub === 'Sales Orders') {
+                                  navigation.navigate('salesOrders');
+                                } else if (sub === 'Payment Voucher') {
+                                  navigation.navigate('paymentVoucher');
+                                } else if (sub === 'Reciept Voucher') {
+                                  navigation.navigate('recieptVoucher');
+                                } else if (sub === 'Contra Voucher') {
+                                  navigation.navigate('contraVoucher');
+                                }
+                              }, 300); // Small delay to ensure modal closes first
+                            }}>
+                            <Text style={styles.subOptionText}>{sub}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </>
+                )}
+              />
+              <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+                <Icon name="x" size={24} color="#fff" />
+              </TouchableOpacity>
+            </View>
+          </TouchableWithoutFeedback>
+        </View>
+      </TouchableWithoutFeedback>
+    </Modal>
+  );
+};
+
+const BottomNav = () => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const navigation = useNavigation();
+
+  return (
+    <View style={styles.container}>
+      <QuickActionsModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+      />
+
+      <View style={styles.navContainer}>
+        <TouchableOpacity
+          style={styles.navItem}>
+          <Icon name="home" size={24} color="#000" />
+          <Text style={styles.navText}>Home</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate('stocks')}>
+          <Icon name="bar-chart-2" size={24} color="#000" />
+          <Text style={styles.navText}>Stocks</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.plusButton}
+          onPress={() => setModalVisible(true)}>
+          <View style={styles.plusIconContainer}>
+            <Icon name="plus" size={24} color="#fff" />
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate('ledger')}>
+          <Icon name="settings" size={24} color="#000" />
+          <Text style={styles.navText}>Ledger</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.navItem}>
+          <Icon name="settings" size={24} color="#000" />
+          <Text style={styles.navText}>Reports</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  navContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    paddingVertical: 10,
+    borderColor: '#ddd',
+  },
+  navItem: {alignItems: 'center'},
+  navText: {fontSize: 12, color: '#000'},
+  plusButton: {justifyContent: 'center', alignItems: 'center'},
+  plusIconContainer: {
+    backgroundColor: '#009688',
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+  },
+  modalContent: {
+    backgroundColor: '#f8f9fa',
+    padding: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+  headerText: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
+  actionContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    marginVertical: 5,
+    overflow: 'hidden',
+  },
+  selectedAction: {
+    backgroundColor: '#C8E6C9',
+    borderWidth: 1,
+    borderColor: 'green',
+  },
+  actionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 15,
+  },
+  iconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+  },
+  actionText: {fontSize: 16, color: '#000', flex: 1},
+
+  // Child Container (Sub-options)
+  subOptionsContainer: {
+    backgroundColor: '#fff',
+    marginBottom: 5,
+    borderRadius: 10,
+    overflow: 'hidden',
+    paddingVertical: 5,
+  },
+  subOptionItem: {
+    paddingVertical: 10,
+    paddingLeft: 30,
+  },
+  subOptionText: {fontSize: 14, color: '#000'},
+
+  closeButton: {
+    alignSelf: 'center',
+    marginTop: 15,
+    backgroundColor: '#009688',
+    padding: 10,
+    borderRadius: 50,
+  },
+});
+
+export default BottomNav;
