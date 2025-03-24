@@ -8,41 +8,71 @@ const settingsData = [
   {
     title: 'Account',
     data: [
-      {id: '1', icon: 'user', name: 'Profile'},
-      {id: '2', icon: 'layers', name: 'Subscription And Plant Management'},
-      {id: '3', icon: 'clock', name: 'Purchase History'},
+      {id: '1', icon: 'user', name: 'Profile', screen: 'ProfileScreen'},
+      {
+        id: '2',
+        icon: 'layers',
+        name: 'Subscription And Plant Management',
+        screen: 'SubscriptionScreen',
+      },
+      {
+        id: '3',
+        icon: 'clock',
+        name: 'Purchase History',
+        screen: 'purchaseHistory',
+      },
     ],
   },
   {
     title: 'Configurations',
     data: [
-      {id: '4', icon: 'file-text', name: 'Invoice & Quotations'},
-      {id: '5', icon: 'clock', name: 'Payment Reminder'},
-      {id: '6', icon: 'settings', name: 'Integrations'},
+      {
+        id: '4',
+        icon: 'file-text',
+        name: 'Invoice & Quotations',
+        screen: 'InvoiceScreen',
+      },
+      {
+        id: '5',
+        icon: 'clock',
+        name: 'Payment Reminder',
+        screen: 'PaymentReminderScreen',
+      },
+      {
+        id: '6',
+        icon: 'settings',
+        name: 'Integrations',
+        screen: 'IntegrationsScreen',
+      },
     ],
   },
   {
     title: 'Security & Information',
     data: [
-      {id: '7', icon: 'lock', name: 'Access'},
-      {id: '8', icon: 'help-circle', name: 'Help'},
-      {id: '9', icon: 'download', name: 'Data & Export'},
+      {id: '7', icon: 'lock', name: 'Access', screen: 'AccessScreen'},
+      {id: '8', icon: 'help-circle', name: 'Help', screen: 'HelpScreen'},
+      {
+        id: '9',
+        icon: 'download',
+        name: 'Data & Export',
+        screen: 'DataExportScreen',
+      },
     ],
   },
 ];
 
+
 const SettingsScreen = () => {
   const navigation = useNavigation();
 
-  const goBack = () => {
-    navigation.goBack();
+  const handleNavigation = screenName => {
+    navigation.navigate(screenName);
   };
 
   return (
     <>
-      {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={goBack}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
           <Icon name="chevron-left" size={24} color="#6F7C97" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Settings</Text>
@@ -64,8 +94,9 @@ const SettingsScreen = () => {
                     key={option.id}
                     style={[
                       styles.card,
-                      index !== item.data.length - 1 && styles.cardWithBorder, // Apply border only between items
-                    ]}>
+                      index !== item.data.length - 1 && styles.cardWithBorder,
+                    ]}
+                    onPress={() => handleNavigation(option.screen)}>
                     <View style={styles.iconWrapper}>
                       <Icon name={option.icon} size={22} color="#6F7C97" />
                     </View>
@@ -78,11 +109,10 @@ const SettingsScreen = () => {
           )}
         />
       </View>
-
-      {/* <BottomNav /> */}
     </>
   );
 };
+
 
 const styles = StyleSheet.create({
   container: {

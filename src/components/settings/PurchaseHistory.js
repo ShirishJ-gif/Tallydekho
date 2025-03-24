@@ -1,0 +1,174 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
+
+const PurchaseHistoryScreen = () => {
+  const [search, setSearch] = useState('');
+
+  const historyData = [
+    {id: '1', title: 'ITune+', date: 'Renew 12 Feb', amount: '₹500,000'},
+    {id: '2', title: 'ICloud+', date: 'Renew 12 Feb', amount: '₹500,000'},
+    {id: '3', title: 'ITune+', date: 'Renew 12 Feb', amount: '₹500,000'},
+  ];
+
+  return (
+    <View style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity>
+          <Icon name="chevron-left" size={24} color="#6F7C97" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Purchase History</Text>
+        <View style={{width: 24}} />
+      </View>
+
+      {/* Search Bar */}
+      <View style={styles.searchContainer}>
+        <Icon
+          name="search"
+          size={18}
+          color="#6F7C97"
+          style={styles.searchIcon}
+        />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search history"
+          placeholderTextColor={'#8F939E'}
+          value={search}
+          onChangeText={setSearch}
+        />
+      </View>
+
+      {/* Credit Consumption History Section */}
+      <View style={styles.historyContainer}>
+        <Text style={styles.sectionTitle}>Credit consumption history</Text>
+        <FlatList
+          data={historyData}
+          removeClippedSubviews={false}
+          keyExtractor={item => item.id}
+          renderItem={({item, index}) => (
+            <View>
+              <View style={styles.card}>
+                <View style={styles.cardLeft}>
+                  <View style={styles.iconContainer}>
+                    <Icon name="file-text" size={20} color="#6F7C97" />
+                  </View>
+                  <View style={styles.cardTextContainer}>
+                    <Text style={styles.cardTitle}>{item.title}</Text>
+                    <Text style={styles.cardSubtitle}>
+                      {item.date} • {item.amount}
+                    </Text>
+                  </View>
+                </View>
+                <TouchableOpacity>
+                  <Icon name="file" size={20} color="#6F7C97" />
+                </TouchableOpacity>
+              </View>
+              {/* Divider Between Items */}
+              {index < historyData.length - 1 && (
+                <View style={styles.divider} />
+              )}
+            </View>
+          )}
+        />
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8F9FC',
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 15,
+    backgroundColor: '#fff',
+  },
+  headerTitle: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1F2937',
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#EFF2F6',
+    padding: 10,
+    borderRadius: 8,
+    marginHorizontal: 15,
+    marginTop: 10,
+  },
+  searchIcon: {
+    marginRight: 10,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+  },
+  historyContainer: {
+    backgroundColor: '#fff',
+    marginHorizontal: 15,
+    marginTop: 15,
+    padding: 15,
+    borderRadius: 8,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#494D58',
+    marginBottom: 10,
+    marginLeft: 5,
+  },
+  card: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 6,
+    borderRadius: 8,
+  },
+  cardLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  iconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#F4F5FA',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E8EFF6',
+  },
+  cardTextContainer: {
+    marginLeft: 10,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1F2937',
+  },
+  cardSubtitle: {
+    fontSize: 14,
+    color: '#6F7C97',
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#F0EFF4',
+    marginVertical: 8,
+  },
+});
+
+export default PurchaseHistoryScreen;

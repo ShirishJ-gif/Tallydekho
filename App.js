@@ -31,6 +31,7 @@ import PayableScreen from './src/pages/Payable';
 import BankBalancesScreen from './src/pages/BankBalances';
 import CashinHand from './src/pages/CashinHand';
 import LoansScreen from './src/pages/Loans';
+import PurchaseHistoryScreen from './src/components/settings/PurchaseHistory';
 
 const Stack = createNativeStackNavigator();
 
@@ -73,6 +74,10 @@ export default function App() {
         <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
         <Stack.Screen name="CashinHand" component={CashinHand} />
         <Stack.Screen name="loans" component={LoansScreen} />
+        <Stack.Screen
+          name="purchaseHistory"
+          component={PurchaseHistoryScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
