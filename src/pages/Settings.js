@@ -13,7 +13,7 @@ const settingsData = [
         id: '2',
         icon: 'layers',
         name: 'Subscription And Plant Management',
-        screen: 'SubscriptionScreen',
+        screen: 'subscriptions',
       },
       {
         id: '3',

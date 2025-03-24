@@ -128,7 +128,7 @@ const OverviewCard = ({
       setCategoryPercentages(newPercentages);
     };
 
-    const interval = setInterval(updateProgress, 10000);
+    const interval = setInterval(updateProgress, 5000);
     updateProgress(); // Run immediately on mount
 
     return () => clearInterval(interval);
@@ -208,6 +208,8 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 8,
     marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
   },
   titleRow: {
     flexDirection: 'row',
@@ -245,3 +247,117 @@ const styles = StyleSheet.create({
 });
 
 export default OverviewCard;
+
+
+
+// const OverviewCard = ({
+//   title,
+//   amount,
+//   color,
+//   categories = [],
+//   icon,
+//   onPress,
+//   categoryColors = {},
+// }) => {
+//   const [categoryPercentages, setCategoryPercentages] = useState([]);
+//   const animatedValues = useRef(
+//     categories.map(() => new Animated.Value(0)),
+//   ).current;
+
+//   const intervalRef = useRef(null);
+
+//   useEffect(() => {
+//     const updateProgress = () => {
+//       let remaining = 100;
+//       const minPercentage = 10; // Ensure each category gets at least 10%
+//       const newPercentages = categories.map((_, index) => {
+//         if (index === categories.length - 1) return remaining; // Assign the last category the remaining value
+//         const maxAllocatable =
+//           remaining - minPercentage * (categories.length - index - 1);
+//         const value = Math.max(
+//           Math.floor(Math.random() * maxAllocatable),
+//           minPercentage,
+//         );
+//         remaining -= value;
+//         return value;
+//       });
+
+//       setCategoryPercentages(newPercentages);
+//     };
+
+//     if (!intervalRef.current) {
+//       intervalRef.current = setInterval(updateProgress, 5000);
+//     }
+
+//     updateProgress();
+
+//     return () => clearInterval(intervalRef.current);
+//   }, []);
+
+//   useEffect(() => {
+//     categoryPercentages.forEach((percent, index) => {
+//       Animated.timing(animatedValues[index], {
+//         toValue: percent,
+//         duration: 1000,
+//         useNativeDriver: false,
+//       }).start();
+//     });
+//   }, [categoryPercentages]);
+
+//   return (
+//     <TouchableOpacity onPress={onPress}>
+//       <View style={styles.card}>
+//         <View style={styles.titleRow}>
+//           <View style={styles.titleContainer}>
+//             <Icon name={icon} size={18} color={color} style={styles.itemIcon} />
+//             <Text style={styles.title}>{title}</Text>
+//           </View>
+//           <Text style={styles.amount}>{amount}</Text>
+//         </View>
+
+//         {/* Multi-color progress bar */}
+//         <View style={styles.progressBar}>
+//           {categories.map((cat, index) => (
+//             <Animated.View
+//               key={index}
+//               style={[
+//                 styles.progressSegment,
+//                 {
+//                   width: animatedValues[index].interpolate({
+//                     inputRange: [0, 100],
+//                     outputRange: ['0%', '100%'],
+//                   }),
+//                   backgroundColor: categoryColors[cat] || '#666',
+//                 },
+//               ]}
+//             />
+//           ))}
+//         </View>
+
+//         {/* Categories with dots */}
+//         <View style={styles.categoryContainer}>
+//           {Array.from(
+//             {length: Math.ceil(categories.length / 2)},
+//             (_, rowIndex) => (
+//               <View key={rowIndex} style={styles.categoryRow}>
+//                 {categories
+//                   .slice(rowIndex * 2, rowIndex * 2 + 2)
+//                   .map((cat, index) => (
+//                     <View key={index} style={styles.categoryWrapper}>
+//                       <View
+//                         style={[
+//                           styles.dot,
+//                           {backgroundColor: categoryColors[cat] || '#666'},
+//                         ]}
+//                       />
+//                       <Text style={styles.category}>{cat}</Text>
+//                     </View>
+//                   ))}
+//               </View>
+//             ),
+//           )}
+//         </View>
+//       </View>
+//     </TouchableOpacity>
+//   );
+// };

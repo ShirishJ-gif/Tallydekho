@@ -137,6 +137,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
     paddingHorizontal: 16,
     marginTop: 10,
+    marginBottom:10
   },
   /* Tabs */
   tabsContainer: {

@@ -4,8 +4,8 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
 import Getstarted from './src/pages/GetStartedScreen';
-import TermsAndConditions from './src/pages/Terms&Conditions';
-import PrivacyPolicyScreen from './src/pages/PrivacyPolicy';
+// import TermsAndConditions from './src/pages/Terms&Conditions';
+// import PrivacyPolicyScreen from './src/pages/PrivacyPolicy';
 import SyncTally from './src/pages/SyncTally';
 import PairTallywithPasskey from './src/pages/PairTallywithPasskey';
 import PairTallynew from './src/pages/Pairtallynew';
@@ -32,6 +32,8 @@ import BankBalancesScreen from './src/pages/BankBalances';
 import CashinHand from './src/pages/CashinHand';
 import LoansScreen from './src/pages/Loans';
 import PurchaseHistoryScreen from './src/components/settings/PurchaseHistory';
+import SubscriptionScreen from './src/components/settings/Subscriptions';
+import Reports from './src/pages/Reports';
 
 const Stack = createNativeStackNavigator();
 
@@ -40,12 +42,12 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="login"
-        screenOptions={{headerShown: false}}>
+        screenOptions={{headerShown: false, animation: 'none'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
         <Stack.Screen name="getStarted" component={Getstarted} />
-        <Stack.Screen name="terms" component={TermsAndConditions} />
-        <Stack.Screen name="privacyPolicy" component={PrivacyPolicyScreen} />
+        {/* <Stack.Screen name="terms" component={TermsAndConditions} /> */}
+        {/* <Stack.Screen name="privacyPolicy" component={PrivacyPolicyScreen} /> */}
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />
@@ -67,6 +69,7 @@ export default function App() {
         <Stack.Screen name="settings" component={SettingsScreen} />
         <Stack.Screen name="stocks" component={StockManagement} />
         <Stack.Screen name="ledger" component={Ledger} />
+        <Stack.Screen name="report" component={Reports} />
         <Stack.Screen name="filter" component={FilterScreen} />
         <Stack.Screen name="receivable" component={ReceivablesScreen} />
         <Stack.Screen name="payment" component={PaymentsScreen} />
@@ -78,6 +81,7 @@ export default function App() {
           name="purchaseHistory"
           component={PurchaseHistoryScreen}
         />
+        <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

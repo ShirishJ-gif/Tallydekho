@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import BottomNav from '../components/common/NavBar';
 import {useNavigation} from '@react-navigation/native';
+import Header from '../components/common/Header';
 
 const notifications = [
   {
@@ -63,10 +64,6 @@ const NotificationsScreen = () => {
   const navigation = useNavigation();
   const [selectedTab, setSelectedTab] = useState('All');
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
-
   const filteredNotifications =
     selectedTab === 'All'
       ? notifications
@@ -74,36 +71,29 @@ const NotificationsScreen = () => {
 
   return (
     <>
-      <View style={styles.container}>
-        {/* Header with Back Button */}
-        <View style={styles.headerRow}>
+      <Header
+        title="Notifications"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+      />
+      {/* Tabs Section */}
+      <View style={styles.tabContainer}>
+        {TABS.map(tab => (
           <TouchableOpacity
-            onPress={handleBack}
-            activeOpacity={0.7}
-            style={styles.backButton}>
-            <Icon name="chevron-left" size={30} color="#000" />
+            key={tab}
+            onPress={() => setSelectedTab(tab)}
+            style={styles.tab}>
+            <Text
+              style={[
+                styles.tabText,
+                selectedTab === tab && styles.selectedTabText,
+              ]}>
+              {tab}
+            </Text>
           </TouchableOpacity>
-          <Text style={styles.header}>Notifications</Text>
-        </View>
-
-        {/* Tabs Section */}
-        <View style={styles.tabContainer}>
-          {TABS.map(tab => (
-            <TouchableOpacity
-              key={tab}
-              onPress={() => setSelectedTab(tab)}
-              style={styles.tab}>
-              <Text
-                style={[
-                  styles.tabText,
-                  selectedTab === tab && styles.selectedTabText,
-                ]}>
-                {tab}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
+        ))}
+      </View>
+      <View style={styles.container}>
         {/* Section Title */}
         <Text style={styles.sectionTitle}>Today</Text>
 
@@ -128,29 +118,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
     paddingHorizontal: 20,
   },
-  /* Header */
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  header: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    flex: 1,
-    textAlign: 'center',
-  },
-  backButton: {
-    position: 'absolute',
-    left: 0,
-    zIndex: 10,
-  },
+
   /* Tabs */
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginBottom: 10,
     paddingBottom: 5,
+    backgroundColor: '#fff',
   },
   tab: {
     paddingVertical: 8,
@@ -164,6 +139,20 @@ const styles = StyleSheet.create({
     color: 'black',
     fontWeight: 'bold',
   },
+  actionButton: {
+    borderWidth: 1,
+    backgroundColor: '#07624C',
+    borderColor: '#E8EBE8',
+    paddingVertical: 5, // Reduce padding
+    paddingHorizontal: 10, // Reduce horizontal padding
+    borderRadius: 5, // Optional: Add rounded corners
+    alignSelf: 'flex-start', // Reduces width to fit content
+  },
+
+  buttonText: {
+    color: '#fff',
+  },
+
   /* Section Title */
   sectionTitle: {
     fontSize: 18,

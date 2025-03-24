@@ -34,25 +34,25 @@ const Dashboard = ({navigation}) => {
     navigation.navigate('notification');
   };
 
-  //   useFocusEffect(
-  //     useCallback(() => {
-  //       const onBackPress = () => {
-  //         if (navigation.canGoBack()) {
-  //           navigation.goBack();
-  //         } else {
-  //           navigation.navigate('Getstarted');
-  //         }
-  //         return false; // Allow default behavior if no navigation back is possible
-  //       };
+    useFocusEffect(
+      useCallback(() => {
+        const onBackPress = () => {
+          if (navigation.canGoBack()) {
+            navigation.goBack();
+          } else {
+            navigation.navigate('dashboard');
+          }
+          return false; // Allow default behavior if no navigation back is possible
+        };
 
-  //       const backHandler = BackHandler.addEventListener(
-  //         'hardwareBackPress',
-  //         onBackPress,
-  //       );
+        const backHandler = BackHandler.addEventListener(
+          'hardwareBackPress',
+          onBackPress,
+        );
 
-  //       return () => backHandler.remove(); // Correct cleanup
-  //     }, [navigation]),
-  //   );
+        return () => backHandler.remove(); // Correct cleanup
+      }, [navigation]),
+    );
 
   const data = [
     {
@@ -213,7 +213,6 @@ const Dashboard = ({navigation}) => {
             />
           </View>
 
-          {/* Net Cash Card */}
           <NetCashCard />
         </ScrollView>
 
@@ -229,7 +228,7 @@ const Dashboard = ({navigation}) => {
                 setCalendarVisible(false);
               }}
               markedDates={{
-                [selectedDate]: {selected: true, selectedColor: '#009688'},
+                [selectedDate]: {selected: true, selectedColor: '#16C47F'},
               }}
             />
             <TouchableOpacity
@@ -263,6 +262,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 8,
     padding: 8,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
   },
   overviewRow: {
     flexDirection: 'row',
@@ -285,7 +286,13 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#555',
   },
-  logoContainer: {flexDirection: 'row', alignItems: 'center'},
+  logoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
+    borderRadius: 8,
+  },
   logoWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -332,7 +339,7 @@ const styles = StyleSheet.create({
   closeButton: {
     marginTop: 10,
     alignItems: 'center',
-    backgroundColor: '#009688',
+    backgroundColor: '#16C47F',
     padding: 10,
     borderRadius: 5,
   },

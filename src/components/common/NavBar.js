@@ -205,7 +205,7 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation , useNavigationState} from '@react-navigation/native';
 
 const QuickActionsModal = ({visible, onClose}) => {
   const navigation = useNavigation();
@@ -217,28 +217,32 @@ const QuickActionsModal = ({visible, onClose}) => {
       id: '1',
       name: 'Invoice',
       icon: 'file-text',
-      iconBg: '#C8E6C9',
+      iconBg: '#07624C',
+      iconBorderColor: '#00503D',
       subOptions: ['Sales Invoice', 'Purchase Invoice'],
     },
     {
       id: '2',
       name: 'Quotations',
       icon: 'file',
-      iconBg: '#FF9800',
+      iconBg: '#F35613',
+      iconBorderColor: '#B93800',
       subOptions: ['Sales Invoice', 'Purchase Invoice'],
     },
     {
       id: '3',
       name: 'Order',
       icon: 'shopping-cart',
-      iconBg: '#2196F3',
+      iconBg: '#15439D',
+      iconBorderColor: '#001B52',
       subOptions: ['Sales Orders', 'Purchase Invoice'],
     },
     {
       id: '4',
       name: 'Voucher',
       icon: 'credit-card',
-      iconBg: '#FF9800',
+      iconBg: '#FF9900',
+      iconBorderColor: '#B05400',
       subOptions: [
         'Payment Voucher',
         'Reciept Voucher',
@@ -250,7 +254,8 @@ const QuickActionsModal = ({visible, onClose}) => {
       id: '5',
       name: 'Notes',
       icon: 'clipboard',
-      iconBg: '#673AB7',
+      iconBg: '#7818C3',
+      iconBorderColor: '#3D006D',
       subOptions: ['Credit Note', 'Debit Node', 'Delivery Note'],
     },
   ];
@@ -276,7 +281,7 @@ const QuickActionsModal = ({visible, onClose}) => {
               <Text style={styles.headerText}>Quick Actions</Text>
               <FlatList
                 data={quickActions}
-                // removeClippedSubviews={false}
+                removeClippedSubviews={false}
                 keyExtractor={item => item.id}
                 keyboardShouldPersistTaps="handled"
                 renderItem={({item}) => (
@@ -294,7 +299,7 @@ const QuickActionsModal = ({visible, onClose}) => {
                         <View
                           style={[
                             styles.iconContainer,
-                            {backgroundColor: item.iconBg},
+                            {backgroundColor: item.iconBg , borderColor: item.iconBorderColor},
                           ]}>
                           <Icon name={item.icon} size={20} color="#fff" />
                         </View>
@@ -357,6 +362,10 @@ const QuickActionsModal = ({visible, onClose}) => {
 const BottomNav = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const navigation = useNavigation();
+  const currentRoute = useNavigationState(
+    state => state.routes[state.index].name,
+  );
+
 
   return (
     <View style={styles.container}>
@@ -367,10 +376,19 @@ const BottomNav = () => {
 
       <View style={styles.navContainer}>
         <TouchableOpacity
-          style={styles.navItem}>
+          style={styles.navItem}
+          onPress={() => {
+            if (currentRoute !== 'dashboard') {
+              navigation.reset({
+                index: 0,
+                routes: [{name: 'dashboard'}],
+              });
+            }
+          }}>
           <Icon name="home" size={24} color="#000" />
           <Text style={styles.navText}>Home</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.navItem}
           onPress={() => navigation.navigate('stocks')}>
@@ -390,8 +408,10 @@ const BottomNav = () => {
           <Icon name="settings" size={24} color="#000" />
           <Text style={styles.navText}>Ledger</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem}>
-          <Icon name="settings" size={24} color="#000" />
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => navigation.navigate('report')}>
+          <Icon name="file" size={24} color="#000" />
           <Text style={styles.navText}>Reports</Text>
         </TouchableOpacity>
       </View>
@@ -454,6 +474,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
+    borderWidth: 1,
   },
   actionText: {fontSize: 16, color: '#000', flex: 1},
 
@@ -474,10 +495,14 @@ const styles = StyleSheet.create({
   closeButton: {
     alignSelf: 'center',
     marginTop: 15,
-    backgroundColor: '#009688',
+    backgroundColor: '#07624C',
+    borderWidth: 1,
+    borderColor: '#00503D',
     padding: 10,
     borderRadius: 50,
   },
 });
 
 export default BottomNav;
+
+// export default React.memo(BottomNav);

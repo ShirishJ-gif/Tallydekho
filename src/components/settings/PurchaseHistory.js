@@ -9,7 +9,12 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 
-const PurchaseHistoryScreen = () => {
+const PurchaseHistoryScreen = ({navigation}) => {
+
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
   const [search, setSearch] = useState('');
 
   const historyData = [
@@ -22,7 +27,7 @@ const PurchaseHistoryScreen = () => {
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={handleBack}>
           <Icon name="chevron-left" size={24} color="#6F7C97" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Purchase History</Text>
@@ -44,6 +49,7 @@ const PurchaseHistoryScreen = () => {
           value={search}
           onChangeText={setSearch}
         />
+        <Icon name="menu" size={20} color="#999" style={styles.micIcon} />
       </View>
 
       {/* Credit Consumption History Section */}
@@ -104,7 +110,7 @@ const styles = StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EFF2F6',
+    backgroundColor: '#fff',
     padding: 10,
     borderRadius: 8,
     marginHorizontal: 15,
