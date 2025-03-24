@@ -2,17 +2,26 @@ import React from 'react';
 import {View, StyleSheet} from 'react-native';
 
 import BottomNav from '../components/common/NavBar';
-import Header from '../components/stocksManagement/Header';
 import StockCards from '../components/stocksManagement/StockCards';
 import ProductList from '../components/stocksManagement/ProductsList';
 import FilterBar from '../components/stocksManagement/Dropdown';
+import Header from '../components/common/Header';
+import {useNavigation} from '@react-navigation/native';
 
 const StockManagement = () => {
+   const navigation = useNavigation();
   return (
     <>
-      <Header />
+      {/* <Header /> */}
+      <Header
+        title="Stock Management"
+        leftIcon="chevron-left"
+        rightIcon="menu"
+        onLeftPress={() => navigation.goBack()}
+        onRightPress={() => console.log('Open Settings')}
+      />
       <View style={styles.container}>
-      <FilterBar></FilterBar>
+        <FilterBar></FilterBar>
         <StockCards></StockCards>
         <ProductList></ProductList>
       </View>

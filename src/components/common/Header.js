@@ -3,26 +3,33 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 
-const Header = ({}) => {
+const Header = ({
+  title,
+  leftIcon = 'chevron-left',
+  rightIcon, // optional
+  onLeftPress,
+  onRightPress,
+}) => {
   const navigation = useNavigation();
-
-  const goBack = () => {
-    navigation.navigate('dashboard');
-    // navigation.goBack();
-  };
 
   return (
     <View style={styles.header}>
-      <TouchableOpacity onPress={goBack}>
-        <Feather name="chevron-left" size={24} color="#8F939E" />
+      <TouchableOpacity onPress={onLeftPress || navigation.goBack}>
+        <Feather name={leftIcon} size={24} color="#8F939E" />
       </TouchableOpacity>
-      <Text style={styles.headerTitle}>Create Sales Invoice</Text>
-      <TouchableOpacity>
-        <Feather name="user-plus" size={24} color="#8F939E" />
-      </TouchableOpacity>
+
+      <Text style={styles.headerTitle}>{title}</Text>
+
+      {/* Conditionally render right icon only if it's provided */}
+      {rightIcon && (
+        <TouchableOpacity onPress={onRightPress}>
+          <Feather name={rightIcon} size={24} color="#8F939E" />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   header: {

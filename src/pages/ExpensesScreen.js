@@ -9,14 +9,14 @@ import {
   ScrollView,
 } from 'react-native';
 
-
 import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentExpenses from '../components/expenses/RecentExpenses';
 import {categoryColors} from '../utils/Constants';
-import Header from '../components/expenses/Header';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import Feather from 'react-native-vector-icons/Feather';
+import {useNavigation} from '@react-navigation/native';
+import Header from '../components/common/Header';
 
 const expenses = [
   {
@@ -53,9 +53,17 @@ const data = [
 
 const ExpenseScreen = () => {
   const [activeTab, setActiveTab] = useState('Direct');
+  const navigation = useNavigation();
+
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Expenses"
+        leftIcon="chevron-left"
+        rightIcon="menu"
+        onLeftPress={() => navigation.goBack()}
+        onRightPress={() => console.log('Open Settings')}
+      />
       <ScrollView style={styles.container}>
         <View style={{}}>
           <FlatList
@@ -124,7 +132,12 @@ const ExpenseScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#f5f5f5', paddingHorizontal: 16},
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    paddingHorizontal: 16,
+    marginTop: 10,
+  },
   /* Tabs */
   tabsContainer: {
     flexDirection: 'row',

@@ -1,12 +1,16 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
-import Header from '../components/recieptVoucher/Header';
 import PartyInformation from '../components/recieptVoucher/PartyInformation';
+import Header from '../components/common/Header';
 
 const Recieptvoucher = ({navigation}) => {
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Create Reciept Voucher"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+      />
       <ScrollView style={styles.container}>
         <PartyInformation></PartyInformation>
       </ScrollView>

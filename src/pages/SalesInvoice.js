@@ -3,19 +3,25 @@ import {
   StyleSheet,
   ScrollView,
 } from 'react-native';
-import Header from '../components/salesInvoice/Header';
 import PartyInformation from '../components/salesInvoice/PartyInformation';
 import TaxesAndDiscounts from '../components/salesInvoice/Taxes';
 import LogisticsForm from '../components/salesInvoice/Logistics';
 import ProductServices from '../components/salesInvoice/ProductServices';
 import Footer from '../components/salesInvoice/Footer';
+import Header from '../components/common/Header';
 
 
 const SalesInvoiceScreen = ({navigation}) => {
  
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Create Sales Invoice"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+        rightIcon={'user-plus'}
+        onRightPress={''}
+      />
       <ScrollView style={styles.container}>
         <PartyInformation></PartyInformation>
         <ProductServices></ProductServices>

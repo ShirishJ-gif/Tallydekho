@@ -7,8 +7,8 @@ const Header = ({}) => {
   const navigation = useNavigation();
 
   const goBack = () => {
-    navigation.navigate('dashboard');
-    // navigation.goBack();
+    // navigation.navigate('dashboard');
+    navigation.goBack();
   };
 
   return (

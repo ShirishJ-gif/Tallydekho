@@ -1,15 +1,21 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import BottomNav from '../components/common/NavBar';
-import Header from '../components/ledger/Header';
+
 import AccountList from '../components/ledger/AccountList';
+import Header from '../components/common/Header';
 
 const Ledger = ({navigation}) => {
   const [selectedTab, setSelectedTab] = useState('7D'); // Default selected tab
 
   return (
     <>
-      <Header />
+      {/* <Header /> */}
+      <Header
+        title="Ledgers"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+      />
       <View style={styles.container}>
         {/* Tab Filters */}
         <View style={styles.tabContainer}>

@@ -3,12 +3,21 @@ import {View, StyleSheet, ScrollView} from 'react-native';
 import BottomNav from '../components/common/NavBar';
 import SalesSummary from '../components/sales/SalesCard';
 import SalesBody from '../components/sales/SalesBody';
-import Header from '../components/sales/Header';
+import {useNavigation} from '@react-navigation/native';
+import Header from '../components/common/Header';
 
 const SalesScreen = () => {
+  const navigation = useNavigation();
+
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Sales"
+        leftIcon="chevron-left"
+        rightIcon="menu"
+        onLeftPress={() => navigation.goBack()}
+        onRightPress={() => console.log('Open Settings')}
+      />
       <ScrollView style={styles.container}>
         <View style={styles.contentContainer}>
           <SalesSummary />
@@ -25,6 +34,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
     paddingHorizontal: 16,
+    marginTop: 10,
   },
   contentContainer: {
     paddingBottom: 10,

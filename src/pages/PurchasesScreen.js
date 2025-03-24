@@ -1,19 +1,14 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
+import {View, Text, FlatList, StyleSheet, ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentPurchases from '../components/purchases/RecentPurchases';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import {categoryColors} from '../utils/Constants';
-import Header from '../components/purchases/Header';
+import Header from '../components/common/Header';
+import {useNavigation} from '@react-navigation/native';
+
 const data = [
   {
     index: '0',
@@ -33,9 +28,16 @@ const data = [
 ];
 
 const PurchasesScreen = () => {
+  const navigation = useNavigation();
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Purchases"
+        leftIcon="chevron-left"
+        rightIcon="menu"
+        onLeftPress={() => navigation.goBack()}
+        onRightPress={() => console.log('Open Settings')}
+      />
       <ScrollView style={styles.container}>
         <View style={{}}>
           <FlatList
@@ -71,7 +73,12 @@ const PurchasesScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#f5f5f5', paddingHorizontal: 16},
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    paddingHorizontal: 16,
+    marginTop: 10,
+  },
   card: {
     padding: 16,
     marginVertical: 8,

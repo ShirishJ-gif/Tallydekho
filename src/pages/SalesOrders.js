@@ -1,11 +1,18 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
-import Header from '../components/salesOrders/Header';
+import Header from '../components/common/Header';
+
 
 const SaleOrders = ({navigation}) => {
   return (
     <>
-     <Header></Header>
+      <Header
+        title="Create Sales Orders"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+        rightIcon={"user-plus"}
+        onRightPress={""}
+      />
       <ScrollView style={styles.container}></ScrollView>
     </>
   );

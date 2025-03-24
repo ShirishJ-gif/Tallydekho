@@ -3,12 +3,20 @@ import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import Table from '../components/Invoice/Table';
 import InvoiceComponent from '../components/Invoice/SalesOrder';
 import Narration from '../components/Invoice/Narration';
-import Header from '../components/Invoice/Header';
+import {useNavigation} from '@react-navigation/native';
+
 
 const InvoiceScreen = () => {
+  const navigation = useNavigation();
   return (
     <>
-      <Header></Header>
+      <Header
+        title="Invoice#001"
+        leftIcon="chevron-left"
+        rightIcon="file"
+        onLeftPress={() => navigation.goBack()}
+        onRightPress={() => console.log('Open Settings')}
+      />
       <ScrollView style={styles.container}>
         <InvoiceComponent></InvoiceComponent>
         <Table></Table>

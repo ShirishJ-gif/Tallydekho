@@ -25,6 +25,12 @@ import Ledger from './src/pages/Ledger';
 import SettingsScreen from './src/pages/Settings';
 import StockManagement from './src/pages/StocksManagement';
 import FilterScreen from './src/pages/Filter';
+import ReceivablesScreen from './src/pages/Recievables';
+import PaymentsScreen from './src/pages/Payments';
+import PayableScreen from './src/pages/Payable';
+import BankBalancesScreen from './src/pages/BankBalances';
+import CashinHand from './src/pages/CashinHand';
+import LoansScreen from './src/pages/Loans';
 
 const Stack = createNativeStackNavigator();
 
@@ -61,6 +67,12 @@ export default function App() {
         <Stack.Screen name="stocks" component={StockManagement} />
         <Stack.Screen name="ledger" component={Ledger} />
         <Stack.Screen name="filter" component={FilterScreen} />
+        <Stack.Screen name="receivable" component={ReceivablesScreen} />
+        <Stack.Screen name="payment" component={PaymentsScreen} />
+        <Stack.Screen name="payable" component={PayableScreen} />
+        <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
+        <Stack.Screen name="CashinHand" component={CashinHand} />
+        <Stack.Screen name="loans" component={LoansScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
