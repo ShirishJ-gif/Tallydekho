@@ -34,6 +34,7 @@ import LoansScreen from './src/pages/Loans';
 import PurchaseHistoryScreen from './src/components/settings/PurchaseHistory';
 import SubscriptionScreen from './src/components/settings/Subscriptions';
 import Reports from './src/pages/Reports';
+import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 
 const Stack = createNativeStackNavigator();
 
@@ -41,7 +42,7 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="login"
+        initialRouteName="dashboard"
         screenOptions={{headerShown: false, animation: 'none'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
@@ -82,6 +83,7 @@ export default function App() {
           component={PurchaseHistoryScreen}
         />
         <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
+        <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
       </Stack.Navigator>
     </NavigationContainer>
   );

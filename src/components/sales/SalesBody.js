@@ -84,6 +84,7 @@ const SalesBody = () => {
         {activeTab === 'Ledgers' ? (
           <FlatList
             data={data3}
+            nestedScrollEnabled={true}
             removeClippedSubviews={false}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item, index}) => (

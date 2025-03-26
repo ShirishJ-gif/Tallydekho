@@ -1,0 +1,217 @@
+import React, {useState} from 'react';
+import {View, Text, FlatList, TouchableOpacity, StyleSheet, Modal} from 'react-native';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Feather from 'react-native-vector-icons/Feather';
+import { getStatusStyle } from '../../utils/Constants';
+import FilterModal from '../../pages/FilterModal';
+
+const LoansBody = () => {
+  const [isFilterModalVisible, setFilterModalVisible] = useState(false);
+  const [selectedFilter, setSelectedFilter] = useState('7D');
+
+  const payments = [
+    {
+      id: '1',
+      title: 'Sales Revenue',
+      date: 'Jan, 20 2025',
+      amount: '₹500,000',
+      status: 'Paid',
+    },
+    {
+      id: '2',
+      title: 'Vendor Payments',
+      date: 'Jan, 20 2025',
+      amount: '₹500,000',
+      status: 'Pending',
+    },
+    {
+      id: '3',
+      title: 'Marketing Expenses',
+      date: 'Jan, 20 2025',
+      amount: '₹500,000',
+      status: 'Paid',
+    },
+    {
+      id: '4',
+      title: 'Sales Revenue',
+      date: 'Jan, 20 2025',
+      amount: '₹500,000',
+      status: 'Pending',
+    },
+  ];
+
+  return (
+    <View style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerText}>Recent Transactions</Text>
+        <TouchableOpacity onPress={() => setFilterModalVisible(true)}>
+          <MaterialIcons name="more-horiz" size={24} color="gray" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Transaction List */}
+      <FlatList
+        data={payments}
+        removeClippedSubviews={false}
+        keyExtractor={item => item.id}
+        renderItem={({item, index}) => {
+          const statusStyle = getStatusStyle(item.status);
+          return (
+            <View
+              style={[
+                styles.paymentItem,
+                index === payments.length - 1 && {borderBottomWidth: 0}, 
+              ]}>
+              <View style={styles.paymentDetails}>
+                <View style={styles.row}>
+                  <View style={styles.iconContainer}>
+                    <Feather name="gitlab" size={20} color="#6F7C97" />
+                  </View>
+
+                  <View style={styles.titleStatusContainer}>
+                    <View style={styles.titleRow}>
+                      <Text style={styles.paymentTitle}>{item.title}</Text>
+                      <View
+                        style={[
+                          styles.statusBadge,
+                          {
+                            borderColor: statusStyle.borderColor,
+                            backgroundColor: statusStyle.backgroundColor,
+                          },
+                        ]}>
+                        <View
+                          style={[
+                            styles.statusDot,
+                            {
+                              backgroundColor: statusStyle.dotColor,
+                              borderWidth: 1,
+                              borderColor: statusStyle.dotBorderColor,
+                            },
+                          ]}
+                        />
+                        <Text
+                          style={[
+                            styles.statusText,
+                            {color: statusStyle.textColor},
+                          ]}>
+                          {item.status}
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View style={styles.amountRow}>
+                      <Text style={styles.paymentDate}>{item.date}</Text>
+                      <Text style={styles.paymentAmount}>{item.amount}</Text>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+          );
+        }}
+      />
+
+      {/* Filter Modal */}
+      <Modal
+        visible={isFilterModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setFilterModalVisible(false)}
+      >
+        <FilterModal onClose={() => setFilterModalVisible(false)} />
+      </Modal>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    marginTop:10,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  paymentItem: {
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0EFF4',
+  },
+  paymentDetails: {
+    flexDirection: 'column',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  iconContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#F7F9FC',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+    borderWidth: 1,
+    borderColor: '#E8EFF6',
+  },
+  titleStatusContainer: {
+    flex: 1,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  paymentTitle: {
+    fontSize: 16,
+    fontWeight: '500',
+    flex: 1,
+    color: '#1F1F1F',
+  },
+  amountRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 5,
+  },
+  paymentDate: {
+    fontSize: 12,
+    color: '#8F939E',
+  },
+  paymentAmount: {
+    fontSize: 16,
+    fontWeight: '500',
+    marginRight: 2,
+    color: '#1F1F1F',
+  },
+  statusBadge: {
+    marginRight: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  statusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginRight: 5,
+  },
+  statusText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+});
+
+export default LoansBody;

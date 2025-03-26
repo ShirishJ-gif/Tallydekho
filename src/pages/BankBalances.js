@@ -13,14 +13,16 @@ const BankBalancesScreen = ({route}) => {
       <Header
         title="Bank Balances"
         leftIcon="chevron-left"
-        rightIcon="menu"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-        <Text style={styles.title}>{label}</Text>
+
+
+        {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
-        <Text style={styles.change}>Change: {change}</Text>
+        <Text style={styles.change}>Change: {change}</Text> */}
+
+
       </View>
       <BottomNav></BottomNav>
     </>

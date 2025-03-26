@@ -101,6 +101,8 @@ import {View, Text, StyleSheet, Animated, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 
 const OverviewCard = ({
+  noRadius,
+  noMargin,
   title,
   amount,
   color,
@@ -146,7 +148,12 @@ const OverviewCard = ({
 
   return (
     <TouchableOpacity onPress={onPress}>
-      <View style={styles.card}>
+      <View
+        style={[
+          styles.card,
+          !noMargin && {marginBottom: 10},
+          !noRadius && {borderRadius: 10},
+        ]}>
         <View style={styles.titleRow}>
           <View style={styles.titleContainer}>
             <Icon name={icon} size={18} color={color} style={styles.itemIcon} />
@@ -204,11 +211,8 @@ const OverviewCard = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
     padding: 16,
-    borderRadius: 8,
-    marginBottom: 10,
-    borderWidth: 1,
+    backgroundColor: '#fff',
     borderColor: '#F0EFF4',
   },
   titleRow: {

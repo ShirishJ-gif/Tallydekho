@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, FlatList, TouchableOpacity, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { getStatusStyle } from '../../utils/Constants';
 
 const PaymentBody = () => {
   const [selectedFilter, setSelectedFilter] = useState('7D');
@@ -43,37 +44,6 @@ const PaymentBody = () => {
       status: 'Partial',
     },
   ];
-
-  const getStatusStyle = status => {
-    switch (status) {
-      case 'Paid':
-        return {
-          borderColor: '#16C47F',
-          backgroundColor: '#E6FCF3',
-          dotColor: '#16C47F',
-          textColor: '#00C853',
-          dotBorderColor: '#00A661',
-        };
-      case 'Unpaid':
-        return {
-          borderColor: '#DA3E29',
-          backgroundColor: '#F6E6E4',
-          dotColor: '#DA3E29',
-          textColor: '#D32F2F',
-          dotBorderColor: '#9E0200',
-        };
-      case 'Partial':
-        return {
-          borderColor: '#8639EB',
-          backgroundColor: '#EDE6F8',
-          dotColor: '#9043F5',
-          textColor: '#9575CD',
-          dotBorderColor: '#5E11C3',
-        };
-      default:
-        return {};
-    }
-  };
 
   return (
     <View style={styles.container}>

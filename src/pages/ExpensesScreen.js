@@ -68,6 +68,7 @@ const ExpenseScreen = () => {
         <View style={{}}>
           <FlatList
             data={data}
+            nestedScrollEnabled={true}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item}) => (
               <OverviewCard {...item} categoryColors={categoryColors} />
@@ -99,6 +100,7 @@ const ExpenseScreen = () => {
           {/* Expenses List */}
           <FlatList
             data={expenses}
+            nestedScrollEnabled={true}
             keyExtractor={item => item.id}
             removeClippedSubviews={false}
             renderItem={({item}) => (

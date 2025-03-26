@@ -8,10 +8,10 @@ import {
   Image,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-
-const Payments = () => {
+import {useNavigation} from '@react-navigation/native';
+const Payments = ({title}) => {
   const [activeTab, setActiveTab] = useState('All');
-
+  const navigation = useNavigation();
   const data3 = [
     {name: 'Sales Revenue', date: 'Jan 20, 2025', amount: '₹500,000'},
     {name: 'Vendor Payments', date: 'Jan 18, 2025', amount: '₹125,000'},
@@ -57,8 +57,8 @@ const Payments = () => {
       <View style={styles.container}>
         {/* Section Header */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Outstanding Payments</Text>
-          <Feather name="more-horizontal" size={20} color="#555" />
+          <Text style={styles.sectionTitle}>{title}</Text>
+          <Feather name="more-horizontal" size={20} color="#6F7C97" />
         </View>
 
         {/* Tabs */}
@@ -108,13 +108,16 @@ const Payments = () => {
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item, index}) => (
               <>
-                <View style={styles.listItem}>
-                  <Image source={item.image} style={styles.imageStyle} />
-                  <View style={styles.listTextContainer}>
-                    <Text style={styles.listTitle}>{item.name}</Text>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('receivablesDetail')}>
+                  <View style={styles.listItem}>
+                    <Image source={item.image} style={styles.imageStyle} />
+                    <View style={styles.listTextContainer}>
+                      <Text style={styles.listTitle}>{item.name}</Text>
+                    </View>
+                    <Text style={styles.listAmount}>{item.amount}</Text>
                   </View>
-                  <Text style={styles.listAmount}>{item.amount}</Text>
-                </View>
+                </TouchableOpacity>
                 {index !== data4.length - 1 && <View style={styles.divider} />}
               </>
             )}
@@ -138,7 +141,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     backgroundColor: '#fff',
     borderRadius: 10,
-    marginBottom: 10,
+    marginBottom: 6,
   },
   divider: {
     height: 1,
@@ -160,7 +163,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
     borderRadius: 5,
     padding: 5,
-    marginBottom: 10,
   },
   imageStyle: {
     width: 35,

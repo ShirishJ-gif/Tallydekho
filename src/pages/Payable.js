@@ -19,7 +19,7 @@ const PayableScreen = ({route}) => {
         onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-      <PayableCard></PayableCard>
+      <PayableCard label={'Total Payables'}></PayableCard>
         {/* 
         <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>

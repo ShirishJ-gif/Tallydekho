@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
-const PaymentCard = () => {
+const PaymentCard = ({label, rightComponent}) => {
   return (
     <View style={styles.container}>
       <View style={styles.leftSection}>
@@ -10,13 +10,18 @@ const PaymentCard = () => {
           <Icon name="users" size={24} color="#A0A0A0" />
         </View>
         <View style={styles.textContainer}>
-          <Text style={styles.label}>Total Payables</Text>
+          <Text style={styles.label}>{label}</Text>
           <Text style={styles.amount}>
             ₹130
             <Text style={styles.decimal}>.00</Text>
           </Text>
         </View>
       </View>
+
+      {/* Right Section - Optional */}
+      {rightComponent && (
+        <View style={styles.rightSection}>{rightComponent}</View>
+      )}
     </View>
   );
 };
@@ -61,6 +66,13 @@ const styles = StyleSheet.create({
   decimal: {
     fontSize: 16,
     color: '#8F939E',
+  },
+  rightSection: {
+    padding: 8,
+    backgroundColor: '#F4F5FA',
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
   },
 });
 

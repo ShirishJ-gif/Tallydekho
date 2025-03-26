@@ -4,6 +4,7 @@ import BalanceIndicator from './CircularProgress';
 import CashflowCard from './CashFlowCard';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
+import { financialMetrics } from '../../utils/Constants';
 
 const NetCashCard = () => {
   const navigation = useNavigation(); 
@@ -79,45 +80,6 @@ const NetCashCard = () => {
   );
 };
 
-const financialMetrics = [
-  {
-    label: 'Receivables',
-    amount: '₹3,50,000',
-    change: '▲ +2% vs last month',
-    changeColor: 'green',
-  },
-  {
-    label: 'Payments/Receipts',
-    amount: '₹3,50,000',
-    change: '▲ +2% vs last month',
-    changeColor: 'green',
-  },
-  {
-    label: 'Payables',
-    amount: '₹5,61,500',
-    change: '▼ -0.3% vs last month',
-    changeColor: 'red',
-  },
-  {
-    label: 'Bank Balances',
-    amount: '₹4,70,000',
-    change: '▲ +1% vs last month',
-    changeColor: 'green',
-  },
-  {
-    label: 'Cash in Hand',
-    amount: '₹130.00',
-    change: '▲ +3% vs last month',
-    changeColor: 'green',
-  },
-  {
-    label: 'Loans/ODs',
-    amount: '₹1,62,500',
-    change: '▼ -0.9% vs last month',
-    changeColor: 'red',
-  },
-];
-
 const styles = StyleSheet.create({
   container: {
     padding: 12,
@@ -166,6 +128,20 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderBottomColor: '#E0E0E0',
   },
+  // metricRow: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   paddingVertical: 10,
+  //   paddingHorizontal: 12,
+  //   backgroundColor: '#fff',
+  //   marginBottom: 10, 
+  //   borderRadius: 8, 
+  //   shadowColor: '#000',
+  //   shadowOffset: {width: 0, height: 4}, 
+  //   shadowOpacity: 0.04, 
+  //   shadowRadius: 16, 
+  //   elevation: 1,
+  // },
   metricLabelContainer: {
     flex: 2,
     justifyContent: 'center',

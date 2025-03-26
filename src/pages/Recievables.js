@@ -1,9 +1,12 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import BottomNav from '../components/common/NavBar';
+
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
 import Payments from '../components/recievables/Payments';
+import PaymentNew from '../components/recievables/PaymentsNew';
+import PaymentCard from '../components/payments/PaymentsCard';
+import BottomNav from '../components/common/NavBar';
 
 const ReceivablesScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -20,13 +23,20 @@ const ReceivablesScreen = ({route}) => {
       />
 
       <View style={styles.container}>
-      
-        <Payments />
+        <PaymentCard
+          label={'Total Receivables'}
+          rightComponent={
+            <Text style={{fontSize: 12, color: '#8F939E'}}>
+              Overdue vs. Total receivable.
+            </Text>
+          }
+        />
+        <Payments title={'Outstanding Payments'} />
+        {/* <PaymentNew/> */}
 
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
-
       </View>
       <BottomNav />
     </>

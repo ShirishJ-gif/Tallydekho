@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet, FlatList} from 'react-native';
+import {View, Text, StyleSheet, FlatList ,} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import OverviewCard from '../dashboard/OverviewCard';
 import {categoryColors} from '../../utils/Constants';
@@ -33,9 +33,15 @@ const SalesSummary = () => {
       {/* Overview Card */}
       <FlatList
         data={data2}
+        nestedScrollEnabled={true}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({item}) => (
-          <OverviewCard {...item} categoryColors={categoryColors} />
+          <OverviewCard
+            noMargin
+            noRadius
+            {...item}
+            categoryColors={categoryColors}
+          />
         )}
         scrollEnabled={false}
         removeClippedSubviews={false}
@@ -45,7 +51,15 @@ const SalesSummary = () => {
       <View style={styles.borderedContainer}>
         {/* Paid Sales Section */}
         <View style={styles.salesSection}>
-          <View style={[styles.iconContainer, {backgroundColor: 'green'}]}>
+          <View
+            style={[
+              styles.iconContainer,
+              {
+                backgroundColor: '#16C47F',
+                borderWidth: 1,
+                borderColor: '#00924D',
+              },
+            ]}>
             <Feather name="check-circle" size={24} color="white" />
           </View>
           <View>
@@ -64,7 +78,15 @@ const SalesSummary = () => {
 
         {/* Outstanding Section */}
         <View style={styles.salesSection}>
-          <View style={[styles.iconContainer, {backgroundColor: 'red'}]}>
+          <View
+            style={[
+              styles.iconContainer,
+              {
+                backgroundColor: '#DA3E29',
+                borderWidth: 1,
+                borderColor: '#9E0200',
+              },
+            ]}>
             <Feather name="alert-circle" size={24} color="white" />
           </View>
           <View>
@@ -85,14 +107,12 @@ const SalesSummary = () => {
 const styles = StyleSheet.create({
   container: {
     marginBottom: 10,
-    backgroundColor: 'white',
-    borderRadius: 12,
   },
   borderedContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: 1, // Thinner border
+    borderWidth:1,
     borderColor: '#F0EFF4', // Lighter gray
     backgroundColor: '#FFFFFF',
   },

@@ -173,6 +173,7 @@ const RecentExpenses = () => {
       {/* Purchase List */}
       <FlatList
         data={expenses}
+        nestedScrollEnabled={true}
         keyExtractor={item => item.id}
         renderItem={({item}) => <ExpenseItem item={item} />}
         removeClippedSubviews={false}

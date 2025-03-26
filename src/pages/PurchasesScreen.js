@@ -42,6 +42,7 @@ const PurchasesScreen = () => {
         <View style={{}}>
           <FlatList
             data={data}
+            nestedScrollEnabled={true}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item}) => (
               <OverviewCard {...item} categoryColors={categoryColors} />

@@ -33,7 +33,7 @@ const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
         </View>
 
         {/* Bottom Progress Line */}
-        <View style={styles.bottomLine} />
+        {/* <View style={styles.bottomLine} /> */}
       </View>
     </View>
   );

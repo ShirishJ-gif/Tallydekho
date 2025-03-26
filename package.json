@@ -31,6 +31,7 @@
     "react-native-screens": "^4.6.0",
     "react-native-svg": "^15.11.2",
     "react-native-vector-icons": "^10.2.0",
+    "react-native-virtualized-view": "^1.0.0",
     "world-countries": "^5.0.0"
   },
   "devDependencies": {

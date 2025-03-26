@@ -54,53 +54,6 @@ export const Icons = {
 };
 
 
-// export const countries = [
-//     { code: "+1", name: "United States", flag: "🇺🇸" },
-//     { code: "+91", name: "India", flag: "🇮🇳" },
-//     { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
-//     { code: "+61", name: "Australia", flag: "🇦🇺" },
-//     { code: "+81", name: "Japan", flag: "🇯🇵" },
-//     { code: "+33", name: "France", flag: "🇫🇷" },
-//     { code: "+49", name: "Germany", flag: "🇩🇪" },
-//     { code: "+39", name: "Italy", flag: "🇮🇹" },
-//     { code: "+7", name: "Russia", flag: "🇷🇺" },
-//     { code: "+86", name: "China", flag: "🇨🇳" },
-//     { code: "+82", name: "South Korea", flag: "🇰🇷" },
-//     { code: "+34", name: "Spain", flag: "🇪🇸" },
-//     { code: "+55", name: "Brazil", flag: "🇧🇷" },
-//     { code: "+62", name: "Indonesia", flag: "🇮🇩" },
-//     { code: "+52", name: "Mexico", flag: "🇲🇽" },
-//     { code: "+27", name: "South Africa", flag: "🇿🇦" },
-//     { code: "+90", name: "Turkey", flag: "🇹🇷" },
-//     { code: "+31", name: "Netherlands", flag: "🇳🇱" },
-//     { code: "+47", name: "Norway", flag: "🇳🇴" },
-//     { code: "+46", name: "Sweden", flag: "🇸🇪" },
-//     { code: "+41", name: "Switzerland", flag: "🇨🇭" },
-//     { code: "+971", name: "United Arab Emirates", flag: "🇦🇪" },
-//     { code: "+965", name: "Kuwait", flag: "🇰🇼" },
-//     { code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
-//     { code: "+92", name: "Pakistan", flag: "🇵🇰" },
-//     { code: "+20", name: "Egypt", flag: "🇪🇬" },
-//     { code: "+66", name: "Thailand", flag: "🇹🇭" },
-//     { code: "+63", name: "Philippines", flag: "🇵🇭" },
-//     { code: "+65", name: "Singapore", flag: "🇸🇬" },
-//     { code: "+94", name: "Sri Lanka", flag: "🇱🇰" },
-//     { code: "+60", name: "Malaysia", flag: "🇲🇾" },
-//     { code: "+234", name: "Nigeria", flag: "🇳🇬" },
-//     { code: "+233", name: "Ghana", flag: "🇬🇭" },
-//     { code: "+254", name: "Kenya", flag: "🇰🇪" },
-//     { code: "+212", name: "Morocco", flag: "🇲🇦" },
-//     { code: "+591", name: "Bolivia", flag: "🇧🇴" },
-//     { code: "+595", name: "Paraguay", flag: "🇵🇾" },
-//     { code: "+598", name: "Uruguay", flag: "🇺🇾" },
-//     { code: "+351", name: "Portugal", flag: "🇵🇹" },
-//     { code: "+48", name: "Poland", flag: "🇵🇱" },
-//     { code: "+380", name: "Ukraine", flag: "🇺🇦" },
-//     { code: "+56", name: "Chile", flag: "🇨🇱" },
-//     { code: "+64", name: "New Zealand", flag: "🇳🇿" },
-//     { code: "+505", name: "Nicaragua", flag: "🇳🇮" },
-// ];
-
 export const countries = [
     { code: "+1", name: "United States", flag: "🇺🇸", language: "English" },
     { code: "+91", name: "India", flag: "🇮🇳", language: "Hindi" },
@@ -163,6 +116,83 @@ export const categoryColors = {
   'Vendor Services': '#F56359',
 };
 
+ export const getStatusStyle = status => {
+    switch (status) {
+      case 'Paid':
+        return {
+          borderColor: '#16C47F',
+          backgroundColor: '#E6FCF3',
+          dotColor: '#16C47F',
+          textColor: '#00C853',
+          dotBorderColor: '#00A661',
+        };
+      case 'Unpaid':
+        return {
+          borderColor: '#DA3E29',
+          backgroundColor: '#F6E6E4',
+          dotColor: '#DA3E29',
+          textColor: '#D32F2F',
+          dotBorderColor: '#9E0200',
+        };
+      case 'Partial':
+        return {
+          borderColor: '#8639EB',
+          backgroundColor: '#EDE6F8',
+          dotColor: '#9043F5',
+          textColor: '#9575CD',
+          dotBorderColor: '#5E11C3',
+        };
+      case 'Pending':
+        return {
+          borderColor: '#FFB22C',
+          backgroundColor: '#FFF7EA',
+          dotColor: '#FFB22C',
+          textColor: '#FFB22C',
+          dotBorderColor: '#EB9E18',
+        };
+      default:
+        return {};
+    }
+  };
+
+  export const financialMetrics = [
+    {
+      label: 'Receivables',
+      amount: '₹3,50,000',
+      change: '▲ +2% vs last month',
+      changeColor: 'green',
+    },
+    {
+      label: 'Payments/Receipts',
+      amount: '₹3,50,000',
+      change: '▲ +2% vs last month',
+      changeColor: 'green',
+    },
+    {
+      label: 'Payables',
+      amount: '₹5,61,500',
+      change: '▼ -0.3% vs last month',
+      changeColor: 'red',
+    },
+    {
+      label: 'Bank Balances',
+      amount: '₹4,70,000',
+      change: '▲ +1% vs last month',
+      changeColor: 'green',
+    },
+    {
+      label: 'Cash in Hand',
+      amount: '₹130.00',
+      change: '▲ +3% vs last month',
+      changeColor: 'green',
+    },
+    {
+      label: 'Loans/ODs',
+      amount: '₹1,62,500',
+      change: '▼ -0.9% vs last month',
+      changeColor: 'red',
+    },
+  ];
 
 export const globalStyles = {
     textSemibold: (fontSize = 36) => ({

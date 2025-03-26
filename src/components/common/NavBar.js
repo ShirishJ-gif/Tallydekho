@@ -420,6 +420,14 @@ const BottomNav = () => {
 };
 
 const styles = StyleSheet.create({
+  // navContainer: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-around',
+  //   alignItems: 'center',
+  //   backgroundColor: '#fff',
+  //   paddingVertical: 10,
+  //   borderColor: '#ddd',
+  // },
   navContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -427,6 +435,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     paddingVertical: 10,
     borderColor: '#ddd',
+    shadowColor: '#000', // Black color for shadow
+    shadowOffset: {width: 0, height: -4}, // Matches 0px -4px
+    shadowOpacity: 0.05, // Approximation of #0000000D (which is ~5% opacity)
+    shadowRadius: 12, // Matches blur radius 12px
+    elevation: 4, // Android shadow equivalent
   },
   navItem: {alignItems: 'center'},
   navText: {fontSize: 12, color: '#000'},
