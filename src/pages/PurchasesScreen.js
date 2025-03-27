@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text, FlatList, StyleSheet, ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentPurchases from '../components/purchases/RecentPurchases';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
@@ -68,7 +67,6 @@ const PurchasesScreen = () => {
           </View>
         </View>
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

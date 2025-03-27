@@ -239,7 +239,7 @@ const Dashboard = ({navigation}) => {
           </View>
         </View>
       </Modal>
-      <BottomNav></BottomNav>
+    
     </>
   );
 };

@@ -1,42 +1,13 @@
 import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+
+import BottomTabNavigator from './src/navigation/BottomTabNavigator';
 import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
 import Getstarted from './src/pages/GetStartedScreen';
-// import TermsAndConditions from './src/pages/Terms&Conditions';
-// import PrivacyPolicyScreen from './src/pages/PrivacyPolicy';
 import SyncTally from './src/pages/SyncTally';
 import PairTallywithPasskey from './src/pages/PairTallywithPasskey';
-import PairTallynew from './src/pages/Pairtallynew';
-import Dashboard from './src/pages/Dashboard';
-import SalesScreen from './src/pages/SalesScreen';
-import ExpenseScreen from './src/pages/ExpensesScreen';
-import PurchasesScreen from './src/pages/PurchasesScreen';
-import NotificationsScreen from './src/pages/NotificationScreen';
-import CreateSalesInvoice from './src/pages/SalesInvoice';
-import PurchaseInvoice from './src/pages/PurchaseInvoice';
-import SaleOrders from './src/pages/SalesOrders';
-import Paymentvoucher from './src/pages/PaymentVoucher';
-import Recieptvoucher from './src/pages/RecieptVoucher';
-import Contravoucher from './src/pages/ContraVoucher';
-import InvoiceScreen from './src/pages/InvoiceScreen';
-import Ledger from './src/pages/Ledger';
-import SettingsScreen from './src/pages/Settings';
-import StockManagement from './src/pages/StocksManagement';
-import FilterScreen from './src/pages/Filter';
-import ReceivablesScreen from './src/pages/Recievables';
-import PaymentsScreen from './src/pages/Payments';
-import PayableScreen from './src/pages/Payable';
-import BankBalancesScreen from './src/pages/BankBalances';
-import CashinHand from './src/pages/CashinHand';
-import LoansScreen from './src/pages/Loans';
-import PurchaseHistory from './src/components/settings/PurchaseHistory';
-import SubscriptionScreen from './src/components/settings/Subscriptions';
-import Reports from './src/pages/Reports';
-import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
-import Profile from './src/components/settings/Profile';
-import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
 
 const Stack = createNativeStackNavigator();
 
@@ -44,92 +15,15 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="dashboard"
-        screenOptions={{headerShown: false, animation:'slide_from_right'}}>
+        initialRouteName="login"
+        screenOptions={{headerShown: false}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
         <Stack.Screen name="getStarted" component={Getstarted} />
-        {/* <Stack.Screen name="terms" component={TermsAndConditions} /> */}
-        {/* <Stack.Screen name="privacyPolicy" component={PrivacyPolicyScreen} /> */}
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
-        <Stack.Screen name="pairNew" component={PairTallynew} />
-        <Stack.Screen name="dashboard" component={Dashboard} />
-        <Stack.Screen name="notification" component={NotificationsScreen} />
-        <Stack.Screen name="sales" component={SalesScreen} />
-        <Stack.Screen name="expenses" component={ExpenseScreen} />
-        <Stack.Screen name="purchases" component={PurchasesScreen} />
-        <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
-        <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
-        <Stack.Screen name="salesOrders" component={SaleOrders} />
-        <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
-        <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
-        <Stack.Screen name="contraVoucher" component={Contravoucher} />
-        <Stack.Screen name="invoice" component={InvoiceScreen} />
-        <Stack.Screen name="settings" component={SettingsScreen} />
-        <Stack.Screen name="stocks" component={StockManagement} />
-        <Stack.Screen name="ledger" component={Ledger} />
-        <Stack.Screen name="report" component={Reports} />
-        <Stack.Screen name="filter" component={FilterScreen} />
-        <Stack.Screen name="receivable" component={ReceivablesScreen} />
-        <Stack.Screen name="payment" component={PaymentsScreen} />
-        <Stack.Screen name="payable" component={PayableScreen} />
-        <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
-        <Stack.Screen name="CashinHand" component={CashinHand} />
-        <Stack.Screen name="loans" component={LoansScreen} />
-        <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
-        <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
-        <Stack.Screen name="profile" component={Profile} />
-        <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
-        <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
+        <Stack.Screen name="main" component={BottomTabNavigator} />
       </Stack.Navigator>
     </NavigationContainer>
   );
 }
-
-// import React, { useEffect } from 'react';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { NavigationContainer } from '@react-navigation/native';
-// import { createNativeStackNavigator } from '@react-navigation/native-stack';
-// import Getstarted from './src/components/screen/Login/GetStartedScreen';
-// import TermsAndConditions from './src/components/screen/policies/Terms&Conditions';
-// import PrivacyPolicyScreen from './src/components/screen/policies/PrivacyPolicy';
-// import PairTallywithPasskey from './src/components/screen/syncTally/PairTallywithPasskey';
-// import LoginScreen from './src/components/screen/Login/Login';
-// import SyncTally from './src/components/screen/syncTally/SyncTally';
-// import PairTallynew from './src/components/screen/syncTally/Pairtallynew';
-// import OtpScreen from './src/components/screen/Login/otpscreennew';
-
-// const Stack = createNativeStackNavigator();
-
-// export default function App() {
-//   const [initialRoute, setInitialRoute] = React.useState('Login');
-
-//   useEffect(() => {
-//     const checkLoginStatus = async () => {
-//       const token = await AsyncStorage.getItem('userToken');
-//       if (token) {
-//         setInitialRoute('Sync');
-//       } else {
-//         const started = await AsyncStorage.getItem('hasStarted');
-//         setInitialRoute(started ? 'Login' : 'Getstarted');
-//       }
-//     };
-//     checkLoginStatus();
-//   }, []);
-
-//   return (
-//     <NavigationContainer>
-//       <Stack.Navigator initialRouteName={initialRoute} screenOptions={{ headerShown: false }}>
-//         <Stack.Screen name="Getstarted" component={Getstarted} />
-//         <Stack.Screen name="Login" component={LoginScreen} />
-//         <Stack.Screen name="otp1" component={OtpScreen} />
-//         <Stack.Screen name="Terms" component={TermsAndConditions} />
-//         <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
-//         <Stack.Screen name="Sync" component={SyncTally} />
-//         <Stack.Screen name="Pairwithpasskey" component={PairTallywithPasskey} />
-//         <Stack.Screen name="pairnew" component={PairTallynew} />
-//       </Stack.Navigator>
-//     </NavigationContainer>
-//   );
-// }

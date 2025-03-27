@@ -12,7 +12,7 @@ const SyncTally = ({navigation}) => {
   const skip = () => {
     navigation.reset({
       index: 0,
-      routes: [{name: 'dashboard'}],
+      routes: [{name: 'main'}],
       // routes: [{name: 'invoice'}],
     });
   };
