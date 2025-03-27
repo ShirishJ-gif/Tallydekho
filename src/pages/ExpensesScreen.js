@@ -8,6 +8,8 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
+
+import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentExpenses from '../components/expenses/RecentExpenses';
 import {categoryColors} from '../utils/Constants';
@@ -126,6 +128,7 @@ const ExpenseScreen = () => {
           />
         </View>
       </ScrollView>
+      <BottomNav />
     </>
   );
 };

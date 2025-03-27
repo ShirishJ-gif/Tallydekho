@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {View, StyleSheet, ScrollView} from 'react-native';
+import BottomNav from '../components/common/NavBar';
 import SalesSummary from '../components/sales/SalesCard';
 import SalesBody from '../components/sales/SalesBody';
 import {useNavigation} from '@react-navigation/native';
@@ -23,6 +24,7 @@ const SalesScreen = () => {
           <SalesBody />
         </View>
       </ScrollView>
+      <BottomNav />
     </>
   );
 };
