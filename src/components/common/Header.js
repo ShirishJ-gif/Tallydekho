@@ -42,9 +42,10 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: '600',
     textAlign: 'center',
     flex: 1,
+    color: '#494D58',
   },
 });
 

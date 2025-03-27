@@ -6,7 +6,7 @@ import ProductServices from '../components/purchaseInvoice/ProductServices';
 import TaxesAndDiscounts from '../components/purchaseInvoice/Taxes';
 import LogisticsForm from '../components/purchaseInvoice/Logistics';
 
-const PurchaseInvoiceScreen = ({navigation}) => {
+const PurchaseInvoice = ({navigation}) => {
   return (
     <>
      <Header></Header>
@@ -24,4 +24,4 @@ const styles = StyleSheet.create({
   container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
 });
 
-export default PurchaseInvoiceScreen;
+export default PurchaseInvoice;

@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 
-const PurchaseHistoryScreen = ({navigation}) => {
+const PurchaseHistory = ({navigation}) => {
 
   const handleBack = () => {
     navigation.goBack();
@@ -177,4 +177,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default PurchaseHistoryScreen;
+export default PurchaseHistory;

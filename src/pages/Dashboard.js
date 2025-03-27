@@ -175,7 +175,7 @@ const Dashboard = ({navigation}) => {
               style={styles.overviewRow}>
               <Text style={styles.sectionTitle}>Overview</Text>
               <View style={styles.infoContainer}>
-                <Icon name="info" size={20} color="#555" />
+                <Icon name="calendar" size={20} color="#555" />
                 <Text style={styles.infoText}>{selectedDate}</Text>
 
                 {/* Show selected date */}

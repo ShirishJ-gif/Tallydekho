@@ -15,7 +15,7 @@ import ExpenseScreen from './src/pages/ExpensesScreen';
 import PurchasesScreen from './src/pages/PurchasesScreen';
 import NotificationsScreen from './src/pages/NotificationScreen';
 import CreateSalesInvoice from './src/pages/SalesInvoice';
-import PurchaseInvoiceScreen from './src/pages/PurchaseInvoice';
+import PurchaseInvoice from './src/pages/PurchaseInvoice';
 import SaleOrders from './src/pages/SalesOrders';
 import Paymentvoucher from './src/pages/PaymentVoucher';
 import Recieptvoucher from './src/pages/RecieptVoucher';
@@ -31,10 +31,12 @@ import PayableScreen from './src/pages/Payable';
 import BankBalancesScreen from './src/pages/BankBalances';
 import CashinHand from './src/pages/CashinHand';
 import LoansScreen from './src/pages/Loans';
-import PurchaseHistoryScreen from './src/components/settings/PurchaseHistory';
+import PurchaseHistory from './src/components/settings/PurchaseHistory';
 import SubscriptionScreen from './src/components/settings/Subscriptions';
 import Reports from './src/pages/Reports';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
+import Profile from './src/components/settings/Profile';
+import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
 
 const Stack = createNativeStackNavigator();
 
@@ -43,7 +45,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="dashboard"
-        screenOptions={{headerShown: false, animation: 'none'}}>
+        screenOptions={{headerShown: false, animation:'slide_from_right'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
         <Stack.Screen name="getStarted" component={Getstarted} />
@@ -58,10 +60,7 @@ export default function App() {
         <Stack.Screen name="expenses" component={ExpenseScreen} />
         <Stack.Screen name="purchases" component={PurchasesScreen} />
         <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
-        <Stack.Screen
-          name="purchaseInvoice"
-          component={PurchaseInvoiceScreen}
-        />
+        <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
         <Stack.Screen name="salesOrders" component={SaleOrders} />
         <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
         <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
@@ -78,11 +77,10 @@ export default function App() {
         <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
         <Stack.Screen name="CashinHand" component={CashinHand} />
         <Stack.Screen name="loans" component={LoansScreen} />
-        <Stack.Screen
-          name="purchaseHistory"
-          component={PurchaseHistoryScreen}
-        />
+        <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
         <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
+        <Stack.Screen name="profile" component={Profile} />
+        <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
       </Stack.Navigator>
     </NavigationContainer>

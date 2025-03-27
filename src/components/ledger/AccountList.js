@@ -23,7 +23,7 @@ const AccountList = () => {
     <View style={styles.card}>
       {/* Circular Icon Container with Greyish Background */}
       <View style={styles.iconWrapper}>
-        <Icon name="user-circle" size={30} color="#6C757D" />
+        <Icon name="user" size={22} color="#6C757D" />
       </View>
 
       <View style={styles.accountDetails}>
@@ -81,8 +81,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   header: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 16,
+    fontWeight: '600',
   },
   card: {
     flexDirection: 'row',
@@ -97,7 +97,9 @@ const styles = StyleSheet.create({
   iconWrapper: {
     width: 40,
     height: 40,
-    backgroundColor: '#E0E0E0', // Greyish background
+    backgroundColor: '#F4F5FA',
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
@@ -107,24 +109,25 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   accountName: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 14,
+    fontWeight: '500',
   },
   openingBalance: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#6C757D',
   },
   balanceAmount: {
     color: '#16C47F',
-    fontWeight: 'bold',
+    fontWeight: '500',
   },
   balanceText: {
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '500',
+    color: '#494D58',
   },
   decimalText: {
     color: '#8F939E', // Different color for the decimal part
-    fontWeight: 'bold',
+    fontWeight: '500',
   },
   balance: {
     fontSize: 16,

@@ -8,7 +8,7 @@ const settingsData = [
   {
     title: 'Account',
     data: [
-      {id: '1', icon: 'user', name: 'Profile', screen: 'ProfileScreen'},
+      {id: '1', icon: 'user', name: 'Profile', screen: 'profile'},
       {
         id: '2',
         icon: 'layers',
@@ -30,32 +30,32 @@ const settingsData = [
         id: '4',
         icon: 'file-text',
         name: 'Invoice & Quotations',
-        screen: 'InvoiceScreen',
+        screen: 'Invoice&Quotation',
       },
       {
         id: '5',
         icon: 'clock',
         name: 'Payment Reminder',
-        screen: 'PaymentReminderScreen',
+        screen: 'paymentReminder',
       },
       {
         id: '6',
         icon: 'settings',
         name: 'Integrations',
-        screen: 'IntegrationsScreen',
+        screen: 'integrations',
       },
     ],
   },
   {
     title: 'Security & Information',
     data: [
-      {id: '7', icon: 'lock', name: 'Access', screen: 'AccessScreen'},
-      {id: '8', icon: 'help-circle', name: 'Help', screen: 'HelpScreen'},
+      {id: '7', icon: 'lock', name: 'Access', screen: 'access'},
+      {id: '8', icon: 'help-circle', name: 'Help', screen: 'help'},
       {
         id: '9',
         icon: 'download',
         name: 'Data & Export',
-        screen: 'DataExportScreen',
+        screen: 'dataExport',
       },
     ],
   },
