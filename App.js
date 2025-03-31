@@ -47,13 +47,11 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="dashboard"
+        initialRouteName="login"
         screenOptions={{headerShown: false, animation: 'none'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
         <Stack.Screen name="getStarted" component={Getstarted} />
-        {/* <Stack.Screen name="terms" component={TermsAndConditions} /> */}
-        {/* <Stack.Screen name="privacyPolicy" component={PrivacyPolicyScreen} /> */}
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />

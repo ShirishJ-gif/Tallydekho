@@ -4,64 +4,74 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import {getStatusStyle} from '../../utils/Constants';
 import {useNavigation} from '@react-navigation/native';
+import FilterModalTwo from '../Modal/FilterModalTwo';
 
 const RecievablesBody = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const navigation = useNavigation();
+  const [isFilterModalVisible, setFilterModalVisible] = useState(false);
 
   const payments = [
     {
       id: '1',
       title: 'Sales Revenue',
       date: 'Jan, 20 2025',
-      amount: '₹500,000',
+      amount: '₹100,000',
       status: 'Paid',
     },
     {
       id: '2',
       title: 'Vendor Payments',
-      date: 'Jan, 20 2025',
-      amount: '₹500,000',
+      date: 'Jan, 10 2024',
+      amount: '₹200,000',
       status: 'Paid',
     },
     {
       id: '3',
       title: 'Marketing Expenses',
-      date: 'Jan, 20 2025',
-      amount: '₹500,000',
+      date: 'Mar, 20 2023',
+      amount: '₹300,000',
       status: 'Unpaid',
     },
     {
       id: '4',
       title: 'Sales Revenue',
-      date: 'Jan, 20 2025',
-      amount: '₹500,000',
+      date: 'Jan, 01 2020',
+      amount: '₹400,000',
       status: 'Paid',
     },
     {
       id: '5',
       title: 'Marketing Expenses',
-      date: 'Jan, 20 2025',
+      date: 'Jan, 20 2023',
       amount: '₹500,000',
       status: 'Partial',
     },
   ];
 
-  // Sorting logic when "Overdue" is selected
   const sortedPayments = [...payments].sort((a, b) => {
     if (selectedFilter === 'Overdue') {
-      const priority = {Unpaid: 1, Partial: 2, Paid: 3}; // Define order
+      const priority = {Unpaid: 1, Partial: 2, Paid: 3};
       return (priority[a.status] || 4) - (priority[b.status] || 4);
     }
-    return 0; // No sorting for "All"
+    return 0;
   });
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerText}>Invoices</Text>
-        <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
+        <TouchableOpacity onPress={() => setFilterModalVisible(true)}>
+          <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
+        </TouchableOpacity>
       </View>
+
+      {isFilterModalVisible && (
+        <FilterModalTwo
+          isVisible={isFilterModalVisible}
+          setIsVisible={setFilterModalVisible}
+        />
+      )}
 
       <View style={styles.filterContainer}>
         {['All', 'Overdue'].map(filter => (
@@ -85,8 +95,8 @@ const RecievablesBody = () => {
 
       <FlatList
         data={sortedPayments}
-        scrollEnabled={false}
         removeClippedSubviews={false}
+        scrollEnabled={false}
         keyExtractor={item => item.id}
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
@@ -100,13 +110,8 @@ const RecievablesBody = () => {
                 <View style={styles.paymentDetails}>
                   <View style={styles.row}>
                     <View style={styles.iconContainer}>
-                     <Feather
-                                            name="file-text"
-                                            size={20}
-                                            color="#6F7C97"
-                                          />
+                      <Feather name="file-text" size={20} color="#6F7C97" />
                     </View>
-
                     <View style={styles.titleStatusContainer}>
                       <View style={styles.titleRow}>
                         <Text style={styles.paymentTitle}>{item.title}</Text>
@@ -123,7 +128,6 @@ const RecievablesBody = () => {
                               styles.statusDot,
                               {
                                 backgroundColor: statusStyle.dotColor,
-                                borderWidth: 1,
                                 borderColor: statusStyle.dotBorderColor,
                               },
                             ]}
@@ -137,7 +141,6 @@ const RecievablesBody = () => {
                           </Text>
                         </View>
                       </View>
-
                       <View style={styles.amountRow}>
                         <Text style={styles.paymentDate}>{item.date}</Text>
                         <Text style={styles.paymentAmount}>{item.amount}</Text>
@@ -153,7 +156,6 @@ const RecievablesBody = () => {
     </View>
   );
 };
-
 
 const styles = StyleSheet.create({
   container: {

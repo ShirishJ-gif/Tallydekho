@@ -1,8 +1,11 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
+import PayableCard from '../components/payables/PayableCard';
+import CardList from '../components/loans/CardList';
+import BankBalanceBody from '../components/bankBalance/BankBalanceBody';
 
 const BankBalancesScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -15,15 +18,15 @@ const BankBalancesScreen = ({route}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <View style={styles.container}>
-
+      <ScrollView style={styles.container}>
+        <PayableCard label={'Total Balances'} />
+        <CardList></CardList>
+       <BankBalanceBody></BankBalanceBody>
 
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
-
-
-      </View>
+      </ScrollView>
       <BottomNav></BottomNav>
     </>
   );
@@ -31,7 +34,7 @@ const BankBalancesScreen = ({route}) => {
 
 const styles = StyleSheet.create({
   container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
-  
+
   // title: {
   //   fontSize: 22,
   //   fontWeight: 'bold',

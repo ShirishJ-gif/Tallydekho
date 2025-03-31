@@ -1,9 +1,16 @@
 import React, {useState} from 'react';
-import {View, Text, FlatList, TouchableOpacity, StyleSheet, Modal} from 'react-native';
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
-import { getStatusStyle } from '../../utils/Constants';
-import FilterModal from '../../pages/FilterModal';
+import {getStatusStyle} from '../../utils/Constants';
+import FilterModal from '../Modal/FilterModal';
 
 const LoansBody = () => {
   const [isFilterModalVisible, setFilterModalVisible] = useState(false);
@@ -46,7 +53,7 @@ const LoansBody = () => {
       <View style={styles.header}>
         <Text style={styles.headerText}>Recent Transactions</Text>
         <TouchableOpacity onPress={() => setFilterModalVisible(true)}>
-          <MaterialIcons name="more-horiz" size={24} color="gray" />
+          <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
         </TouchableOpacity>
       </View>
 
@@ -130,7 +137,7 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#fff',
     borderRadius: 12,
-    marginTop:10,
+    marginTop: 10,
   },
   header: {
     flexDirection: 'row',

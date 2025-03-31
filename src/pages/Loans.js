@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet , ScrollView} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
@@ -84,7 +84,7 @@ const LoansScreen = ({route}) => {
             </View>
           </View>
         </View>
-        <CardList/>
+        <CardList />
         <LoansBody></LoansBody>
       </ScrollView>
       <BottomNav />
@@ -93,7 +93,7 @@ const LoansScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5',},
+  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
   mainContainer: {
     borderWidth: 1,
     borderColor: '#F0EFF4',
