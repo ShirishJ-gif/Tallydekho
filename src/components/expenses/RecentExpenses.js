@@ -88,7 +88,7 @@ const ExpenseItem = ({item}) => (
     {/* Left Icon */}
     <View style={styles.leftIcon}>
       <View style={styles.iconContainer}>
-        <Feather name="arrow-down-left" size={24} color={'#2ECC71'} />
+        <Feather name="arrow-up-right" size={24} color={'#F56359'} />
       </View>
     </View>
 
@@ -161,7 +161,7 @@ const RecentExpenses = () => {
     <View style={styles.container}>
       {/* Recent Purchases Header (Title + Icon) */}
       <View style={styles.header}>
-        <Text style={styles.sectionTitle}>Recent Purchases</Text>
+        <Text style={styles.sectionTitle}>Recent Expenses</Text>
         <Feather
           name="more-horizontal"
           size={24}
@@ -173,7 +173,7 @@ const RecentExpenses = () => {
       {/* Purchase List */}
       <FlatList
         data={expenses}
-        nestedScrollEnabled={true}
+        scrollEnabled={false}
         keyExtractor={item => item.id}
         renderItem={({item}) => <ExpenseItem item={item} />}
         removeClippedSubviews={false}

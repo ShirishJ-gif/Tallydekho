@@ -38,6 +38,9 @@ import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 import Profile from './src/components/settings/Profile';
 import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
 
+import DashboardNew from './src/pages/DashboardWhiteBgcolor';
+import PayablesDetail from './src/components/payables/PayablesDetail';
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -45,7 +48,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="dashboard"
-        screenOptions={{headerShown: false, animation:'slide_from_right'}}>
+        screenOptions={{headerShown: false, animation: 'none'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
         <Stack.Screen name="getStarted" component={Getstarted} />
@@ -54,7 +57,8 @@ export default function App() {
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />
-        <Stack.Screen name="dashboard" component={Dashboard} />
+        {/* <Stack.Screen name="dashboard" component={Dashboard} /> */}
+        <Stack.Screen name="dashboard" component={DashboardNew} />
         <Stack.Screen name="notification" component={NotificationsScreen} />
         <Stack.Screen name="sales" component={SalesScreen} />
         <Stack.Screen name="expenses" component={ExpenseScreen} />
@@ -82,6 +86,7 @@ export default function App() {
         <Stack.Screen name="profile" component={Profile} />
         <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
+        <Stack.Screen name="payablesDetail" component={PayablesDetail} />
       </Stack.Navigator>
     </NavigationContainer>
   );

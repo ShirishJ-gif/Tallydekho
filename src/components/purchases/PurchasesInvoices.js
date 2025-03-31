@@ -1,20 +1,35 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableWithoutFeedback,
+  TouchableOpacity,
+} from 'react-native';
 import {Checkbox} from 'react-native-paper';
+import {useNavigation} from '@react-navigation/native';
 
 const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
   const [checked, setChecked] = React.useState(false);
-
+  const navigation = useNavigation();
+  const handlePress = () => {
+    console.log('Checkbox clicked, checked:', !checked);
+    setChecked(!checked);
+  };
   return (
     <View style={styles.cardContainer}>
       {/* Top Section */}
       <View style={styles.topContainer}>
-        <Checkbox
-          status={checked ? 'checked' : 'unchecked'}
-          onPress={() => setChecked(!checked)}
-          color={checked ? '#2E7D32' : '#000'} // Change color dynamically
-          uncheckedColor="#000" // Color when unchecked
-        />
+        <TouchableWithoutFeedback onPress={() => setChecked(!checked)}>
+          <View>
+            <Checkbox
+              status={checked ? 'checked' : 'unchecked'}
+              color={checked ? '#2E7D32' : '#000'}
+              uncheckedColor="#000"
+            />
+          </View>
+        </TouchableWithoutFeedback>
+
         <Text style={styles.invoiceText}>INV-{invoiceNumber}</Text>
 
         <View style={styles.paidBadge}>
@@ -24,17 +39,16 @@ const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
       </View>
 
       {/* Bottom Section */}
-      <View style={styles.bottomContainer}>
-        <Text style={styles.companyName}>{companyName}</Text>
+      <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+        <View style={styles.bottomContainer}>
+          <Text style={styles.companyName}>{companyName}</Text>
 
-        <View style={styles.footer}>
-          <Text style={styles.date}>{date}</Text>
-          <Text style={styles.amount}>₹{amount}</Text>
+          <View style={styles.footer}>
+            <Text style={styles.date}>{date}</Text>
+            <Text style={styles.amount}>₹{amount}</Text>
+          </View>
         </View>
-
-        {/* Bottom Progress Line */}
-        {/* <View style={styles.bottomLine} /> */}
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -46,7 +60,7 @@ const styles = StyleSheet.create({
   topContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6', // Light Gray Background
+    backgroundColor: '#F3F4F6',
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
     paddingVertical: 4,
@@ -90,7 +104,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 12,
     borderWidth: 1,
     borderColor: '#E0E0E0',
-    borderTopWidth: 0, // No border on top to merge with upper container
+    borderTopWidth: 0,
   },
   companyName: {
     fontSize: 14,
@@ -110,13 +124,6 @@ const styles = StyleSheet.create({
     color: '#16C47F',
     fontWeight: 'bold',
     fontSize: 16,
-  },
-  bottomLine: {
-    marginTop: 8,
-    height: 4,
-    backgroundColor: 'green',
-    borderRadius: 2,
-    width: '45%',
   },
 });
 

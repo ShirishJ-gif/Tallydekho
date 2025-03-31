@@ -1,6 +1,8 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../components/common/Header';
+import PartyInformation from '../components/salesOrders/PartyInformation';
+
 
 
 const SaleOrders = ({navigation}) => {
@@ -10,10 +12,12 @@ const SaleOrders = ({navigation}) => {
         title="Create Sales Orders"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={"user-plus"}
-        onRightPress={""}
+        rightIcon={'user-plus'}
+        onRightPress={''}
       />
-      <ScrollView style={styles.container}></ScrollView>
+      <ScrollView style={styles.container}>
+        <PartyInformation />
+      </ScrollView>
     </>
   );
 };

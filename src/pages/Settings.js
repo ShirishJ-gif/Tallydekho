@@ -165,8 +165,8 @@ const styles = StyleSheet.create({
   iconWrapper: {
     width: 40,
     height: 40,
-    backgroundColor: '#F4F5FA',
-    borderRadius: 20,
+    // backgroundColor: '#F4F5FA',
+    // borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 15,

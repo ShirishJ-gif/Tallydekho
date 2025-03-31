@@ -51,6 +51,7 @@ const Payments = ({title}) => {
       amount: '₹50.00',
       image: require('../../assets/logo.png'),
     },
+    
   ];
   return (
     <>
@@ -84,6 +85,7 @@ const Payments = ({title}) => {
           <FlatList
             data={data3}
             removeClippedSubviews={false}
+            scrollEnabled={false}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item, index}) => (
               <>
@@ -105,6 +107,7 @@ const Payments = ({title}) => {
           <FlatList
             data={data4}
             removeClippedSubviews={false}
+            scrollEnabled={false}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item, index}) => (
               <>

@@ -6,11 +6,12 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 const PurchaseHistory = ({navigation}) => {
-
   const handleBack = () => {
     navigation.goBack();
   };
@@ -24,7 +25,7 @@ const PurchaseHistory = ({navigation}) => {
   ];
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={handleBack}>
@@ -57,6 +58,7 @@ const PurchaseHistory = ({navigation}) => {
         <Text style={styles.sectionTitle}>Credit consumption history</Text>
         <FlatList
           data={historyData}
+          scrollEnabled={false}
           removeClippedSubviews={false}
           keyExtractor={item => item.id}
           renderItem={({item, index}) => (
@@ -85,7 +87,7 @@ const PurchaseHistory = ({navigation}) => {
           )}
         />
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

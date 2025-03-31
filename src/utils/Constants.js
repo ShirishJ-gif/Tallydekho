@@ -1,8 +1,8 @@
 // src/Icons.js
 import React from 'react';
-import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 export const Icons = {
     // Navigation & Arrows
@@ -160,37 +160,37 @@ export const categoryColors = {
       label: 'Receivables',
       amount: '₹3,50,000',
       change: '▲ +2% vs last month',
-      changeColor: 'green',
+      changeColor: '#11B996',
     },
     {
       label: 'Payments/Receipts',
       amount: '₹3,50,000',
       change: '▲ +2% vs last month',
-      changeColor: 'green',
+      changeColor: '#11B996',
     },
     {
       label: 'Payables',
       amount: '₹5,61,500',
       change: '▼ -0.3% vs last month',
-      changeColor: 'red',
+      changeColor: '#F56359',
     },
     {
       label: 'Bank Balances',
       amount: '₹4,70,000',
       change: '▲ +1% vs last month',
-      changeColor: 'green',
+      changeColor: '#11B996',
     },
     {
       label: 'Cash in Hand',
       amount: '₹130.00',
       change: '▲ +3% vs last month',
-      changeColor: 'green',
+      changeColor: '#11B996',
     },
     {
       label: 'Loans/ODs',
       amount: '₹1,62,500',
       change: '▼ -0.9% vs last month',
-      changeColor: 'red',
+      changeColor: '#F56359',
     },
   ];
 

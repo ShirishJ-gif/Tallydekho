@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet , ScrollView} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
 
@@ -35,16 +35,16 @@ const StockManagement = () => {
       {/* <Header /> */}
       <Header
         title="Stock Management"
-        leftIcon="chevron-left"
+        // leftIcon="chevron-left"
         rightIcon="menu"
-        onLeftPress={() => navigation.navigate('dashboard')}
+        // onLeftPress={() => navigation.navigate('dashboard')}
         onRightPress={() => console.log('Open Settings')}
       />
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         <FilterBar></FilterBar>
         <StockCards></StockCards>
         <ProductList></ProductList>
-      </View>
+      </ScrollView>
       <BottomNav />
     </>
   );

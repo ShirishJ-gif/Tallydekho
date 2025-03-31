@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet, FlatList ,} from 'react-native';
+import {View, Text, StyleSheet, FlatList ,ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import OverviewCard from '../dashboard/OverviewCard';
 import {categoryColors} from '../../utils/Constants';
@@ -29,23 +29,24 @@ const SalesSummary = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {/* Overview Card */}
-      <FlatList
-        data={data2}
-        nestedScrollEnabled={true}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({item}) => (
-          <OverviewCard
-            noMargin
-            noRadius
-            {...item}
-            categoryColors={categoryColors}
-          />
-        )}
-        scrollEnabled={false}
-        removeClippedSubviews={false}
-      />
+      <View style={{flexGrow: 1}}>
+        <FlatList
+          data={data2}
+          scrollEnabled={false}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={({item}) => (
+            <OverviewCard
+              noMargin
+              noRadius
+              {...item}
+              categoryColors={categoryColors}
+            />
+          )}
+          removeClippedSubviews={false}
+        />
+      </View>
 
       {/* Sales Summary Bordered Container */}
       <View style={styles.borderedContainer}>
@@ -100,7 +101,7 @@ const SalesSummary = () => {
           </View>
         </View>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

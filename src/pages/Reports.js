@@ -13,7 +13,7 @@ const Reports = () => {
           index: 0,
           routes: [{name: 'dashboard'}],
         });
-        return true; // Prevent default back action
+        return true; 
       };
 
       BackHandler.addEventListener('hardwareBackPress', onBackPress);
@@ -29,9 +29,9 @@ const Reports = () => {
       {/* <Header /> */}
       <Header
         title="Reports"
-        leftIcon="chevron-left"
+        // leftIcon="chevron-left"
         rightIcon="menu"
-        onLeftPress={() => navigation.navigate('dashboard')}
+        // onLeftPress={() => navigation.navigate('dashboard')}
         onRightPress={() => console.log('Open Settings')}
       />
     </>

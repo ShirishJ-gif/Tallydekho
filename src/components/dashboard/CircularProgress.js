@@ -4,37 +4,36 @@ import { AnimatedCircularProgress } from "react-native-circular-progress";
 
 const BalanceIndicator = ({ progress, amount, updatedTime }) => {
     return (
-        <View style={styles.balanceContainer}>
-            {/* Circular Progress Bar */}
-            <AnimatedCircularProgress
-                size={180}
-                width={8}
-                fill={progress} // Dynamic progress value (0 to 100)
-                tintColor="#4CAF50"
-                backgroundColor="#E0E0E0"
-                rotation={0}
-            />
+      <View style={styles.balanceContainer}>
+        {/* Circular Progress Bar */}
+        <AnimatedCircularProgress
+          size={180}
+          width={8}
+          fill={progress} // Dynamic progress value (0 to 100)
+          tintColor="#54C392"
+          backgroundColor="#E0E0E0"
+          rotation={0}
+        />
 
-            {/* Text inside the Circular Progress */}
-            <View style={styles.innerTextContainer}>
-                <Text style={styles.balanceLabel}>Net Realizable Balance</Text>
-                <Text style={styles.balanceAmount}>₹{amount}</Text>
-                <Text style={styles.updatedText}>Updated {updatedTime} ago</Text>
-            </View>
-
-            {/* Income and Outcome Indicator */}
-            <View style={styles.legendContainer}>
-                
-                <View style={styles.legendItem}>
-                    <View style={[styles.legendLine, { backgroundColor: "#E0E0E0" }]} />
-                    <Text style={styles.legendText}>Outcome</Text>
-                </View>
-                <View style={styles.legendItem}>
-                    <View style={[styles.legendLine, { backgroundColor: "#4CAF50" }]} />
-                    <Text style={styles.legendText}>Income</Text>
-                </View>
-            </View>
+        {/* Text inside the Circular Progress */}
+        <View style={styles.innerTextContainer}>
+          <Text style={styles.balanceLabel}>Net Realizable Balance</Text>
+          <Text style={styles.balanceAmount}>₹{amount}</Text>
+          <Text style={styles.updatedText}>Updated {updatedTime} ago</Text>
         </View>
+
+        {/* Income and Outcome Indicator */}
+        <View style={styles.legendContainer}>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendLine, {backgroundColor: '#E0E0E0'}]} />
+            <Text style={styles.legendText}>Outcome</Text>
+          </View>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendLine, {backgroundColor: '#54C392'}]} />
+            <Text style={styles.legendText}>Income</Text>
+          </View>
+        </View>
+      </View>
     );
 };
 

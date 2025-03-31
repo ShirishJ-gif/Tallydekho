@@ -40,13 +40,13 @@ const stockData = [
 ];
 
 const ProductList = () => {
-    const navigation = useNavigation();
+  const navigation = useNavigation();
   return (
     <View style={styles.container}>
       {/* Header Section */}
       <View style={styles.productsHeader}>
         <Text style={styles.subHeader}>Products</Text>
-         <TouchableOpacity onPress={() => navigation.navigate('filter')}>
+        <TouchableOpacity onPress={() => navigation.navigate('filter')}>
           <Feather name="more-horizontal" size={24} color="#898E9A" />
         </TouchableOpacity>
       </View>
@@ -54,6 +54,7 @@ const ProductList = () => {
       {/* Product List */}
       <FlatList
         removeClippedSubviews={false}
+        scrollEnabled={false}
         data={stockData}
         keyExtractor={item => item.id}
         renderItem={({item, index}) => (

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const TimeRangeSelector = ({ onRangeChange }) => {
+const DateRangeSelector = ({ onRangeChange }) => {
     const [selectedRange, setSelectedRange] = useState('7D');
 
     const ranges = ['7D', '1M', '3M', '6M'];
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TimeRangeSelector;
+export default DateRangeSelector;

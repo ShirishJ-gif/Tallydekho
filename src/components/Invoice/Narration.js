@@ -19,6 +19,13 @@ const Narration = () => {
       amount: '₹475,000',
       method: 'Bank transfer',
     },
+    {
+      id: '3',
+      type: 'Sales Revenue',
+      date: '11/01/25 | 09:00 AM',
+      amount: '₹475,000',
+      method: 'Bank transfer',
+    },
   ];
 
   return (
@@ -37,7 +44,7 @@ const Narration = () => {
       <View style={styles.paymentBox}>
         <FlatList
           data={payments}
-          nestedScrollEnabled={true}
+          scrollEnabled={false}
           removeClippedSubviews={false}
           keyExtractor={item => item.id}
           renderItem={({item}) => (
@@ -58,7 +65,7 @@ const Narration = () => {
         />
       </View>
 
-      <TouchableOpacity style={styles.button}>
+      {/* <TouchableOpacity style={styles.button}>
         <FontAwesome name="check-circle" size={18} color="white" />
         <Text style={styles.buttonText}>Mark as paid</Text>
       </TouchableOpacity>
@@ -66,7 +73,7 @@ const Narration = () => {
       <TouchableOpacity style={styles.shareButton}>
         <Feather name="share-2" size={18} color="#6B7280" />
         <Text style={styles.shareText}>Share</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 };
@@ -92,7 +99,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   paymentBox: {
-    backgroundColor: '#F0EFF4',
+    backgroundColor: '#fff',
     padding: 12,
     borderRadius: 10,
     marginBottom: 16,
@@ -138,35 +145,35 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
   },
-  button: {
-    backgroundColor: '#07624C',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginTop: 10,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 'bold',
-    marginLeft: 6,
-  },
-  shareButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 12,
-    backgroundColor: '#F7F9FC',
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  shareText: {
-    color: '#8F939E',
-    fontSize: 14,
-    marginLeft: 6,
-  },
+  // button: {
+  //   backgroundColor: '#07624C',
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  //   paddingVertical: 12,
+  //   borderRadius: 8,
+  //   marginTop: 10,
+  // },
+  // buttonText: {
+  //   color: '#fff',
+  //   fontSize: 14,
+  //   fontWeight: 'bold',
+  //   marginLeft: 6,
+  // },
+  // shareButton: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  //   marginTop: 12,
+  //   backgroundColor: '#F7F9FC',
+  //   paddingVertical: 12,
+  //   borderRadius: 8,
+  // },
+  // shareText: {
+  //   color: '#8F939E',
+  //   fontSize: 14,
+  //   marginLeft: 6,
+  // },
 });
 
 export default Narration;

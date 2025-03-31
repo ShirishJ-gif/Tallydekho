@@ -30,13 +30,13 @@ const InvoiceComponent = () => {
           <View style={styles.orderDetails}>
             <Text style={styles.orderNumber}>ORD-#0111</Text>
             <Text style={styles.invoiceDetail}>
-              Invoice date: <Text style={styles.boldText}>24/11/2024</Text>
+              Invoice date:   <Text style={styles.boldText}>24/11/2024</Text>
             </Text>
             <Text style={styles.invoiceDetail}>
-              Terms: <Text style={styles.boldText}>Net-123</Text>
+              Terms:   <Text style={styles.boldText}>Net-123</Text>
             </Text>
             <Text style={styles.invoiceDetail}>
-              Due date: <Text style={styles.boldText}>28/11/2024</Text>
+              Due date:   <Text style={styles.boldText}>28/11/2024</Text>
             </Text>
           </View>
         </View>

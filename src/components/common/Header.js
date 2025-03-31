@@ -5,7 +5,7 @@ import {useNavigation} from '@react-navigation/native';
 
 const Header = ({
   title,
-  leftIcon = 'chevron-left',
+  leftIcon,
   rightIcon, // optional
   onLeftPress,
   onRightPress,

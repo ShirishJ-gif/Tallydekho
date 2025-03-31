@@ -16,11 +16,12 @@ import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
-import TimeRangeSelector from '../components/dashboard/TimeRangeSelector';
+import TimeRangeSelector from '../components/dashboard/DateRangeSelector';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {categoryColors} from '../utils/Constants';
 import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Feather from 'react-native-vector-icons/Feather';
+import CustomDatePicker from '../components/common/DatePicker';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -34,25 +35,25 @@ const Dashboard = ({navigation}) => {
     navigation.navigate('notification');
   };
 
-    useFocusEffect(
-      useCallback(() => {
-        const onBackPress = () => {
-          if (navigation.canGoBack()) {
-            navigation.goBack();
-          } else {
-            navigation.navigate('dashboard');
-          }
-          return false; // Allow default behavior if no navigation back is possible
-        };
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        if (navigation.canGoBack()) {
+          navigation.goBack();
+        } else {
+          navigation.navigate('dashboard');
+        }
+        return false; // Allow default behavior if no navigation back is possible
+      };
 
-        const backHandler = BackHandler.addEventListener(
-          'hardwareBackPress',
-          onBackPress,
-        );
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
 
-        return () => backHandler.remove(); // Correct cleanup
-      }, [navigation]),
-    );
+      return () => backHandler.remove(); // Correct cleanup
+    }, [navigation]),
+  );
 
   const data = [
     {
@@ -169,19 +170,17 @@ const Dashboard = ({navigation}) => {
 
           {/* Overview Section */}
           <View>
-            {/* Overview Section */}
-            <TouchableOpacity
-              onPress={() => setCalendarVisible(true)}
-              style={styles.overviewRow}>
+            <View style={styles.overviewRow}>
               <Text style={styles.sectionTitle}>Overview</Text>
-              <View style={styles.infoContainer}>
-                <Icon name="calendar" size={20} color="#555" />
-                <Text style={styles.infoText}>{selectedDate}</Text>
 
-                {/* Show selected date */}
-                <Icon name="chevron-down" size={20} color="#555" />
-              </View>
-            </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setCalendarVisible(true)}
+                style={styles.infoContainer}>
+                <Icon name="calendar" size={20} color="#898E9A" />
+                <Text style={styles.infoText}>{selectedDate}</Text>
+                <Icon name="chevron-down" size={20} color="#898E9A" />
+              </TouchableOpacity>
+            </View>
 
             {/* Date Picker */}
           </View>
@@ -212,6 +211,8 @@ const Dashboard = ({navigation}) => {
               scrollEnabled={false}
             />
           </View>
+
+          {/* <CustomDatePicker></CustomDatePicker> */}
 
           <NetCashCard />
         </ScrollView>

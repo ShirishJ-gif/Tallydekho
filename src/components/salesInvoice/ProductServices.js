@@ -140,6 +140,7 @@ const ProductServices = () => {
           {/* Warehouse List */}
           <FlatList
             data={warehouses}
+            scrollEnabled={false}
             keyExtractor={item => item}
             removeClippedSubviews={false}
             renderItem={({item}) => (
@@ -211,6 +212,7 @@ const ProductServices = () => {
           <FlatList
             data={products}
             keyExtractor={item => item}
+            scrollEnabled={false}
             removeClippedSubviews={false}
             renderItem={({item}) => (
               <TouchableOpacity

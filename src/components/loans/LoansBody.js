@@ -54,6 +54,7 @@ const LoansBody = () => {
       <FlatList
         data={payments}
         removeClippedSubviews={false}
+        scrollEnabled={false}
         keyExtractor={item => item.id}
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
@@ -61,7 +62,7 @@ const LoansBody = () => {
             <View
               style={[
                 styles.paymentItem,
-                index === payments.length - 1 && {borderBottomWidth: 0}, 
+                index === payments.length - 1 && {borderBottomWidth: 0},
               ]}>
               <View style={styles.paymentDetails}>
                 <View style={styles.row}>
@@ -117,8 +118,7 @@ const LoansBody = () => {
         visible={isFilterModalVisible}
         transparent
         animationType="slide"
-        onRequestClose={() => setFilterModalVisible(false)}
-      >
+        onRequestClose={() => setFilterModalVisible(false)}>
         <FilterModal onClose={() => setFilterModalVisible(false)} />
       </Modal>
     </View>

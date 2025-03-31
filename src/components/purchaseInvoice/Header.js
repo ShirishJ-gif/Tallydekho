@@ -21,7 +21,7 @@ const Header = ({}) => {
         <Feather name="file" size={24} color="#8F939E" />
       </TouchableOpacity>
       <TouchableOpacity>
-        <Feather name="user-plus" size={24} color="#8F939E" style={{marginLeft:10}} />
+        <Feather name="user-plus" size={24} color="#8F939E" style={{marginLeft:14}} />
       </TouchableOpacity>
     </View>
   );

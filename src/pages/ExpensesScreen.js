@@ -8,8 +8,6 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-
-import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentExpenses from '../components/expenses/RecentExpenses';
 import {categoryColors} from '../utils/Constants';
@@ -17,6 +15,7 @@ import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
+import BottomNav from '../components/common/NavBar';
 
 const expenses = [
   {
@@ -68,7 +67,6 @@ const ExpenseScreen = () => {
         <View style={{}}>
           <FlatList
             data={data}
-            nestedScrollEnabled={true}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item}) => (
               <OverviewCard {...item} categoryColors={categoryColors} />
@@ -100,7 +98,7 @@ const ExpenseScreen = () => {
           {/* Expenses List */}
           <FlatList
             data={expenses}
-            nestedScrollEnabled={true}
+            scrollEnabled={false}
             keyExtractor={item => item.id}
             removeClippedSubviews={false}
             renderItem={({item}) => (
@@ -126,9 +124,16 @@ const ExpenseScreen = () => {
             amount="5,000"
             isPaid={true}
           />
+          <InvoiceCard
+            invoiceNumber="005679"
+            companyName="Larso and Sons Company Limited"
+            date="20/10/2025"
+            amount="50,000"
+            isPaid={true}
+          />
         </View>
       </ScrollView>
-      <BottomNav />
+      <BottomNav></BottomNav>
     </>
   );
 };
@@ -139,7 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
     paddingHorizontal: 16,
     marginTop: 10,
-    marginBottom:10
+    marginBottom: 10,
   },
   /* Tabs */
   tabsContainer: {

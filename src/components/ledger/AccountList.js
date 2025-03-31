@@ -51,6 +51,7 @@ const AccountList = () => {
 
         {/* FlatList inside the same container */}
         <FlatList
+          scrollEnabled={false}
           removeClippedSubviews={false}
           data={accounts}
           keyExtractor={item => item.id}

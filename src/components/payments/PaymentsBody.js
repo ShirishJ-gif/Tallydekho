@@ -3,9 +3,11 @@ import {View, Text, FlatList, TouchableOpacity, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { getStatusStyle } from '../../utils/Constants';
+import {useNavigation} from '@react-navigation/native';
 
 const PaymentBody = () => {
   const [selectedFilter, setSelectedFilter] = useState('7D');
+  const navigation = useNavigation();
 
   const payments = [
     {
@@ -49,7 +51,7 @@ const PaymentBody = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerText}>Scheduled Outgoing Payments</Text>
-        <MaterialIcons name="more-horiz" size={24} color="gray" />
+        <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
       </View>
 
       <View style={styles.filterContainer}>
@@ -79,56 +81,62 @@ const PaymentBody = () => {
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
           return (
-            <View
-              style={[
-                styles.paymentItem,
-                index === payments.length - 1 && {borderBottomWidth: 0}, // Remove border for last item
-              ]}>
-              <View style={styles.paymentDetails}>
-                <View style={styles.row}>
-                  <View style={styles.iconContainer}>
-                    <FontAwesome name="credit-card" size={20} color="#6F7C97" />
-                  </View>
-
-                  <View style={styles.titleStatusContainer}>
-                    <View style={styles.titleRow}>
-                      <Text style={styles.paymentTitle}>{item.title}</Text>
-                      <View
-                        style={[
-                          styles.statusBadge,
-                          {
-                            borderColor: statusStyle.borderColor,
-                            backgroundColor: statusStyle.backgroundColor,
-                          },
-                        ]}>
-                        <View
-                          style={[
-                            styles.statusDot,
-                            {
-                              backgroundColor: statusStyle.dotColor,
-                              borderWidth: 1,
-                              borderColor: statusStyle.dotBorderColor,
-                            },
-                          ]}
-                        />
-                        <Text
-                          style={[
-                            styles.statusText,
-                            {color: statusStyle.textColor},
-                          ]}>
-                          {item.status}
-                        </Text>
-                      </View>
+            <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+              <View
+                style={[
+                  styles.paymentItem,
+                  index === payments.length - 1 && {borderBottomWidth: 0}, // Remove border for last item
+                ]}>
+                <View style={styles.paymentDetails}>
+                  <View style={styles.row}>
+                    <View style={styles.iconContainer}>
+                      <FontAwesome
+                        name="credit-card"
+                        size={20}
+                        color="#6F7C97"
+                      />
                     </View>
 
-                    <View style={styles.amountRow}>
-                      <Text style={styles.paymentDate}>{item.date}</Text>
-                      <Text style={styles.paymentAmount}>{item.amount}</Text>
+                    <View style={styles.titleStatusContainer}>
+                      <View style={styles.titleRow}>
+                        <Text style={styles.paymentTitle}>{item.title}</Text>
+                        <View
+                          style={[
+                            styles.statusBadge,
+                            {
+                              borderColor: statusStyle.borderColor,
+                              backgroundColor: statusStyle.backgroundColor,
+                            },
+                          ]}>
+                          <View
+                            style={[
+                              styles.statusDot,
+                              {
+                                backgroundColor: statusStyle.dotColor,
+                                borderWidth: 1,
+                                borderColor: statusStyle.dotBorderColor,
+                              },
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              styles.statusText,
+                              {color: statusStyle.textColor},
+                            ]}>
+                            {item.status}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View style={styles.amountRow}>
+                        <Text style={styles.paymentDate}>{item.date}</Text>
+                        <Text style={styles.paymentAmount}>{item.amount}</Text>
+                      </View>
                     </View>
                   </View>
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           );
         }}
       />
@@ -151,6 +159,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   filterContainer: {
     flexDirection: 'row',

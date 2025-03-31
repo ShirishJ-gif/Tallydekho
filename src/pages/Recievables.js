@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
@@ -22,7 +22,7 @@ const ReceivablesScreen = ({route}) => {
         onRightPress={() => console.log('Open Settings')}
       />
 
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         <PaymentCard
           label={'Total Receivables'}
           rightComponent={
@@ -37,7 +37,7 @@ const ReceivablesScreen = ({route}) => {
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
-      </View>
+      </ScrollView>
       <BottomNav />
     </>
   );

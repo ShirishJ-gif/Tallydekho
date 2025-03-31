@@ -128,6 +128,7 @@ const PartyInformation = () => {
             {/* Customer List */}
             <FlatList
               data={customers}
+              scrollEnabled={false}
               keyExtractor={item => item}
               removeClippedSubviews={false}
               renderItem={({item}) => (

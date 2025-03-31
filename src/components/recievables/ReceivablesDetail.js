@@ -1,8 +1,9 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../common/NavBar';
 import Header from '../common/Header';
+import RecievablesBody from './RecievablesDetailBody';
 
 
 const ReceivablesDetail = ({route}) => {
@@ -19,10 +20,10 @@ const ReceivablesDetail = ({route}) => {
         onRightPress={() => console.log('Open Settings')}
       />
 
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
+        <RecievablesBody></RecievablesBody>
         {/* <Payments title={"Invoices"} /> */}
-       
-      </View>
+      </ScrollView>
       <BottomNav />
     </>
   );

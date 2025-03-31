@@ -4,6 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
+import PayablesPayments from '../components/payables/Payments';
 
 const PayableScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -19,7 +20,10 @@ const PayableScreen = ({route}) => {
         onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-      <PayableCard label={'Total Payables'}></PayableCard>
+        <PayableCard label={'Total Payables'}></PayableCard>
+
+
+        <PayablesPayments title={'Outstanding Payments'} />
         {/* 
         <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>

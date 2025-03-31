@@ -1,10 +1,18 @@
 import React from 'react';
-import {View, Text, StyleSheet, ScrollView} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 import Table from '../components/Invoice/Table';
 import InvoiceComponent from '../components/Invoice/SalesOrder';
 import Narration from '../components/Invoice/Narration';
 import {useNavigation} from '@react-navigation/native';
-
+import Header from '../components/common/Header';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Feather from 'react-native-vector-icons/Feather';
 
 const InvoiceScreen = () => {
   const navigation = useNavigation();
@@ -22,6 +30,17 @@ const InvoiceScreen = () => {
         <Table></Table>
         <Narration></Narration>
       </ScrollView>
+      <View style={styles.bottomcontainer}>
+        <TouchableOpacity style={styles.button}>
+          <FontAwesome name="check-circle" size={18} color="white" />
+          <Text style={styles.buttonText}>Mark as paid</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.shareButton}>
+          <Feather name="share-2" size={18} color="#6B7280" />
+          <Text style={styles.shareText}>Share</Text>
+        </TouchableOpacity>
+      </View>
     </>
   );
 };
@@ -31,6 +50,39 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F8F8F8',
     padding: 16,
+  },
+  bottomcontainer: {
+    padding: 16,
+    backgroundColor: '#fff',
+  },
+  button: {
+    backgroundColor: '#07624C',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    borderRadius: 8,
+    marginTop: 10,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginLeft: 6,
+  },
+  shareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+    backgroundColor: '#F7F9FC',
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  shareText: {
+    color: '#8F939E',
+    fontSize: 14,
+    marginLeft: 6,
   },
 });
 

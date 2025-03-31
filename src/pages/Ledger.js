@@ -35,8 +35,8 @@ useFocusEffect(
       {/* <Header /> */}
       <Header
         title="Ledgers"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.navigate("dashboard")}
+        // leftIcon="chevron-left"
+        // onLeftPress={() => navigation.navigate("dashboard")}
       />
       <View style={styles.container}>
         {/* Tab Filters */}

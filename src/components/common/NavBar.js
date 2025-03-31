@@ -205,7 +205,7 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {useNavigation , useNavigationState} from '@react-navigation/native';
+import {useNavigation, useNavigationState} from '@react-navigation/native';
 
 const QuickActionsModal = ({visible, onClose}) => {
   const navigation = useNavigation();
@@ -299,7 +299,10 @@ const QuickActionsModal = ({visible, onClose}) => {
                         <View
                           style={[
                             styles.iconContainer,
-                            {backgroundColor: item.iconBg , borderColor: item.iconBorderColor},
+                            {
+                              backgroundColor: item.iconBg,
+                              borderColor: item.iconBorderColor,
+                            },
                           ]}>
                           <Icon name={item.icon} size={20} color="#fff" />
                         </View>
@@ -365,7 +368,6 @@ const BottomNav = () => {
   const currentRoute = useNavigationState(
     state => state.routes[state.index].name,
   );
-
 
   return (
     <View style={styles.container}>
@@ -463,7 +465,12 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
-  headerText: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#1F2736',
+  },
   actionContainer: {
     backgroundColor: '#fff',
     borderRadius: 10,
@@ -503,7 +510,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 30,
   },
-  subOptionText: {fontSize: 14, color: '#000'},
+  subOptionText: {fontSize: 14, color: '#8F939E'},
 
   closeButton: {
     alignSelf: 'center',

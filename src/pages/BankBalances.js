@@ -31,20 +31,21 @@ const BankBalancesScreen = ({route}) => {
 
 const styles = StyleSheet.create({
   container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 12,
-  },
-  amount: {
-    fontSize: 18,
-    marginBottom: 6,
-    color: '#333',
-  },
-  change: {
-    fontSize: 16,
-    color: '#777',
-  },
+  
+  // title: {
+  //   fontSize: 22,
+  //   fontWeight: 'bold',
+  //   marginBottom: 12,
+  // },
+  // amount: {
+  //   fontSize: 18,
+  //   marginBottom: 6,
+  //   color: '#333',
+  // },
+  // change: {
+  //   fontSize: 16,
+  //   color: '#777',
+  // },
 });
 
 export default BankBalancesScreen;

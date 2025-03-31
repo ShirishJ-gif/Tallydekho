@@ -16,13 +16,13 @@ import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
-import TimeRangeSelector from '../components/dashboard/TimeRangeSelector';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {categoryColors} from '../utils/Constants';
-import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Feather from 'react-native-vector-icons/Feather';
+import DateRangeSelector from '../components/dashboard/DateRangeSelector';
+import Header from '../components/dashboard/Header';
 
-const Dashboard = ({navigation}) => {
+const DashboardNew = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
 
   const [selectedDate, setSelectedDate] = useState(
@@ -98,7 +98,9 @@ const Dashboard = ({navigation}) => {
   return (
     <>
       <View style={{backgroundColor: '#fff', padding: 16, paddingTop: 20}}>
-        <View style={styles.header}>
+
+      <Header></Header>
+        {/* <View style={styles.header}>
           <View style={styles.logoContainer}>
             <View style={styles.logoWrapper}>
               <Image
@@ -127,7 +129,7 @@ const Dashboard = ({navigation}) => {
               />
             </TouchableOpacity>
           </View>
-        </View>
+        </View> */}
         <View style={styles.searchContainer}>
           <Icon
             name="search"
@@ -178,17 +180,17 @@ const Dashboard = ({navigation}) => {
               style={styles.overviewRow}>
               <Text style={styles.sectionTitle}>Overview</Text>
               <View style={styles.infoContainer}>
-                <Icon name="info" size={20} color="#555" />
+                <Icon name="calendar" size={20} color="#898E9A" />
                 <Text style={styles.infoText}>{selectedDate}</Text>
 
                 {/* Show selected date */}
-                <Icon name="chevron-down" size={20} color="#555" />
+                <Icon name="chevron-down" size={20} color="#898E9A" />
               </View>
             </TouchableOpacity>
 
             {/* Date Picker */}
           </View>
-          <TimeRangeSelector onRangeChange={setSelectedRange} />
+          <DateRangeSelector onRangeChange={setSelectedRange} />
 
           {/* FlatList wrapped in View to prevent nested scrolling */}
           <View style={{flexGrow: 1}}>
@@ -249,12 +251,12 @@ const Dashboard = ({navigation}) => {
 
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: '#f5f5f5', padding: 16},
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-  },
+  // header: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   alignItems: 'center',
+  //   backgroundColor: '#fff',
+  // },
   chevronIcon: {marginLeft: 8},
   iconContainer: {flexDirection: 'row', alignItems: 'center'},
   iconSpacing: {marginLeft: 15},
@@ -287,25 +289,25 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#555',
   },
-  logoContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#F0EFF4',
-    borderRadius: 8,
-  },
-  logoWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    paddingHorizontal: 5,
-    paddingVertical: 5,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'transparent',
-  },
-  logoImage: {width: 30, height: 30, marginRight: 5},
-  appName: {fontSize: 16, fontWeight: 'bold', color: '#000'},
+  // logoContainer: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   borderWidth: 1,
+  //   borderColor: '#F0EFF4',
+  //   borderRadius: 8,
+  // },
+  // logoWrapper: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   backgroundColor: '#fff',
+  //   paddingHorizontal: 5,
+  //   paddingVertical: 5,
+  //   borderRadius: 8,
+  //   borderWidth: 1,
+  //   borderColor: 'transparent',
+  // },
+  // logoImage: {width: 30, height: 30, marginRight: 5},
+  // appName: {fontSize: 16, fontWeight: 'bold', color: '#000'},
   searchIcon: {marginRight: 8},
   searchInput: {flex: 1, color: '#000'},
   micIcon: {marginLeft: 16},
@@ -322,10 +324,9 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   modalTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
-
   scrollContainer: {flex: 1, marginTop: 10},
   syncBanner: {
-    backgroundColor: '#009688',
+    backgroundColor: '#07624C',
     padding: 10,
     borderRadius: 8,
     flexDirection: 'row',
@@ -352,4 +353,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Dashboard;
+export default DashboardNew;

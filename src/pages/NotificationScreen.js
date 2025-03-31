@@ -107,7 +107,6 @@ const NotificationsScreen = () => {
           // maxToRenderPerBatch={5} // Limits rendering batches to prevent UI crashes
         />
       </View>
-      <BottomNav />
     </>
   );
 };
@@ -195,6 +194,7 @@ const styles = StyleSheet.create({
   notificationText: {
     fontSize: 14,
     color: '#666',
+    fontWeight: '400',
     marginVertical: 5,
   },
 });

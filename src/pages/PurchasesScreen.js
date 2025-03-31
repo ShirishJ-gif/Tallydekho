@@ -1,13 +1,13 @@
 import React from 'react';
 import {View, Text, FlatList, StyleSheet, ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import RecentPurchases from '../components/purchases/RecentPurchases';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import {categoryColors} from '../utils/Constants';
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
+import BottomNav from '../components/common/NavBar';
 
 const data = [
   {
@@ -39,10 +39,9 @@ const PurchasesScreen = () => {
         onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
-        <View style={{}}>
           <FlatList
             data={data}
-            nestedScrollEnabled={true}
+            scrollEnabled={false}
             keyExtractor={(item, index) => index.toString()}
             renderItem={({item}) => (
               <OverviewCard {...item} categoryColors={categoryColors} />
@@ -66,9 +65,8 @@ const PurchasesScreen = () => {
               isPaid={true}
             />
           </View>
-        </View>
       </ScrollView>
-      <BottomNav />
+      <BottomNav></BottomNav>
     </>
   );
 };

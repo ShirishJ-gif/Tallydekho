@@ -96,6 +96,7 @@ const ProductServices = () => {
           <FlatList
             data={products}
             keyExtractor={item => item}
+            scrollEnabled={false}
             removeClippedSubviews={false}
             renderItem={({item}) => (
               <TouchableOpacity
