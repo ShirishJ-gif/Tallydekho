@@ -30,7 +30,7 @@ const DropdownButton = ({title, icon, selectedValue, onSelect}) => {
   );
 };
 
-const FilterScreen = ({visible, onClose}) => {
+const FilterScreenNew = ({visible, onClose}) => {
   const navigation = useNavigation();
 
   // State for filters
@@ -263,4 +263,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FilterScreen;
+export default FilterScreenNew;

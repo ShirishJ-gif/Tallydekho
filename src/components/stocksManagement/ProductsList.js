@@ -46,7 +46,7 @@ const ProductList = () => {
       {/* Header Section */}
       <View style={styles.productsHeader}>
         <Text style={styles.subHeader}>Products</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('filter')}>
+        <TouchableOpacity onPress={() => navigation.navigate('filter3')}>
           <Feather name="more-horizontal" size={24} color="#898E9A" />
         </TouchableOpacity>
       </View>

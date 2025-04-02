@@ -5,53 +5,61 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 export const Icons = {
-    // Navigation & Arrows
-    Back: (size = 24, color = '#fff') => <Feather name="arrow-left" size={size} color={color} />,
-    Forward: (size = 24, color = '#fff') => <Feather name="arrow-right" size={size} color={color} />,
-    ArrowUp: (size = 24, color = '#fff') => <Feather name="arrow-up" size={size} color={color} />,
-    ArrowDown: (size = 24, color = '#fff') => <Feather name="arrow-down" size={size} color={color} />,
-    Expand: (size = 24, color = '#fff') => <Feather name="chevron-down" size={size} color={color} />,
-    Collapse: (size = 24, color = '#fff') => <Feather name="chevron-up" size={size} color={color} />,
-    Left: (size = 24, color = '#fff') => <Feather name="chevron-left" size={size} color={color} />,
-    Phone: (size = 24, color = '#fff') => <Feather name="phone" size={size} color={color} />,
-    Filter: (size = 24, color = '#fff') => <Feather name="filter" size={size} color={color} />,
-    User: (size = 24, color = '#fff') => <Feather name="user" size={size} color={color} />,
-    Globe: (size = 24, color = '#89839a') => <Feather name="globe" size={size} color={color} />,
-    Close: (size = 24, color = '#89839a') => <Feather name="x" size={size} color={color} />,
-    // Main Navigation Icons
-    Home: (size = 24, color = '#fff') => <Ionicons name="home-outline" size={size} color={color} />,
-    Settings: (size = 24, color = '#fff') => <Ionicons name="settings-outline" size={size} color={color} />,
-    Profile: (size = 24, color = '#fff') => <FontAwesome name="user-circle-o" size={size} color={color} />,
-    Search: (size = 24, color = '#fff') => <Feather name="search" size={size} color={color} />,
-
-    // Card & Transactions
-    Card: (size = 24, color = '#fff') => <MaterialIcons name="credit-card" size={size} color={color} />,
-    Wallet: (size = 24, color = '#fff') => <Feather name="wallet" size={size} color={color} />,
-    Transaction: (size = 24, color = '#fff') => <Ionicons name="swap-horizontal-outline" size={size} color={color} />,
-    Analytics: (size = 24, color = '#fff') => <Ionicons name="analytics-outline" size={size} color={color} />,
-
-    // Action Icons
-    Add: (size = 24, color = '#fff') => <Feather name="plus-circle" size={size} color={color} />,
-    Remove: (size = 24, color = '#fff') => <Feather name="minus-circle" size={size} color={color} />,
-    Edit: (size = 24, color = '#fff') => <Feather name="edit" size={size} color={color} />,
-    Delete: (size = 24, color = '#fff') => <Feather name="trash-2" size={size} color={color} />,
-
-    // Notifications & Status
-    Notification: (size = 24, color = '#fff') => <Ionicons name="notifications-outline" size={size} color={color} />,
-    Success: (size = 24, color = '#28a745') => <Feather name="check-circle" size={size} color={color} />,
-    Warning: (size = 24, color = '#ffc107') => <Feather name="alert-triangle" size={size} color={color} />,
-    Error: (size = 24, color = '#dc3545') => <Feather name="x-circle" size={size} color={color} />,
-
-    Check: (size = 24, color = '#008000') => <Icon name="check-circle" size={size} color={color} />,
-    Profile: (size = 24, color = '#89839a') => <Icon name="account" size={size} color={color} />,
-
-
-    // Social Media & Sharing
-    Share: (size = 24, color = '#fff') => <Feather name="share-2" size={size} color={color} />,
-    Facebook: (size = 24, color = '#1877F2') => <FontAwesome name="facebook" size={size} color={color} />,
-    Twitter: (size = 24, color = '#1DA1F2') => <FontAwesome name="twitter" size={size} color={color} />,
-    Instagram: (size = 24, color = '#C13584') => <FontAwesome name="instagram" size={size} color={color} />,
+  Left: (size = 24, color = '#fff') => (
+    <Feather name="chevron-left" size={size} color={color} />
+  ),
+  Phone: (size = 24, color = '#fff') => (
+    <Feather name="phone" size={size} color={color} />
+  ),
+  Filter: (size = 24, color = '#fff') => (
+    <Feather name="filter" size={size} color={color} />
+  ),
+  User: (size = 24, color = '#fff') => (
+    <Feather name="user" size={size} color={color} />
+  ),
+  Globe: (size = 24, color = '#89839a') => (
+    <Feather name="globe" size={size} color={color} />
+  ),
+  Close: (size = 24, color = '#89839a') => (
+    <Feather name="x" size={size} color={color} />
+  ),
+  Menu: (size = 24, color = '#6F7C97') => (
+    <MaterialIcons name="filter-list" size={size} color={color} />
+  ),
+  Expand: (size = 24, color = '#fff') => (
+    <Feather name="chevron-down" size={size} color={color} />
+  ),
 };
+
+ export const months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+export const monthsShort = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
 
 
 export const countries = [

@@ -4,8 +4,6 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
 import Getstarted from './src/pages/GetStartedScreen';
-// import TermsAndConditions from './src/pages/Terms&Conditions';
-// import PrivacyPolicyScreen from './src/pages/PrivacyPolicy';
 import SyncTally from './src/pages/SyncTally';
 import PairTallywithPasskey from './src/pages/PairTallywithPasskey';
 import PairTallynew from './src/pages/Pairtallynew';
@@ -37,9 +35,14 @@ import Reports from './src/pages/Reports';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 import Profile from './src/components/settings/Profile';
 import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
-
 import DashboardNew from './src/pages/DashboardWhiteBgcolor';
 import PayablesDetail from './src/components/payables/PayablesDetail';
+import FilterScreen3 from './src/pages/FilterPerfect';
+import FilterScreenNew from './src/pages/Filternew';
+import AccountDetails from './src/components/ledger/AccountDetails';
+
+import TestScreen from './src/pages/Test';
+import PaymentTest from './src/pages/PaymentTestComponent';
 
 const Stack = createNativeStackNavigator();
 
@@ -47,7 +50,7 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="login"
+        initialRouteName="dashboard"
         screenOptions={{headerShown: false, animation: 'none'}}>
         <Stack.Screen name="login" component={LoginScreen} />
         <Stack.Screen name="otp" component={OtpScreen} />
@@ -73,6 +76,8 @@ export default function App() {
         <Stack.Screen name="ledger" component={Ledger} />
         <Stack.Screen name="report" component={Reports} />
         <Stack.Screen name="filter" component={FilterScreen} />
+        <Stack.Screen name="filter2" component={FilterScreenNew} />
+        <Stack.Screen name="filter3" component={FilterScreen3} />
         <Stack.Screen name="receivable" component={ReceivablesScreen} />
         <Stack.Screen name="payment" component={PaymentsScreen} />
         <Stack.Screen name="payable" component={PayableScreen} />
@@ -85,6 +90,10 @@ export default function App() {
         <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />
+        <Stack.Screen name="accountDetails" component={AccountDetails} />
+        {/* 
+        <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
+        {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}
       </Stack.Navigator>
     </NavigationContainer>
   );

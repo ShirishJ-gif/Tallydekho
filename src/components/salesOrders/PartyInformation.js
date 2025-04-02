@@ -110,6 +110,8 @@ const PartyInformation = () => {
             data={customers.filter(c =>
               c.name.toLowerCase().includes(searchText.toLowerCase()),
             )}
+            scrollEnabled={false}
+            removeClippedSubviews={false}
             keyExtractor={item => item.id}
             renderItem={({item}) => (
               <TouchableOpacity
@@ -148,17 +150,17 @@ const PartyInformation = () => {
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          borderWidth: 1,
-          borderColor: '#ccc',
-          borderRadius: 8,
-          backgroundColor: '#fff',
-          marginBottom: 10,
+          // borderWidth: 1,
+          // borderColor: '#ccc',
+          // borderRadius: 8,
+          // backgroundColor: '#fff',
+          // marginBottom: 10,
         }}>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={{padding: 10, borderRightWidth: 1, borderRightColor: '#ccc'}}
           onPress={() => setShowCountryDropdown(!showCountryDropdown)}>
           <Text>{selectedCountryCode}</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
 
         {/* <TextInput
           placeholder="**********"

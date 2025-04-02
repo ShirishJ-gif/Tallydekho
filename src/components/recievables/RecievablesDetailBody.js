@@ -70,6 +70,7 @@ const RecievablesBody = () => {
         <FilterModalTwo
           isVisible={isFilterModalVisible}
           setIsVisible={setFilterModalVisible}
+          setFilterModalVisible ={setFilterModalVisible}
         />
       )}
 

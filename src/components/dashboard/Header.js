@@ -13,7 +13,7 @@ import {useNavigation} from '@react-navigation/native';
 
 const {width: screenWidth} = Dimensions.get('window');
 
-const Header = () => {
+const DashboardHeader = () => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigation = useNavigation();
 
@@ -175,4 +175,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Header;
+export default DashboardHeader;

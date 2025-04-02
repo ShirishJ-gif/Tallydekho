@@ -26,7 +26,21 @@ const InvoiceScreen = () => {
         onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
-        <InvoiceComponent></InvoiceComponent>
+        <InvoiceComponent
+          fromName="John Doe"
+          fromAddress={[
+            '1234 Elm Street',
+            'Apt. 567',
+            'Springfield, IL 62704',
+            'United States',
+          ]}
+          fromCompany="Samsung Electronics"
+          salesOrderNumber="ORD-#0111"
+          invoiceDate="24/11/2024"
+          dueDate="28/11/2024"
+          billTo="Samsung Electronics Company Limited"
+          status="Paid" // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
+        />
         <Table></Table>
         <Narration></Narration>
       </ScrollView>

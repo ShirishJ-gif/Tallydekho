@@ -12,7 +12,7 @@ import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/Feather';
 import {Checkbox} from 'react-native-paper';
 
-const FilterModalTwo = ({isVisible, setIsVisible}) => {
+const FilterModalTwo = ({isVisible, setIsVisible , setFilterModalVisible}) => {
   const [isDueDateOpen, setDueDateOpen] = useState(false);
   const [isInvoiceAmountOpen, setInvoiceAmountOpen] = useState(false);
   const [isPaymentStatusOpen, setPaymentStatusOpen] = useState(false);
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
     marginTop: 5,
-    maxHeight: 150,
+    maxHeight: 250,
   },
   dropdownItem: {
     padding: 10,

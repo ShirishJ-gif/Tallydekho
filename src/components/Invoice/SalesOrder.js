@@ -1,15 +1,34 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import {getStatusStyle} from '../../utils/Constants'; // Ensure this import is correct
 
-const InvoiceComponent = () => {
+const InvoiceComponent = ({
+  fromName,
+  fromAddress,
+  fromCompany,
+  salesOrderNumber,
+  invoiceDate,
+  dueDate,
+  billTo,
+  status,
+}) => {
+
+  // // Check if status is passed correctly
+  // console.log('Status:', status); // Make sure this matches one of the cases ('Paid', 'Unpaid', etc.)
+
+  // Get the style for the given status
+  const statusStyle = getStatusStyle(status);
+
+  // // Check if statusStyle is being calculated correctly
+  // console.log('Status Style:', statusStyle);
+
   return (
     <View style={styles.container}>
       <View style={styles.section}>
         <View style={styles.headerRow}>
           <Text style={styles.fromText}>From</Text>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>M</Text>
+            <Text style={styles.avatarText}>{fromName[0]}</Text>
           </View>
           <View style={styles.salesOrderContainer}>
             <Text style={styles.salesOrder}>SALES ORDER</Text>
@@ -19,49 +38,67 @@ const InvoiceComponent = () => {
         <View style={styles.row}>
           <View style={styles.avatarcontainer}></View>
           <View style={styles.fromSection}>
-            <Text style={styles.name}>John Doe</Text>
-            <Text style={styles.address}>1234 Elm Street</Text>
-            <Text style={styles.address}>Apt. 567</Text>
-            <Text style={styles.address}>Springfield, IL 62704</Text>
-            <Text style={[styles.address, {marginBottom: 10}]}>
-              United States
-            </Text>
+            <Text style={styles.name}>{fromName}</Text>
+            {fromAddress.map((address, index) => (
+              <Text key={index} style={styles.address}>
+                {address}
+              </Text>
+            ))}
           </View>
           <View style={styles.orderDetails}>
-            <Text style={styles.orderNumber}>ORD-#0111</Text>
+            <Text style={styles.orderNumber}>{salesOrderNumber}</Text>
             <Text style={styles.invoiceDetail}>
-              Invoice date:   <Text style={styles.boldText}>24/11/2024</Text>
+              Invoice date: <Text style={styles.boldText}>{invoiceDate}</Text>
             </Text>
             <Text style={styles.invoiceDetail}>
-              Terms:   <Text style={styles.boldText}>Net-123</Text>
+              Terms: <Text style={styles.boldText}>Net-123</Text>
             </Text>
             <Text style={styles.invoiceDetail}>
-              Due date:   <Text style={styles.boldText}>28/11/2024</Text>
+              Due date: <Text style={styles.boldText}>{dueDate}</Text>
             </Text>
           </View>
         </View>
         <View style={styles.billToContainer}>
           <Text style={{fontWeight: 'bold', fontSize: 14}}>Bill to</Text>
           <Text style={[styles.name, {marginLeft: 10, marginTop: 3}]}>
-            Samsung Electronics Company Limited
+            {billTo}
           </Text>
         </View>
 
         <View style={{marginLeft: 15}}>
           <View style={styles.fromSection}>
-            <Text style={styles.address}>1234 Elm Street</Text>
-            <Text style={styles.address}>Apt. 567</Text>
-            <Text style={styles.address}>Springfield, IL 62704</Text>
-            <Text style={styles.address}>United States</Text>
+            {fromAddress.map((address, index) => (
+              <Text key={index} style={styles.address}>
+                {address}
+              </Text>
+            ))}
           </View>
         </View>
       </View>
 
       <View style={styles.statuscontainer}>
         <Text style={styles.statuslabel}>Status</Text>
-        <View style={styles.statusbadge}>
-          <View style={styles.statusdot} />
-          <Text style={styles.statusbadgeText}>Paid</Text>
+        <View
+          style={[
+            styles.statusbadge,
+            {
+              backgroundColor: statusStyle.backgroundColor,
+              borderColor: statusStyle.borderColor,
+            },
+          ]}>
+          <View
+            style={[
+              styles.statusdot,
+              {
+                backgroundColor: statusStyle.dotColor,
+                borderColor: statusStyle.dotBorderColor,
+              },
+            ]}
+          />
+          <Text
+            style={[styles.statusbadgeText, {color: statusStyle.textColor}]}>
+            {status} {/* Displaying the status text */}
+          </Text>
         </View>
       </View>
     </View>
@@ -170,9 +207,6 @@ const styles = StyleSheet.create({
   statusbadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E6FCF3',
-    borderWidth: 1,
-    borderColor: '#00A661',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,
@@ -181,15 +215,12 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 6,
-    backgroundColor: '#16C47F',
     marginRight: 8,
-    borderWidth: 1,
-    borderColor: '#00A661',
+    borderWidth:1
   },
   statusbadgeText: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#16C47F',
   },
 });
 

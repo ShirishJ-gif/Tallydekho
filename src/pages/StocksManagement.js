@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, StyleSheet , ScrollView} from 'react-native';
+import {View, StyleSheet, ScrollView} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
 
@@ -11,7 +11,6 @@ import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
 
 const StockManagement = () => {
-    
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -21,15 +20,15 @@ const StockManagement = () => {
         });
         return true; // Prevent default back action
       };
-  
+
       BackHandler.addEventListener('hardwareBackPress', onBackPress);
-  
+
       return () =>
         BackHandler.removeEventListener('hardwareBackPress', onBackPress);
     }, [navigation]),
   );
-  
-   const navigation = useNavigation();
+
+  const navigation = useNavigation();
   return (
     <>
       {/* <Header /> */}

@@ -61,7 +61,7 @@ const CountryPickernew = ({
             data={countries}
             keyExtractor={item => item.code}
             nestedScrollEnabled
-            style={{maxHeight: 420}}
+            style={{maxHeight: 370}}
             renderItem={({item}) => (
               <TouchableOpacity
                 onPress={() => selectCountry(item)}

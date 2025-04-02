@@ -132,7 +132,7 @@ const LogisticsForm = () => {
           <View>
             <Text style={styles.subLabel}>Due date</Text>
           </View>
-         <CustomDatePicker></CustomDatePicker>
+          <CustomDatePicker></CustomDatePicker>
           <View style={styles.switchRow}>
             <CustomSwitch></CustomSwitch>
             <Text style={styles.taxonlogistics}>Custom due date</Text>
@@ -151,6 +151,14 @@ const LogisticsForm = () => {
           onPress={() => openModal('payment')}>
           <Text style={styles.paymentTerms}>{paymentTerms}</Text>
         </TouchableOpacity>
+        {/* <Text style={styles.subLabel}>Narration/Remarks</Text>
+                <TextInput
+                  style={styles.textArea}
+                  placeholder="Describe the item or service, including quantity, rate, and any special notes."
+                  value={remarks}
+                  onChangeText={setRemarks}
+                  multiline
+                /> */}
 
         <Button
           mode="contained"
@@ -344,6 +352,19 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   AmountText: {fontSize: 16, color: '#8F939E'},
+  subLabel: {
+    fontSize: 12,
+    marginTop: 8,
+    color: '#8F939E',
+  },
+  textArea: {
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
+    borderRadius: 8,
+    padding: 12,
+    marginTop: 8,
+    height: 80,
+  },
 });
 
 export default LogisticsForm;

@@ -864,7 +864,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
     marginTop: 5,
-    maxHeight: 150,
+    maxHeight: 250,
   },
   dropdownItem: {
     padding: 10,
