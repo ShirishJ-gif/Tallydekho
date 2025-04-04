@@ -6,29 +6,13 @@ import RecentPurchases from '../components/purchases/RecentPurchases';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import {categoryColors} from '../utils/Constants';
 import Header from '../components/common/Header';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
-
-const data = [
-  {
-    index: '0',
-    title: 'Purchases',
-    amount: '₹130.00',
-    percentage: 30,
-    color: '#8BC34A',
-    categories: [
-      'Raw Materials',
-      'Packaging Supplies',
-      'Others',
-      'Inventory Restocking',
-      'Vendor Services',
-    ],
-    icon: 'shopping-bag',
-  },
-];
 
 const PurchasesScreen = () => {
   const navigation = useNavigation();
+  const route = useRoute();
+  const data = route.params?.data ? [route.params.data] : [];
   return (
     <>
       <Header
@@ -39,32 +23,32 @@ const PurchasesScreen = () => {
         onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
-          <FlatList
-            data={data}
-            scrollEnabled={false}
-            keyExtractor={(item, index) => index.toString()}
-            renderItem={({item}) => (
-              <OverviewCard {...item} categoryColors={categoryColors} />
-            )}
-            removeClippedSubviews={false}
-          />
-          <RecentPurchases></RecentPurchases>
-          <View style={styles.containernew}>
-            {/* Heading with Icon */}
-            <View style={styles.headernew}>
-              <Text style={styles.headingnew}>Purchases Invoices</Text>
-              <Feather name="more-horizontal" size={20} color="gray" />
-            </View>
-
-            {/* Invoice Card */}
-            <InvoiceCard
-              invoiceNumber="001234"
-              companyName="Larsen & Victor Company Limited"
-              date="24/01/2025"
-              amount="5,000"
-              isPaid={true}
-            />
+        <FlatList
+          data={data}
+          scrollEnabled={false}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={({item}) => (
+            <OverviewCard {...item} categoryColors={categoryColors} />
+          )}
+          removeClippedSubviews={false}
+        />
+        <RecentPurchases></RecentPurchases>
+        <View style={styles.containernew}>
+          {/* Heading with Icon */}
+          <View style={styles.headernew}>
+            <Text style={styles.headingnew}>Purchases Invoices</Text>
+            <Feather name="more-horizontal" size={20} color="gray" />
           </View>
+
+          {/* Invoice Card */}
+          <InvoiceCard
+            invoiceNumber="001234"
+            companyName="Larsen & Victor Company Limited"
+            date="24/01/2025"
+            amount="5,000"
+            isPaid={true}
+          />
+        </View>
       </ScrollView>
       <BottomNav></BottomNav>
     </>

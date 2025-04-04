@@ -1,12 +1,19 @@
 import React, {useState, useEffect} from 'react';
-import {View, TouchableOpacity, Text, Modal, StyleSheet} from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  Modal,
+  StyleSheet,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import {Calendar} from 'react-native-calendars';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {months, monthsShort} from '../utils/Constants';
 import Icon from 'react-native-vector-icons/Feather';
 
 const years = Array.from(
-  {length: 50},
+  {length: 100},
   (_, i) => new Date().getFullYear() - 25 + i,
 );
 
@@ -80,116 +87,123 @@ const CustomCalendar = () => {
       </TouchableOpacity>
 
       <Modal transparent={true} visible={showCalendar} animationType="fade">
-        <View style={styles.modalContainer}>
-          <View style={styles.calendarWrapper}>
-            <View style={styles.pickerContainer}>
-              <View style={{flex: 1, marginRight: 10}}>
-                <DropDownPicker
-                  open={openMonth}
-                  value={currentMonth}
-                  items={monthItems}
-                  setOpen={setOpenMonth}
-                  setValue={handleMonthChange}
-                  setItems={setMonthItems}
-                  style={styles.dropdown}
-                  textStyle={styles.dropdownText}
-                  dropDownContainerStyle={styles.dropdownContainer}
-                />
+        <TouchableWithoutFeedback
+          onPress={() => {
+            setShowCalendar(false); // Close modal
+            setOpenMonth(false); // Close month dropdown
+            setOpenYear(false); // Close year dropdown
+          }}>
+          <View style={styles.modalContainer}>
+            <View style={styles.calendarWrapper}>
+              <View style={styles.pickerContainer}>
+                <View style={{flex: 1, marginRight: 10}}>
+                  <DropDownPicker
+                    open={openMonth}
+                    value={currentMonth}
+                    items={monthItems}
+                    setOpen={setOpenMonth}
+                    setValue={handleMonthChange}
+                    setItems={setMonthItems}
+                    showTickIcon={false}
+                    style={styles.dropdown}
+                    textStyle={styles.dropdownText}
+                    dropDownContainerStyle={styles.dropdownContainer}
+                  />
+                </View>
+
+                <View style={{flex: 1}}>
+                  <DropDownPicker
+                    open={openYear}
+                    value={currentYear}
+                    items={yearItems}
+                    setOpen={setOpenYear}
+                    setValue={handleYearChange}
+                    setItems={setYearItems}
+                    showTickIcon={false}
+                    style={styles.dropdown}
+                    textStyle={styles.dropdownText}
+                    dropDownContainerStyle={[
+                      styles.dropdownContainer,
+                      {maxHeight: 300},
+                    ]}
+                  />
+                </View>
               </View>
 
-              <View style={{flex: 1}}>
-                <DropDownPicker
-                  open={openYear}
-                  value={currentYear}
-                  items={yearItems}
-                  setOpen={setOpenYear}
-                  setValue={handleYearChange}
-                  setItems={setYearItems}
-                  style={styles.dropdown}
-                  textStyle={styles.dropdownText}
-                  dropDownContainerStyle={[
-                    styles.dropdownContainer,
-                    {maxHeight: 320},
-                  ]}
-                />
-              </View>
-            </View>
+              <Calendar
+                key={calendarKey}
+                current={calendarDate}
+                onDayPress={day => {
+                  setSelectedDate(day.dateString);
+                  setShowCalendar(false);
+                }}
+                enableSwipeMonths={true}
+                renderHeader={() => null}
+                renderArrow={() => null}
+                theme={{
+                  backgroundColor: '#fff',
+                  calendarBackground: '#fff',
+                  textSectionTitleColor: '#9291A5',
+                  todayTextColor: '#16C47F',
+                }}
+                dayComponent={({date, state}) => {
+                  const today = new Date().toISOString().split('T')[0];
+                  const isToday = date.dateString === today;
+                  const isSelected = selectedDate === date.dateString;
 
-            <Calendar
-              key={calendarKey} // This forces the calendar to re-render when key changes
-              current={calendarDate}
-              onDayPress={day => {
-                setSelectedDate(day.dateString);
-                setShowCalendar(false);
-              }}
-              enableSwipeMonths={true}
-              renderHeader={() => null}
-              renderArrow={() => null}
-              theme={{
-                backgroundColor: '#fff',
-                calendarBackground: '#fff',
-                textSectionTitleColor: '#9291A5',
-                todayTextColor: '#16C47F',
-              }}
-              dayComponent={({date, state}) => {
-                const today = new Date().toISOString().split('T')[0];
-                const isToday = date.dateString === today;
-                const isSelected = selectedDate === date.dateString;
-
-                return (
-                  <TouchableOpacity
-                    onPress={() => {
-                      setSelectedDate(date.dateString);
-                      setShowCalendar(false);
-                    }}
-                    style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: 16,
-                      backgroundColor: isSelected
-                        ? '#007AFF' // Selected date - Blue
-                        : isToday
-                        ? '#16C47F' // Current date - Green
-                        : 'transparent', // Default background
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                    }}>
-                    <Text
+                  return (
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedDate(date.dateString);
+                        setShowCalendar(false);
+                        setOpenMonth(false); // Close month dropdown
+                        setOpenYear(false); // Close year dropdown
+                      }}
                       style={{
-                        color:
-                          isSelected || isToday
-                            ? '#fff'
-                            : state === 'disabled'
-                            ? '#d9e1e8'
-                            : '#000',
-                        fontWeight: isSelected || isToday ? 'bold' : 'normal',
+                        width: 32,
+                        height: 32,
+                        borderRadius: 16,
+                        backgroundColor: isSelected
+                          ? '#C416C4' //purple
+                          : isToday
+                          ? '#16C47F' // green
+                          : 'transparent',
+                        justifyContent: 'center',
+                        alignItems: 'center',
                       }}>
-                      {date.day}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              }}
-            />
-
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={() => setShowCalendar(false)}>
-              <Text style={styles.closeButtonText}>Close</Text>
-            </TouchableOpacity>
+                      <Text
+                        style={{
+                          color:
+                            isSelected || isToday
+                              ? '#fff'
+                              : state === 'disabled'
+                              ? '#d9e1e8'
+                              : '#000',
+                          fontWeight: isSelected || isToday ? 'bold' : 'normal',
+                        }}>
+                        {date.day}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                }}
+              />
+            </View>
           </View>
-        </View>
+        </TouchableWithoutFeedback>
       </Modal>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {},
+  container: {
+    backgroundColor: '#fff',
+  },
   button: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 8,
+    padding: 4,
   },
   buttonText: {
     marginHorizontal: 8,

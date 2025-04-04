@@ -2,11 +2,8 @@ import React, {useState} from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
-  Image,
   StyleSheet,
-  Modal,
   ImageBackground,
   Alert,
   SafeAreaView,
@@ -15,6 +12,7 @@ import {globalStyles, Icons} from '../utils/Constants';
 
 import CountryPickernew from '../components/common/Countrypicker';
 import Logo from '../components/common/Logo';
+import {TextMedium, TextSemibold} from '../utils/CustomText';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -53,10 +51,9 @@ const LoginScreen = ({navigation}) => {
         {/* Logo and Text in same row */}
         <Logo />
 
-        {/* <Text style={styles.title}>Enter your WhatsApp Number</Text> */}
-        <Text style={[globalStyles.textSemibold(36), {color: '#494d58'}]}>
+        <TextSemibold fontSize={36} color={'#494d58'}>
           Enter your WhatsApp Number
-        </Text>
+        </TextSemibold>
 
         {/* Inputs in one row */}
 
@@ -71,16 +68,15 @@ const LoginScreen = ({navigation}) => {
         {/* OTP Button */}
         {showButton && (
           <TouchableOpacity style={styles.button} onPress={handleSendOTP}>
-            <Text style={[globalStyles.textMedium(14), styles.buttonText]}>
+            <TextMedium fontSize={18} color={'#fff'}>
               Send OTP
-            </Text>
+            </TextMedium>
           </TouchableOpacity>
         )}
       </View>
     </SafeAreaView>
   );
 };
-
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -111,8 +107,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
     textAlign: 'center',
   },
 });

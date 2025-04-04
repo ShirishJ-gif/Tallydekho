@@ -20,7 +20,7 @@ const AccountDetails = () => {
   const transactions = [
     {
       id: '1',
-      account: 'Account 1',
+      account: 'Account1',
       ref: '#REF-9X72B8L1',
       date: '02/02/2025',
       debitCredit: '-₹1,00.00',
@@ -31,7 +31,7 @@ const AccountDetails = () => {
     },
     {
       id: '2',
-      account: 'Account 1',
+      account: 'Account2',
       ref: '#REF-9X72B5LQ',
       date: '02/02/2025',
       debitCredit: '-₹1,00.00',
@@ -42,7 +42,7 @@ const AccountDetails = () => {
     },
     {
       id: '3',
-      account: 'Account 1',
+      account: 'Account3',
       ref: '#REF-9X72B91P',
       date: '02/02/2025',
       debitCredit: '-₹1,00.00',
@@ -53,8 +53,10 @@ const AccountDetails = () => {
     },
   ];
 
-  const filteredTransactions = transactions.filter(item =>
-    item.ref.toLowerCase().includes(searchQuery.toLowerCase()),
+  const filteredTransactions = transactions.filter(
+    item =>
+      item.ref.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.account.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   // Render each transaction item

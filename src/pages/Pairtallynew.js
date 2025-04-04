@@ -14,6 +14,7 @@ import {BackHandler} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
+import {TextRegular, TextSemibold} from '../utils/CustomText';
 
 const PairTallynew = ({navigation}) => {
   const progress = useRef(new Animated.Value(0)).current;
@@ -92,12 +93,12 @@ const PairTallynew = ({navigation}) => {
   return (
     <BackgroundWrapper>
       <Logolight></Logolight>
-      <Text style={[globalStyles.textSemibold(36), styles.heading]}>
+      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
         Pairing with Tally
-      </Text>
-      <Text style={[globalStyles.textRegular(14), styles.subText]}>
+      </TextSemibold>
+      <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
         This might take a few minutes...
-      </Text>
+      </TextRegular>
 
       {/* {/ Progress Bar /} */}
       <View style={styles.progressContainer}>
@@ -129,8 +130,7 @@ const PairTallynew = ({navigation}) => {
           disabled={loading}>
           {loading ? (
             <Text style={[globalStyles.textMedium(14), styles.ButtonText]}>
-              {' '}
-              Next{' '}
+              Next
             </Text>
           ) : (
             <UIActivityIndicator size={24} color="#00ada3" />
@@ -157,11 +157,9 @@ const styles = StyleSheet.create({
     zIndex: 3,
   },
   heading: {
-    color: 'white',
     marginTop: 20,
   },
   subText: {
-    color: '#93b1a3',
     marginTop: 10,
     paddingRight: 20,
   },
