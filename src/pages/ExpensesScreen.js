@@ -13,7 +13,7 @@ import RecentExpenses from '../components/expenses/RecentExpenses';
 import {categoryColors} from '../utils/Constants';
 import InvoiceCard from '../components/purchases/PurchasesInvoices';
 import Feather from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import BottomNav from '../components/common/NavBar';
 
@@ -38,21 +38,11 @@ const expenses = [
   },
 ];
 
-const data = [
-  {
-    index: '0',
-    title: 'Expenses',
-    amount: '₹130.00',
-    percentage: 50,
-    color: '#FF5733',
-    categories: ['Direct', 'Indirect'],
-    icon: 'trending-down',
-  },
-];
-
 const ExpenseScreen = () => {
   const [activeTab, setActiveTab] = useState('Direct');
   const navigation = useNavigation();
+  const route = useRoute();
+  const data = route.params?.data ? [route.params.data] : []; // Ensure it's an array
 
   return (
     <>

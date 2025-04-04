@@ -195,6 +195,7 @@ import {
 import {useRoute} from '@react-navigation/native';
 import {globalStyles} from '../utils/Constants';
 import Logo from '../components/common/Logo';
+import {TextRegular, TextSemibold} from '../utils/CustomText';
 
 const OtpScreen = ({navigation}) => {
   const [otp, setOtp] = useState(['', '', '', '']);
@@ -294,13 +295,18 @@ const OtpScreen = ({navigation}) => {
 
         <View style={styles.container}>
           <Logo />
-          <Text style={[styles.title, globalStyles.textSemibold(36)]}>
+          <TextSemibold
+            fontSize={36}
+            color={'#494d58'}
+            fontWeight={500}
+            style={styles.title}>
             We’ve sent code to your WhatsApp number
-          </Text>
-          <Text style={[styles.subtitle, globalStyles.textRegular(14)]}>
+          </TextSemibold>
+
+          <TextRegular fontSize={14} color={'#8f939e'} style={styles.subtitle}>
             Code has been sent to {countryCode}
             {phoneNumber}
-          </Text>
+          </TextRegular>
 
           <View style={styles.otpContainer}>
             {otp.map((digit, index) => (
@@ -322,19 +328,21 @@ const OtpScreen = ({navigation}) => {
           ) : null}
 
           <TouchableOpacity style={styles.button} onPress={handleContinueOTP}>
-            <Text style={[globalStyles.textRegular(14), styles.buttonText]}>
+            <TextRegular fontSize={18} color={'#fff'} style={styles.buttonText}>
               Continue
-            </Text>
+            </TextRegular>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.resendButton}
             onPress={handleResendOTP}
             disabled={isResendDisabled}>
-            <Text
-              style={[globalStyles.textRegular(14), styles.resendButtonText]}>
+            <TextRegular
+              fontSize={18}
+              color={'#76777b'}
+              style={styles.resendButtonText}>
               {isResendDisabled ? `Resend in (${timer}s)` : 'Resend OTP'}
-            </Text>
+            </TextRegular>
           </TouchableOpacity>
         </View>
       </View>
@@ -363,14 +371,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   title: {
-    fontSize: 36,
-    fontWeight: '500',
-    color: '#494d58',
     marginBottom: 10,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#8f939e',
     marginBottom: 16,
   },
   otpContainer: {
@@ -396,8 +399,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
     textAlign: 'center',
   },
   resendButton: {
@@ -407,8 +408,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   resendButtonText: {
-    color: '#76777b',
-    fontSize: 16,
     textAlign: 'center',
   },
   errorText: {

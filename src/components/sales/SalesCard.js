@@ -1,26 +1,14 @@
 import React from 'react';
-import {View, Text, StyleSheet, FlatList ,ScrollView} from 'react-native';
+import {View, Text, StyleSheet, FlatList, ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import OverviewCard from '../dashboard/OverviewCard';
 import {categoryColors} from '../../utils/Constants';
+import {useNavigation, useRoute} from '@react-navigation/native';
 
 const SalesSummary = () => {
-  const data2 = [
-    {
-      index: '1',
-      title: 'Total Sales',
-      amount: '₹130.00',
-      percentage: 75,
-      color: '#33B5E5',
-      categories: [
-        'Online Sales',
-        'In-Store Sales',
-        'B2B Orders',
-        'Seasonal Promotions',
-      ],
-      icon: 'shopping-cart',
-    },
-  ];
+  const navigation = useNavigation();
+  const route = useRoute();
+  const data = route.params?.data ? [route.params.data] : [];
 
   // Function to split amount into main and decimal part
   const formatAmount = amount => {
@@ -33,7 +21,7 @@ const SalesSummary = () => {
       {/* Overview Card */}
       <View style={{flexGrow: 1}}>
         <FlatList
-          data={data2}
+          data={data}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({item}) => (
@@ -113,7 +101,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth:1,
+    borderWidth: 1,
     borderColor: '#F0EFF4', // Lighter gray
     backgroundColor: '#FFFFFF',
   },

@@ -8,6 +8,7 @@ import SyncTally from './src/pages/SyncTally';
 import PairTallywithPasskey from './src/pages/PairTallywithPasskey';
 import PairTallynew from './src/pages/Pairtallynew';
 import Dashboard from './src/pages/Dashboard';
+import DashboardNew from './src/pages/DashboardWhiteBgcolor';
 import SalesScreen from './src/pages/SalesScreen';
 import ExpenseScreen from './src/pages/ExpensesScreen';
 import PurchasesScreen from './src/pages/PurchasesScreen';
@@ -35,7 +36,6 @@ import Reports from './src/pages/Reports';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 import Profile from './src/components/settings/Profile';
 import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
-import DashboardNew from './src/pages/DashboardWhiteBgcolor';
 import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/FilterPerfect';
 import FilterScreenNew from './src/pages/Filternew';
@@ -43,6 +43,7 @@ import AccountDetails from './src/components/ledger/AccountDetails';
 
 import TestScreen from './src/pages/Test';
 import PaymentTest from './src/pages/PaymentTestComponent';
+import SpeechToTextScreen from './src/pages/Voice';
 
 const Stack = createNativeStackNavigator();
 
@@ -58,8 +59,8 @@ export default function App() {
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />
-        {/* <Stack.Screen name="dashboard" component={Dashboard} /> */}
-        <Stack.Screen name="dashboard" component={DashboardNew} />
+        <Stack.Screen name="dashboard" component={Dashboard} />
+        {/* <Stack.Screen name="dashboard" component={DashboardNew} /> */}
         <Stack.Screen name="notification" component={NotificationsScreen} />
         <Stack.Screen name="sales" component={SalesScreen} />
         <Stack.Screen name="expenses" component={ExpenseScreen} />
@@ -91,6 +92,7 @@ export default function App() {
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />
         <Stack.Screen name="accountDetails" component={AccountDetails} />
+        <Stack.Screen name="voice" component={SpeechToTextScreen} />
         {/* 
         <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
         {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}

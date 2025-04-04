@@ -155,6 +155,7 @@ import {
 } from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles, Icons} from '../utils/Constants';
+import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 
 const PairTallywithPasskey = ({navigation}) => {
   const [pairKey, setPairKey] = useState(['', '', '', '']);
@@ -204,12 +205,12 @@ const PairTallywithPasskey = ({navigation}) => {
         <Image source={require('../assets/logo.png')} style={styles.logo} />
         <Text style={styles.tallyDekhoText}>Tallydekho</Text>
       </View>
-      <Text style={[globalStyles.textSemibold(36), styles.heading]}>
+      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
         Input Your Tally Pair Key
-      </Text>
-      <Text style={[globalStyles.textRegular(14), styles.subText]}>
+      </TextSemibold>
+      <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
         Please check your Tally application to see the pair key.
-      </Text>
+      </TextRegular>
       <View style={styles.inputContainer}>
         {pairKey.map((value, index) => (
           <TextInput
@@ -229,9 +230,13 @@ const PairTallywithPasskey = ({navigation}) => {
         <TouchableOpacity
           style={styles.submitButton}
           onPress={checkKeyAndProceed}>
-          <Text style={[globalStyles.textMedium(14), styles.submitButtonText]}>
+          <TextMedium
+            fontSize={16}
+            fontWeight={500}
+            color={'#00513B'}
+            style={styles.submitButtonText}>
             Submit
-          </Text>
+          </TextMedium>
         </TouchableOpacity>
       </View>
     </BackgroundWrapper>
@@ -268,11 +273,9 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   heading: {
-    color: 'white',
     marginTop: 10,
   },
   subText: {
-    color: '#93b1a3',
     marginTop: 10,
     paddingRight: 20,
   },
@@ -310,9 +313,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   submitButtonText: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#00513B',
     textAlign: 'center',
   },
 });

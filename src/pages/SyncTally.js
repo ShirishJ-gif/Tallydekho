@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
+import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 
 const SyncTally = ({navigation}) => {
   const next = () => {
@@ -20,23 +21,30 @@ const SyncTally = ({navigation}) => {
   return (
     <BackgroundWrapper>
       <Logolight></Logolight>
-      <Text style={[styles.heading, globalStyles.textSemibold(36)]}>
+      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
         Would you like to sync with Tally?
-      </Text>
-      <Text style={[styles.subText, globalStyles.textRegular(14)]}>
+      </TextSemibold>
+      <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
         Syncing with Tally ensures accurate, real-time financial data
         integration, keeping records up-to-date and business operations smooth.
-      </Text>
+      </TextRegular>
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.syncButton} onPress={next}>
-          <Text style={[globalStyles.textMedium(14), styles.syncButtonText]}>
+          <TextMedium
+            fontSize={16}
+            fontWeight={500}
+            color={'#00513B'}
+            style={styles.syncButtonText}>
             Sync with Tally
-          </Text>
+          </TextMedium>
         </TouchableOpacity>
         <TouchableOpacity style={styles.skipButton} onPress={skip}>
-          <Text style={[globalStyles.textRegular(14), styles.skipButtonText]}>
+          <TextRegular
+            fontSize={16}
+            color={'#fff'}
+            style={styles.skipButtonText}>
             Skip
-          </Text>
+          </TextRegular>
         </TouchableOpacity>
       </View>
     </BackgroundWrapper>
@@ -45,11 +53,9 @@ const SyncTally = ({navigation}) => {
 
 const styles = StyleSheet.create({
   heading: {
-    color: 'white',
     marginTop: 20,
   },
   subText: {
-    color: '#93b1a3',
     marginTop: 14,
     paddingRight: 20,
   },
@@ -66,9 +72,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   syncButtonText: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#00513B',
     textAlign: 'center',
   },
   skipButton: {
@@ -76,8 +79,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   skipButtonText: {
-    fontSize: 16,
-    color: 'white',
     textDecorationLine: 'underline',
     textAlign: 'center',
   },

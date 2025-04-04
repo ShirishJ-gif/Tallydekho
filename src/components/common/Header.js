@@ -32,7 +32,6 @@
 //   );
 // };
 
-
 // const styles = StyleSheet.create({
 //   header: {
 //     flexDirection: 'row',
@@ -57,6 +56,7 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import {TextRegular, TextSemibold} from '../../utils/CustomText';
 
 const Header = ({
   title,
@@ -75,7 +75,14 @@ const Header = ({
         <Feather name={leftIcon} size={24} color="#8F939E" />
       </TouchableOpacity>
 
-      <Text style={styles.headerTitle}>{title}</Text>
+      {/* <Text style={styles.headerTitle}>{title}</Text> */}
+      <TextSemibold
+        style={styles.headerTitle}
+        fontSize={18}
+        color={'494D58'}
+        fontWeight="600">
+        {title}
+      </TextSemibold>
 
       <View style={styles.rightIconContainer}>
         {rightIcon && (
@@ -98,10 +105,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    // fontSize: 18,
+    // fontWeight: '600',
     textAlign: 'center',
-    color: '#494D58',
+    // color: '#494D58',
     flex: 1, // Keeps the title centered
   },
   rightIconContainer: {
@@ -111,4 +118,3 @@ const styles = StyleSheet.create({
 });
 
 export default Header;
-

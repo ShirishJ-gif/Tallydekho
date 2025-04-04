@@ -31,7 +31,30 @@ export const Icons = {
   ),
 };
 
- export const months = [
+export const allItems = [
+  {id: '1', name: 'Stock A', type: 'Stock'},
+  {id: '2', name: 'Stock B ', type: 'Stock'},
+  {id: '3', name: 'Ledger X ', type: 'Ledger'},
+  {id: '4', name: 'Tally Dekho', type: 'Ledger'},
+  {id: '5', name: 'Krishi Sewa ', type: 'Ledger'},
+  {id: '6', name: 'L&T Systems', type: 'Ledger'},
+  {id: '7', name: 'Reliance Digital', type: 'Ledger'},
+  {id: '8', name: 'HDFC Securities', type: 'Ledger'},
+  {id: '9', name: 'ICICI Direct', type: 'Narration'},
+  {id: '10', name: 'Axis Finance', type: 'Narration'},
+  {id: '11', name: 'Infosys Tech ', type: 'Narration'},
+  {id: '12', name: 'Wipro Services', type: 'Narration'},
+  {id: '13', name: 'TCS Solutions', type: 'Narration'},
+  {id: '14', name: 'Adani Enterprises', type: 'Narration'},
+  {id: '15', name: 'Mahindra Finance', type: 'Narration'},
+  {id: '16', name: 'SBI Capital', type: 'Ledger'},
+  {id: '17', name: 'Hindustan Unilever', type: 'Ledger'},
+  {id: '18', name: 'Maruti Suzuki', type: 'Ledger'},
+  {id: '19', name: 'Asian Paints', type: 'Stock'},
+  {id: '20', name: 'Tata Steel', type: 'Stock'},
+];
+
+export const months = [
   'January',
   'February',
   'March',
@@ -47,66 +70,65 @@ export const Icons = {
 ];
 
 export const monthsShort = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 export const countries = [
-    { code: "+1", name: "United States", flag: "🇺🇸", language: "English" },
-    { code: "+91", name: "India", flag: "🇮🇳", language: "Hindi" },
-    { code: "+44", name: "United Kingdom", flag: "🇬🇧", language: "English" },
-    { code: "+61", name: "Australia", flag: "🇦🇺", language: "English" },
-    { code: "+81", name: "Japan", flag: "🇯🇵", language: "Japanese" },
-    { code: "+33", name: "France", flag: "🇫🇷", language: "French" },
-    { code: "+49", name: "Germany", flag: "🇩🇪", language: "German" },
-    { code: "+39", name: "Italy", flag: "🇮🇹", language: "Italian" },
-    { code: "+7", name: "Russia", flag: "🇷🇺", language: "Russian" },
-    { code: "+86", name: "China", flag: "🇨🇳", language: "Mandarin Chinese" },
-    { code: "+82", name: "South Korea", flag: "🇰🇷", language: "Korean" },
-    { code: "+34", name: "Spain", flag: "🇪🇸", language: "Spanish" },
-    { code: "+55", name: "Brazil", flag: "🇧🇷", language: "Portuguese" },
-    { code: "+62", name: "Indonesia", flag: "🇮🇩", language: "Indonesian" },
-    { code: "+52", name: "Mexico", flag: "🇲🇽", language: "Spanish" },
-    { code: "+27", name: "South Africa", flag: "🇿🇦", language: "Afrikaans" },
-    { code: "+90", name: "Turkey", flag: "🇹🇷", language: "Turkish" },
-    { code: "+31", name: "Netherlands", flag: "🇳🇱", language: "Dutch" },
-    { code: "+47", name: "Norway", flag: "🇳🇴", language: "Norwegian" },
-    { code: "+46", name: "Sweden", flag: "🇸🇪", language: "Swedish" },
-    { code: "+41", name: "Switzerland", flag: "🇨🇭", language: "Italian" },
-    { code: "+971", name: "United Arab Emirates", flag: "🇦🇪", language: "Arabic" },
-    { code: "+965", name: "Kuwait", flag: "🇰🇼", language: "Arabic" },
-    { code: "+966", name: "Saudi Arabia", flag: "🇸🇦", language: "Arabic" },
-    { code: "+92", name: "Pakistan", flag: "🇵🇰", language: "Urdu" },
-    { code: "+20", name: "Egypt", flag: "🇪🇬", language: "Arabic" },
-    { code: "+66", name: "Thailand", flag: "🇹🇭", language: "Thai" },
-    { code: "+63", name: "Philippines", flag: "🇵🇭", language: "Filipino" },
-    { code: "+65", name: "Singapore", flag: "🇸🇬", language: "Malay" },
-    { code: "+94", name: "Sri Lanka", flag: "🇱🇰", language: "Sinhala" },
-    { code: "+60", name: "Malaysia", flag: "🇲🇾", language: "Malay" },
-    { code: "+234", name: "Nigeria", flag: "🇳🇬", language: "English" },
-    { code: "+233", name: "Ghana", flag: "🇬🇭", language: "English" },
-    { code: "+254", name: "Kenya", flag: "🇰🇪", language: "Swahili" },
-    { code: "+212", name: "Morocco", flag: "🇲🇦", language: "Arabic" },
-    { code: "+591", name: "Bolivia", flag: "🇧🇴", language: "Spanish" },
-    { code: "+595", name: "Paraguay", flag: "🇵🇾", language: "Spanish" },
-    { code: "+598", name: "Uruguay", flag: "🇺🇾", language: "Spanish" },
-    { code: "+351", name: "Portugal", flag: "🇵🇹", language: "Portuguese" },
-    { code: "+48", name: "Poland", flag: "🇵🇱", language: "Polish" },
-    { code: "+380", name: "Ukraine", flag: "🇺🇦", language: "Ukrainian" },
-    { code: "+56", name: "Chile", flag: "🇨🇱", language: "Spanish" },
-    { code: "+64", name: "New Zealand", flag: "🇳🇿", language: "Māori" },
-    { code: "+505", name: "Nicaragua", flag: "🇳🇮", language: "Spanish" },
+  {code: '+1', name: 'United States', flag: '🇺🇸', language: 'English'},
+  {code: '+91', name: 'India', flag: '🇮🇳', language: 'Hindi'},
+  {code: '+44', name: 'United Kingdom', flag: '🇬🇧', language: 'English'},
+  {code: '+61', name: 'Australia', flag: '🇦🇺', language: 'English'},
+  {code: '+81', name: 'Japan', flag: '🇯🇵', language: 'Japanese'},
+  {code: '+33', name: 'France', flag: '🇫🇷', language: 'French'},
+  {code: '+49', name: 'Germany', flag: '🇩🇪', language: 'German'},
+  {code: '+39', name: 'Italy', flag: '🇮🇹', language: 'Italian'},
+  {code: '+7', name: 'Russia', flag: '🇷🇺', language: 'Russian'},
+  {code: '+86', name: 'China', flag: '🇨🇳', language: 'Mandarin Chinese'},
+  {code: '+82', name: 'South Korea', flag: '🇰🇷', language: 'Korean'},
+  {code: '+34', name: 'Spain', flag: '🇪🇸', language: 'Spanish'},
+  {code: '+55', name: 'Brazil', flag: '🇧🇷', language: 'Portuguese'},
+  {code: '+62', name: 'Indonesia', flag: '🇮🇩', language: 'Indonesian'},
+  {code: '+52', name: 'Mexico', flag: '🇲🇽', language: 'Spanish'},
+  {code: '+27', name: 'South Africa', flag: '🇿🇦', language: 'Afrikaans'},
+  {code: '+90', name: 'Turkey', flag: '🇹🇷', language: 'Turkish'},
+  {code: '+31', name: 'Netherlands', flag: '🇳🇱', language: 'Dutch'},
+  {code: '+47', name: 'Norway', flag: '🇳🇴', language: 'Norwegian'},
+  {code: '+46', name: 'Sweden', flag: '🇸🇪', language: 'Swedish'},
+  {code: '+41', name: 'Switzerland', flag: '🇨🇭', language: 'Italian'},
+  {code: '+971', name: 'United Arab Emirates', flag: '🇦🇪', language: 'Arabic'},
+  {code: '+965', name: 'Kuwait', flag: '🇰🇼', language: 'Arabic'},
+  {code: '+966', name: 'Saudi Arabia', flag: '🇸🇦', language: 'Arabic'},
+  {code: '+92', name: 'Pakistan', flag: '🇵🇰', language: 'Urdu'},
+  {code: '+20', name: 'Egypt', flag: '🇪🇬', language: 'Arabic'},
+  {code: '+66', name: 'Thailand', flag: '🇹🇭', language: 'Thai'},
+  {code: '+63', name: 'Philippines', flag: '🇵🇭', language: 'Filipino'},
+  {code: '+65', name: 'Singapore', flag: '🇸🇬', language: 'Malay'},
+  {code: '+94', name: 'Sri Lanka', flag: '🇱🇰', language: 'Sinhala'},
+  {code: '+60', name: 'Malaysia', flag: '🇲🇾', language: 'Malay'},
+  {code: '+234', name: 'Nigeria', flag: '🇳🇬', language: 'English'},
+  {code: '+233', name: 'Ghana', flag: '🇬🇭', language: 'English'},
+  {code: '+254', name: 'Kenya', flag: '🇰🇪', language: 'Swahili'},
+  {code: '+212', name: 'Morocco', flag: '🇲🇦', language: 'Arabic'},
+  {code: '+591', name: 'Bolivia', flag: '🇧🇴', language: 'Spanish'},
+  {code: '+595', name: 'Paraguay', flag: '🇵🇾', language: 'Spanish'},
+  {code: '+598', name: 'Uruguay', flag: '🇺🇾', language: 'Spanish'},
+  {code: '+351', name: 'Portugal', flag: '🇵🇹', language: 'Portuguese'},
+  {code: '+48', name: 'Poland', flag: '🇵🇱', language: 'Polish'},
+  {code: '+380', name: 'Ukraine', flag: '🇺🇦', language: 'Ukrainian'},
+  {code: '+56', name: 'Chile', flag: '🇨🇱', language: 'Spanish'},
+  {code: '+64', name: 'New Zealand', flag: '🇳🇿', language: 'Māori'},
+  {code: '+505', name: 'Nicaragua', flag: '🇳🇮', language: 'Spanish'},
 ];
 
 export const categoryColors = {
@@ -124,111 +146,111 @@ export const categoryColors = {
   'Vendor Services': '#F56359',
 };
 
- export const getStatusStyle = status => {
-    switch (status) {
-      case 'Paid':
-        return {
-          borderColor: '#16C47F',
-          backgroundColor: '#E6FCF3',
-          dotColor: '#16C47F',
-          textColor: '#00C853',
-          dotBorderColor: '#00A661',
-        };
-      case 'Unpaid':
-        return {
-          borderColor: '#DA3E29',
-          backgroundColor: '#F6E6E4',
-          dotColor: '#DA3E29',
-          textColor: '#D32F2F',
-          dotBorderColor: '#9E0200',
-        };
-      case 'Partial':
-        return {
-          borderColor: '#8639EB',
-          backgroundColor: '#EDE6F8',
-          dotColor: '#9043F5',
-          textColor: '#9575CD',
-          dotBorderColor: '#5E11C3',
-        };
-      case 'Pending':
-        return {
-          borderColor: '#FFB22C',
-          backgroundColor: '#FFF7EA',
-          dotColor: '#FFB22C',
-          textColor: '#FFB22C',
-          dotBorderColor: '#EB9E18',
-        };
-      default:
-        return {};
-    }
-  };
+export const getStatusStyle = status => {
+  switch (status) {
+    case 'Paid':
+      return {
+        borderColor: '#16C47F',
+        backgroundColor: '#E6FCF3',
+        dotColor: '#16C47F',
+        textColor: '#00C853',
+        dotBorderColor: '#00A661',
+      };
+    case 'Unpaid':
+      return {
+        borderColor: '#DA3E29',
+        backgroundColor: '#F6E6E4',
+        dotColor: '#DA3E29',
+        textColor: '#D32F2F',
+        dotBorderColor: '#9E0200',
+      };
+    case 'Partial':
+      return {
+        borderColor: '#8639EB',
+        backgroundColor: '#EDE6F8',
+        dotColor: '#9043F5',
+        textColor: '#9575CD',
+        dotBorderColor: '#5E11C3',
+      };
+    case 'Pending':
+      return {
+        borderColor: '#FFB22C',
+        backgroundColor: '#FFF7EA',
+        dotColor: '#FFB22C',
+        textColor: '#FFB22C',
+        dotBorderColor: '#EB9E18',
+      };
+    default:
+      return {};
+  }
+};
 
-  export const financialMetrics = [
-    {
-      label: 'Receivables',
-      amount: '₹3,50,000',
-      change: '▲ +2% vs last month',
-      changeColor: '#11B996',
-    },
-    {
-      label: 'Payments/Receipts',
-      amount: '₹3,50,000',
-      change: '▲ +2% vs last month',
-      changeColor: '#11B996',
-    },
-    {
-      label: 'Payables',
-      amount: '₹5,61,500',
-      change: '▼ -0.3% vs last month',
-      changeColor: '#F56359',
-    },
-    {
-      label: 'Bank Balances',
-      amount: '₹4,70,000',
-      change: '▲ +1% vs last month',
-      changeColor: '#11B996',
-    },
-    {
-      label: 'Cash in Hand',
-      amount: '₹130.00',
-      change: '▲ +3% vs last month',
-      changeColor: '#11B996',
-    },
-    {
-      label: 'Loans/ODs',
-      amount: '₹1,62,500',
-      change: '▼ -0.9% vs last month',
-      changeColor: '#F56359',
-    },
-  ];
+export const financialMetrics = [
+  {
+    label: 'Receivables',
+    amount: '₹3,50,000',
+    change: '▲ +2% vs last month',
+    changeColor: '#11B996',
+  },
+  {
+    label: 'Payments/Receipts',
+    amount: '₹3,50,000',
+    change: '▲ +2% vs last month',
+    changeColor: '#11B996',
+  },
+  {
+    label: 'Payables',
+    amount: '₹5,61,500',
+    change: '▼ -0.3% vs last month',
+    changeColor: '#F56359',
+  },
+  {
+    label: 'Bank Balances',
+    amount: '₹4,70,000',
+    change: '▲ +1% vs last month',
+    changeColor: '#11B996',
+  },
+  {
+    label: 'Cash in Hand',
+    amount: '₹130.00',
+    change: '▲ +3% vs last month',
+    changeColor: '#11B996',
+  },
+  {
+    label: 'Loans/ODs',
+    amount: '₹1,62,500',
+    change: '▼ -0.9% vs last month',
+    changeColor: '#F56359',
+  },
+];
 
 export const globalStyles = {
-    textSemibold: (fontSize = 36) => ({
-        fontFamily: 's',
-        fontSize: fontSize,
-    }),
-    textRegular: (fontSize = 36) => ({
-        fontFamily: 'SF-Pro-Display-Regular',
-        fontSize: fontSize,
-    }),
-    textBold: (fontSize = 36) => ({
-        fontFamily: 'SF-Pro-Display-Bold',
-        fontSize: fontSize,
-    }),
-    textMedium: (fontSize = 36) => ({
-        fontFamily: 'SF-Pro-Display-Medium',
-        fontSize: fontSize,
-    }),
-    textRegularItalic: (fontSize = 14) => ({
-        fontFamily: 'SF-Pro-Display-Regularitalic',
-        fontSize: fontSize,
-    }),
-    textBoldItalic: (fontSize = 14) => ({
-        fontFamily: 'SF-Pro-Display-Regularitalic',
-        fontSize: fontSize,
-    }),
-    textSemiboldItalic: (fontSize = 14) => ({
-        fontFamily: 'SF-Pro-Display-Regularitalic',
-        fontSize: fontSize,
-    }),
+  textSemibold: (fontSize = 36) => ({
+    fontFamily: 's',
+    fontSize: fontSize,
+  }),
+  textRegular: (fontSize = 36) => ({
+    fontFamily: 'SF-Pro-Display-Regular',
+    fontSize: fontSize,
+  }),
+  textBold: (fontSize = 36) => ({
+    fontFamily: 'SF-Pro-Display-Bold',
+    fontSize: fontSize,
+  }),
+  textMedium: (fontSize = 36) => ({
+    fontFamily: 'SF-Pro-Display-Medium',
+    fontSize: fontSize,
+  }),
+  textRegularItalic: (fontSize = 14) => ({
+    fontFamily: 'SF-Pro-Display-Regularitalic',
+    fontSize: fontSize,
+  }),
+  textBoldItalic: (fontSize = 14) => ({
+    fontFamily: 'SF-Pro-Display-Regularitalic',
+    fontSize: fontSize,
+  }),
+  textSemiboldItalic: (fontSize = 14) => ({
+    fontFamily: 'SF-Pro-Display-Regularitalic',
+    fontSize: fontSize,
+  }),
 };

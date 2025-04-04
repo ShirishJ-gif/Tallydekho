@@ -1,7 +1,6 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
 import {
   View,
-  Modal,
   Text,
   TextInput,
   FlatList,
@@ -10,14 +9,14 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import {PermissionsAndroid, Platform} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {Calendar} from 'react-native-calendars';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import NetCashCard from '../components/dashboard/NetCashCard';
-import {categoryColors} from '../utils/Constants';
+import {allItems, categoryColors} from '../utils/Constants';
 import Feather from 'react-native-vector-icons/Feather';
 import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
@@ -25,6 +24,12 @@ import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
 import CustomCalendar from './Calender';
 
+let Voice;
+try {
+  Voice = require('@react-native-community/voice').default;
+} catch (e) {
+  console.error('Failed to load Voice module:', e);
+}
 const DashboardNew = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
 
@@ -32,6 +37,30 @@ const DashboardNew = ({navigation}) => {
     navigation.navigate('notification');
   };
 
+  // useEffect(() => {
+  //   if (searchText) {
+  //     setSearchQuery(searchText); // Sync searchQuery with searchText
+  //     setIsSearching(true); // Open the dropdown
+  //   }
+  // }, [searchText]);
+
+
+  const requestMicPermission = async () => {
+    if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+        {
+          title: 'Microphone Permission',
+          message: 'App needs access to your microphone for voice search.',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        },
+      );
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    }
+    return true;
+  };
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
@@ -96,14 +125,82 @@ const DashboardNew = ({navigation}) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
 
-  const allItems = [
-    {id: '1', name: 'Stock A'},
-    {id: '2', name: 'Stock B'},
-    {id: '3', name: 'Ledger X'},
-    {id: '4', name: 'Tally dekho '},
-    {id: '5', name: 'Krishi sewa'},
-    {id: '6', name: 'L&T Systems'},
-  ];
+  const [isListening, setIsListening] = useState(false); // To track mic state
+
+  useEffect(() => {
+    Voice.onSpeechStart = () => console.log('🟢 Speech started');
+    Voice.onSpeechResults = event => {
+      console.log('📢 Speech results:', event.value);
+      handleVoiceInput(event.value);
+    };
+    Voice.onSpeechEnd = () => console.log('🔴 Speech ended');
+    Voice.onSpeechError = error => console.error('❗Speech error:', error);
+
+    return () => {
+      Voice.destroy().then(Voice.removeAllListeners);
+    };
+  }, []);
+
+  const validWords = allItems.map(item => item.name.toLowerCase()); // List from API
+  console.log('🟩 Valid words:', validWords);
+
+  
+  //  const handleVoiceInput = text => {
+  //    console.log('🎙 Received text:', text);
+
+  //    // Normalize input text
+  //    const normalizedText = text.trim().toLowerCase();
+
+  //    const match = validWords.find(
+  //      word => word.trim().toLowerCase() === normalizedText,
+  //    );
+
+  //    if (match) {
+  //      console.log('✅ Valid match found:', match);
+  //      // Perform action with matched word
+  //    } else {
+  //      console.log('❌ No valid match found');
+  //    }
+  //  };
+
+  const handleVoiceInput = textArray => {
+    console.log('🎙 Received text:', textArray);
+
+    const normalizedValidWords = validWords.map(w => w.trim().toLowerCase());
+
+    const match = textArray.find(text =>
+      normalizedValidWords.includes(text.trim().toLowerCase()),
+    );
+
+    if (match) {
+      console.log('✅ Valid match found:', match);
+      setSearchQuery(match); // 🔁 Unified input
+      setIsSearching(true); // 🔓 Show dropdown
+    } else {
+      console.log('❌ No valid match found');
+    }
+  };
+
+  const toggleListening = async () => {
+    if (isListening) {
+      await Voice.stop();
+      setIsListening(false);
+      console.log('🛑 Stopped listening');
+    } else {
+      const permission = await requestMicPermission();
+      if (!permission) {
+        console.warn('🚫 Microphone permission not granted');
+        return;
+      }
+      try {
+        await Voice.start('en-US');
+        setIsListening(true);
+        console.log('🎤 Started listening...');
+      } catch (error) {
+        console.error('❌ Voice start error:', error);
+      }
+    }
+  };
 
   const filteredItems = searchQuery
     ? allItems.filter(item =>
@@ -143,15 +240,27 @@ const DashboardNew = ({navigation}) => {
             placeholder="Search for recent transactions..."
             style={styles.searchInput}
             placeholderTextColor="#8F939E"
-            value={searchQuery}
-            onFocus={() => setIsSearching(true)}
-            onBlur={() => !searchQuery && setIsSearching(false)}
+            value={searchQuery} // ✅ Only use this
             onChangeText={text => {
               setSearchQuery(text);
-              setIsSearching(text.length > 2);
+              setIsSearching(text.length > 2); // Open dropdown only when typing enough
+            }}
+            onFocus={() => {
+              if (searchQuery.length > 2) setIsSearching(true);
+            }}
+            onBlur={() => {
+              if (!searchQuery) setIsSearching(false);
             }}
           />
-          <Icon name="mic" size={20} color="#999" style={styles.micIcon} />
+
+          <TouchableOpacity onPress={toggleListening}>
+            <Icon
+              name="mic"
+              size={20}
+              color={isListening ? 'red' : '#999'} // Change color when listening
+              style={styles.micIcon}
+            />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -201,6 +310,7 @@ const DashboardNew = ({navigation}) => {
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  marginTop: 10,
                 }}>
                 <Text style={styles.sectionTitle}>Overview</Text>
                 <TouchableOpacity>
@@ -223,10 +333,16 @@ const DashboardNew = ({navigation}) => {
                     categories={item.categories}
                     icon={item.icon}
                     categoryColors={categoryColors}
+                    // onPress={() => {
+                    //   if (index === 0) navigation.navigate('expenses');
+                    //   else if (index === 1) navigation.navigate('sales');
+                    //   else if (index === 2) navigation.navigate('purchases');
+                    // }}
+
                     onPress={() => {
-                      if (index === 0) navigation.navigate('expenses');
-                      else if (index === 1) navigation.navigate('sales');
-                      else if (index === 2) navigation.navigate('purchases');
+                      navigation.navigate(item.title.toLowerCase(), {
+                        data: item,
+                      });
                     }}
                   />
                 )}
@@ -312,7 +428,7 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     position: 'absolute',
-    top: 1, // Adjust based on your UI
+    top: 1,
     left: 1,
     right: 1,
     backgroundColor: '#F7F9FC',

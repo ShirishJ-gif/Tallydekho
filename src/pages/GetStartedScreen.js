@@ -16,6 +16,7 @@ import CustomTextInput2 from '../components/common/CustomTextInput2';
 import TermsCheckbox from '../components/common/CustomCheckbox';
 import {globalStyles, Icons} from '../utils/Constants';
 import Logo from '../components/common/Logo';
+import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 
 const Getstarted = ({navigation}) => {
   const [fullName, setFullName] = useState('');
@@ -58,12 +59,14 @@ const Getstarted = ({navigation}) => {
 
       <View style={styles.container}>
         <Logo></Logo>
-        <Text style={[styles.title, globalStyles.textSemibold(36)]}>
+
+        <TextSemibold fontSize={38} color={'#494d58'} style={styles.title}>
           Get Started
-        </Text>
-        <Text style={[styles.subtitle, globalStyles.textRegular(14)]}>
+        </TextSemibold>
+
+        <TextRegular fontSize={15} color={'#8f939e'} style={styles.subtitle}>
           Log in to access your profile and get started easily.
-        </Text>
+        </TextRegular>
 
         <CustomTextInput
           placeholder="Full Name"
@@ -80,24 +83,24 @@ const Getstarted = ({navigation}) => {
         />
         <View style={styles.linksContainer}>
           <TermsCheckbox checked={checked} setChecked={setChecked} />
-          <Text style={[globalStyles.textRegular(14)]}>Accept</Text>
+          <TextRegular fontSize={14}>Accept</TextRegular>
           <TouchableOpacity onPress={openTermsModal}>
-            <Text style={[globalStyles.textMedium(14), styles.linkText]}>
+            <TextMedium fontSize={14} color={'#007AFF'} style={styles.linkText}>
               Terms & Conditions
-            </Text>
+            </TextMedium>
           </TouchableOpacity>
           <Text style={styles.separator}>&</Text>
           <TouchableOpacity onPress={openPrivacyModal}>
-            <Text style={[globalStyles.textMedium(14), styles.linkText]}>
+            <TextMedium fontSize={14} color={'#007AFF'} style={styles.linkText}>
               Privacy Policy
-            </Text>
+            </TextMedium>
           </TouchableOpacity>
         </View>
 
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
-          <Text style={[globalStyles.textRegular(), styles.buttonText]}>
+          <TextRegular fontSize={18} color={"#fff"} style={styles.buttonText}>
             Login
-          </Text>
+          </TextRegular>
         </TouchableOpacity>
       </View>
 
@@ -510,8 +513,8 @@ const styles = StyleSheet.create({
     height: '50%',
   },
   container: {paddingHorizontal: 20},
-  title: {fontSize: 38, marginBottom: 20, color: '#494d58'},
-  subtitle: {fontSize: 15, color: '#8f939e', marginBottom: 20},
+  title: {marginBottom: 20},
+  subtitle: {marginBottom: 20},
   linksContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -519,7 +522,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   linkText: {
-    color: '#007AFF',
     textDecorationLine: 'underline',
     marginHorizontal: 4,
   },
@@ -533,7 +535,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 10,
   },
-  buttonText: {color: '#fff', fontSize: 18, textAlign: 'center'},
+  buttonText: {textAlign: 'center'},
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
