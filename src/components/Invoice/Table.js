@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     fontSize: 12,
+    color: '#494D58',
   },
   shrink: {
     flex: 0.5,
@@ -91,6 +92,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'center',
     fontSize: 12,
+    color: '#494D58',
   },
   divider: {
     height: 1,
@@ -108,6 +110,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontSize: 12,
     marginRight: 8,
+    color: '#494D58',
   },
   grayText: {
     marginLeft: 8,

@@ -97,6 +97,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 8,
+    color: '#494D58',
   },
   paymentBox: {
     backgroundColor: '#fff',
@@ -129,6 +130,7 @@ const styles = StyleSheet.create({
   paymentTitle: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   paymentDate: {
     fontSize: 12,
@@ -144,6 +146,7 @@ const styles = StyleSheet.create({
   paymentValue: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   // button: {
   //   backgroundColor: '#07624C',

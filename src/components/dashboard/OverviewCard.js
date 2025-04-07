@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   },
   titleContainer: {flexDirection: 'row', alignItems: 'center'},
   itemIcon: {marginRight: 8},
-  title: {fontSize: 16, fontWeight: 'bold'},
+  title: {fontSize: 16, fontWeight: 'bold', color: '#494D58'},
   amount: {fontSize: 16, fontWeight: 'bold', color: '#000'},
   progressBar: {
     flexDirection: 'row',

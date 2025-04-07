@@ -179,6 +179,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 10,
   },
+  filterText: {
+    color: '#888',
+    fontWeight: '500',
+  },
+  activeFilterText: {
+    color: '#000',
+    fontWeight: 'bold',
+  },
   paymentItem: {
     paddingVertical: 8,
     borderBottomWidth: 1,
@@ -192,13 +200,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 50,
-    height: 50,
+    width: 40,
+    height: 40,
     borderRadius: 25,
     backgroundColor: '#F7F9FC',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 15,
+    marginRight: 10,
     borderWidth: 1,
     borderColor: '#E8EFF6',
   },
@@ -210,7 +218,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   paymentTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '500',
     flex: 1,
     color: '#1F1F1F',
@@ -225,7 +233,7 @@ const styles = StyleSheet.create({
     color: '#8F939E',
   },
   paymentAmount: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '500',
     marginRight: 2,
     color: '#1F1F1F',

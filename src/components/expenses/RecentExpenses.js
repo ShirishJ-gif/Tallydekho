@@ -195,8 +195,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   addIcon: {
     padding: 5,
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFF',
-    padding: 12,
+    padding: 10,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#EEE',
@@ -230,12 +231,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   invoice: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: 'bold',
     color: '#333',
   },
   vendor: {
-    fontSize: 12,
+    fontSize: 11,
     color: '#777',
   },
   // dateCategoryRow: {
@@ -243,7 +244,7 @@ const styles = StyleSheet.create({
   //   alignItems: 'center',
   // },
   date: {
-    fontSize: 12,
+    fontSize: 10,
     color: '#888',
   },
   categoryContainer: {
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 2,
     paddingHorizontal: 1,
-    marginLeft: 6, // Space between date and category
+    marginLeft: 2, // Space between date and category
   },
   categoryDot: {
     width: 6,

@@ -59,7 +59,7 @@ const InvoiceComponent = ({
           </View>
         </View>
         <View style={styles.billToContainer}>
-          <Text style={{fontWeight: 'bold', fontSize: 14}}>Bill to</Text>
+          <Text style={{fontWeight: 'bold', fontSize: 14 , color:'#494D58'}}>Bill to</Text>
           <Text style={[styles.name, {marginLeft: 10, marginTop: 3}]}>
             {billTo}
           </Text>
@@ -125,6 +125,7 @@ const styles = StyleSheet.create({
   fromText: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   salesOrderContainer: {
     flex: 1,
@@ -200,7 +201,7 @@ const styles = StyleSheet.create({
   statuslabel: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#3d3d3d',
+    color: '#494D58',
     marginBottom: 8,
     marginTop: 10,
   },
@@ -216,7 +217,7 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 6,
     marginRight: 8,
-    borderWidth:1
+    borderWidth: 1,
   },
   statusbadgeText: {
     fontSize: 14,

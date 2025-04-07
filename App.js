@@ -44,6 +44,7 @@ import AccountDetails from './src/components/ledger/AccountDetails';
 import TestScreen from './src/pages/Test';
 import PaymentTest from './src/pages/PaymentTestComponent';
 import SpeechToTextScreen from './src/pages/Voice';
+import EditProfile from './src/components/settings/EditProfile';
 
 const Stack = createNativeStackNavigator();
 
@@ -59,8 +60,8 @@ export default function App() {
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />
-        <Stack.Screen name="dashboard" component={Dashboard} />
-        {/* <Stack.Screen name="dashboard" component={DashboardNew} /> */}
+        {/* <Stack.Screen name="dashboard" component={Dashboard} /> */}
+        <Stack.Screen name="dashboard" component={DashboardNew} />
         <Stack.Screen name="notification" component={NotificationsScreen} />
         <Stack.Screen name="sales" component={SalesScreen} />
         <Stack.Screen name="expenses" component={ExpenseScreen} />
@@ -88,6 +89,7 @@ export default function App() {
         <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
         <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
         <Stack.Screen name="profile" component={Profile} />
+        <Stack.Screen name="editProfile" component={EditProfile} />
         <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />

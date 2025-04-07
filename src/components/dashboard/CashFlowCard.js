@@ -29,21 +29,21 @@ const CashflowCard = ({iconName, title, amount}) => {
 };
 
 const styles = StyleSheet.create({
-  rowContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-  },
+  // rowContainer: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   paddingHorizontal: 16,
+  // },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     flex: 1,
     flexDirection: 'row',
-    padding: 16,
+    padding: 8,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#F0EFF4',
-    marginHorizontal: 5, // Add spacing between cards
+    marginHorizontal: 4, // Add spacing between cards
   },
   iconContainer: {
     width: 40,

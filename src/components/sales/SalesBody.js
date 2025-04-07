@@ -170,6 +170,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   tabsContainer: {
     flexDirection: 'row',
@@ -216,6 +217,7 @@ const styles = StyleSheet.create({
   listTitle: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   listDate: {
     fontSize: 12,
@@ -224,6 +226,7 @@ const styles = StyleSheet.create({
   listAmount: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   invoiceContainer: {
     marginTop: 10,

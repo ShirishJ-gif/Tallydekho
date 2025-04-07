@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
   headingnew: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   title: {
     fontWeight: 'bold',

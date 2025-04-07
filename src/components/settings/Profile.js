@@ -1,21 +1,113 @@
 import React, {useState} from 'react';
-import {
-  View,
-  StyleSheet,
-} from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
+import {Avatar, Card, IconButton} from 'react-native-paper';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Header from '../common/Header';
+import DropDownPicker from 'react-native-dropdown-picker';
+import Feather from 'react-native-vector-icons/Feather';
 
 const Profile = ({navigation}) => {
- 
+  // State for Language Dropdown
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const [language, setLanguage] = useState('English');
+  const [languageItems, setLanguageItems] = useState([
+    {label: 'English', value: 'English'},
+    {label: 'Hindi', value: 'Hindi'},
+    {label: 'French', value: 'French'},
+    {label: 'Spanish', value: 'Spanish'},
+  ]);
+
+  // State for Currency Dropdown
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [currency, setCurrency] = useState('₹ Rupee');
+  const [currencyItems, setCurrencyItems] = useState([
+    {label: '₹ Rupee', value: '₹ Rupee'},
+    {label: '$ Dollar', value: '$ Dollar'},
+    {label: '€ Euro', value: '€ Euro'},
+    {label: '£ Pound', value: '£ Pound'},
+  ]);
+
   return (
-    <View style={styles.container}>
+    <>
       <Header
         title="Profile"
         leftIcon="chevron-left"
         rightIcon="log-out"
         onLeftPress={() => navigation.goBack()}
       />
-    </View>
+      <View style={styles.container}>
+        {/* Profile Card */}
+        <Card style={styles.profileCard}>
+          <View style={styles.profileContent}>
+            <View style={styles.avatarWrapper}>
+              <Avatar.Image
+                size={80}
+                source={{
+                  uri: 'https://randomuser.me/api/portraits/women/3.jpg',
+                }}
+              />
+              <IconButton
+                icon="pencil"
+                size={16}
+                iconColor="#6F7C97"
+                containerColor="#F4F5FA"
+                style={styles.editIcon}
+                onPress={() => navigation.navigate('editProfile')}
+              />
+            </View>
+
+            <Text style={styles.name}>Adam Juan</Text>
+            <Text style={styles.phone}>+1 (9)3942894290</Text>
+            <Text style={styles.email}>adam@gmail.com</Text>
+          </View>
+        </Card>
+
+        <Card style={styles.quickActionsCard}>
+          <View style={styles.quickActionsHeader}>
+            <Text style={styles.quickActionsTitle}>Quick Actions</Text>
+            <Feather name="more-horizontal" size={24} color="#898E9A" />
+          </View>
+
+          <View style={styles.actionsContainer}>
+            {/* Default Language Dropdown */}
+            <View style={styles.actionItem}>
+              <View style={styles.iconContainer}>
+                <Icon name="web" size={24} color="#6F7C97" />
+              </View>
+              <Text style={styles.dropdownLabel}>Default Language</Text>
+              <DropDownPicker
+                open={languageOpen}
+                value={language}
+                items={languageItems}
+                setOpen={setLanguageOpen}
+                setValue={setLanguage}
+                setItems={setLanguageItems}
+                style={styles.dropdown}
+                dropDownContainerStyle={styles.dropdownBox}
+              />
+            </View>
+
+            {/* Currency Dropdown */}
+            <View style={styles.actionItem}>
+              <View style={styles.iconContainer}>
+                <Icon name="currency-inr" size={24} color="#6F7C97" />
+              </View>
+              <Text style={styles.dropdownLabel}>Currency</Text>
+              <DropDownPicker
+                open={currencyOpen}
+                value={currency}
+                items={currencyItems}
+                setOpen={setCurrencyOpen}
+                setValue={setCurrency}
+                setItems={setCurrencyItems}
+                style={styles.dropdown}
+                dropDownContainerStyle={styles.dropdownBox}
+              />
+            </View>
+          </View>
+        </Card>
+      </View>
+    </>
   );
 };
 
@@ -23,6 +115,111 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F8F9FC',
+    alignItems: 'center',
+    paddingTop: 20,
+  },
+  profileCard: {
+    width: '90%',
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 12,
+    alignItems: 'center',
+    elevation: 3,
+  },
+  profileContent: {
+    alignItems: 'center',
+  },
+  name: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 10,
+  },
+  phone: {
+    fontSize: 14,
+    color: '#6e6e6e',
+    marginTop: 4,
+  },
+  email: {
+    fontSize: 14,
+    color: '#6e6e6e',
+  },
+  iconContainer: {
+    width: 42,
+    height: 42,
+    borderRadius: 20,
+    backgroundColor: '#F5F5F5',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+  },
+  avatarWrapper: {
+    position: 'relative',
+    width: 80,
+    height: 80,
+  },
+  editIcon: {
+    position: 'absolute',
+    right: -5,
+    bottom: -5,
+    zIndex: 10,
+    elevation: 4,
+    borderRadius: 20,
+  },
+  quickActionsCard: {
+    width: '90%',
+    backgroundColor: '#fff',
+    padding: 20,
+    marginTop: 20,
+    borderRadius: 12,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: {width: 0, height: 2},
+  },
+  quickActionsTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  quickActionsHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  actionsContainer: {
+    backgroundColor: '#fff',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  actionItem: {
+    flex: 1,
+    alignItems: 'center',
+    padding: 15,
+    borderRadius: 20,
+    marginHorizontal: 5,
+    borderWidth: 1,
+    borderColor: '#F0EFF4',
+  },
+  dropdownLabel: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#494D58',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  dropdown: {
+    backgroundColor: '#F4F5FA',
+    borderColor: '#F0EFF4',
+    borderWidth: 1,
+    width: '100%',
+    height: 40,
+    marginBottom: 10,
+  },
+  dropdownBox: {
+    backgroundColor: '#fff',
+    borderColor: '#F0EFF4',
   },
 });
 

@@ -9,24 +9,22 @@ import AccountList from '../components/ledger/AccountList';
 import Header from '../components/common/Header';
 
 const Ledger = ({navigation}) => {
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        navigation.reset({
+          index: 0,
+          routes: [{name: 'dashboard'}],
+        });
+        return true; // Prevent default back action
+      };
 
-  
-useFocusEffect(
-  React.useCallback(() => {
-    const onBackPress = () => {
-      navigation.reset({
-        index: 0,
-        routes: [{name: 'dashboard'}],
-      });
-      return true; // Prevent default back action
-    };
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
-    BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-    return () =>
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-  }, [navigation]),
-);
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+    }, [navigation]),
+  );
 
   const [selectedTab, setSelectedTab] = useState('7D'); // Default selected tab
 

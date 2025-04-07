@@ -26,10 +26,6 @@ import CustomCalendar from './Calender';
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
 
-  const handleNext = () => {
-    navigation.navigate('notification');
-  };
-
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
@@ -185,7 +181,7 @@ const Dashboard = ({navigation}) => {
           <>
             {/* Dashboard Content */}
 
-            <ScrollView
+            {/* <ScrollView
               style={styles.scrollContainer}
               showsVerticalScrollIndicator={false}>
               <View style={styles.syncBanner}>
@@ -202,11 +198,11 @@ const Dashboard = ({navigation}) => {
                   </Text>
                 </View>
                 <Icon name="chevron-right" size={24} color="#fff" />
-              </View>
+              </View> */}
 
-              {/* 
+            
             <ScrollView>
-            <SyncScrollable></SyncScrollable> */}
+            <SyncScrollable></SyncScrollable> 
 
               <View
                 style={{
@@ -328,6 +324,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginVertical: 10,
     marginLeft: 10,
+    color: '#494D58',
   },
   dropdown: {
     position: 'absolute',
@@ -341,7 +338,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#F0eff4',
+    borderColor: '#F0EFF4',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between', // Ensures button is on the right

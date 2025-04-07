@@ -160,6 +160,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   tabsContainer: {
     flexDirection: 'row',

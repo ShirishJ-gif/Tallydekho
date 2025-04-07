@@ -158,6 +158,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 16,
     fontWeight: '600',
+    color: '#494D58',
   },
   card: {
     flexDirection: 'row',
@@ -186,6 +187,7 @@ const styles = StyleSheet.create({
   accountName: {
     fontSize: 14,
     fontWeight: '500',
+    color: '#494D58',
   },
   openingBalance: {
     fontSize: 12,
@@ -207,7 +209,6 @@ const styles = StyleSheet.create({
   balance: {
     fontSize: 16,
     fontWeight: 'bold',
-   
   },
 });
 

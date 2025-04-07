@@ -79,7 +79,7 @@ const Header = ({
       <TextSemibold
         style={styles.headerTitle}
         fontSize={18}
-        color={'494D58'}
+        color={'#000'}
         fontWeight="600">
         {title}
       </TextSemibold>

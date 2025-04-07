@@ -132,6 +132,7 @@ const styles = StyleSheet.create({
   productTitle: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#1F1F1F',
   },
   productSku: {
     fontSize: 12,

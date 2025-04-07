@@ -80,9 +80,10 @@ const NetCashCard = () => {
   );
 };
 
+
 const styles = StyleSheet.create({
   container: {
-    padding: 12,
+    padding: 8,
     backgroundColor: '#fff',
     borderRadius: 12,
   },
@@ -92,9 +93,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   headerText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
-    marginLeft: 8,
     color: '#2C3E50',
   },
   iconContainer: {
@@ -111,15 +111,14 @@ const styles = StyleSheet.create({
   rowContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 8,
   },
   balanceContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 12,
+    marginTop: 10,
   },
   metricsContainer: {
-    marginTop: 12,
+    marginTop: 10,
   },
   metricRow: {
     flexDirection: 'row',
@@ -147,12 +146,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   metricAmountContainer: {
-    width: 100,
+    width: 80,
     alignItems: 'center',
     justifyContent: 'center',
   },
   metricChangeContainer: {
-    width: 120,
+    width: 130,
     alignItems: 'flex-end',
     justifyContent: 'center',
   },

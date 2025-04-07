@@ -120,10 +120,10 @@ import React, {useRef, useEffect, useState} from 'react';
 import {View, Text, Image, FlatList, Dimensions, Animated} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-const {width} = Dimensions.get('window'); // Get full screen width
-const banners = [1, 2, 3, 4]; // Banner items
-
 const SyncScrollable = () => {
+  const {width} = Dimensions.get('window'); // Get full screen width
+  const banners = [1, 2, 3, 4]; // Banner items
+
   const flatListRef = useRef(null);
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -132,15 +132,18 @@ const SyncScrollable = () => {
     const interval = setInterval(() => {
       let nextIndex = activeIndex + 1;
 
+      // if (nextIndex >= banners.length) {
+      //   // Smooth looping to first item
+      //   flatListRef.current?.scrollToIndex({index: 0, animated: false});
+      //   nextIndex = 0;
+      // } else {
+      // }
+      flatListRef.current?.scrollToOffset({
+        offset: (nextIndex % banners.length) * width,
+        animated: nextIndex < banners.length,
+      });
       if (nextIndex >= banners.length) {
-        // Smooth looping to first item
-        flatListRef.current?.scrollToIndex({index: 0, animated: false});
         nextIndex = 0;
-      } else {
-        flatListRef.current?.scrollToOffset({
-          offset: nextIndex * width,
-          animated: true,
-        });
       }
 
       setActiveIndex(nextIndex);
@@ -152,6 +155,7 @@ const SyncScrollable = () => {
   return (
     <View style={styles.container}>
       <FlatList
+      removeClippedSubviews={false}
         ref={flatListRef}
         data={banners}
         keyExtractor={(_, index) => index.toString()}
@@ -187,7 +191,7 @@ const SyncScrollable = () => {
       <View style={{height: 20}} />
 
       {/* Indicator Dots BELOW the banner */}
-      <View style={styles.indicatorContainer}>
+      {/* <View style={styles.indicatorContainer}>
         {banners.map((_, index) => {
           const opacity = scrollX.interpolate({
             inputRange: banners.map((_, i) => i * width),
@@ -199,7 +203,7 @@ const SyncScrollable = () => {
             <Animated.View key={index} style={[styles.indicator, {opacity}]} />
           );
         })}
-      </View>
+      </View> */}
     </View>
   );
 };

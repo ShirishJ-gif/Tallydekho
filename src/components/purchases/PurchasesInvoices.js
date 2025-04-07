@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   },
   amount: {
     color: '#16C47F',
-    fontWeight: 'bold',
+    fontWeight: '500',
     fontSize: 16,
   },
 });

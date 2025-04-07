@@ -186,8 +186,9 @@ const styles = StyleSheet.create({
     color: '#8F939E',
   },
   expenseAmount: {
-    fontWeight: 'bold',
+    fontWeight: '500',
     textAlign: 'right',
+    color: '#1F1F1F',
   },
   headernew: {
     flexDirection: 'row',
@@ -198,6 +199,7 @@ const styles = StyleSheet.create({
   headingnew: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   containernew: {
     backgroundColor: 'white',

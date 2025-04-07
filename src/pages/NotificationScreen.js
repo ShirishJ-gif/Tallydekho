@@ -157,6 +157,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 10,
+    color:'#000'
   },
   /* Notification Styling */
   notificationContainer: {
@@ -186,6 +187,7 @@ const styles = StyleSheet.create({
   notificationTitle: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#000',
   },
   notificationTime: {
     fontSize: 12,

@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     balanceContainer: {
         alignItems: "center",
         justifyContent: "center",
-        padding: 20,
+        padding: 8,
     },
     innerTextContainer: {
         position: "absolute",

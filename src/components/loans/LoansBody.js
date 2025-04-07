@@ -52,9 +52,9 @@ const LoansBody = () => {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerText}>Recent Transactions</Text>
-        <TouchableOpacity onPress={() => setFilterModalVisible(true)}>
+        {/* <TouchableOpacity onPress={() => setFilterModalVisible(true)}> */}
           <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
-        </TouchableOpacity>
+        {/* </TouchableOpacity> */}
       </View>
 
       {/* Transaction List */}
@@ -148,6 +148,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
+    color: '#494D58',
   },
   paymentItem: {
     paddingVertical: 8,

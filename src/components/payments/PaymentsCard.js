@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: '#fff',
-    padding: 15,
+    padding: 10,
     borderRadius: 10,
     marginBottom: 10,
   },
@@ -41,8 +41,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 50,
-    height: 50,
+    width: 40,
+    height: 40,
     borderRadius: 30,
     backgroundColor: '#F4F5FA',
     justifyContent: 'center',
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     color: '#8F939E',
   },
   rightSection: {
-    padding: 8,
+    padding: 6,
     backgroundColor: '#F4F5FA',
     borderRadius: 6,
     borderWidth: 1,
