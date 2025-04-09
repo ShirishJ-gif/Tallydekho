@@ -13,12 +13,12 @@ import SalesScreen from './src/pages/SalesScreen';
 import ExpenseScreen from './src/pages/ExpensesScreen';
 import PurchasesScreen from './src/pages/PurchasesScreen';
 import NotificationsScreen from './src/pages/NotificationScreen';
-import CreateSalesInvoice from './src/pages/SalesInvoice';
-import PurchaseInvoice from './src/pages/PurchaseInvoice';
-import SaleOrders from './src/pages/SalesOrders';
-import Paymentvoucher from './src/pages/PaymentVoucher';
-import Recieptvoucher from './src/pages/RecieptVoucher';
-import Contravoucher from './src/pages/ContraVoucher';
+import CreateSalesInvoice from './src/pages/Invoice/SalesInvoice';
+import PurchaseInvoice from './src/pages/Invoice/PurchaseInvoice';
+import SaleOrders from './src/pages/Order/SalesOrders';
+import Paymentvoucher from './src/pages/Vouchers/PaymentVoucher';
+import Recieptvoucher from './src/pages/Vouchers/RecieptVoucher';
+import Contravoucher from './src/pages/Vouchers/ContraVoucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import Ledger from './src/pages/Ledger';
 import SettingsScreen from './src/pages/Settings';
@@ -44,6 +44,11 @@ import AccountDetails from './src/components/ledger/AccountDetails';
 import TestScreen from './src/pages/Test';
 import PaymentTest from './src/pages/PaymentTestComponent';
 import SpeechToTextScreen from './src/pages/Voice';
+import EditProfile from './src/components/settings/EditProfile';
+import CreditNote from './src/pages/Notes/CreditNote';
+import DebitNote from './src/pages/Notes/DebitNote';
+import DeliveryNote from './src/pages/Notes/DeliveryNote';
+import JournalVoucher from './src/pages/Vouchers/JournalVoucher';
 
 const Stack = createNativeStackNavigator();
 
@@ -71,6 +76,10 @@ export default function App() {
         <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
         <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
         <Stack.Screen name="contraVoucher" component={Contravoucher} />
+        <Stack.Screen name="journalVoucher" component={JournalVoucher} />
+        <Stack.Screen name="creditNote" component={CreditNote} />
+        <Stack.Screen name="debitNote" component={DebitNote} />
+        <Stack.Screen name="deliveryNote" component={DeliveryNote} />
         <Stack.Screen name="invoice" component={InvoiceScreen} />
         <Stack.Screen name="settings" component={SettingsScreen} />
         <Stack.Screen name="stocks" component={StockManagement} />
@@ -88,6 +97,7 @@ export default function App() {
         <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
         <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
         <Stack.Screen name="profile" component={Profile} />
+        <Stack.Screen name="editProfile" component={EditProfile} />
         <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />

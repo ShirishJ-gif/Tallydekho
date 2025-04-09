@@ -328,6 +328,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginVertical: 10,
     marginLeft: 10,
+    color: '#494D58',
   },
   dropdown: {
     position: 'absolute',

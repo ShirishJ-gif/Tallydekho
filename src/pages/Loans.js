@@ -73,7 +73,7 @@ const LoansScreen = ({route}) => {
                 <Feather name="alert-circle" size={24} color="white" />
               </View>
               <View>
-                <Text style={styles.title}>Overdraft</Text>
+                <Text style={styles.title}>Overdue</Text>
                 <Text style={styles.amount}>
                   {formatAmount('₹130.00').main}
                   <Text style={styles.decimal}>

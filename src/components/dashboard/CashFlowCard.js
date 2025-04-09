@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-const CashflowCard = ({iconName, title, amount}) => {
+const CashflowCard = ({iconName, title, amount, color}) => {
   // Convert amount to a number safely
   const numericAmount = parseFloat(amount) || 0;
 
@@ -13,7 +13,7 @@ const CashflowCard = ({iconName, title, amount}) => {
     <View style={styles.card}>
       {/* Icon Container */}
       <View style={styles.iconContainer}>
-        <MaterialIcons name={iconName} size={24} color="#6F7C97" />
+        <MaterialIcons name={iconName} size={24} color={color} />
       </View>
 
       {/* Text Container */}
@@ -29,36 +29,33 @@ const CashflowCard = ({iconName, title, amount}) => {
 };
 
 const styles = StyleSheet.create({
-  rowContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-  },
+  // rowContainer: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   paddingHorizontal: 16,
+  // },
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     flex: 1,
     flexDirection: 'row',
-    padding: 16,
+    padding: 8,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#F0EFF4',
-    marginHorizontal: 5, // Add spacing between cards
+    marginHorizontal: 4, // Add spacing between cards
   },
   iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F4F5FA',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
-    borderWidth: 1,
-    borderColor: '#F0EFF4',
+    marginRight: 8,
   },
   textContainer: {
     flexDirection: 'column',
+    flex: 1, // take remaining space after the icon
+    minWidth: 0, // helps with truncation/shrink
   },
+
   label: {
     fontSize: 14,
     color: '#8F939E',
@@ -66,16 +63,22 @@ const styles = StyleSheet.create({
   amount: {
     flexDirection: 'row',
     alignItems: 'baseline',
+    flexWrap: 'wrap', // allow wrapping if space is tight
+    maxWidth: '100%', // make sure it doesn’t exceed the card width
   },
+
   amountLarge: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#494D58',
+    flexShrink: 1, // allow shrinking
   },
+
   amountSmall: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 'bold',
     color: '#8F939E',
+    flexShrink: 1, // allow shrinking
   },
 });
 

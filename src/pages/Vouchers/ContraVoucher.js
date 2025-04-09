@@ -1,13 +1,13 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
-import PartyInformation from '../components/recieptVoucher/PartyInformation';
-import Header from '../components/common/Header';
+import Header from '../../components/common/Header';
+import PartyInformation from '../../components/ContraVoucher/PartyInformation';
 
-const Recieptvoucher = ({navigation}) => {
+const Contravoucher = ({navigation}) => {
   return (
     <>
       <Header
-        title="Create Reciept Voucher"
+        title="Create Contra Voucher"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
   container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
 });
 
-export default Recieptvoucher;
+export default Contravoucher;

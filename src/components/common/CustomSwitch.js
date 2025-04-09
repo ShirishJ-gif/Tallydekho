@@ -48,8 +48,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   switchThumb: {
-    width: 21,
-    height: 21,
+    width: 20,
+    height: 20,
     borderRadius: 20,
     backgroundColor: '#fff',
   },

@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   leftIcon: {
-    marginRight: 10,
+    marginRight: 6,
   },
   iconContainer: {
     width: 42,

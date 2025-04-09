@@ -256,7 +256,7 @@ const QuickActionsModal = ({visible, onClose}) => {
       icon: 'clipboard',
       iconBg: '#7818C3',
       iconBorderColor: '#3D006D',
-      subOptions: ['Credit Note', 'Debit Node', 'Delivery Note'],
+      subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
     },
   ];
 
@@ -340,6 +340,14 @@ const QuickActionsModal = ({visible, onClose}) => {
                                   navigation.navigate('recieptVoucher');
                                 } else if (sub === 'Contra Voucher') {
                                   navigation.navigate('contraVoucher');
+                                 } else if (sub === 'Journal Voucher') {
+                                  navigation.navigate('journalVoucher');
+                                } else if (sub === 'Credit Note') {
+                                  navigation.navigate('creditNote');
+                                } else if (sub === 'Debit Note') {
+                                  navigation.navigate('debitNote');
+                                } else if (sub === 'Delivery Note') {
+                                  navigation.navigate('deliveryNote');
                                 }
                               }, 300); // Small delay to ensure modal closes first
                             }}>
