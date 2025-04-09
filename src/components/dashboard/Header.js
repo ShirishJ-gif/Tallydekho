@@ -28,7 +28,7 @@ const DashboardHeader = () => {
   ];
 
   const [selectedCompany, setSelectedCompany] = useState(companies[0]); // Default company
-  const minWidth = screenWidth * 0.45; // 25% of screen width
+  const minWidth = screenWidth * 0.4; // 25% of screen width
   const maxWidth = screenWidth * 0.75; // 45% of screen width
   const [containerWidth, setContainerWidth] = useState(minWidth);
 
@@ -55,7 +55,7 @@ const DashboardHeader = () => {
     <View style={styles.header}>
       <View style={[styles.logoContainer, {width: containerWidth}]}>
         <TouchableOpacity onPress={toggleDropdown} style={styles.logoWrapper}>
-          <Image source={selectedCompany.logo} style={styles.logoImage} />
+          {/* <Image source={selectedCompany.logo} style={styles.logoImage} /> */}
           <Text style={styles.appName} numberOfLines={1} ellipsizeMode="tail">
             {selectedCompany.name}
           </Text>
@@ -77,7 +77,7 @@ const DashboardHeader = () => {
                 <TouchableOpacity
                   style={styles.dropdownItem}
                   onPress={() => selectCompany(item)}>
-                  <Image source={item.logo} style={styles.companyLogo} />
+                  {/* <Image source={item.logo} style={styles.companyLogo} /> */}
                   <Text style={styles.companyName}>{item.name}</Text>
                 </TouchableOpacity>
               )}
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   chevronIcon: {
-    marginLeft: 18,
+    marginLeft: 28,
   },
 });
 

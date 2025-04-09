@@ -185,7 +185,7 @@ const Dashboard = ({navigation}) => {
           <>
             {/* Dashboard Content */}
 
-            <ScrollView
+            {/* <ScrollView
               style={styles.scrollContainer}
               showsVerticalScrollIndicator={false}>
               <View style={styles.syncBanner}>
@@ -202,11 +202,11 @@ const Dashboard = ({navigation}) => {
                   </Text>
                 </View>
                 <Icon name="chevron-right" size={24} color="#fff" />
-              </View>
+              </View> */}
 
-              {/* 
+            
             <ScrollView>
-            <SyncScrollable></SyncScrollable> */}
+            <SyncScrollable></SyncScrollable>
 
               <View
                 style={{
