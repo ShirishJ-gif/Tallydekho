@@ -49,6 +49,7 @@ const CountryPickernew = ({
       <TextInput
         style={styles.input}
         placeholder="Phone Number"
+        placeholderTextColor={"grey"}
         keyboardType="numeric"
         value={phoneNumber}
         onChangeText={setPhoneNumber}
@@ -101,6 +102,7 @@ const styles = StyleSheet.create({
   callingCode: {
     fontSize: 16,
     fontWeight: '400',
+    color: '#4E525C',
   },
   divider: {
     width: 1,
@@ -116,6 +118,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingVertical: 10,
     paddingLeft: 10,
+    color: '#4E525C',
   },
   dropdownContainer: {
     position: 'absolute',
@@ -130,6 +133,7 @@ const styles = StyleSheet.create({
   },
   countryText: {
     fontSize: 16,
+    color: '#4E525C',
   },
   countryItem: {
     padding: 10,

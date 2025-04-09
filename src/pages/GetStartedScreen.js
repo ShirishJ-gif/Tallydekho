@@ -83,7 +83,9 @@ const Getstarted = ({navigation}) => {
         />
         <View style={styles.linksContainer}>
           <TermsCheckbox checked={checked} setChecked={setChecked} />
-          <TextRegular fontSize={14}>Accept</TextRegular>
+          <TextSemibold fontSize={14} color={'#000'} fontWeight={'500'}>
+            Accept
+          </TextSemibold>
           <TouchableOpacity onPress={openTermsModal}>
             <TextMedium fontSize={14} color={'#007AFF'} style={styles.linkText}>
               Terms & Conditions
@@ -98,7 +100,7 @@ const Getstarted = ({navigation}) => {
         </View>
 
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
-          <TextRegular fontSize={18} color={"#fff"} style={styles.buttonText}>
+          <TextRegular fontSize={18} color={'#fff'} style={styles.buttonText}>
             Login
           </TextRegular>
         </TouchableOpacity>
@@ -525,7 +527,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     marginHorizontal: 4,
   },
-  separator: {marginHorizontal: 1},
+  separator: {marginHorizontal: 1 , color:'#000', fontWeight:'500'},
   button: {
     backgroundColor: '#07624c',
     paddingVertical: 12,

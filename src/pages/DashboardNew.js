@@ -44,7 +44,6 @@ const DashboardNew = ({navigation}) => {
   //   }
   // }, [searchText]);
 
-
   const requestMicPermission = async () => {
     if (Platform.OS === 'android') {
       const granted = await PermissionsAndroid.request(
@@ -142,9 +141,8 @@ const DashboardNew = ({navigation}) => {
   }, []);
 
   const validWords = allItems.map(item => item.name.toLowerCase()); // List from API
-  console.log('🟩 Valid words:', validWords);
+  // console.log('🟩 Valid words:', validWords);
 
-  
   //  const handleVoiceInput = text => {
   //    console.log('🎙 Received text:', text);
 
@@ -168,8 +166,14 @@ const DashboardNew = ({navigation}) => {
 
     const normalizedValidWords = validWords.map(w => w.trim().toLowerCase());
 
+    // const match = textArray.find(text =>
+    //   normalizedValidWords.includes(text.trim().toLowerCase()),
+    // );
+
     const match = textArray.find(text =>
-      normalizedValidWords.includes(text.trim().toLowerCase()),
+      normalizedValidWords.some(word =>
+        word.includes(text.trim().toLowerCase()),
+      ),
     );
 
     if (match) {

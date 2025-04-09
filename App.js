@@ -7,8 +7,8 @@ import Getstarted from './src/pages/GetStartedScreen';
 import SyncTally from './src/pages/SyncTally';
 import PairTallywithPasskey from './src/pages/PairTallywithPasskey';
 import PairTallynew from './src/pages/Pairtallynew';
-import Dashboard from './src/pages/Dashboard';
-import DashboardNew from './src/pages/DashboardWhiteBgcolor';
+// import Dashboard from './src/pages/Dashboard';
+import DashboardNew from './src/pages/DashboardNew';
 import SalesScreen from './src/pages/SalesScreen';
 import ExpenseScreen from './src/pages/ExpensesScreen';
 import PurchasesScreen from './src/pages/PurchasesScreen';
@@ -45,6 +45,7 @@ import TestScreen from './src/pages/Test';
 import PaymentTest from './src/pages/PaymentTestComponent';
 import SpeechToTextScreen from './src/pages/Voice';
 import EditProfile from './src/components/settings/EditProfile';
+import DashboardPerfect from './src/pages/DashboardPerfect';
 
 const Stack = createNativeStackNavigator();
 
@@ -95,6 +96,8 @@ export default function App() {
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />
         <Stack.Screen name="accountDetails" component={AccountDetails} />
         <Stack.Screen name="voice" component={SpeechToTextScreen} />
+        {/* <Stack.Screen name="perfect" component={DashboardPerfect} /> */}
+        {/* <Stack.Screen name="testy" component={DashboardNew} /> */}
         {/* 
         <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
         {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}

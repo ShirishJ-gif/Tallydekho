@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Text,
   BackHandler,
+  StyleSheet,
 } from 'react-native';
 import {TextInput} from 'react-native-paper';
 import {countries} from '../../utils/Constants';
@@ -25,19 +26,18 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
 
   const handleDropdownToggle = () => {
     if (!dropdownVisible) {
-      setSearchText(''); // Reset search so all countries show
+      setSearchText('');
     }
     setDropdownVisible(!dropdownVisible);
   };
 
-  // Close dropdown on back button press
   useEffect(() => {
     const backAction = () => {
       if (dropdownVisible) {
         setDropdownVisible(false);
-        return true; // Prevent default back action
+        return true;
       }
-      return false; // Allow default back action
+      return false;
     };
 
     const backHandler = BackHandler.addEventListener(
@@ -45,32 +45,31 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
       backAction,
     );
 
-    return () => backHandler.remove(); // Cleanup on unmount
+    return () => backHandler.remove();
   }, [dropdownVisible]);
 
-  // Filter countries based on search input (only when typing)
   const filteredCountries = searchText
     ? countries.filter(
         item =>
           item.language.toLowerCase().includes(searchText.toLowerCase()) ||
           item.name.toLowerCase().includes(searchText.toLowerCase()),
       )
-    : countries; // If searchText is empty, show all countries
+    : countries;
 
   return (
-    <View style={{width: '100%'}}>
+    <View style={styles.container}>
       <TextInput
         value={searchText}
         onChangeText={text => {
           setSearchText(text);
-          setDropdownVisible(true); // Show dropdown when typing
+          setDropdownVisible(true);
         }}
         mode="flat"
         left={
           <TextInput.Icon
             icon={() =>
               selectedIcon ? (
-                <Text style={{fontSize: 20}}>{selectedIcon}</Text>
+                <Text style={styles.iconText}>{selectedIcon}</Text>
               ) : (
                 leftIcon(24, '#000')
               )
@@ -80,25 +79,14 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         right={
           <TextInput.Icon
             icon={dropdownVisible ? 'chevron-up' : 'chevron-down'}
-            onPress={handleDropdownToggle} // Toggle dropdown and reset search
+            onPress={handleDropdownToggle}
           />
         }
         placeholder={placeholder}
         placeholderTextColor="#8F9393"
         underlineColor="transparent"
         activeUnderlineColor="transparent"
-        style={{
-          width: '100%',
-          marginBottom: 5,
-          backgroundColor: '#fff',
-          borderWidth: 1,
-          borderColor: '#ccc',
-          borderRadius: 8,
-          fontSize: 16,
-          height: 50,
-          paddingHorizontal: 12,
-          justifyContent: 'center',
-        }}
+        style={styles.textInput}
         theme={{
           colors: {
             primary: 'transparent',
@@ -108,40 +96,19 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         }}
       />
 
-      {/* Dropdown List */}
       {dropdownVisible && (
-        <View
-          style={{
-            position: 'absolute',
-            top: 55,
-            width: '100%',
-            backgroundColor: '#fff',
-            borderRadius: 8,
-            borderWidth: 1,
-            borderColor: '#ccc',
-            maxHeight: 370,
-            zIndex: 999,
-            elevation: 5,
-          }}>
+        <View style={styles.dropdown}>
           <FlatList
             data={filteredCountries}
             keyExtractor={item => item.code}
             renderItem={({item}) => (
               <TouchableOpacity
                 onPress={() => handleCountrySelect(item)}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  paddingVertical: 10,
-                  paddingHorizontal: 12,
-                  borderBottomWidth: 1,
-                  borderBottomColor: '#ddd',
-                }}>
-                <Text style={{fontSize: 14, marginRight: 10}}>{item.flag}</Text>
-                <Text
-                  style={{
-                    fontSize: 14,
-                  }}>{`${item.name} (${item.language})`}</Text>
+                style={styles.dropdownItem}>
+                <Text style={styles.flagText}>{item.flag}</Text>
+                <Text style={styles.countryText}>
+                  {`${item.name} (${item.language})`}
+                </Text>
               </TouchableOpacity>
             )}
           />
@@ -152,3 +119,52 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
 };
 
 export default CustomTextInput2;
+
+const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+  },
+  textInput: {
+    width: '100%',
+    marginBottom: 5,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    fontSize: 16,
+    height: 50,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+  },
+  iconText: {
+    fontSize: 20,
+  },
+  dropdown: {
+    position: 'absolute',
+    top: 55,
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    maxHeight: 370,
+    zIndex: 999,
+    elevation: 5,
+  },
+  dropdownItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
+  },
+  flagText: {
+    fontSize: 14,
+    marginRight: 10,
+  },
+  countryText: {
+    fontSize: 14,
+    color: '#000', 
+  },
+});

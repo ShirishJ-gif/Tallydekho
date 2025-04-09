@@ -391,6 +391,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 24,
     marginHorizontal: 4,
+    color: '#4E525C',
   },
   button: {
     backgroundColor: '#07624c',
