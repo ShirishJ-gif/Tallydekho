@@ -2,6 +2,7 @@ import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
+import Remarks from '../../components/voucher/Remarks';
 
 const Paymentvoucher = ({navigation}) => {
   return (
@@ -14,7 +15,7 @@ const Paymentvoucher = ({navigation}) => {
       <ScrollView style={styles.container}>
         <CustomerSelector
           heading="Party Information"
-          subHeading="Vendor"
+          subHeading="Customer Name"
           customerList={['John Doeloe', 'John Doemastik']}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
@@ -23,6 +24,7 @@ const Paymentvoucher = ({navigation}) => {
           showAddNew={true}
           onAddNewCustomer={() => console.log('Add New pressed')}
         />
+        <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
     </>
   );

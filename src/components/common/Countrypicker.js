@@ -16,6 +16,8 @@ const CountryPickernew = ({
   Icons,
   setShowButton,
   setCountryCode,
+  style
+
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
@@ -34,7 +36,7 @@ const CountryPickernew = ({
   };
 
   return (
-    <View style={styles.inputRow}>
+    <View style={[styles.inputRow, style]}>
       <TouchableOpacity
         style={styles.countryPickerButton}
         onPress={toggleDropdown}>
@@ -49,6 +51,7 @@ const CountryPickernew = ({
       <TextInput
         style={styles.input}
         placeholder="Phone Number"
+        placeholderTextColor={'#8F939E'}
         keyboardType="numeric"
         value={phoneNumber}
         onChangeText={setPhoneNumber}
@@ -85,7 +88,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#F0eff4',
     borderRadius: 10,
     backgroundColor: '#fff',
     width: '100%',

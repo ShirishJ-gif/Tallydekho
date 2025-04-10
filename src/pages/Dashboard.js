@@ -26,10 +26,6 @@ import CustomCalendar from './Calender';
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
 
-  const handleNext = () => {
-    navigation.navigate('notification');
-  };
-
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {

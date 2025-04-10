@@ -215,18 +215,18 @@ const QuickActionsModal = ({visible, onClose}) => {
   const quickActions = [
     {
       id: '1',
-      name: 'Invoice',
-      icon: 'file-text',
-      iconBg: '#07624C',
-      iconBorderColor: '#00503D',
-      subOptions: ['Sales Invoice', 'Purchase Invoice'],
-    },
-    {
-      id: '2',
       name: 'Quotations',
       icon: 'file',
       iconBg: '#F35613',
       iconBorderColor: '#B93800',
+      subOptions: [],
+    },
+    {
+      id: '2',
+      name: 'Invoice',
+      icon: 'file-text',
+      iconBg: '#07624C',
+      iconBorderColor: '#00503D',
       subOptions: ['Sales Invoice', 'Purchase Invoice'],
     },
     {
@@ -235,7 +235,7 @@ const QuickActionsModal = ({visible, onClose}) => {
       icon: 'shopping-cart',
       iconBg: '#15439D',
       iconBorderColor: '#001B52',
-      subOptions: ['Sales Orders', 'Purchase Invoice'],
+      subOptions: ['Sales Orders', 'Purchase Orders'],
     },
     {
       id: '4',
@@ -334,13 +334,15 @@ const QuickActionsModal = ({visible, onClose}) => {
                                   navigation.navigate('purchaseInvoice');
                                 } else if (sub === 'Sales Orders') {
                                   navigation.navigate('salesOrders');
+                                } else if (sub === 'Purchase Orders') {
+                                  navigation.navigate('purchaseOrders');
                                 } else if (sub === 'Payment Voucher') {
                                   navigation.navigate('paymentVoucher');
                                 } else if (sub === 'Reciept Voucher') {
                                   navigation.navigate('recieptVoucher');
                                 } else if (sub === 'Contra Voucher') {
                                   navigation.navigate('contraVoucher');
-                                 } else if (sub === 'Journal Voucher') {
+                                } else if (sub === 'Journal Voucher') {
                                   navigation.navigate('journalVoucher');
                                 } else if (sub === 'Credit Note') {
                                   navigation.navigate('creditNote');

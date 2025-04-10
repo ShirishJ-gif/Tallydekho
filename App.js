@@ -49,6 +49,7 @@ import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import JournalVoucher from './src/pages/Vouchers/JournalVoucher';
+import PurchaseOrders from './src/pages/Order/PurchaseOrders';
 
 const Stack = createNativeStackNavigator();
 
@@ -73,6 +74,7 @@ export default function App() {
         <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
         <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
         <Stack.Screen name="salesOrders" component={SaleOrders} />
+        <Stack.Screen name="purchaseOrders" component={PurchaseOrders} />
         <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
         <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
         <Stack.Screen name="contraVoucher" component={Contravoucher} />
@@ -102,7 +104,7 @@ export default function App() {
         <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
         <Stack.Screen name="payablesDetail" component={PayablesDetail} />
         <Stack.Screen name="accountDetails" component={AccountDetails} />
-        <Stack.Screen name="voice" component={SpeechToTextScreen} />
+        {/* <Stack.Screen name="voice" component={SpeechToTextScreen} /> */}
         {/* 
         <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
         {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}

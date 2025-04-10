@@ -157,12 +157,14 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 
 const currencySymbol = '₹';
 
-const AmountInputWithCurrency = () => {
+const AmountInputWithCurrency = ({
+  label = 'Amount'
+}) => {
   const [amount, setAmount] = useState('');
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Amount</Text>
+      <Text style={styles.label}>{label}</Text>
 
       <View style={styles.inputWrapper}>
         {/* Static Currency Display */}

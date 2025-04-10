@@ -2,6 +2,7 @@ import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
+import Remarks from '../../components/voucher/Remarks';
 
 const Recieptvoucher = ({navigation}) => {
   return (
@@ -23,6 +24,7 @@ const Recieptvoucher = ({navigation}) => {
           showAddNew={true}
           onAddNewCustomer={() => console.log('Add New pressed')}
         />
+        <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
     </>
   );
