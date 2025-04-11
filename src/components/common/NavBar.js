@@ -116,12 +116,12 @@
 //         flexDirection: 'row',
 //         justifyContent: 'space-around',
 //         alignItems: 'center',
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         paddingVertical: 10,
 //         borderColor: '#ddd',
 //     },
 //     navItem: { alignItems: 'center' },
-//     navText: { fontSize: 12, color: '#000' },
+//     navText: { fontSize: 12, color: Colors.black },
 //     plusButton: { justifyContent: 'center', alignItems: 'center' },
 //     plusIconContainer: {
 //         backgroundColor: '#009688',
@@ -144,7 +144,7 @@
 //     },
 //     headerText: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
 //     actionContainer: {
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         borderRadius: 10,
 //         marginVertical: 5,
 //         overflow: 'hidden',
@@ -167,11 +167,11 @@
 //         alignItems: 'center',
 //         marginRight: 10,
 //     },
-//     actionText: { fontSize: 16, color: '#000', flex: 1 },
+//     actionText: { fontSize: 16, color: Colors.black, flex: 1 },
 
 //     // Child Container (Sub-options)
 //     subOptionsContainer: {
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         marginBottom: 5,
 //         borderRadius: 10,
 //         overflow: 'hidden',
@@ -181,7 +181,7 @@
 //         paddingVertical: 10,
 //         paddingLeft: 30,
 //     },
-//     subOptionText: { fontSize: 14, color: '#000' },
+//     subOptionText: { fontSize: 14, color: Colors.black },
 
 //     closeButton: {
 //         alignSelf: 'center',
@@ -206,6 +206,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useNavigationState} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const QuickActionsModal = ({visible, onClose}) => {
   const navigation = useNavigation();
@@ -436,7 +437,7 @@ const styles = StyleSheet.create({
   //   flexDirection: 'row',
   //   justifyContent: 'space-around',
   //   alignItems: 'center',
-  //   backgroundColor: '#fff',
+  //   backgroundColor: Colors.white,
   //   paddingVertical: 10,
   //   borderColor: '#ddd',
   // },
@@ -444,17 +445,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     borderColor: '#ddd',
-    shadowColor: '#000', // Black color for shadow
+    shadowColor: Colors.black, // Black color for shadow
     shadowOffset: {width: 0, height: -4}, // Matches 0px -4px
     shadowOpacity: 0.05, // Approximation of #0000000D (which is ~5% opacity)
     shadowRadius: 12, // Matches blur radius 12px
     elevation: 4, // Android shadow equivalent
   },
   navItem: {alignItems: 'center'},
-  navText: {fontSize: 12, color: '#000'},
+  navText: {fontSize: 12, color: Colors.black},
   plusButton: {justifyContent: 'center', alignItems: 'center'},
   plusIconContainer: {
     backgroundColor: '#009688',
@@ -482,7 +483,7 @@ const styles = StyleSheet.create({
     color: '#1F2736',
   },
   actionContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginVertical: 5,
     overflow: 'hidden',
@@ -506,11 +507,11 @@ const styles = StyleSheet.create({
     marginRight: 10,
     borderWidth: 1,
   },
-  actionText: {fontSize: 16, color: '#000', flex: 1},
+  actionText: {fontSize: 16, color: Colors.black, flex: 1},
 
   // Child Container (Sub-options)
   subOptionsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginBottom: 5,
     borderRadius: 10,
     overflow: 'hidden',
@@ -520,7 +521,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 30,
   },
-  subOptionText: {fontSize: 14, color: '#8F939E'},
+  subOptionText: {fontSize: 14, color: Colors.secondaryText},
 
   closeButton: {
     alignSelf: 'center',

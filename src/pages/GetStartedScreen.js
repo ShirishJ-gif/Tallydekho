@@ -17,6 +17,7 @@ import TermsCheckbox from '../components/common/CustomCheckbox';
 import {globalStyles, Icons} from '../utils/Constants';
 import Logo from '../components/common/Logo';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const Getstarted = ({navigation}) => {
   const [fullName, setFullName] = useState('');
@@ -60,11 +61,17 @@ const Getstarted = ({navigation}) => {
       <View style={styles.container}>
         <Logo></Logo>
 
-        <TextSemibold fontSize={38} color={'#494d58'} style={styles.title}>
+        <TextSemibold
+          fontSize={38}
+          color={Colors.primaryTitle}
+          style={styles.title}>
           Get Started
         </TextSemibold>
 
-        <TextRegular fontSize={15} color={'#8f939e'} style={styles.subtitle}>
+        <TextRegular
+          fontSize={15}
+          color={Colors.secondaryText}
+          style={styles.subtitle}>
           Log in to access your profile and get started easily.
         </TextRegular>
 
@@ -98,7 +105,10 @@ const Getstarted = ({navigation}) => {
         </View>
 
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
-          <TextRegular fontSize={18} color={'#fff'} style={styles.buttonText}>
+          <TextRegular
+            fontSize={18}
+            color={Colors.white}
+            style={styles.buttonText}>
             Login
           </TextRegular>
         </TouchableOpacity>
@@ -121,7 +131,7 @@ const Getstarted = ({navigation}) => {
                 Terms & Conditions
               </Text>
               <TouchableOpacity onPress={() => setIsTermsModalVisible(false)}>
-                {Icons.Close(24, '#000')}
+                {Icons.Close(24, Colors.black)}
               </TouchableOpacity>
             </View>
             <ScrollView style={styles.modalBody}>
@@ -319,7 +329,7 @@ const Getstarted = ({navigation}) => {
                 Privacy Policy
               </Text>
               <TouchableOpacity onPress={() => setIsPrivacyModalVisible(false)}>
-                {Icons.Close(24, '#000')}
+                {Icons.Close(24, Colors.black)}
               </TouchableOpacity>
             </View>
 
@@ -503,7 +513,7 @@ const Getstarted = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  safeArea: {flex: 1, backgroundColor: '#fff'},
+  safeArea: {flex: 1, backgroundColor: Colors.white},
   backgroundContainer: {position: 'relative'},
   backgroundImage: {
     position: 'absolute',
@@ -542,22 +552,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
-  sectionTitle: {marginTop: 12, marginBottom: 4, color: '#494d58'},
+  sectionTitle: {marginTop: 12, marginBottom: 4, color: Colors.primaryTitle},
   bulletContainer: {flexDirection: 'row', alignItems: 'flex-start'},
-  bullet: {fontSize: 12, color: '#8f939e', marginRight: 5},
-  bulletText: {flex: 1, color: '#8f939e', lineHeight: 20},
+  bullet: {fontSize: 12, color: Colors.secondaryText, marginRight: 5},
+  bulletText: {flex: 1, color: Colors.secondaryText, lineHeight: 20},
   content: {padding: 4},
-  date: {fontStyle: 'italic', marginBottom: 12, color: '#8f939e'},
-  text: {fontSize: 12, color: '#8f939e', marginBottom: 10, lineHeight: 20},
-  bold: {color: '#494d58', fontWeight: 'bold'},
-  paragraph: {color: '#8f939e', lineHeight: 20},
+  date: {fontStyle: 'italic', marginBottom: 12, color: Colors.secondaryText},
+  text: {
+    fontSize: 12,
+    color: Colors.secondaryText,
+    marginBottom: 10,
+    lineHeight: 20,
+  },
+  bold: {color: Colors.primaryTitle, fontWeight: 'bold'},
+  paragraph: {color: Colors.secondaryText, lineHeight: 20},
   modalContainer: {
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
@@ -570,18 +585,18 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
   },
-  closeButtonText: {color: '#fff', fontSize: 16},
-  contactText: {color: '#8f939e', marginTop: 20, lineHeight: 20},
+  closeButtonText: {color: Colors.white, fontSize: 16},
+  contactText: {color: Colors.secondaryText, marginTop: 20, lineHeight: 20},
   contactButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     padding: 12,
     borderRadius: 12,
     justifyContent: 'center',
     marginVertical: 20,
   },
-  contactButtonText: {color: '#8F939E', fontSize: 12, marginLeft: 8},
+  contactButtonText: {color: Colors.secondaryText, fontSize: 12, marginLeft: 8},
 });
 
 export default Getstarted;

@@ -4,6 +4,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import BottomNav from '../components/common/NavBar';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
+import Colors from '../utils/Colors';
 
 const notifications = [
   {
@@ -114,7 +115,7 @@ const NotificationsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 20,
   },
 
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     marginBottom: 10,
     paddingBottom: 5,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   tab: {
     paddingVertical: 8,
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
   },
 
   /* Section Title */
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
   /* Notification Styling */
   notificationContainer: {
     flexDirection: 'row',
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     padding: 15,
     marginBottom: 10,
     borderRadius: 10,

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Colors from '../../utils/Colors';
 
 const PurchaseHistory = ({navigation}) => {
   const handleBack = () => {
@@ -46,7 +47,7 @@ const PurchaseHistory = ({navigation}) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Search history"
-          placeholderTextColor={'#8F939E'}
+          placeholderTextColor={Colors.secondaryText}
           value={search}
           onChangeText={setSearch}
         />
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 15,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   headerTitle: {
     flex: 1,
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 8,
     marginHorizontal: 15,
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   historyContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginHorizontal: 15,
     marginTop: 15,
     padding: 15,
@@ -135,7 +136,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginBottom: 10,
     marginLeft: 5,
   },
@@ -174,7 +175,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     marginVertical: 8,
   },
 });

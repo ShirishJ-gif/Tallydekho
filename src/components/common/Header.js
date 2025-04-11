@@ -1,9 +1,9 @@
-
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import {TextRegular, TextSemibold} from '../../utils/CustomText';
+import Colors from '../../utils/Colors';
 
 const Header = ({
   title,
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     paddingVertical: 20,
     paddingHorizontal: 15,
   },
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     // fontSize: 18,
     // fontWeight: '600',
     textAlign: 'center',
-    // color: '#494D58',
+    // color: Colors.primaryTitle,
     flex: 1, // Keeps the title centered
   },
   rightIconContainer: {

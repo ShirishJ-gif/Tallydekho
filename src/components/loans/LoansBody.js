@@ -11,6 +11,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import {getStatusStyle} from '../../utils/Constants';
 import FilterModal from '../Modal/FilterModal';
+import Colors from '../../utils/Colors';
 
 const LoansBody = () => {
   const [isFilterModalVisible, setFilterModalVisible] = useState(false);
@@ -135,7 +136,7 @@ const LoansBody = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     marginTop: 10,
   },
@@ -152,7 +153,7 @@ const styles = StyleSheet.create({
   paymentItem: {
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   paymentDetails: {
     flexDirection: 'column',
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     flex: 1,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   amountRow: {
     flexDirection: 'row',
@@ -192,13 +193,13 @@ const styles = StyleSheet.create({
   },
   paymentDate: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   paymentAmount: {
     fontSize: 16,
     fontWeight: '500',
     marginRight: 2,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   statusBadge: {
     marginRight: 1,

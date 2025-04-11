@@ -4,6 +4,7 @@ import Header from '../../components/common/Header';
 import PartyInformation from '../../components/voucher/PartyInformation';
 import Remarks from '../../components/voucher/Remarks';
 import TransactionDetails from '../../components/voucher/TransactionDetails';
+import Colors from '../../utils/Colors';
 
 const JournalVoucher = ({navigation}) => {
   return (
@@ -32,7 +33,11 @@ const JournalVoucher = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default JournalVoucher;

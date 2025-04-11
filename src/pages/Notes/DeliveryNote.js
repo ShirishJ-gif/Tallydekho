@@ -40,7 +40,7 @@
 // };
 
 // const styles = StyleSheet.create({
-//   container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+//   container: {flex: 1, padding: 10, backgroundColor: Colors.backgroundColorPrimary},
 // });
 
 // export default DeliveryNote;
@@ -58,6 +58,7 @@ import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import VehicleSection from '../../components/notes/Vehicles';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const DeliveryNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -67,12 +68,12 @@ const DeliveryNote = ({navigation}) => {
     'Dominic Torettoe',
   ]);
 
-const handleAddVendor = vendor => {
-  if (vendor && vendor.businessName?.trim() !== '') {
-    setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-  }
-  setVendorModalVisible(false);
-};
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
   return (
     <>
       <Header
@@ -123,7 +124,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: 10,
     paddingBottom: 10, // Ensure enough space for button
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   button: {
     marginTop: 20,
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
     fontWeight: '600',
     fontSize: 16,
   },

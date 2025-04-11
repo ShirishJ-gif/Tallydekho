@@ -1,17 +1,12 @@
 import React, {useState} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import Colors from '../../utils/Colors';
 
 const SubscriptionScreen = ({navigation}) => {
   const handleBack = () => {
     navigation.goBack();
   };
-
 
   return (
     <View style={styles.container}>
@@ -36,7 +31,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 15,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   headerTitle: {
     flex: 1,

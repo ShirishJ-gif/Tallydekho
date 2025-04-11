@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, FlatList, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Colors from '../../utils/Colors';
 
 const purchases = [
   {
@@ -152,7 +153,7 @@ const RecentPurchases = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 15,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   header: {
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 12,
     borderWidth: 1,
@@ -185,7 +186,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 20,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
     alignItems: 'center',
     justifyContent: 'center',
   },

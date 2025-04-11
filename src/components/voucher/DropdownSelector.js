@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const DropdownSelector = ({label, options, selectedValue, onValueChange}) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,13 +43,13 @@ const DropdownSelector = ({label, options, selectedValue, onValueChange}) => {
 const styles = StyleSheet.create({
   label: {
     marginVertical: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
     fontWeight: '400',
   },
   dropdown: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 10,
     justifyContent: 'center',
@@ -60,12 +61,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   placeholder: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 14,
   },
   dropdownList: {
     borderWidth: 1,
-    borderColor: '#F0eff4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingVertical: 4,
   },
@@ -73,11 +74,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 12,
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   separator: {
     height: 1,
-    backgroundColor: '#F0eff4',
+    backgroundColor: Colors.border,
     alignSelf: 'stretch',
   },
 });

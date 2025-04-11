@@ -5,6 +5,7 @@ import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import PayablesPayments from '../components/payables/Payments';
+import Colors from '../utils/Colors';
 
 const PayableScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -22,7 +23,6 @@ const PayableScreen = ({route}) => {
       <View style={styles.container}>
         <PayableCard label={'Total Payables'}></PayableCard>
 
-
         <PayablesPayments title={'Outstanding Payments'} />
         {/* 
         <Text style={styles.title}>{label}</Text>
@@ -35,7 +35,11 @@ const PayableScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   // title: {
   //   fontSize: 22,
   //   fontWeight: 'bold',

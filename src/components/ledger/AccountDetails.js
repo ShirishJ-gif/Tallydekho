@@ -12,6 +12,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import Header from '../common/Header';
 import BottomNav from '../common/NavBar';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const AccountDetails = () => {
   const navigation = useNavigation();
@@ -141,17 +142,17 @@ const AccountDetails = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 8,
     margin: 14,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   magnifyingIcon: {
     marginRight: 10,
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
   },
   filterIcon: {
     marginLeft: 10,
@@ -169,12 +170,12 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   transactionCard: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     padding: 16,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#f0eff4',
+    borderColor: Colors.border,
   },
   accountRow: {
     flexDirection: 'row',
@@ -189,16 +190,16 @@ const styles = StyleSheet.create({
   accountText: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginLeft: 8,
   },
   refText: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dateText: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 12,
     marginLeft: '32',
   },
@@ -207,22 +208,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   amountContainer: {
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     flex: 1,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   amountBox: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     padding: 10,
     margin: 6,
   },
   amountLabel: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 4,
   },
   debitCredit: {
@@ -233,22 +234,22 @@ const styles = StyleSheet.create({
   balance: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
   },
   description: {
     marginLeft: 10,
   },
   descriptionBox: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     marginTop: 5,
   },
   descriptionText: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     lineHeight: 20,
   },
 });

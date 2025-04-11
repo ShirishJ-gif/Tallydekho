@@ -2,6 +2,7 @@ import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, FlatList} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Colors from '../../utils/Colors';
 
 const Narration = () => {
   const payments = [
@@ -84,13 +85,13 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   narrationBox: {
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     padding: 12,
     borderRadius: 10,
     marginBottom: 16,
   },
   narrationText: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
   },
   sectionTitle: {
@@ -99,12 +100,12 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   paymentBox: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 10,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#f0eff4',
+    borderColor: Colors.border,
   },
   paymentRow: {
     flexDirection: 'row',
@@ -132,14 +133,14 @@ const styles = StyleSheet.create({
   },
   paymentDate: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   paymentAmount: {
     alignItems: 'flex-end',
   },
   paymentMethod: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   paymentValue: {
     fontSize: 14,
@@ -155,7 +156,7 @@ const styles = StyleSheet.create({
   //   marginTop: 10,
   // },
   // buttonText: {
-  //   color: '#fff',
+  //   color: Colors.white,
   //   fontSize: 14,
   //   fontWeight: 'bold',
   //   marginLeft: 6,
@@ -170,7 +171,7 @@ const styles = StyleSheet.create({
   //   borderRadius: 8,
   // },
   // shareText: {
-  //   color: '#8F939E',
+  //   color: Colors.secondaryText,
   //   fontSize: 14,
   //   marginLeft: 6,
   // },

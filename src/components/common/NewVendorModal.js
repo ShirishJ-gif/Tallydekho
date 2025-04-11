@@ -9,8 +9,9 @@ import {
 } from 'react-native';
 import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/Ionicons'; // for dropdown icon
+import Colors from '../../utils/Colors';
 
-const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
+const AddNewVendorBottomSheet = ({visible, onClose, onAddVendor}) => {
   const [businessName, setBusinessName] = useState('');
   const [gstin, setGstin] = useState('');
   const [contactName, setContactName] = useState('');
@@ -28,34 +29,33 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
     city.trim() &&
     country.trim();
 
+  const handleAdd = () => {
+    if (isFormValid) {
+      const vendorData = {
+        businessName: businessName.trim(),
+        gstin: gstin.trim(),
+        contactName: contactName.trim(),
+        phoneNumber: phoneNumber.trim(),
+        address: address.trim(),
+        city: city.trim(),
+        country: country.trim(),
+      };
 
- const handleAdd = () => {
-   if (isFormValid) {
-     const vendorData = {
-       businessName: businessName.trim(),
-       gstin: gstin.trim(),
-       contactName: contactName.trim(),
-       phoneNumber: phoneNumber.trim(),
-       address: address.trim(),
-       city: city.trim(),
-       country: country.trim(),
-     };
+      onAddVendor(vendorData);
 
-     onAddVendor(vendorData);
+      // Reset all fields
+      setBusinessName('');
+      setGstin('');
+      setContactName('');
+      setPhoneNumber('');
+      setAddress('');
+      setCity('');
+      setCountry('');
 
-     // Reset all fields
-     setBusinessName('');
-     setGstin('');
-     setContactName('');
-     setPhoneNumber('');
-     setAddress('');
-     setCity('');
-     setCountry('');
-
-     // Optionally close the modal too:
-     onClose();
-   }
- };
+      // Optionally close the modal too:
+      onClose();
+    }
+  };
 
   return (
     <Modal
@@ -77,7 +77,7 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
             value={businessName}
             onChangeText={setBusinessName}
             placeholder="FiscalFlow Ltd., etc."
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
           <Text style={styles.sectionTitle}>GSTIN</Text>
@@ -85,7 +85,7 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
             value={gstin}
             onChangeText={setGstin}
             placeholder="GSTIN"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
 
@@ -94,14 +94,14 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
             value={contactName}
             onChangeText={setContactName}
             placeholder="Contact person name"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
           <TextInput
             value={phoneNumber}
             onChangeText={setPhoneNumber}
             placeholder="Phone number"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
             keyboardType="phone-pad"
           />
@@ -111,7 +111,7 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
             value={address}
             onChangeText={setAddress}
             placeholder="house/flat number, street name, etc."
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
 
@@ -119,14 +119,14 @@ const AddNewVendorBottomSheet = ({visible, onClose , onAddVendor}) => {
             value={city}
             onChangeText={setCity}
             placeholder="City"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
           <TextInput
             value={country}
             onChangeText={setCountry}
             placeholder="Country"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             style={styles.input}
           />
           {/* <View style={[styles.input, styles.dropdown]}>
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     margin: 0,
   },
   sheet: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.backgroundColorPrimary,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 16,
@@ -179,17 +179,17 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 12,
     marginVertical: 10,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 12,
     marginBottom: 10,
-    color: '#000',
+    color: Colors.black,
     fontSize: 14,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   // dropdown: {
   //   flexDirection: 'row',
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   //   alignItems: 'center',
   // },
   // dropdownText: {
-  //   color: '#8F939E',
+  //   color: Colors.secondaryText,
   //   fontSize: 14,
   // },
   addButton: {
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   addButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontWeight: 'bold',
     fontSize: 16,
   },

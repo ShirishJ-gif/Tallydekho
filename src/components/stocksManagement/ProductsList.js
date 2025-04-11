@@ -3,6 +3,7 @@ import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
 import {Card, Avatar} from 'react-native-paper';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const stockData = [
   {
@@ -93,12 +94,12 @@ const ProductList = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   productsHeader: {
     flexDirection: 'row',
@@ -113,12 +114,12 @@ const styles = StyleSheet.create({
   productCard: {
     marginVertical: 5,
     padding: 10,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   productBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
     paddingBottom: 10,
   },
   productRow: {
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
   },
   warehouseText: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   stockStatus: {
     fontSize: 12,

@@ -41,6 +41,7 @@ import {
 } from 'react-native';
 import {Checkbox} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const TermsCheckbox = ({checked, setChecked}) => {
   const navigation = useNavigation();
@@ -50,7 +51,7 @@ const TermsCheckbox = ({checked, setChecked}) => {
       <View style={styles.containernew}>
         <Checkbox
           status={checked ? 'checked' : 'unchecked'}
-          color={checked ? '#2E7D32' : '#000'}
+          color={checked ? '#2E7D32' : Colors.black}
           uncheckedColor="#000"
         />
       </View>

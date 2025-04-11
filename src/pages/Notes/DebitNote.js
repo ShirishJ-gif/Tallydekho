@@ -5,6 +5,7 @@ import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const DebitNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -61,7 +62,11 @@ const DebitNote = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default DebitNote;

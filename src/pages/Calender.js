@@ -11,6 +11,7 @@ import {Calendar} from 'react-native-calendars';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {months, monthsShort} from '../utils/Constants';
 import Icon from 'react-native-vector-icons/Feather';
+import Colors from '../utils/Colors';
 
 const CustomCalendar = ({
   label = 'Filter by date range',
@@ -146,8 +147,8 @@ const CustomCalendar = ({
                 renderHeader={() => null}
                 renderArrow={() => null}
                 theme={{
-                  backgroundColor: '#fff',
-                  calendarBackground: '#fff',
+                  backgroundColor: Colors.white,
+                  calendarBackground: Colors.white,
                   textSectionTitleColor: '#9291A5',
                   todayTextColor: '#16C47F',
                 }}
@@ -180,10 +181,10 @@ const CustomCalendar = ({
                         style={{
                           color:
                             isSelected || isToday
-                              ? '#fff'
+                              ? Colors.white
                               : state === 'disabled'
                               ? '#d9e1e8'
-                              : '#000',
+                              : Colors.black,
                           fontWeight: isSelected || isToday ? 'bold' : 'normal',
                         }}>
                         {date.day}
@@ -202,7 +203,7 @@ const CustomCalendar = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   button: {
     flexDirection: 'row',
@@ -214,7 +215,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     fontSize: 14,
     fontWeight: '500',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   modalContainer: {
     flex: 1,
@@ -223,7 +224,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   calendarWrapper: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 15,
     borderRadius: 10,
     elevation: 5,
@@ -243,20 +244,20 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     width: 140,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   dropdownText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dropdownContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   closeButton: {
     marginTop: 10,

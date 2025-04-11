@@ -89,7 +89,7 @@
 //   container: {
 //     flex: 1,
 //     padding: 20,
-//     backgroundColor: '#FFF',
+//     backgroundColor: Colors.white,
 //     borderRadius: 12,
 //   },
 //   header: {
@@ -190,6 +190,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {RadioButton} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const DropdownButton = ({title, icon}) => {
   return (
@@ -295,7 +296,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 12,
   },
   header: {
@@ -390,7 +391,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   searchButtonText: {
-    color: '#FFF',
+    color: Colors.white,
     fontWeight: 'bold',
   },
 });

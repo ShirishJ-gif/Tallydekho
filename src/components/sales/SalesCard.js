@@ -4,6 +4,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import OverviewCard from '../dashboard/OverviewCard';
 import {categoryColors} from '../../utils/Constants';
 import {useNavigation, useRoute} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const SalesSummary = () => {
   const navigation = useNavigation();
@@ -102,12 +103,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#F0EFF4', // Lighter gray
-    backgroundColor: '#FFFFFF',
+    borderColor: Colors.border, // Lighter gray
+    backgroundColor: Colors.white,
   },
   divider: {
     width: 1, // Thinner divider
-    backgroundColor: '#F0EFF4', // Lighter gray like the border
+    backgroundColor: Colors.border, // Lighter gray like the border
     height: '100%',
   },
   salesSection: {
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   amount: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
   },
   decimal: {
     fontSize: 14, // Smaller font size for decimal

@@ -9,6 +9,7 @@ import ProductList from '../components/stocksManagement/ProductsList';
 import FilterBar from '../components/stocksManagement/Dropdown';
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const StockManagement = () => {
   useFocusEffect(
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
-    backgroundColor: '#F8F9FA',
+    backgroundColor:Colors.backgroundColorPrimary,
   },
 });
 

@@ -11,6 +11,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AmountInputWithCurrency from './AmountWithCurrency';
 import CustomSwitch from '../common/CustomSwitch';
+import {Colors} from 'react-native/Libraries/NewAppScreen';
 
 const ProductandSevices = ({
   showInvoice = true,
@@ -104,7 +105,7 @@ const ProductandSevices = ({
           <Text style={styles.subHeading}>Invoices</Text>
           <View style={styles.addCustomerBox}>
             <View style={styles.customerBoxContent}>
-              <Text style={[styles.searchInput, {color: '#8F939E'}]}>
+              <Text style={[styles.searchInput, {color: Colors.secondaryText}]}>
                 {selectedInvoices.length > 0
                   ? selectedInvoices[0].title
                   : 'Select Invoice'}
@@ -114,7 +115,7 @@ const ProductandSevices = ({
                 <Ionicons
                   name={invoiceDropdownVisible ? 'chevron-up' : 'chevron-down'}
                   size={20}
-                  color={'#898E9A'}
+                  color={Colors.IconColor}
                   style={{marginLeft: 8}}
                 />
               </TouchableOpacity>
@@ -135,7 +136,7 @@ const ProductandSevices = ({
                   style={styles.input}
                   value={invoiceSearch}
                   onChangeText={setInvoiceSearch}
-                  placeholderTextColor={'#8F939E'}
+                  placeholderTextColor={Colors.secondaryText}
                 />
               </View>
 
@@ -190,7 +191,7 @@ const ProductandSevices = ({
                 </View>
               ))
             ) : (
-              <Text style={{color: '#8F939E'}}>Select Products</Text>
+              <Text style={{color: Colors.secondaryText}}>Select Products</Text>
             )}
           </ScrollView>
 
@@ -198,7 +199,7 @@ const ProductandSevices = ({
             <Ionicons
               name={dropdownVisible ? 'chevron-up' : 'chevron-down'}
               size={20}
-              color={'#898E9A'}
+              color={Colors.IconColor}
               style={{marginLeft: 8}}
             />
           </TouchableOpacity>
@@ -220,13 +221,13 @@ const ProductandSevices = ({
               style={styles.input}
               value={search}
               onChangeText={setSearch}
-              placeholderTextColor={'#8F939E'}
+              placeholderTextColor={Colors.secondaryText}
             />
           </View>
 
           <View style={styles.dropdownListSection}>
             <TouchableOpacity style={styles.addNew}>
-              <Ionicons name="add" size={22} color={'#898E9A'} />
+              <Ionicons name="add" size={22} color={Colors.IconColor} />
               <Text style={styles.addNewText}>Add New Product</Text>
             </TouchableOpacity>
 
@@ -263,9 +264,10 @@ const ProductandSevices = ({
           <Text style={[styles.subHeading, {marginBottom: 15}]}>
             Dispatch Reference Number
           </Text>
-          <View style={[styles.entryDispatchRow, {backgroundColor: '#fff'}]}>
+          <View
+            style={[styles.entryDispatchRow, {backgroundColor: Colors.white}]}>
             <TextInput
-              style={[styles.entryLabel, {color: '#000'}]}
+              style={[styles.entryLabel, {color: Colors.black}]}
               placeholder="Enter Reference Number"
               placeholderTextColor="#8F939E"
             />
@@ -300,22 +302,22 @@ const ProductandSevices = ({
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     marginTop: 10,
   },
   heading: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginBottom: 12,
   },
   subHeading: {
     fontWeight: '500',
     marginBottom: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
   },
   entryRow: {
@@ -324,7 +326,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     padding: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     backgroundColor: '#ECEFF7',
     paddingHorizontal: 10,
@@ -333,24 +335,24 @@ const styles = StyleSheet.create({
   },
   entryLabel: {
     flex: 1,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 14,
     fontWeight: '500',
   },
   addCustomerBox: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 6,
     padding: 8,
     width: '100%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   customerBoxContent: {
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 20,
     padding: 2,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   chipContainer: {
     flexDirection: 'row',
@@ -370,7 +372,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   searchBox: {
     borderRadius: 10,
@@ -379,7 +381,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F7F9FB',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     paddingHorizontal: 8,
     marginLeft: 4,
     marginRight: 4,
@@ -388,10 +390,10 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     fontSize: 14,
-    color: '#000',
+    color: Colors.black,
   },
   dropdownListSection: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 8,
   },
   addNew: {
@@ -402,7 +404,7 @@ const styles = StyleSheet.create({
   },
   addNewText: {
     marginLeft: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   customerItem: {
     flexDirection: 'row',
@@ -420,20 +422,20 @@ const styles = StyleSheet.create({
   deliveryLabel: {
     marginLeft: 10,
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontWeight: '400',
   },
   entryDispatchRow: {
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     backgroundColor: '#ECEFF7',
     paddingHorizontal: 10,
     paddingVertical: 1,
   },
   invoiceContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   searchInput: {
@@ -457,7 +459,7 @@ const styles = StyleSheet.create({
 
   invoiceDate: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 
   invoiceAmount: {

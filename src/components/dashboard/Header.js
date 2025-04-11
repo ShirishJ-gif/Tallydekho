@@ -113,16 +113,16 @@
 //     flexDirection: 'row',
 //     justifyContent: 'space-between',
 //     alignItems: 'center',
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     paddingVertical: 5,
 //   },
 //   logoContainer: {
 //     flexDirection: 'row',
 //     alignItems: 'center',
 //     borderWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //     borderRadius: 8,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //   },
 //   logoWrapper: {
 //     flexDirection: 'row',
@@ -142,7 +142,7 @@
 //   appName: {
 //     fontSize: 14,
 //     fontWeight: 'bold',
-//     color: '#000',
+//     color: Colors.black,
 //     flexShrink: 1,
 //   },
 //   chevronIcon: {
@@ -159,7 +159,7 @@
 //     position: 'absolute',
 //     top: 50,
 //     left: 0,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     borderRadius: 8,
 //     padding: 10,
 //     zIndex: 10,
@@ -193,6 +193,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const {width: screenWidth} = Dimensions.get('window');
 
@@ -286,16 +287,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 5,
   },
   logoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   logoWrapper: {
     flexDirection: 'row',
@@ -311,7 +312,7 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
     flex: 1,
     marginRight: 8,
   },
@@ -326,7 +327,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 50,
     left: 0,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     padding: 10,
     zIndex: 10,

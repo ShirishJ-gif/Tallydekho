@@ -3,6 +3,7 @@ import {View, Text, StyleSheet} from 'react-native';
 import {Avatar, Card, IconButton} from 'react-native-paper';
 
 import Header from '../common/Header';
+import Colors from '../../utils/Colors';
 
 const EditProfile = ({navigation}) => {
   return (
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   },
   profileCard: {
     width: '90%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     borderRadius: 12,
     alignItems: 'center',

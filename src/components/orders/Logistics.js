@@ -9,6 +9,7 @@ import {
 import CustomSwitch from '../common/CustomSwitch';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
 import CustomCalendar from '../../pages/Calender';
+import Colors from '../../utils/Colors';
 
 const LogisticsCard = ({
   showDeliveryDate = true,
@@ -49,11 +50,11 @@ const LogisticsCard = ({
       {/* Ref Number */}
       {showRefNumber && (
         <>
-          <Text style={[styles.label , {marginTop:8}]}>Ref. Number</Text>
+          <Text style={[styles.label, {marginTop: 8}]}>Ref. Number</Text>
           <TextInput
             style={styles.refInput}
             placeholder="INV-20250204-4136"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
           />
         </>
       )}
@@ -64,7 +65,7 @@ const LogisticsCard = ({
 const styles = StyleSheet.create({
   container: {
     borderRadius: 14,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 12,
     marginTop: 10,
   },
@@ -72,11 +73,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginBottom: 6,
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   label: {
     fontSize: 13,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 6,
   },
   toggleRow: {
@@ -88,11 +89,11 @@ const styles = StyleSheet.create({
   toggleLabel: {
     fontSize: 12,
     marginLeft: 10,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   datePickerBox: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingVertical: 12,
     paddingHorizontal: 12,
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 13,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   dropdownIcon: {
     fontSize: 12,
@@ -111,19 +112,19 @@ const styles = StyleSheet.create({
   },
   refInput: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 12,
     fontSize: 13,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dateBox: {
     borderWidth: 1,
-    borderColor: '#f0eff4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingHorizontal: 5,
-    paddingVertical:4,
+    paddingVertical: 4,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },

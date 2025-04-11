@@ -11,6 +11,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import PersonalInfoForm from './PersonalInformation';
+import Colors from '../../utils/Colors';
 
 const PartyInformation = ({
   heading = 'Party Information',
@@ -71,13 +72,15 @@ const PartyInformation = ({
               </TouchableOpacity>
             </View>
           ) : (
-            <Text style={{color: '#8F939E', flex: 1}}>Select Customer</Text>
+            <Text style={{color: Colors.secondaryText, flex: 1}}>
+              Select Customer
+            </Text>
           )}
           <TouchableOpacity onPress={toggleDropdown}>
             <Ionicons
               name={dropdownVisible ? 'chevron-up' : 'chevron-down'}
               size={20}
-              color={'#898E9A'}
+              color={Colors.IconColor}
               style={{marginLeft: 8}}
             />
           </TouchableOpacity>
@@ -98,7 +101,7 @@ const PartyInformation = ({
               style={styles.input}
               value={search}
               onChangeText={setSearch}
-              placeholderTextColor={'#8F939E'}
+              placeholderTextColor={Colors.secondaryText}
             />
           </View>
 
@@ -107,7 +110,7 @@ const PartyInformation = ({
               <TouchableOpacity
                 style={styles.addNew}
                 onPress={onAddNewCustomer}>
-                <Ionicons name="add" size={22} color={'#898E9A'} />
+                <Ionicons name="add" size={22} color={Colors.IconColor} />
                 <Text style={styles.addNewText}>Add New Customer</Text>
               </TouchableOpacity>
             )}
@@ -141,21 +144,21 @@ const PartyInformation = ({
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   heading: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginBottom: 12,
   },
   subHeading: {
     fontWeight: '500',
     marginBottom: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
   },
   customerBoxContent: {
@@ -169,12 +172,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     padding: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
   },
   entryLabel: {
     flex: 1,
-    color: '#494D58',
+    color: Colors.primaryTitle,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -189,18 +192,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F7F9FB',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     paddingHorizontal: 8,
     marginLeft: 4,
     marginRight: 4,
   },
   addCustomerBox: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 6,
     padding: 8,
     width: '100%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   chip: {
     flexDirection: 'row',
@@ -212,7 +215,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   dropdownListSection: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 8,
   },
   dropdownToggle: {
@@ -224,13 +227,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   input: {
     flex: 1,
     height: 40,
     fontSize: 14,
-    color: '#000',
+    color: Colors.black,
   },
   addNew: {
     flexDirection: 'row',
@@ -240,7 +243,7 @@ const styles = StyleSheet.create({
   },
   addNewText: {
     marginLeft: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   customerItem: {
     flexDirection: 'row',
@@ -256,7 +259,7 @@ const styles = StyleSheet.create({
     gap: 4, // Just a small gap between the text and switch
   },
   optionalText: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 14,
     marginRight: 4,
   },

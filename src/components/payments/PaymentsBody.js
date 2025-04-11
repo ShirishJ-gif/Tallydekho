@@ -2,8 +2,9 @@ import React, {useState} from 'react';
 import {View, Text, FlatList, TouchableOpacity, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import { getStatusStyle } from '../../utils/Constants';
+import {getStatusStyle} from '../../utils/Constants';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const PaymentBody = () => {
   const [selectedFilter, setSelectedFilter] = useState('7D');
@@ -147,7 +148,7 @@ const PaymentBody = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
   },
   header: {
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   filterContainer: {
     flexDirection: 'row',
@@ -176,13 +177,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   activeFilter: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   paymentItem: {
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   paymentDetails: {
     flexDirection: 'column',
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     flex: 1,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   amountRow: {
     flexDirection: 'row',
@@ -222,13 +223,13 @@ const styles = StyleSheet.create({
   },
   paymentDate: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   paymentAmount: {
     fontSize: 16,
     fontWeight: '500',
     marginRight: 2,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   statusBadge: {
     marginRight: 1,

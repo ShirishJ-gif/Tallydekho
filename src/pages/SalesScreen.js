@@ -5,6 +5,7 @@ import SalesSummary from '../components/sales/SalesCard';
 import SalesBody from '../components/sales/SalesBody';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
+import Colors from '../utils/Colors';
 
 const SalesScreen = () => {
   const navigation = useNavigation();
@@ -32,7 +33,7 @@ const SalesScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 16,
     marginTop: 10,
   },

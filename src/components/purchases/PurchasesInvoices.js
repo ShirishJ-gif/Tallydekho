@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import {Checkbox} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
   const [checked, setChecked] = React.useState(false);
@@ -24,7 +25,7 @@ const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
           <View>
             <Checkbox
               status={checked ? 'checked' : 'unchecked'}
-              color={checked ? '#2E7D32' : '#000'}
+              color={checked ? '#2E7D32' : Colors.black}
               uncheckedColor="#000"
             />
           </View>
@@ -98,7 +99,7 @@ const styles = StyleSheet.create({
     borderColor: '#00A661',
   },
   bottomContainer: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 12,
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,

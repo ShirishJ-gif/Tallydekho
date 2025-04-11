@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
+import Colors from '../../utils/Colors';
 
 const Summary = () => {
   const [expanded, setExpanded] = useState(false);
@@ -62,14 +63,14 @@ const styles = StyleSheet.create({
   container: {
     borderWidth: 1,
     borderRadius: 8,
-    backgroundColor: 'white',
-    borderColor: '#F0EFF4',
+    backgroundColor: Colors.white,
+    borderColor: Colors.border,
   },
   headerContainer: {
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   title: {
     fontWeight: 'bold',
@@ -82,7 +83,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderTopWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     marginVertical: 3, // gap between top and bottom
   },
   innerContainer: {
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   amount: {
-    color: '#000',
+    color: Colors.black,
     fontSize: 14,
     fontWeight: 'bold',
   },

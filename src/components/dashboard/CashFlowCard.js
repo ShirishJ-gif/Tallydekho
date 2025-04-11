@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Colors from '../../utils/Colors';
 
 const CashflowCard = ({iconName, title, amount, color}) => {
   // Convert amount to a number safely
@@ -35,14 +36,14 @@ const styles = StyleSheet.create({
   //   paddingHorizontal: 16,
   // },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     flex: 1,
     flexDirection: 'row',
     padding: 8,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     marginHorizontal: 4, // Add spacing between cards
   },
   iconContainer: {
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
 
   label: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   amount: {
     flexDirection: 'row',
@@ -70,14 +71,14 @@ const styles = StyleSheet.create({
   amountLarge: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     flexShrink: 1, // allow shrinking
   },
 
   amountSmall: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#8F939E',
+    color: Colors.secondaryText,
     flexShrink: 1, // allow shrinking
   },
 });

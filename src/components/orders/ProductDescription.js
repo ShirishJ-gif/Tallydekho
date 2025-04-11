@@ -7,6 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const ProductDescription = () => {
   const [productDescription, setProductDescription] = useState('');
@@ -62,7 +63,7 @@ const ProductDescription = () => {
               keyboardType="numeric"
               value={unitPrice}
               onChangeText={setUnitPrice}
-              placeholderTextColor={'#8F939E'}
+              placeholderTextColor={Colors.secondaryText}
             />
             <Ionicons name="chevron-down" size={20} color="#6F7C97" />
             <Text style={styles.currency}>{currency}</Text>
@@ -76,15 +77,15 @@ const ProductDescription = () => {
 const styles = StyleSheet.create({
   container: {},
   label: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
     fontWeight: '500',
     marginBottom: 6,
   },
   descriptionWrapper: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderWidth: 1,
     marginBottom: 10,
     paddingHorizontal: 10,
@@ -96,13 +97,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   description: {
-    color: '#494D58',
+    color: Colors.primaryTitle,
     flex: 1,
     paddingRight: 8,
   },
   charCount: {
     fontSize: 10,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   row: {
     flexDirection: 'row',
@@ -114,10 +115,10 @@ const styles = StyleSheet.create({
   qtyWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderWidth: 1,
     borderRadius: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingHorizontal: 10,
     justifyContent: 'space-between',
     height: 45,
@@ -132,24 +133,24 @@ const styles = StyleSheet.create({
   qtyText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   textInput: {
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   unitPriceWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     height: 45,
   },
   currency: {
     marginLeft: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontWeight: '600',
   },
 });

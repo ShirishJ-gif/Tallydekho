@@ -1,65 +1,65 @@
 import React from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
+import Colors from '../../utils/Colors';
 
 const Table = () => {
   return (
-      <ScrollView style={styles.table}>
-        {/* Table Header */}
-        <View style={styles.tableRowHeader}>
-          <Text style={[styles.tableHeaderText, styles.shrink]}>#</Text>
-          <Text style={styles.tableHeaderText}>Product/s...</Text>
-          <Text style={styles.tableHeaderText}>Qty.</Text>
-          <Text style={styles.tableHeaderText}>Taxes</Text>
-          <Text style={styles.tableHeaderText}>Total</Text>
-        </View>
+    <ScrollView style={styles.table}>
+      {/* Table Header */}
+      <View style={styles.tableRowHeader}>
+        <Text style={[styles.tableHeaderText, styles.shrink]}>#</Text>
+        <Text style={styles.tableHeaderText}>Product/s...</Text>
+        <Text style={styles.tableHeaderText}>Qty.</Text>
+        <Text style={styles.tableHeaderText}>Taxes</Text>
+        <Text style={styles.tableHeaderText}>Total</Text>
+      </View>
 
-        {/* Table Rows */}
-        {[1, 2, 3, 4].map((item, index) => (
-          <React.Fragment key={index}>
-            <View style={styles.tableRow}>
-              <Text style={[styles.tableText, styles.shrink]}>{item}</Text>
-              <Text style={styles.tableText}>Services#1</Text>
-              <Text style={styles.tableText}>1</Text>
-              <Text style={styles.tableText}>₹12,000</Text>
-              <Text style={styles.tableText}>₹12,000</Text>
-            </View>
-            {/* Divider */}
-            <View style={styles.divider} />
-          </React.Fragment>
-        ))}
+      {/* Table Rows */}
+      {[1, 2, 3, 4].map((item, index) => (
+        <React.Fragment key={index}>
+          <View style={styles.tableRow}>
+            <Text style={[styles.tableText, styles.shrink]}>{item}</Text>
+            <Text style={styles.tableText}>Services#1</Text>
+            <Text style={styles.tableText}>1</Text>
+            <Text style={styles.tableText}>₹12,000</Text>
+            <Text style={styles.tableText}>₹12,000</Text>
+          </View>
+          {/* Divider */}
+          <View style={styles.divider} />
+        </React.Fragment>
+      ))}
 
-        {/* Invoice Summary */}
-        <View style={styles.container}>
-          <View style={styles.row}>
-            <Text style={styles.grayText}>Sub total</Text>
-            <Text style={styles.boldText}>₹96,000</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.grayText}>Discount</Text>
-            <Text style={styles.boldText}>40%</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.grayText}>Tax</Text>
-            <Text style={styles.boldText}>GST | 10.15%</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.grayText}>Logistics</Text>
-            <Text style={styles.boldText}>₹96,000</Text>
-          </View>
-          <View style={styles.row}>
-            <Text style={styles.grayText}>Validity period</Text>
-            <Text style={styles.boldText}>30 days</Text>
-          </View>
+      {/* Invoice Summary */}
+      <View style={styles.container}>
+        <View style={styles.row}>
+          <Text style={styles.grayText}>Sub total</Text>
+          <Text style={styles.boldText}>₹96,000</Text>
         </View>
-      </ScrollView>
-   
+        <View style={styles.row}>
+          <Text style={styles.grayText}>Discount</Text>
+          <Text style={styles.boldText}>40%</Text>
+        </View>
+        <View style={styles.row}>
+          <Text style={styles.grayText}>Tax</Text>
+          <Text style={styles.boldText}>GST | 10.15%</Text>
+        </View>
+        <View style={styles.row}>
+          <Text style={styles.grayText}>Logistics</Text>
+          <Text style={styles.boldText}>₹96,000</Text>
+        </View>
+        <View style={styles.row}>
+          <Text style={styles.grayText}>Validity period</Text>
+          <Text style={styles.boldText}>30 days</Text>
+        </View>
+      </View>
+    </ScrollView>
   );
 };
 
 // Updated Styles
 const styles = StyleSheet.create({
   table: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginBottom: 16,
   },
@@ -67,9 +67,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
     paddingVertical: 8,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
   },
@@ -94,12 +94,12 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     width: '100%',
   },
   container: {
     padding: 10,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     borderBottomLeftRadius: 8,
     borderBottomRightRadius: 8,
     overflow: 'hidden',

@@ -1,24 +1,18 @@
 import React, {useState} from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-} from 'react-native';
+import {View, Text, TextInput, StyleSheet} from 'react-native';
 import CountryPickernew from '../common/Countrypicker';
-import { Icons } from '../../utils/Constants';
-
+import {Icons} from '../../utils/Constants';
+import Colors from '../../utils/Colors';
 
 const PersonalInfoForm = () => {
-
   const [phoneNumber, setPhoneNumber] = useState('');
   const [showButton, setShowButton] = useState(true);
   const [countryCode, setCountryCode] = useState('+91');
 
-   const handleCountrySelect = country => {
-     console.log('Selected Country:', country);
-     setCountryCode(country.callingCode); // Assuming country.callingCode gives the country code
-   };
+  const handleCountrySelect = country => {
+    console.log('Selected Country:', country);
+    setCountryCode(country.callingCode); // Assuming country.callingCode gives the country code
+  };
 
   return (
     <View style={styles.container}>
@@ -36,7 +30,7 @@ const PersonalInfoForm = () => {
       />
 
       <CountryPickernew
-      style={{marginTop:1}}
+        style={{marginTop: 1}}
         onSelect={handleCountrySelect}
         phoneNumber={phoneNumber}
         setPhoneNumber={setPhoneNumber}
@@ -67,14 +61,14 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginTop: 10,
     marginBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
   },
   optional: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   asterisk: {
     color: 'red',
@@ -82,12 +76,12 @@ const styles = StyleSheet.create({
   input: {
     height: 50,
     borderWidth: 1,
-    borderColor: '#F0eff4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingHorizontal: 12,
     marginBottom: 12,
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 });
 

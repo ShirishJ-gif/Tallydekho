@@ -4,6 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../common/NavBar';
 import Header from '../common/Header';
 import PayablesBody from './PayablesDetailBody';
+import Colors from '../../utils/Colors';
 
 const PayablesDetail = ({route}) => {
   const navigation = useNavigation();
@@ -28,7 +29,11 @@ const PayablesDetail = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default PayablesDetail;

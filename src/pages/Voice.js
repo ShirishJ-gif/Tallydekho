@@ -221,7 +221,7 @@
 //     textAlign: 'center',
 //     borderRadius: 5,
 //     marginVertical: 3,
-//     shadowColor: '#000',
+//     shadowColor: Colors.black,
 //     shadowOffset: {width: 0, height: 1},
 //     shadowOpacity: 0.2,
 //     shadowRadius: 1,
@@ -393,7 +393,7 @@
 //   container: {
 //     flex: 1,
 //     padding: 20,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     justifyContent: 'center',
 //     alignItems: 'center',
 //   },
@@ -451,11 +451,6 @@
 
 // export default VoiceTest;
 
-
-
-
-
-
 // import React, {useEffect, useState} from 'react';
 // import {
 //   View,
@@ -465,6 +460,7 @@
 //   PermissionsAndroid,
 //   Platform,
 // } from 'react-native';
+// import Colors from '../utils/Colors';
 
 // let Voice;
 // try {
@@ -607,12 +603,12 @@
 //     marginBottom: 30,
 //   },
 //   micText: {
-//     color: '#fff',
+//     color: Colors.white,
 //     fontSize: 20,
 //     fontWeight: 'bold',
 //   },
 //   resultContainer: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     padding: 20,
 //     borderRadius: 12,
 //     width: '100%',

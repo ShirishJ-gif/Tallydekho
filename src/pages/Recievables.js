@@ -7,6 +7,7 @@ import Payments from '../components/recievables/Payments';
 import PaymentNew from '../components/recievables/PaymentsNew';
 import PaymentCard from '../components/payments/PaymentsCard';
 import BottomNav from '../components/common/NavBar';
+import Colors from '../utils/Colors';
 
 const ReceivablesScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -26,7 +27,7 @@ const ReceivablesScreen = ({route}) => {
         <PaymentCard
           label={'Total Receivables'}
           rightComponent={
-            <Text style={{fontSize: 12, color: '#8F939E'}}>
+            <Text style={{fontSize: 12, color: Colors.secondaryText}}>
               Overdue vs. Total receivable.
             </Text>
           }
@@ -44,7 +45,11 @@ const ReceivablesScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   // title: {
   //   fontSize: 22,
   //   fontWeight: 'bold',

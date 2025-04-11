@@ -5,6 +5,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Header from '../common/Header';
 import DropDownPicker from 'react-native-dropdown-picker';
 import Feather from 'react-native-vector-icons/Feather';
+import Colors from '../../utils/Colors';
 
 const Profile = ({navigation}) => {
   // State for Language Dropdown
@@ -21,24 +22,23 @@ const Profile = ({navigation}) => {
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [currency, setCurrency] = useState('₹ Rupee');
   const [currencyItems, setCurrencyItems] = useState([
-  { label: '₹ Rupee', value: '₹ Rupee' },
-  { label: '$ Dollar (USD)', value: '$ Dollar (USD)' },
-  { label: '€ Euro', value: '€ Euro' },
-  { label: '£ Pound (GBP)', value: '£ Pound (GBP)' },
-  { label: '¥ Yen (JPY)', value: '¥ Yen (JPY)' },
-  { label: '₩ Won (KRW)', value: '₩ Won (KRW)' },
-  { label: '₽ Ruble (RUB)', value: '₽ Ruble (RUB)' },
-  { label: 'R$ Real (BRL)', value: 'R$ Real (BRL)' },
-  { label: '₺ Lira (TRY)', value: '₺ Lira (TRY)' },
-  { label: 'د.إ Dirham (AED)', value: 'د.إ Dirham (AED)' },
-  { label: '₪ Shekel (ILS)', value: '₪ Shekel (ILS)' },
-  { label: '₦ Naira (NGN)', value: '₦ Naira (NGN)' },
-  { label: '₫ Dong (VND)', value: '₫ Dong (VND)' },
-  { label: '฿ Baht (THB)', value: '฿ Baht (THB)' },
-  { label: 'CHF Franc (CHF)', value: 'CHF Franc (CHF)' },
-  { label: 'A$ Dollar (AUD)', value: 'A$ Dollar (AUD)' },
-]);
-
+    {label: '₹ Rupee', value: '₹ Rupee'},
+    {label: '$ Dollar (USD)', value: '$ Dollar (USD)'},
+    {label: '€ Euro', value: '€ Euro'},
+    {label: '£ Pound (GBP)', value: '£ Pound (GBP)'},
+    {label: '¥ Yen (JPY)', value: '¥ Yen (JPY)'},
+    {label: '₩ Won (KRW)', value: '₩ Won (KRW)'},
+    {label: '₽ Ruble (RUB)', value: '₽ Ruble (RUB)'},
+    {label: 'R$ Real (BRL)', value: 'R$ Real (BRL)'},
+    {label: '₺ Lira (TRY)', value: '₺ Lira (TRY)'},
+    {label: 'د.إ Dirham (AED)', value: 'د.إ Dirham (AED)'},
+    {label: '₪ Shekel (ILS)', value: '₪ Shekel (ILS)'},
+    {label: '₦ Naira (NGN)', value: '₦ Naira (NGN)'},
+    {label: '₫ Dong (VND)', value: '₫ Dong (VND)'},
+    {label: '฿ Baht (THB)', value: '฿ Baht (THB)'},
+    {label: 'CHF Franc (CHF)', value: 'CHF Franc (CHF)'},
+    {label: 'A$ Dollar (AUD)', value: 'A$ Dollar (AUD)'},
+  ]);
 
   return (
     <>
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   },
   profileCard: {
     width: '90%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     borderRadius: 12,
     alignItems: 'center',
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 20,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
@@ -196,12 +196,12 @@ const styles = StyleSheet.create({
   },
   quickActionsCard: {
     width: '92%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     marginTop: 20,
     borderRadius: 12,
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.1,
     shadowOffset: {width: 0, height: 2},
   },
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 15,
     textAlign: 'center',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   quickActionsHeader: {
     flexDirection: 'row',
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   actionsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -230,26 +230,26 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginHorizontal: 5,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   dropdownLabel: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginBottom: 15,
     textAlign: 'center',
   },
   dropdown: {
     backgroundColor: '#F4F5FA',
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderWidth: 1,
     width: '100%',
     height: 40,
     marginBottom: 10,
   },
   dropdownBox: {
-    backgroundColor: '#fff',
-    borderColor: '#F0EFF4',
+    backgroundColor: Colors.white,
+    borderColor: Colors.border,
   },
 });
 

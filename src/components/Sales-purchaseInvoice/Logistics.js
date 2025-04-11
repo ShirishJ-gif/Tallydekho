@@ -1,11 +1,18 @@
 import React, {useState} from 'react';
-import {View, Text, TextInput, StyleSheet , TouchableOpacity , FlatList} from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  TouchableOpacity,
+  FlatList,
+} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import CustomSwitch from '../common/CustomSwitch';
 import CustomDatePicker from './CustomDatePicker';
 import LogisticsType from './LogisticsType';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
-
+import Colors from '../../utils/Colors';
 
 const LogisticsForm = () => {
   const [quantity, setQuantity] = useState(5000);
@@ -105,7 +112,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     borderRadius: 10,
     marginBottom: 16,
@@ -119,7 +126,7 @@ const styles = StyleSheet.create({
   subLabel: {
     fontSize: 12,
     marginTop: 8,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dropdownListAbsolute: {
     position: 'absolute',
@@ -127,20 +134,20 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
   },
 
   Textcontainer: {
     marginTop: 6,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingVertical: 4,
     paddingHorizontal: 10,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
   },
   input: {
     fontSize: 16,
@@ -154,11 +161,11 @@ const styles = StyleSheet.create({
   taxonlogistics: {
     marginLeft: 10,
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   textArea: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 12,
     marginTop: 8,
@@ -173,16 +180,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     width: 155,
     height: 50,
     marginTop: 5,
   },
-  quantityText: {fontSize: 16, marginHorizontal: 10, color: '#8F939E'},
+  quantityText: {
+    fontSize: 16,
+    marginHorizontal: 10,
+    color: Colors.secondaryText,
+  },
   AmountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -191,7 +202,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     width: 155,
     height: 50,
     marginTop: 5,
@@ -201,15 +212,15 @@ const styles = StyleSheet.create({
     color: '#333',
     flex: 1,
   },
-  AmountText: {fontSize: 16, color: '#8F939E'},
+  AmountText: {fontSize: 16, color: Colors.secondaryText},
   subLabel: {
     fontSize: 12,
     marginTop: 8,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   textArea: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 12,
     marginTop: 8,
@@ -220,26 +231,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 12,
     width: 155,
     marginTop: 5,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
 
   dropdownText: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 
   dropdownList: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     marginTop: 5,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     width: 155,
     elevation: 3,
   },

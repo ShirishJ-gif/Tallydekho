@@ -10,6 +10,7 @@ import {
   Modal,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons'; // For icons
+import Colors from '../utils/Colors';
 
 const PaymentScreen = () => {
   // State for form data
@@ -159,7 +160,7 @@ const PaymentScreen = () => {
                 <TouchableOpacity
                   onPress={() => handleDateConfirm('date')}
                   style={[styles.modalButton, styles.confirmButton]}>
-                  <Text style={[styles.modalButtonText, {color: '#FFF'}]}>
+                  <Text style={[styles.modalButtonText, {color: Colors.white}]}>
                     Confirm
                   </Text>
                 </TouchableOpacity>
@@ -250,7 +251,7 @@ const PaymentScreen = () => {
                 <TouchableOpacity
                   onPress={() => handleDateConfirm('paymentDate')}
                   style={[styles.modalButton, styles.confirmButton]}>
-                  <Text style={[styles.modalButtonText, {color: '#FFF'}]}>
+                  <Text style={[styles.modalButtonText, {color: Colors.white}]}>
                     Confirm
                   </Text>
                 </TouchableOpacity>
@@ -323,7 +324,7 @@ const PaymentScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollContent: {
     padding: 16,
@@ -348,7 +349,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     fontSize: 16,
     color: '#333',
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     marginBottom: 16,
   },
   dateInput: {
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
     borderColor: '#E0E0E0',
     borderRadius: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     marginBottom: 16,
   },
   dateText: {
@@ -375,7 +376,7 @@ const styles = StyleSheet.create({
     borderColor: '#E0E0E0',
     borderRadius: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     marginBottom: 16,
   },
   dropdownText: {
@@ -437,11 +438,11 @@ const styles = StyleSheet.create({
   },
   modalContent: {
     width: '80%',
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 20,
     elevation: 5,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.3,
     shadowRadius: 4,

@@ -13,6 +13,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {RadioButton} from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const DropdownButton = ({title, icon, selectedValue, onSelect}) => {
   return (
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     backgroundColor: '#fff',
     justifyContent: 'space-between',
     marginBottom: 12,
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
   radioBox: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     alignItems: 'center',
     paddingVertical: 10,
@@ -246,7 +247,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   switchContainer: {
     flexDirection: 'row',

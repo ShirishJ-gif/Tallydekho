@@ -67,7 +67,7 @@
 //           <TextInput
 //             style={styles.taxInput}
 //             placeholder="₹5000 | 18% | INR6000.00"
-//             placeholderTextColor={'#8F939E'}
+//             placeholderTextColor={Colors.secondaryText}
 //             value={tax.amount}
 //             onChangeText={text => {
 //               const updated = [...taxes];
@@ -182,7 +182,7 @@
 // const styles = StyleSheet.create({
 //   container: {
 //     borderRadius: 14,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     padding: 12,
 //     marginTop: 10,
 //   },
@@ -190,10 +190,10 @@
 //     fontSize: 16,
 //     fontWeight: '600',
 //     marginBottom: 12,
-//     color: '#494D58',
+//     color: Colors.primaryTitle,
 //   },
 //   optional: {
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //     fontSize: 12,
 //   },
 //   asterisk: {
@@ -203,7 +203,7 @@
 //   sectionTitle: {
 //     fontWeight: '400',
 //     fontSize: 12,
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //   },
 //   divider: {
 //     height: '70%',
@@ -228,7 +228,7 @@
 //   },
 //   taxAmount: {
 //     fontSize: 14,
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //   },
 //   toggleWrapper: {
 //     flexDirection: 'row',
@@ -243,7 +243,7 @@
 //   taxInput: {
 //     flex: 1,
 //     fontSize: 14,
-//     color: '#1F1F1F',
+//     color: Colors.primaryText,
 //     paddingVertical: 4,
 //   },
 
@@ -262,8 +262,8 @@
 //     padding: 10,
 //   },
 //   discountOptionActive: {
-//     borderColor: '#F0EFF4',
-//     backgroundColor: '#fff',
+//     borderColor: Colors.border,
+//     backgroundColor: Colors.white,
 //   },
 //   discountText: {
 //     fontSize: 13,
@@ -272,7 +272,7 @@
 //   discountTextActive: {
 //     fontSize: 13,
 //     fontWeight: '600',
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //   },
 //   productItem: {
 //     flexDirection: 'row',
@@ -295,7 +295,7 @@
 //   productName: {
 //     flex: 1,
 //     fontSize: 14,
-//     color: '#1F1F1F',
+//     color: Colors.primaryText,
 //     fontWeight: '400',
 //   },
 //   applyInvoiceWrapper: {
@@ -303,12 +303,12 @@
 //     alignItems: 'center',
 //     marginTop: 12,
 //     borderTopWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //   },
 //   applyInvoiceText: {
 //     fontSize: 12,
 //     marginLeft: 8,
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //   },
 // });
 
@@ -316,14 +316,7 @@
 
 //With Image
 
-
-
-
-
-
-
 // With Icon
-
 
 import React, {useState} from 'react';
 import {
@@ -337,6 +330,7 @@ import {
 } from 'react-native';
 import {RadioButton, Checkbox, Avatar} from 'react-native-paper';
 import CustomSwitch from '../common/CustomSwitch';
+import Colors from '../../utils/Colors';
 
 const TaxesAndDiscounts = () => {
   const [discountType, setDiscountType] = useState('percentage');
@@ -396,7 +390,7 @@ const TaxesAndDiscounts = () => {
           <TextInput
             style={styles.taxInput}
             placeholder="₹5000 | 18% | INR6000.00"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             value={tax.amount}
             onChangeText={text => {
               const updated = [...taxes];
@@ -515,7 +509,7 @@ const TaxesAndDiscounts = () => {
 const styles = StyleSheet.create({
   container: {
     borderRadius: 14,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 12,
     marginTop: 10,
   },
@@ -523,10 +517,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginBottom: 12,
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   optional: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
   },
   asterisk: {
@@ -536,7 +530,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontWeight: '400',
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   divider: {
     height: '70%',
@@ -561,7 +555,7 @@ const styles = StyleSheet.create({
   },
   taxAmount: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   toggleWrapper: {
     flexDirection: 'row',
@@ -576,7 +570,7 @@ const styles = StyleSheet.create({
   taxInput: {
     flex: 1,
     fontSize: 14,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
     paddingVertical: 4,
   },
 
@@ -595,8 +589,8 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   discountOptionActive: {
-    borderColor: '#F0EFF4',
-    backgroundColor: '#fff',
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
   },
   discountText: {
     fontSize: 13,
@@ -605,7 +599,7 @@ const styles = StyleSheet.create({
   discountTextActive: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   productItem: {
     flexDirection: 'row',
@@ -628,7 +622,7 @@ const styles = StyleSheet.create({
   productName: {
     flex: 1,
     fontSize: 14,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
     fontWeight: '400',
   },
   applyInvoiceWrapper: {
@@ -636,12 +630,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 12,
     borderTopWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   applyInvoiceText: {
     fontSize: 12,
     marginLeft: 8,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 });
 

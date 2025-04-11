@@ -7,6 +7,7 @@ import Remarks from '../../components/orders/Remarks';
 import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
 import LogisticsCard from '../../components/orders/Logistics';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const PurchaseOrders = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -16,12 +17,12 @@ const PurchaseOrders = ({navigation}) => {
     'John Doesmatik',
   ]);
 
- const handleAddVendor = vendor => {
-   if (vendor && vendor.businessName?.trim() !== '') {
-     setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-   }
-   setVendorModalVisible(false);
- };
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
 
   return (
     <>
@@ -69,7 +70,11 @@ const PurchaseOrders = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default PurchaseOrders;

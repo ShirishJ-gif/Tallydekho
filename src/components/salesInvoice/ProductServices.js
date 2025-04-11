@@ -3,6 +3,7 @@ import {View, Text, TextInput, TouchableOpacity, FlatList} from 'react-native';
 import {IconButton} from 'react-native-paper';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import Colors from '../../utils/Colors';
 
 const ProductServices = () => {
   const allWarehouses = [
@@ -300,12 +301,12 @@ const ProductServices = () => {
 const styles = {
   container: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginTop: 10,
   },
   label: {fontSize: 16, fontWeight: 'bold', marginBottom: 8},
-  subLabel: {fontSize: 12, color: '#8F939E', marginTop: 5},
+  subLabel: {fontSize: 12, color: Colors.secondaryText, marginTop: 5},
   descriptionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -328,30 +329,34 @@ const styles = {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     width: 155,
     height: 50,
     marginTop: 5,
   },
-  quantityText: {fontSize: 16, marginHorizontal: 10, color: '#8F939E'},
+  quantityText: {
+    fontSize: 16,
+    marginHorizontal: 10,
+    color: Colors.secondaryText,
+  },
   unitPriceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     width: 155,
     height: 50,
     marginTop: 5,
   },
-  unitPriceText: {fontSize: 16, color: '#8F939E'},
+  unitPriceText: {fontSize: 16, color: Colors.secondaryText},
   currencyText: {fontSize: 14, color: '#555'},
   dropdown: {
     flexDirection: 'row',
@@ -359,18 +364,18 @@ const styles = {
     justifyContent: 'space-between',
     padding: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     marginBottom: 10,
     marginTop: 10,
   },
   selectedWarehouse: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -381,35 +386,35 @@ const styles = {
   },
   searchBar: {
     flex: 1,
-    color: '#000',
+    color: Colors.black,
   },
   dropdownContainer: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginBottom: 10,
     paddingBottom: 5,
   },
   searchBar: {
     padding: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
-    color: '#000',
+    borderBottomColor: Colors.border,
+    color: Colors.black,
   },
   addNewWarehouse: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   addNewWarehouseText: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginLeft: 15,
   },
   dropdownItem: {
     padding: 10,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   selectedWarehouseContainer: {
     flexDirection: 'row',
@@ -422,11 +427,11 @@ const styles = {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 10,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   dropdownItemText: {
     fontSize: 14,
-    color: '#000',
+    color: Colors.black,
   },
 };
 

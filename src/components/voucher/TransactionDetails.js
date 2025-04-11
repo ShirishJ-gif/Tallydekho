@@ -1,13 +1,9 @@
 import React, {useState} from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-} from 'react-native';
+import {View, Text, TextInput, StyleSheet} from 'react-native';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
 import CustomCalendar from '../../pages/Calender';
 import DropdownSelector from './DropdownSelector';
+import Colors from '../../utils/Colors';
 
 const TransactionDetails = ({
   showDate = true,
@@ -38,7 +34,7 @@ const TransactionDetails = ({
             style={styles.input}
             secureTextEntry
             placeholder="***************"
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             value={voucherNumber}
             onChangeText={setVoucherNumber}
           />
@@ -96,34 +92,34 @@ const TransactionDetails = ({
 const styles = StyleSheet.create({
   container: {
     marginTop: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   header: {
     fontWeight: '600',
     marginVertical: 6,
-    color: '#494D58',
+    color: Colors.primaryTitle,
     fontSize: 16,
   },
   label: {
     marginVertical: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
     fontWeight: '400',
   },
   input: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 8,
     padding: 10,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dateBox: {
     borderWidth: 1,
-    borderColor: '#f0eff4',
+    borderColor: Colors.border,
     borderRadius: 10,
     paddingHorizontal: 5,
     paddingVertical: 4,

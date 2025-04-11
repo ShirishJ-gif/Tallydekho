@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import {TextInput} from 'react-native-paper';
 import {countries} from '../../utils/Constants';
+import Colors from '../../utils/Colors';
 
 const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
@@ -72,7 +73,7 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
               selectedIcon ? (
                 <Text style={{fontSize: 20}}>{selectedIcon}</Text>
               ) : (
-                leftIcon(24, '#000')
+                leftIcon(24, Colors.black)
               )
             }
           />
@@ -90,7 +91,7 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         style={{
           width: '100%',
           marginBottom: 5,
-          backgroundColor: '#fff',
+          backgroundColor: Colors.white,
           borderWidth: 1,
           borderColor: '#ccc',
           borderRadius: 8,
@@ -102,8 +103,8 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         theme={{
           colors: {
             primary: 'transparent',
-            text: '#000',
-            background: '#fff',
+            text: Colors.black,
+            background: Colors.white,
           },
         }}
       />
@@ -115,7 +116,7 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
             position: 'absolute',
             top: 55,
             width: '100%',
-            backgroundColor: '#fff',
+            backgroundColor: Colors.white,
             borderRadius: 8,
             borderWidth: 1,
             borderColor: '#ccc',

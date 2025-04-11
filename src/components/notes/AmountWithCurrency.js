@@ -52,7 +52,7 @@
 
 //         <TextInput
 //           placeholder="5000000"
-//           placeholderTextColor={'#8F939E'}
+//           placeholderTextColor={Colors.secondaryText}
 //           value={amount}
 //           onChangeText={setAmount}
 //           keyboardType="numeric"
@@ -86,7 +86,7 @@
 //   container: {},
 //   label: {
 //     marginTop: 8,
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //     marginBottom: 6,
 //     fontSize: 12,
 //   },
@@ -94,10 +94,10 @@
 //     flexDirection: 'row',
 //     alignItems: 'center',
 //     borderWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //     borderRadius: 12,
 //     paddingHorizontal: 12,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //   },
 //   currencyBox: {
 //     flexDirection: 'row',
@@ -132,7 +132,7 @@
 //     backgroundColor: 'rgba(0,0,0,0.3)',
 //   },
 //   modalContainer: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     padding: 20,
 //     borderTopLeftRadius: 16,
 //     borderTopRightRadius: 16,
@@ -144,7 +144,6 @@
 
 // export default AmountInputWithCurrency;
 
-
 import React, {useState} from 'react';
 import {
   View,
@@ -154,12 +153,11 @@ import {
   StyleSheet,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const currencySymbol = '₹';
 
-const AmountInputWithCurrency = ({
-  label = 'Amount'
-}) => {
+const AmountInputWithCurrency = ({label = 'Amount'}) => {
   const [amount, setAmount] = useState('');
 
   return (
@@ -181,7 +179,7 @@ const AmountInputWithCurrency = ({
 
         <TextInput
           placeholder="5000000"
-          placeholderTextColor={'#8F939E'}
+          placeholderTextColor={Colors.secondaryText}
           value={amount}
           onChangeText={setAmount}
           keyboardType="numeric"
@@ -196,7 +194,7 @@ const styles = StyleSheet.create({
   container: {},
   label: {
     marginTop: 8,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 6,
     fontSize: 12,
   },
@@ -204,10 +202,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   currencyBox: {
     flexDirection: 'row',

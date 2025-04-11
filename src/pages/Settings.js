@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, FlatList} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import BottomNav from '../components/common/NavBar';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const settingsData = [
   {
@@ -61,7 +62,6 @@ const settingsData = [
   },
 ];
 
-
 const SettingsScreen = () => {
   const navigation = useNavigation();
 
@@ -113,20 +113,19 @@ const SettingsScreen = () => {
   );
 };
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 10,
     paddingTop: 4,
-    paddingBottom:20,
+    paddingBottom: 20,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     paddingVertical: 20,
     paddingHorizontal: 15,
   },
@@ -135,32 +134,32 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     flex: 1,
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     marginTop: 20,
     marginBottom: 10,
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   cardContainer: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 15,
-    borderBottomColor: '#E0E0E0',
+    // borderBottomColor: 'red',
   },
   cardWithBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   iconWrapper: {
     width: 40,
@@ -175,7 +174,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     fontWeight: '500',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   separator: {
     height: 5,

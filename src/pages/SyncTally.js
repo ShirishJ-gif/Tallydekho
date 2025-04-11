@@ -4,6 +4,7 @@ import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const SyncTally = ({navigation}) => {
   const next = () => {
@@ -21,7 +22,7 @@ const SyncTally = ({navigation}) => {
   return (
     <BackgroundWrapper>
       <Logolight></Logolight>
-      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
+      <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Would you like to sync with Tally?
       </TextSemibold>
       <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
@@ -41,7 +42,7 @@ const SyncTally = ({navigation}) => {
         <TouchableOpacity style={styles.skipButton} onPress={skip}>
           <TextRegular
             fontSize={16}
-            color={'#fff'}
+            color={Colors.white}
             style={styles.skipButtonText}>
             Skip
           </TextRegular>
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
   },
   syncButton: {
     marginTop: 50,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     paddingVertical: 15,
     width: '100%',
     borderRadius: 30,

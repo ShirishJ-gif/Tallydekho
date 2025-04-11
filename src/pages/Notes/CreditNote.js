@@ -5,6 +5,7 @@ import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const CreditNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -13,13 +14,12 @@ const CreditNote = ({navigation}) => {
     'John Doesmatik',
   ]);
 
- const handleAddVendor = vendor => {
-   if (vendor && vendor.businessName?.trim() !== '') {
-     setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-   }
-   setVendorModalVisible(false);
- };
-
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
 
   return (
     <>
@@ -46,7 +46,11 @@ const CreditNote = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default CreditNote;

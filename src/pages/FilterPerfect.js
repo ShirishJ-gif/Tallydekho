@@ -14,6 +14,7 @@ import Icon from 'react-native-vector-icons/Feather';
 import {Checkbox} from 'react-native-paper';
 import {RadioButton} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const FilterScreen3 = () => {
   const [selectedStock, setSelectedStock] = useState('yes');
@@ -479,7 +480,7 @@ const FilterScreen3 = () => {
               <View>
                 <Checkbox
                   status={checked ? 'checked' : 'unchecked'}
-                  color={checked ? '#2E7D32' : '#000'}
+                  color={checked ? '#2E7D32' : Colors.black}
                   uncheckedColor="#000"
                 />
               </View>
@@ -498,7 +499,7 @@ const FilterScreen3 = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   header: {
     flexDirection: 'row',
@@ -506,7 +507,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   headerText: {
     fontSize: 20,
@@ -544,9 +545,9 @@ const styles = StyleSheet.create({
   dropdown: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     padding: 10,
   },
@@ -556,10 +557,10 @@ const styles = StyleSheet.create({
   dropdownText: {
     flex: 1,
     fontSize: 16,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dropdownList: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: '#ddd',
@@ -573,7 +574,7 @@ const styles = StyleSheet.create({
   },
   dropdownItemText: {
     fontSize: 16,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   toggleContainer: {
     flexDirection: 'row',
@@ -596,7 +597,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   toggleTextActive: {
-    color: '#fff',
+    color: Colors.white,
   },
   footer: {
     flexDirection: 'row',
@@ -606,7 +607,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F5FA',
     position: 'absolute',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     bottom: 0,
     left: 0,
     right: 0,
@@ -637,7 +638,7 @@ const styles = StyleSheet.create({
   radioBorder: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     padding: 10,
     borderRadius: 20,
     marginRight: 10, // Adds space between buttons
@@ -651,12 +652,12 @@ const styles = StyleSheet.create({
     borderColor: '#16C47F', // Changes border color when selected
   },
   searchButton: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   searchButtonText: {
     color: '#07624C',

@@ -6,6 +6,7 @@ import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import CardList from '../components/loans/CardList';
 import BankBalanceBody from '../components/bankBalance/BankBalanceBody';
+import Colors from '../utils/Colors';
 
 const BankBalancesScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -21,7 +22,7 @@ const BankBalancesScreen = ({route}) => {
       <ScrollView style={styles.container}>
         <PayableCard label={'Total Balances'} />
         <CardList></CardList>
-       <BankBalanceBody></BankBalanceBody>
+        <BankBalanceBody></BankBalanceBody>
 
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
@@ -33,7 +34,11 @@ const BankBalancesScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 
   // title: {
   //   fontSize: 22,

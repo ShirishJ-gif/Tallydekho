@@ -4,17 +4,19 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Colors from './Colors';
+
 export const Icons = {
-  Left: (size = 24, color = '#fff') => (
+  Left: (size = 24, color = Colors.white) => (
     <Feather name="chevron-left" size={size} color={color} />
   ),
-  Phone: (size = 24, color = '#fff') => (
+  Phone: (size = 24, color = Colors.white) => (
     <Feather name="phone" size={size} color={color} />
   ),
-  Filter: (size = 24, color = '#fff') => (
+  Filter: (size = 24, color = Colors.white) => (
     <Feather name="filter" size={size} color={color} />
   ),
-  User: (size = 24, color = '#fff') => (
+  User: (size = 24, color = Colors.white) => (
     <Feather name="user" size={size} color={color} />
   ),
   Globe: (size = 24, color = '#89839a') => (
@@ -26,7 +28,7 @@ export const Icons = {
   Menu: (size = 24, color = '#6F7C97') => (
     <MaterialIcons name="filter-list" size={size} color={color} />
   ),
-  Expand: (size = 24, color = '#fff') => (
+  Expand: (size = 24, color = Colors.white) => (
     <Feather name="chevron-down" size={size} color={color} />
   ),
 };

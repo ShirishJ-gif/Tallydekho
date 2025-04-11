@@ -77,12 +77,12 @@
 // };
 
 // const styles = StyleSheet.create({
-//     card: { backgroundColor: '#fff', padding: 16, borderRadius: 8, marginBottom: 10 },
+//     card: { backgroundColor: Colors.white, padding: 16, borderRadius: 8, marginBottom: 10 },
 //     titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 },
 //     titleContainer: { flexDirection: 'row', alignItems: 'center' },
 //     itemIcon: { marginRight: 8 },
 //     title: { fontSize: 16, fontWeight: 'bold' },
-//     amount: { fontSize: 16, fontWeight: 'bold', color: '#000' },
+//     amount: { fontSize: 16, fontWeight: 'bold', color: Colors.black },
 //     progressBar: { height: 5, backgroundColor: '#ddd', borderRadius: 5, marginTop: 5, overflow: 'hidden', position: 'relative' },
 //     progress: { height: 5, borderRadius: 5, position: 'absolute', left: 0, top: 0 },
 //     progressOverlay: { flexDirection: 'row', position: 'absolute', left: 0, top: 0, width: '100%', height: 5 },
@@ -99,6 +99,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import Colors from '../../utils/Colors';
 
 const OverviewCard = ({
   noRadius,
@@ -212,8 +213,8 @@ const OverviewCard = ({
 const styles = StyleSheet.create({
   card: {
     padding: 16,
-    backgroundColor: '#fff',
-    borderColor: '#F0EFF4',
+    backgroundColor: Colors.white,
+    borderColor: Colors.border,
   },
   titleRow: {
     flexDirection: 'row',
@@ -224,7 +225,7 @@ const styles = StyleSheet.create({
   titleContainer: {flexDirection: 'row', alignItems: 'center'},
   itemIcon: {marginRight: 8},
   title: {fontSize: 16, fontWeight: 'bold'},
-  amount: {fontSize: 16, fontWeight: 'bold', color: '#000'},
+  amount: {fontSize: 16, fontWeight: 'bold', color: Colors.black},
   progressBar: {
     flexDirection: 'row',
     height: 5,
@@ -251,8 +252,6 @@ const styles = StyleSheet.create({
 });
 
 export default OverviewCard;
-
-
 
 // const OverviewCard = ({
 //   title,

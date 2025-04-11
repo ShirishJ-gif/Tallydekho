@@ -24,6 +24,7 @@ import DashboardHeader from '../components/dashboard/Header';
 import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
 import CustomCalendar from './Calender';
+import Colors from '../utils/Colors';
 
 const DashboardNew = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -129,7 +130,8 @@ const DashboardNew = ({navigation}) => {
 
   return (
     <>
-      <View style={{backgroundColor: '#fff', padding: 10, paddingTop: 20}}>
+      <View
+        style={{backgroundColor: Colors.white, padding: 10, paddingTop: 20}}>
         {isSearching ? <SearchHeader /> : <DashboardHeader />}
 
         <View style={styles.searchContainer}>
@@ -245,8 +247,12 @@ const DashboardNew = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#f5f5f5', padding: 16},
-  searchingcontainer: {flex: 1, backgroundColor: '#fff', padding: 16},
+  container: {
+    flex: 1,
+    backgroundColor: Colors.backgroundColorPrimary,
+    padding: 16,
+  },
+  searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 16},
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -254,7 +260,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 4,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     marginTop: 14,
   },
   overviewRow: {
@@ -266,7 +272,7 @@ const styles = StyleSheet.create({
   infoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingHorizontal: 5,
     paddingVertical: 5,
   },
@@ -277,7 +283,7 @@ const styles = StyleSheet.create({
     color: '#555',
   },
   searchIcon: {marginRight: 8},
-  searchInput: {flex: 1, color: '#000'},
+  searchInput: {flex: 1, color: Colors.black},
   micIcon: {marginLeft: 16},
   modalContainer: {
     flex: 1,
@@ -286,7 +292,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   modalContent: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 20,
     borderRadius: 10,
     width: '90%',
@@ -302,8 +308,8 @@ const styles = StyleSheet.create({
   },
   syncLogo: {width: 24, height: 24, marginRight: 10},
   syncTextContainer: {flex: 1},
-  syncText: {color: '#fff', fontWeight: 'bold'},
-  syncSubText: {color: '#fff'},
+  syncText: {color: Colors.white, fontWeight: 'bold'},
+  syncSubText: {color: Colors.white},
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -322,7 +328,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#F0eff4',
+    borderColor: Colors.border,
   },
   dropdownText: {
     fontSize: 16,

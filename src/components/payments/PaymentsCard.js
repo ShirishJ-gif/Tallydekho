@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import Colors from '../../utils/Colors';
 
 const PaymentCard = ({label, rightComponent}) => {
   return (
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 15,
     borderRadius: 10,
     marginBottom: 10,
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   textContainer: {
     marginLeft: 10,
@@ -61,18 +62,18 @@ const styles = StyleSheet.create({
     marginTop: 6,
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   decimal: {
     fontSize: 16,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   rightSection: {
     padding: 8,
     backgroundColor: '#F4F5FA',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
 });
 

@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, Modal} from 'react-native';
 import {Calendar} from 'react-native-calendars';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Colors from '../../utils/Colors';
 
 const formatDate = dateString => {
   const [year, month, day] = dateString.split('-');
@@ -54,12 +55,11 @@ const DatePicker = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-  },
+  container: {},
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     justifyContent: 'space-between',
   },
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   calendarContainer: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 20,
     borderRadius: 10,
     width: '90%',
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   closeButtonText: {
-    color: 'white',
+    color: Colors.white,
     fontSize: 16,
   },
 });

@@ -4,6 +4,7 @@ import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
 import Remarks from '../../components/voucher/Remarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const Recieptvoucher = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -13,12 +14,12 @@ const Recieptvoucher = ({navigation}) => {
     'John Doesmatik',
   ]);
 
- const handleAddVendor = vendor => {
-   if (vendor && vendor.businessName?.trim() !== '') {
-     setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-   }
-   setVendorModalVisible(false);
- };
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
 
   return (
     <>
@@ -53,7 +54,11 @@ const Recieptvoucher = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default Recieptvoucher;

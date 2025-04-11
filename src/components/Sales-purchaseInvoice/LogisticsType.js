@@ -8,6 +8,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const LogisticsType = ({
   subHeading = 'Logistics type',
@@ -67,7 +68,7 @@ const LogisticsType = ({
             <Ionicons
               name={dropdownVisible ? 'chevron-up' : 'chevron-down'}
               size={20}
-              color={'#898E9A'}
+              color={Colors.IconColor}
               style={{marginLeft: 8}}
             />
           </TouchableOpacity>
@@ -88,7 +89,7 @@ const LogisticsType = ({
               style={styles.input}
               value={search}
               onChangeText={setSearch}
-              placeholderTextColor={'#8F939E'}
+              placeholderTextColor={Colors.secondaryText}
             />
           </View>
 
@@ -97,7 +98,7 @@ const LogisticsType = ({
               <TouchableOpacity
                 style={styles.addNew}
                 onPress={onAddNewCustomer}>
-                <Ionicons name="add" size={22} color={'#898E9A'} />
+                <Ionicons name="add" size={22} color={Colors.IconColor} />
                 <Text style={styles.addNewText}>New Logistics Type</Text>
               </TouchableOpacity>
             )}
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
   subHeading: {
     fontWeight: '500',
     marginBottom: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
   },
   customerBoxContent: {
@@ -141,18 +142,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F7F9FB',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     paddingHorizontal: 8,
     marginLeft: 4,
     marginRight: 4,
   },
   addCustomerBox: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 6,
     padding: 12,
     width: '100%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   chip: {
     flexDirection: 'row',
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   dropdownListSection: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 8,
   },
   dropdown: {
@@ -172,13 +173,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   input: {
     flex: 1,
     height: 40,
     fontSize: 14,
-    color: '#000',
+    color: Colors.black,
   },
   addNew: {
     flexDirection: 'row',
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
   },
   addNewText: {
     marginLeft: 6,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   customerItem: {
     flexDirection: 'row',

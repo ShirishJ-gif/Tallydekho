@@ -7,6 +7,7 @@ import ProductandSevices from '../../components/orders/Products&Services';
 import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
+import Colors from '../../utils/Colors';
 
 const PurchaseInvoice = ({navigation}) => {
   return (
@@ -32,10 +33,10 @@ const PurchaseInvoice = ({navigation}) => {
           showDeliveryLocation={false}
           showSwitch={false}
         />
-      
+
         <TaxesAndDiscounts />
-        <LogisticsForm/>
-        <Summary/>
+        <LogisticsForm />
+        <Summary />
         <RemarksPaymentTerms />
       </ScrollView>
     </>
@@ -43,7 +44,11 @@ const PurchaseInvoice = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default PurchaseInvoice;

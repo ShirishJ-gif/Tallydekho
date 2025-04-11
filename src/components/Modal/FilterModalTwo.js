@@ -11,8 +11,9 @@ import {
 import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/Feather';
 import {Checkbox} from 'react-native-paper';
+import Colors from '../../utils/Colors';
 
-const FilterModalTwo = ({isVisible, setIsVisible , setFilterModalVisible}) => {
+const FilterModalTwo = ({isVisible, setIsVisible, setFilterModalVisible}) => {
   const [isDueDateOpen, setDueDateOpen] = useState(false);
   const [isInvoiceAmountOpen, setInvoiceAmountOpen] = useState(false);
   const [isPaymentStatusOpen, setPaymentStatusOpen] = useState(false);
@@ -203,7 +204,7 @@ const FilterModalTwo = ({isVisible, setIsVisible , setFilterModalVisible}) => {
               <View>
                 <Checkbox
                   status={checked ? 'checked' : 'unchecked'}
-                  color={checked ? '#2E7D32' : '#000'}
+                  color={checked ? '#2E7D32' : Colors.black}
                   uncheckedColor="#000"
                 />
               </View>
@@ -225,7 +226,7 @@ const styles = StyleSheet.create({
     margin: 0,
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
@@ -268,11 +269,11 @@ const styles = StyleSheet.create({
   dropdown: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 5,
     padding: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   dropdownIcon: {
     marginRight: 10,
@@ -283,7 +284,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   dropdownList: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: '#ddd',
@@ -326,12 +327,12 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   searchButton: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   searchButtonText: {
     color: '#07624C',

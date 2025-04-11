@@ -44,6 +44,7 @@ import AccountDetails from './src/components/ledger/AccountDetails';
 import TestScreen from './src/pages/Test';
 import PaymentTest from './src/pages/PaymentTestComponent';
 import SpeechToTextScreen from './src/pages/Voice';
+
 import EditProfile from './src/components/settings/EditProfile';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
@@ -87,7 +88,7 @@ export default function App() {
         <Stack.Screen name="stocks" component={StockManagement} />
         <Stack.Screen name="ledger" component={Ledger} />
         <Stack.Screen name="report" component={Reports} />
-        <Stack.Screen name="filter" component={FilterScreen} />
+        {/* <Stack.Screen name="filter" component={FilterScreen} /> */}
         <Stack.Screen name="filter2" component={FilterScreenNew} />
         <Stack.Screen name="filter3" component={FilterScreen3} />
         <Stack.Screen name="receivable" component={ReceivablesScreen} />

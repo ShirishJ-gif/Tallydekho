@@ -8,6 +8,7 @@ import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
 import ProductServices from '../../components/salesInvoice/ProductServices';
+import Colors from '../../utils/Colors';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
@@ -50,8 +51,11 @@ const SalesInvoiceScreen = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default SalesInvoiceScreen;
-

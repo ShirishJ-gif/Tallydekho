@@ -2,6 +2,7 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {Card} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Colors from '../../utils/Colors';
 
 const StockCards = () => {
   return (
@@ -65,10 +66,10 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 12,
     margin: 5,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   cardContent: {
     flexDirection: 'row',
@@ -85,16 +86,16 @@ const styles = StyleSheet.create({
   },
   statTitle: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   decimalValue: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 });
 
