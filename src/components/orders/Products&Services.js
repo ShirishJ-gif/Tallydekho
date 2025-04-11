@@ -9,6 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Icon from 'react-native-vector-icons/Feather';
 
 import CustomSwitch from '../common/CustomSwitch';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
@@ -143,8 +144,10 @@ const ProductandSevices = ({
                 <TouchableOpacity
                   style={styles.customerItem}
                   onPress={() => handleSelect(item)}>
-                  <Ionicons name="cube" size={20} />
-                  <Text style={styles.customerText}>{item}</Text>
+                  <View style={styles.dropdownItemContainer}>
+                    <Icon name="home" size={22} color="#8F939E" />
+                    <Text style={styles.customerText}>{item}</Text>
+                  </View>
                 </TouchableOpacity>
               )}
             />
@@ -279,6 +282,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#F0EFF4',
   },
+  dropdownItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 4,
+    borderBottomColor: '#F0EFF4',
+  },
   searchBox: {
     borderRadius: 10,
     marginTop: 4,
@@ -318,6 +327,7 @@ const styles = StyleSheet.create({
   },
   customerText: {
     marginLeft: 8,
+    color: '#8F939E',
   },
   amounttext: {
     marginTop: 8,

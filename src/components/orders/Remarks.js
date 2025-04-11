@@ -33,6 +33,26 @@ const Remarks = () => {
               color="#999"
             />
           </TouchableOpacity>
+          {dropdownVisible && (
+            <View style={styles.dropdownMenu}>
+              {['Return', 'Discount', 'Damaged Goods'].map(
+                (item, index, array) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      setSelectedRef(item);
+                      setDropdownVisible(false);
+                    }}
+                    style={[
+                      styles.dropdownItem,
+                      index === array.length - 1 && {borderBottomWidth: 0},
+                    ]}>
+                    <Text style={{color: '#8F939E'}}>{item}</Text>
+                  </TouchableOpacity>
+                ),
+              )}
+            </View>
+          )}
           <TextInput
             style={styles.textArea}
             multiline
@@ -41,25 +61,9 @@ const Remarks = () => {
             placeholderTextColor={'#8F939E'}
             value={remarks}
             onChangeText={setRemarks}
-            maxLength={2000}
+            maxLength={1000}
           />
           <Text style={styles.charCount}>{`${remarks.length}/1000`}</Text>
-
-          {dropdownVisible && (
-            <View style={styles.dropdownMenu}>
-              {['Return', 'Discount', 'Damaged Goods'].map((item, index) => (
-                <TouchableOpacity
-                  key={index}
-                  onPress={() => {
-                    setSelectedRef(item);
-                    setDropdownVisible(false);
-                  }}
-                  style={styles.dropdownItem}>
-                  <Text>{item}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
         </View>
 
         {/* Next Button */}
@@ -95,6 +99,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#8F939E',
     marginBottom: 8,
+    marginTop:8
   },
   dropdown: {
     borderWidth: 1,
@@ -107,7 +112,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dropdownMenu: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#fff',
     borderRadius: 10,
     marginTop: 6,
     borderWidth: 1,

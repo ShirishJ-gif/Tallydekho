@@ -7,6 +7,7 @@ import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
 import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
+import ProductServices from '../../components/salesInvoice/ProductServices';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
@@ -38,6 +39,7 @@ const SalesInvoiceScreen = ({navigation}) => {
           showDeliveryLocation={false}
           showSwitch={false}
         />
+        <ProductServices></ProductServices>
         <TaxesAndDiscounts />
         <LogisticsForm />
         <Summary />

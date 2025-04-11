@@ -12,12 +12,15 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import {months, monthsShort} from '../utils/Constants';
 import Icon from 'react-native-vector-icons/Feather';
 
-const years = Array.from(
-  {length: 100},
-  (_, i) => new Date().getFullYear() - 25 + i,
-);
-
-const CustomCalendar = () => {
+const CustomCalendar = ({
+  label = 'Filter by date range',
+  style,
+  width = '',
+}) => {
+  const years = Array.from(
+    {length: 100},
+    (_, i) => new Date().getFullYear() - 25 + i,
+  );
   const [selectedDate, setSelectedDate] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
@@ -77,11 +80,13 @@ const CustomCalendar = () => {
       <TouchableOpacity
         style={styles.button}
         onPress={() => setShowCalendar(true)}>
-        <View style={styles.infoContainer}>
-          <Icon name="calendar" size={20} color="#898E9A" />
-          <Text style={styles.buttonText}>
-            {selectedDate ? formatDate(selectedDate) : 'Filter by date range'}
-          </Text>
+        <View style={[{...styles.infoContainer, width}, style]}>
+          <View style={[{flexDirection: 'row'}]}>
+            <Icon name="calendar" size={20} color="#898E9A" />
+            <Text style={styles.buttonText}>
+              {selectedDate ? formatDate(selectedDate) : label}
+            </Text>
+          </View>
           <Icon name="chevron-down" size={20} color="#898E9A" />
         </View>
       </TouchableOpacity>
@@ -232,9 +237,9 @@ const styles = StyleSheet.create({
   infoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     paddingHorizontal: 5,
     paddingVertical: 5,
+    justifyContent: 'space-between',
   },
   dropdown: {
     width: 140,

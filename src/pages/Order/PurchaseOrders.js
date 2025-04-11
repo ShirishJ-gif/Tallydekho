@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import PartyInformation from '../../components/orders/PartyInformation';
@@ -6,10 +6,23 @@ import ProductandSevices from '../../components/orders/Products&Services';
 import Remarks from '../../components/orders/Remarks';
 import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
 import LogisticsCard from '../../components/orders/Logistics';
-
-
+import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 
 const PurchaseOrders = ({navigation}) => {
+  const [vendorModalVisible, setVendorModalVisible] = useState(false);
+
+  const [customerList, setCustomerList] = useState([
+    'John Doeloe',
+    'John Doesmatik',
+  ]);
+
+ const handleAddVendor = vendor => {
+   if (vendor && vendor.businessName?.trim() !== '') {
+     setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+   }
+   setVendorModalVisible(false);
+ };
+
   return (
     <>
       <Header
@@ -23,14 +36,21 @@ const PurchaseOrders = ({navigation}) => {
         <PartyInformation
           heading="Party Information"
           subHeading="Vendor"
-          customerList={['John Doeloe', 'John Doemastik']}
+          // customerList={['John Doeloe', 'John Doemastik']}
+          customerList={customerList}
+          onAddNewCustomer={() => setVendorModalVisible(true)}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
           showPersonalinformation={true}
           onCustomerSelect={name => console.log('Selected customer:', name)}
           showEntryMode={true}
           showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+          // onAddNewCustomer={() => console.log('Add New pressed')}
+        />
+        <AddNewVendorBottomSheet
+          visible={vendorModalVisible}
+          onClose={() => setVendorModalVisible(false)}
+          onAddVendor={handleAddVendor}
         />
         <ProductandSevices
           showInvoice={false}
@@ -39,11 +59,10 @@ const PurchaseOrders = ({navigation}) => {
           showDispatch={false}
           showDeliveryLocation={false}
           showSwitch={false}
-
         />
-        <TaxesAndDiscounts/>
-        <LogisticsCard/>
-        <Remarks/>
+        <TaxesAndDiscounts />
+        <LogisticsCard />
+        <Remarks />
       </ScrollView>
     </>
   );

@@ -1,21 +1,44 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
+import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 
 const CreditNote = ({navigation}) => {
+  const [vendorModalVisible, setVendorModalVisible] = useState(false);
+  const [customerList, setCustomerList] = useState([
+    'John Doeloe',
+    'John Doesmatik',
+  ]);
+
+ const handleAddVendor = vendor => {
+   if (vendor && vendor.businessName?.trim() !== '') {
+     setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+   }
+   setVendorModalVisible(false);
+ };
+
+
   return (
     <>
       <Header
-        title="Create Credit Notes"
+        title="Create Credit Note"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
       <ScrollView style={styles.container}>
-        <CustomerSelector customerList={['John Doeloe', 'John Doesmatik']} />
-        <ProductandSevices />
+        <CustomerSelector
+          customerList={customerList}
+          onAddNewCustomer={() => setVendorModalVisible(true)}
+        />
+        <AddNewVendorBottomSheet
+          visible={vendorModalVisible}
+          onClose={() => setVendorModalVisible(false)}
+          onAddVendor={handleAddVendor} // 👈 pass the callback here
+        />
+        <ProductandSevices showSwitchWithtext={false} />
         <ReferenceRemarksForm />
       </ScrollView>
     </>

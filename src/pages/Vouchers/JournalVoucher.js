@@ -19,12 +19,12 @@ const JournalVoucher = ({navigation}) => {
           showEntryMode={true}
           showCustomerDropdown={false}
         />
-         <TransactionDetails
-                  showDate={false}
-                  showDebit={true}
-                  showCredit={true}
-                />
-        
+        <TransactionDetails
+          showDate={true}
+          showDebit={true}
+          showCredit={true}
+        />
+
         <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
     </>

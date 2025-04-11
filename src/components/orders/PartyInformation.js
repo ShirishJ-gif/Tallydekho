@@ -71,7 +71,7 @@ const PartyInformation = ({
               </TouchableOpacity>
             </View>
           ) : (
-            <Text style={{color: '#666', flex: 1}}>Select Customer</Text>
+            <Text style={{color: '#8F939E', flex: 1}}>Select Customer</Text>
           )}
           <TouchableOpacity onPress={toggleDropdown}>
             <Ionicons
@@ -132,11 +132,9 @@ const PartyInformation = ({
 
       {showPersonalinformation && (
         <>
-          <PersonalInfoForm/>
+          <PersonalInfoForm />
         </>
-      )
-
-      }
+      )}
     </View>
   );
 };

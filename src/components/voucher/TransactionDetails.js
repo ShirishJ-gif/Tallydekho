@@ -3,11 +3,11 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
   StyleSheet,
 } from 'react-native';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import CustomCalendar from '../../pages/Calender';
+import DropdownSelector from './DropdownSelector';
 
 const TransactionDetails = ({
   showDate = true,
@@ -22,6 +22,10 @@ const TransactionDetails = ({
   labelAmount = 'Amount',
 }) => {
   const [voucherNumber, setVoucherNumber] = useState('');
+
+  const [selectedDebit, setSelectedDebit] = useState('Customer A');
+  const [selectedCredit, setSelectedCredit] = useState('Customer A');
+  const customers = ['Customer A', 'Customer B', 'Customer C'];
 
   return (
     <View style={styles.container}>
@@ -44,9 +48,16 @@ const TransactionDetails = ({
       {showDate && (
         <>
           <Text style={styles.label}>{labelDate}</Text>
-          <TouchableOpacity style={styles.dropdown}>
-            <Text style={styles.placeholder}>Select Date</Text>
-          </TouchableOpacity>
+          <View style={styles.dateBox}>
+            <CustomCalendar
+              width="100%"
+              label="Date"
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              }}
+            />
+          </View>
         </>
       )}
 
@@ -57,27 +68,21 @@ const TransactionDetails = ({
       )}
 
       {showDebit && (
-        <>
-          <Text style={styles.label}>{labelDebit}</Text>
-          <TouchableOpacity style={styles.dropdown}>
-            <View style={styles.row}>
-              <Text style={styles.placeholder}>Customer A</Text>
-              <Ionicons name="chevron-down" size={16} color="#6e7191" />
-            </View>
-          </TouchableOpacity>
-        </>
+        <DropdownSelector
+          label={labelDebit}
+          options={customers}
+          selectedValue={selectedDebit}
+          onValueChange={setSelectedDebit}
+        />
       )}
 
       {showCredit && (
-        <>
-          <Text style={styles.label}>{labelCredit}</Text>
-          <TouchableOpacity style={styles.dropdown}>
-            <View style={styles.row}>
-              <Text style={styles.placeholder}>Customer A</Text>
-              <Ionicons name="chevron-down" size={16} color="#6e7191" />
-            </View>
-          </TouchableOpacity>
-        </>
+        <DropdownSelector
+          label={labelCredit}
+          options={customers}
+          selectedValue={selectedCredit}
+          onValueChange={setSelectedCredit}
+        />
       )}
       {showAmountBoxAtBottom && (
         <>
@@ -103,16 +108,6 @@ const styles = StyleSheet.create({
     color: '#494D58',
     fontSize: 16,
   },
-  placeholder: {
-    color: '#8F939E',
-    fontSize: 14,
-  },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-
   label: {
     marginVertical: 6,
     color: '#8F939E',
@@ -124,16 +119,16 @@ const styles = StyleSheet.create({
     borderColor: '#F0EFF4',
     borderRadius: 8,
     padding: 10,
-    marginBottom: 10,
     color: '#8F939E',
   },
-  dropdown: {
+  dateBox: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
-    borderRadius: 8,
-    padding: 12,
-    justifyContent: 'center',
-    marginBottom: 10,
+    borderColor: '#f0eff4',
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 4,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });
 

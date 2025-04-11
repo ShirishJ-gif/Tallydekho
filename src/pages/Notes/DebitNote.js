@@ -1,15 +1,30 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
+import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 
 const DebitNote = ({navigation}) => {
+  const [vendorModalVisible, setVendorModalVisible] = useState(false);
+
+  const [customerList, setCustomerList] = useState([
+    'John Doeloe',
+    'John Doesmatik',
+  ]);
+
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
+
   return (
     <>
       <Header
-        title="Create Debit Notes"
+        title="Create Debit Note"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
@@ -17,18 +32,26 @@ const DebitNote = ({navigation}) => {
         <CustomerSelector
           heading="Party Information"
           subHeading="Vendor"
-          customerList={['Vendor A', 'Vendor B']}
+          // customerList={['John Doeloe', 'John Doesmatik']}
+          customerList={customerList}
+          onAddNewCustomer={() => setVendorModalVisible(true)}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
           onCustomerSelect={name => console.log('Selected customer:', name)}
           showEntryMode={true}
           showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+        />
+        <AddNewVendorBottomSheet
+          visible={vendorModalVisible}
+          onClose={() => setVendorModalVisible(false)}
+          onAddVendor={handleAddVendor}
         />
         <ProductandSevices
           showInvoice={false}
+          showSwitchWithtext={false}
           title="Product/Services"
           // allProducts={['Keyboard', 'Mouse', 'Monitor']}
+          // showDeliveryLocation = {false}
           onProductSelect={product => console.log('Product selected:', product)}
         />
         <ReferenceRemarksForm></ReferenceRemarksForm>

@@ -45,7 +45,7 @@
 
 // export default DeliveryNote;
 
-import React from 'react';
+import React, {useState} from 'react';
 import {
   StyleSheet,
   ScrollView,
@@ -57,12 +57,26 @@ import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
 import ProductandSevices from '../../components/notes/ProductServices';
 import VehicleSection from '../../components/notes/Vehicles';
+import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 
 const DeliveryNote = ({navigation}) => {
+  const [vendorModalVisible, setVendorModalVisible] = useState(false);
+
+  const [customerList, setCustomerList] = useState([
+    'John Mickaela',
+    'Dominic Torettoe',
+  ]);
+
+const handleAddVendor = vendor => {
+  if (vendor && vendor.businessName?.trim() !== '') {
+    setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+  }
+  setVendorModalVisible(false);
+};
   return (
     <>
       <Header
-        title="Create Delivery Notes"
+        title="Create Delivery Note"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
@@ -70,20 +84,29 @@ const DeliveryNote = ({navigation}) => {
         <CustomerSelector
           heading="Party Information"
           subHeading="Customer Name "
-          customerList={['John Mickaela', 'Dominic Torettoe']}
+          // customerList={['John Mickaela', 'Dominic Torettoe']}
+          customerList={customerList}
+          onAddNewCustomer={() => setVendorModalVisible(true)}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
           onCustomerSelect={name => console.log('Selected customer:', name)}
           showEntryMode={true}
           showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+          // onAddNewCustomer={() => console.log('Add New pressed')}
         />
+        <AddNewVendorBottomSheet
+          visible={vendorModalVisible}
+          onClose={() => setVendorModalVisible(false)}
+          onAddVendor={handleAddVendor}
+        />
+
         <ProductandSevices
           showInvoice={false}
           title="Product/Services"
           onProductSelect={product => console.log('Product selected:', product)}
           showDispatch={true}
           showDeliveryLocation={true}
+          showAmountWithCurrency={false}
         />
         <VehicleSection />
 

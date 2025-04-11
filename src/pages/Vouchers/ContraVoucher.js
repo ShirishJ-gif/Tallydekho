@@ -20,7 +20,7 @@ const Contravoucher = ({navigation}) => {
           showCustomerDropdown={false}
         />
         <TransactionDetails
-          showDate={false}
+          showDate={true}
           showDebit={true}
           showCredit={true}
           showVoucherNumber={false}
