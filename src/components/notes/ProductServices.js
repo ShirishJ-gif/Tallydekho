@@ -11,7 +11,8 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AmountInputWithCurrency from './AmountWithCurrency';
 import CustomSwitch from '../common/CustomSwitch';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
+import Colors from '../../utils/Colors';
+
 
 const ProductandSevices = ({
   showInvoice = true,
