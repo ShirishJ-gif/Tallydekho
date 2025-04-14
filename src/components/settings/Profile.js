@@ -328,21 +328,17 @@ const Profile = ({route, navigation}) => {
   useEffect(() => {
     const loadProfile = async () => {
       try {
-        const storedName = await AsyncStorage.getItem('name');
-        const storedEmail = await AsyncStorage.getItem('email');
-        const storedPhone = await AsyncStorage.getItem('phone');
-        const storedImage = await AsyncStorage.getItem('profileImage');
-
-        if (storedName && storedEmail && storedPhone) {
+        const storedProfile = await AsyncStorage.getItem('profileData');
+        if (storedProfile) {
+          const parsed = JSON.parse(storedProfile);
           setProfileData({
-            name: storedName,
-            email: storedEmail,
-            phone: storedPhone,
+            name: parsed.name,
+            email: parsed.email,
+            phone: parsed.phone || '+1 (9)3942894290',
           });
-        }
-
-        if (storedImage) {
-          setProfileImage(storedImage);
+          if (parsed.image) {
+            setProfileImage(parsed.image);
+          }
         }
       } catch (error) {
         console.error('Error loading profile data:', error);
@@ -365,17 +361,18 @@ const Profile = ({route, navigation}) => {
         AsyncStorage.setItem('profileImage', image);
       }
 
-      saveProfile(name, email);
+      saveProfile(name, email, profileData.phone);
+
       navigation.setParams({updatedProfile: null}); // reset after applying
     }
   }, [route.params?.updatedProfile]);
 
   // Save profile details to AsyncStorage
-  const saveProfile = async (name, email) => {
+  const saveProfile = async (name, email, phone) => {
     try {
       await AsyncStorage.setItem('name', name);
       await AsyncStorage.setItem('email', email);
-      await AsyncStorage.setItem('phone', profileData.phone);
+      await AsyncStorage.setItem('phone', phone);
     } catch (error) {
       console.error('Error saving profile data:', error);
     }
@@ -387,7 +384,7 @@ const Profile = ({route, navigation}) => {
         title="Profile"
         leftIcon="chevron-left"
         rightIcon="log-out"
-        onLeftPress={() => navigation.goBack()}
+        onLeftPress={() => navigation.navigate('settings')}
       />
       <View style={styles.container}>
         {/* Profile Card */}

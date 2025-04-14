@@ -287,14 +287,14 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#F0EFF4',
     marginTop: 5,
     maxHeight: 250,
   },
   dropdownItem: {
     padding: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
+    borderBottomColor: '#F0EFF4',
   },
   dropdownItemText: {
     fontSize: 16,

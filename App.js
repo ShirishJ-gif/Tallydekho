@@ -51,66 +51,81 @@ import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import JournalVoucher from './src/pages/Vouchers/JournalVoucher';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
+import Toast from 'react-native-toast-message';
+import StockMovement from './src/components/stocksManagement/StockMovement';
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="dashboard"
-        screenOptions={{headerShown: false, animation: 'none'}}>
-        <Stack.Screen name="login" component={LoginScreen} />
-        <Stack.Screen name="otp" component={OtpScreen} />
-        <Stack.Screen name="getStarted" component={Getstarted} />
-        <Stack.Screen name="sync" component={SyncTally} />
-        <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
-        <Stack.Screen name="pairNew" component={PairTallynew} />
-        <Stack.Screen name="dashboard" component={Dashboard} />
-        {/* <Stack.Screen name="dashboard" component={DashboardNew} /> */}
-        <Stack.Screen name="notification" component={NotificationsScreen} />
-        <Stack.Screen name="sales" component={SalesScreen} />
-        <Stack.Screen name="expenses" component={ExpenseScreen} />
-        <Stack.Screen name="purchases" component={PurchasesScreen} />
-        <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
-        <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
-        <Stack.Screen name="salesOrders" component={SaleOrders} />
-        <Stack.Screen name="purchaseOrders" component={PurchaseOrders} />
-        <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
-        <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
-        <Stack.Screen name="contraVoucher" component={Contravoucher} />
-        <Stack.Screen name="journalVoucher" component={JournalVoucher} />
-        <Stack.Screen name="creditNote" component={CreditNote} />
-        <Stack.Screen name="debitNote" component={DebitNote} />
-        <Stack.Screen name="deliveryNote" component={DeliveryNote} />
-        <Stack.Screen name="invoice" component={InvoiceScreen} />
-        <Stack.Screen name="settings" component={SettingsScreen} />
-        <Stack.Screen name="stocks" component={StockManagement} />
-        <Stack.Screen name="ledger" component={Ledger} />
-        <Stack.Screen name="report" component={Reports} />
-        {/* <Stack.Screen name="filter" component={FilterScreen} /> */}
-        <Stack.Screen name="filter2" component={FilterScreenNew} />
-        <Stack.Screen name="filter3" component={FilterScreen3} />
-        <Stack.Screen name="receivable" component={ReceivablesScreen} />
-        <Stack.Screen name="payment" component={PaymentsScreen} />
-        <Stack.Screen name="payable" component={PayableScreen} />
-        <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
-        <Stack.Screen name="CashinHand" component={CashinHand} />
-        <Stack.Screen name="loans" component={LoansScreen} />
-        <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
-        <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
-        <Stack.Screen name="profile" component={Profile} />
-        <Stack.Screen name="editProfile" component={EditProfile} />
-        <Stack.Screen name="Invoice&Quotation" component={InvoiceQuotations} />
-        <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
-        <Stack.Screen name="payablesDetail" component={PayablesDetail} />
-        <Stack.Screen name="accountDetails" component={AccountDetails} />
-        {/* <Stack.Screen name="voice" component={SpeechToTextScreen} /> */}
-        {/* 
+    <>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="dashboard"
+          screenOptions={{headerShown: false, animation: 'none'}}>
+          <Stack.Screen name="login" component={LoginScreen} />
+          <Stack.Screen name="otp" component={OtpScreen} />
+          <Stack.Screen name="getStarted" component={Getstarted} />
+          <Stack.Screen name="sync" component={SyncTally} />
+          <Stack.Screen
+            name="pairWithPassKey"
+            component={PairTallywithPasskey}
+          />
+          <Stack.Screen name="pairNew" component={PairTallynew} />
+          <Stack.Screen name="dashboard" component={Dashboard} />
+          {/* <Stack.Screen name="dashboard" component={DashboardNew} /> */}
+          <Stack.Screen name="notification" component={NotificationsScreen} />
+          <Stack.Screen name="sales" component={SalesScreen} />
+          <Stack.Screen name="expenses" component={ExpenseScreen} />
+          <Stack.Screen name="purchases" component={PurchasesScreen} />
+          <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
+          <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
+          <Stack.Screen name="salesOrders" component={SaleOrders} />
+          <Stack.Screen name="purchaseOrders" component={PurchaseOrders} />
+          <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
+          <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
+          <Stack.Screen name="contraVoucher" component={Contravoucher} />
+          <Stack.Screen name="journalVoucher" component={JournalVoucher} />
+          <Stack.Screen name="creditNote" component={CreditNote} />
+          <Stack.Screen name="debitNote" component={DebitNote} />
+          <Stack.Screen name="deliveryNote" component={DeliveryNote} />
+          <Stack.Screen name="invoice" component={InvoiceScreen} />
+          <Stack.Screen name="settings" component={SettingsScreen} />
+          <Stack.Screen name="stocks" component={StockManagement} />
+          <Stack.Screen name="stockMovement" component={StockMovement} />
+          <Stack.Screen name="ledger" component={Ledger} />
+          <Stack.Screen name="report" component={Reports} />
+          {/* <Stack.Screen name="filter" component={FilterScreen} /> */}
+          <Stack.Screen name="filter2" component={FilterScreenNew} />
+          <Stack.Screen name="filter3" component={FilterScreen3} />
+          <Stack.Screen name="receivable" component={ReceivablesScreen} />
+          <Stack.Screen name="payment" component={PaymentsScreen} />
+          <Stack.Screen name="payable" component={PayableScreen} />
+          <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
+          <Stack.Screen name="CashinHand" component={CashinHand} />
+          <Stack.Screen name="loans" component={LoansScreen} />
+          <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
+          <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
+          <Stack.Screen name="profile" component={Profile} />
+          <Stack.Screen name="editProfile" component={EditProfile} />
+          <Stack.Screen
+            name="Invoice&Quotation"
+            component={InvoiceQuotations}
+          />
+          <Stack.Screen
+            name="receivablesDetail"
+            component={ReceivablesDetail}
+          />
+          <Stack.Screen name="payablesDetail" component={PayablesDetail} />
+          <Stack.Screen name="accountDetails" component={AccountDetails} />
+          {/* <Stack.Screen name="voice" component={SpeechToTextScreen} /> */}
+          {/* 
         <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
-        {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}
-      </Stack.Navigator>
-    </NavigationContainer>
+          {/* <Stack.Screen name="test" component={TestScreen} />  Sales Order test screen */}
+        </Stack.Navigator>
+      </NavigationContainer>
+      <Toast />
+    </>
   );
 }
 

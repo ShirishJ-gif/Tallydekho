@@ -59,33 +59,36 @@ const ProductList = () => {
         data={stockData}
         keyExtractor={item => item.id}
         renderItem={({item, index}) => (
-          <Card
-            style={[
-              styles.productCard,
-              index !== stockData.length - 1 && styles.productBorder,
-            ]}
-            mode="contained">
-            <View style={styles.productRow}>
-              <Avatar.Text size={40} label={item.icon} />
-              <View style={styles.productDetails}>
-                <Text style={styles.productTitle}>{item.name}</Text>
-                <Text style={styles.productSku}>SKU: {item.sku}</Text>
-              </View>
-              <View style={styles.productRight}>
-                {/* Warehouse Tag with Icon */}
-                <View style={styles.warehouseTag}>
-                  <Feather
-                    name="map-pin"
-                    size={18}
-                    color="#6F7C97"
-                    style={styles.warehouseIcon}
-                  />
-                  <Text style={styles.warehouseText}>{item.warehouse}</Text>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('stockMovement')}>
+            <Card
+              style={[
+                styles.productCard,
+                index !== stockData.length - 1 && styles.productBorder,
+              ]}
+              mode="contained">
+              <View style={styles.productRow}>
+                <Avatar.Text size={40} label={item.icon} />
+                <View style={styles.productDetails}>
+                  <Text style={styles.productTitle}>{item.name}</Text>
+                  <Text style={styles.productSku}>SKU: {item.sku}</Text>
                 </View>
-                <Text style={styles.stockStatus}>{item.stock}</Text>
+                <View style={styles.productRight}>
+                  {/* Warehouse Tag with Icon */}
+                  <View style={styles.warehouseTag}>
+                    <Feather
+                      name="map-pin"
+                      size={18}
+                      color="#6F7C97"
+                      style={styles.warehouseIcon}
+                    />
+                    <Text style={styles.warehouseText}>{item.warehouse}</Text>
+                  </View>
+                  <Text style={styles.stockStatus}>{item.stock}</Text>
+                </View>
               </View>
-            </View>
-          </Card>
+            </Card>
+          </TouchableOpacity>
         )}
       />
     </View>

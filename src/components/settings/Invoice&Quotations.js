@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {View, StyleSheet} from 'react-native';
 import Header from '../common/Header';
+import Colors from '../../utils/Colors';
 
 const InvoiceQuotations = ({navigation}) => {
   return (
@@ -17,7 +18,7 @@ const InvoiceQuotations = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FC',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
 });
 

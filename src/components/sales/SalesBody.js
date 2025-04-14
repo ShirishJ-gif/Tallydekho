@@ -20,6 +20,7 @@ const SalesBody = () => {
     {name: 'Sales Revenue', date: 'Jan 20, 2025', amount: '₹500,000'},
     {name: 'Vendor Payments', date: 'Jan 18, 2025', amount: '₹125,000'},
     {name: 'Marketing Expenses', date: 'Jan 14 , 2025', amount: '₹50.00'},
+    {name: 'Marketing Expenses', date: 'Jan 14 , 2025', amount: '₹5000.00'},
   ];
 
   const data4 = [

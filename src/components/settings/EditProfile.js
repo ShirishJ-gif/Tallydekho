@@ -224,6 +224,7 @@ import {launchImageLibrary} from 'react-native-image-picker';
 import Header from '../common/Header';
 import Colors from '../../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Toast from 'react-native-toast-message';
 
 const EditProfile = ({navigation}) => {
   const [identifierOpen, setIdentifierOpen] = useState(false);
@@ -278,8 +279,8 @@ const EditProfile = ({navigation}) => {
     <>
       <Header
         title="Edit Profile"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
+        // leftIcon="chevron-left"
+        // onLeftPress={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.profileContent}>
@@ -367,20 +368,39 @@ const EditProfile = ({navigation}) => {
         <TouchableOpacity
           style={styles.saveButton}
           onPress={async () => {
-            const profileData = {
-              name,
-              businessName,
-              email,
-              address,
-              identifier,
-              image,
-            };
+            Toast.show({
+              type: 'success',
+              text1: 'Profile Updated Successfully',
+            });
 
-            await AsyncStorage.setItem(
-              'profileData',
-              JSON.stringify(profileData),
-            ); // Save full profile
-            navigation.navigate('profile', {updatedProfile: profileData});
+            try {
+              // Get old profile data first
+              const oldProfile = await AsyncStorage.getItem('profileData');
+              const oldData = oldProfile ? JSON.parse(oldProfile) : {};
+
+              // Merge old and new (new ones override only if they have a value)
+              const profileData = {
+                name: name || oldData.name,
+                businessName: businessName || oldData.businessName,
+                email: email || oldData.email,
+                address: address || oldData.address,
+                identifier: identifier || oldData.identifier,
+                image: image || oldData.image,
+              };
+
+              // Save merged profile
+              await AsyncStorage.setItem(
+                'profileData',
+                JSON.stringify(profileData),
+              );
+
+              // Show toast and delay navigation to profile screen
+              setTimeout(() => {
+                navigation.navigate('profile', {updatedProfile: profileData});
+              }, 3000); // 4 seconds delay
+            } catch (error) {
+              console.error('Error updating profile:', error);
+            }
           }}>
           <Text style={styles.saveText}>Save</Text>
         </TouchableOpacity>

@@ -64,7 +64,7 @@ const ReferenceRemarksForm = () => {
             placeholderTextColor={Colors.secondaryText}
             value={remarks}
             onChangeText={setRemarks}
-            maxLength={2000}
+            maxLength={1000}
           />
           <Text style={styles.charCount}>{`${remarks.length}/1000`}</Text>
         </View>
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dropdownMenu: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#fff',
     borderRadius: 10,
     marginTop: 6,
     borderWidth: 1,

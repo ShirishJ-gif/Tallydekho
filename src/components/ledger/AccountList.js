@@ -140,7 +140,7 @@ const AccountList = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F8F9FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   accountBox: {
     backgroundColor: Colors.white,
