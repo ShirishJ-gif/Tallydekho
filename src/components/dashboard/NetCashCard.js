@@ -152,12 +152,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   metricAmountContainer: {
-    width: 80,
+    width: 100,
     alignItems: 'center',
     justifyContent: 'center',
   },
   metricChangeContainer: {
-    width: 130,
+    width: 150,
     alignItems: 'flex-end',
     justifyContent: 'center',
   },
