@@ -16,9 +16,10 @@ const PaymentsScreen = ({route}) => {
       <Header
         title="Payments"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
         <PaymentCard label={'Total Payments'} />

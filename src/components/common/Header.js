@@ -1,28 +1,39 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
-import {TextRegular, TextSemibold} from '../../utils/CustomText';
+import {TextSemibold} from '../../utils/CustomText';
 import Colors from '../../utils/Colors';
+
+const iconSets = {
+  Feather,
+  Ionicons,
+  // Add other icon sets here if needed
+};
 
 const Header = ({
   title,
   leftIcon,
+  leftIconType = 'Feather',
   rightIcon,
+  rightIconType = 'Feather',
   onLeftPress,
   onRightPress,
   style,
 }) => {
   const navigation = useNavigation();
 
+  const LeftIconComponent = iconSets[leftIconType] || Feather;
+  const RightIconComponent = iconSets[rightIconType] || Feather;
+
   return (
     <View style={[styles.header, style]}>
       <TouchableOpacity
         onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
-        <Feather name={leftIcon} size={24} color="#8F939E" />
+        <LeftIconComponent name={leftIcon} size={24} color="#8F939E" />
       </TouchableOpacity>
 
-      {/* <Text style={styles.headerTitle}>{title}</Text> */}
       <TextSemibold
         style={styles.headerTitle}
         fontSize={18}
@@ -34,7 +45,7 @@ const Header = ({
       <View style={styles.rightIconContainer}>
         {rightIcon && (
           <TouchableOpacity onPress={onRightPress}>
-            <Feather name={rightIcon} size={24} color="#8F939E" />
+            <RightIconComponent name={rightIcon} size={24} color="#8F939E" />
           </TouchableOpacity>
         )}
       </View>

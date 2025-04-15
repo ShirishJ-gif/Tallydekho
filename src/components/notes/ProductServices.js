@@ -13,7 +13,6 @@ import AmountInputWithCurrency from './AmountWithCurrency';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 
-
 const ProductandSevices = ({
   showInvoice = true,
   showDispatch = false,
@@ -106,7 +105,7 @@ const ProductandSevices = ({
           <Text style={styles.subHeading}>Invoices</Text>
           <View style={styles.addCustomerBox}>
             <View style={styles.customerBoxContent}>
-              <Text style={[styles.searchInput, {color: Colors.secondaryText}]}>
+              <Text style={[styles.searchInput, {color: '#1F1F1F'}]}>
                 {selectedInvoices.length > 0
                   ? selectedInvoices[0].title
                   : 'Select Invoice'}
@@ -451,18 +450,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: '#F0F0F0',
   },
-
   invoiceTitle: {
     fontSize: 14,
     fontWeight: '500',
     color: '#1C1C1E',
   },
-
   invoiceDate: {
     fontSize: 12,
     color: Colors.secondaryText,
   },
-
   invoiceAmount: {
     fontSize: 14,
     fontWeight: '500',

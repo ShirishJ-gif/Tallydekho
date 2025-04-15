@@ -4,6 +4,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../utils/Colors';
 
 const Reports = () => {
   useFocusEffect(
@@ -30,9 +31,10 @@ const Reports = () => {
       <Header
         title="Reports"
         // leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         // onLeftPress={() => navigation.navigate('dashboard')}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
     </>
   );
@@ -42,7 +44,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
 });
 

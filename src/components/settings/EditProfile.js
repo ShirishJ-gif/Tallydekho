@@ -275,6 +275,8 @@ const EditProfile = ({navigation}) => {
     });
   };
 
+  const defaultImage = 'https://randomuser.me/api/portraits/women/3.jpg';
+
   return (
     <>
       <Header
@@ -287,7 +289,7 @@ const EditProfile = ({navigation}) => {
           <Avatar.Image
             size={100}
             source={{
-              uri: image || 'https://randomuser.me/api/portraits/women/3.jpg',
+              uri: image || defaultImage,
             }}
           />
 

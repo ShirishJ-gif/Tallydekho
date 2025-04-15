@@ -36,9 +36,10 @@ const StockManagement = () => {
       <Header
         title="Stock Management"
         // leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         // onLeftPress={() => navigation.navigate('dashboard')}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
         <FilterBar></FilterBar>

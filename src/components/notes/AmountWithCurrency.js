@@ -168,7 +168,7 @@ const AmountInputWithCurrency = ({label = 'Amount'}) => {
         {/* Static Currency Display */}
         <View style={styles.currencyBox}>
           <Text style={styles.currencyText}>INR</Text>
-          <Ionicons name="chevron-down" size={16} color="#6e7191" />
+          {/* <Ionicons name="chevron-down" size={16} color="#6e7191" /> */}
         </View>
 
         {/* Divider */}

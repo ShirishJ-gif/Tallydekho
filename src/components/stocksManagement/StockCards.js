@@ -3,8 +3,10 @@ import {View, Text, StyleSheet} from 'react-native';
 import {Card} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Colors from '../../utils/Colors';
+import {useNavigation} from '@react-navigation/native';
 
 const StockCards = () => {
+  const navigation = useNavigation();
   return (
     <>
       {/* Stats Row */}
@@ -18,7 +20,12 @@ const StockCards = () => {
       </View>
 
       <View style={styles.statsRow}>
-        <StatCard icon="warehouse" title="Total Warehouses" value="13" />
+        <StatCard
+          icon="warehouse"
+          title="Total Warehouses"
+          value="13"
+          onPress={() => navigation.navigate('warehouse')}
+        />
         <StatCard
           icon="alert-circle-outline"
           title="Total Low Stock Item"
@@ -29,12 +36,13 @@ const StockCards = () => {
   );
 };
 
-const StatCard = ({icon, title, value}) => {
+const StatCard = ({icon, title, value, onPress}) => {
+  const navigation = useNavigation();
   const formattedValue = value.toString();
   const [integerPart, decimalPart] = formattedValue.split('.');
 
   return (
-    <Card style={styles.statCard} mode="contained">
+    <Card style={styles.statCard} mode="contained" onPress={onPress}>
       <View style={styles.cardContent}>
         {/* Icon inside circular container */}
         <View style={styles.iconContainer}>

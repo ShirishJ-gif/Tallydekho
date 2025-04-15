@@ -15,7 +15,8 @@ const SalesScreen = () => {
       <Header
         title="Sales"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
         onRightPress={() => console.log('Open Settings')}
       />

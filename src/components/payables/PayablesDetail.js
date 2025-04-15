@@ -14,9 +14,10 @@ const PayablesDetail = ({route}) => {
       <Header
         title="Payables Detail"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
 
       <ScrollView style={styles.container}>

@@ -53,6 +53,8 @@ import JournalVoucher from './src/pages/Vouchers/JournalVoucher';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
 import Toast from 'react-native-toast-message';
 import StockMovement from './src/components/stocksManagement/StockMovement';
+import Warehouses from './src/pages/Warehouses';
+import WarehouseDetail from './src/components/stocksManagement/WarehouseDetails';
 
 const Stack = createNativeStackNavigator();
 
@@ -93,6 +95,8 @@ export default function App() {
           <Stack.Screen name="settings" component={SettingsScreen} />
           <Stack.Screen name="stocks" component={StockManagement} />
           <Stack.Screen name="stockMovement" component={StockMovement} />
+          <Stack.Screen name="warehouse" component={Warehouses} />
+          <Stack.Screen name="warehouseDetail" component={WarehouseDetail} />
           <Stack.Screen name="ledger" component={Ledger} />
           <Stack.Screen name="report" component={Reports} />
           {/* <Stack.Screen name="filter" component={FilterScreen} /> */}

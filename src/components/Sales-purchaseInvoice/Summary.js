@@ -1,11 +1,10 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 
 const Summary = () => {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
 
   return (
     <View style={styles.container}>
@@ -17,7 +16,7 @@ const Summary = () => {
       <View
         style={[
           styles.totalAmountContainer,
-          {borderBottomWidth: expanded ? 1 : 0}, // Apply border when expanded
+          {borderBottomWidth: expanded ? 1 : 1}, // Apply border when expanded
         ]}>
         <View style={styles.leftSection}>
           <Text style={styles.textGray}>Total amount</Text>
@@ -31,7 +30,7 @@ const Summary = () => {
           </TouchableOpacity>
         </View>
         <View style={styles.rightSection}>
-          <MaterialIcons name="refresh" size={16} color="#8A8A8E" />
+          <Feather name="refresh-ccw" size={16} color="#6B7280" />
           <Text style={styles.amountText}>₹125,000</Text>
         </View>
       </View>
@@ -65,12 +64,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: Colors.white,
     borderColor: Colors.border,
+    marginTop: 10,
   },
   headerContainer: {
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderColor: Colors.border,
   },
   title: {
     fontWeight: 'bold',
@@ -84,7 +82,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderTopWidth: 1,
     borderColor: Colors.border,
-    marginVertical: 3, // gap between top and bottom
+    bottomborderWidth: 1,
+    borderColor: '#F0EFF4',
   },
   innerContainer: {
     backgroundColor: '#F7F9FC',

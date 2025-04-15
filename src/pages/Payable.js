@@ -16,9 +16,10 @@ const PayableScreen = ({route}) => {
       <Header
         title="Payable"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
         <PayableCard label={'Total Payables'}></PayableCard>

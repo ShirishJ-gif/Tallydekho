@@ -115,7 +115,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 16,
     borderRadius: 10,
-    marginBottom: 16,
     marginTop: 16,
   },
   label: {
