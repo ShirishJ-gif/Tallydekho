@@ -1,15 +1,23 @@
 import React, {useState} from 'react';
-import {View, Text, FlatList, Image, StyleSheet} from 'react-native';
+import {
+  View,
+  Text,
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import Colors from '../../utils/Colors';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useNavigation} from '@react-navigation/native';
 
 const data = [
   {
     id: '1',
     name: 'Marqus Horizon',
     type: 'Party',
-    date: '07/02/2025',
-    amount: '₹50.00',
+    date: '07/02/2024',
+    amount: '₹500.00',
     overdue: true,
     avatar: 'https://randomuser.me/api/portraits/men/1.jpg',
   },
@@ -17,8 +25,8 @@ const data = [
     id: '2',
     name: 'Diego Ashley',
     type: 'Vendor',
-    date: '07/02/2025',
-    amount: '₹50.00',
+    date: '07/10/2025',
+    amount: '₹250.00',
     overdue: true,
     avatar: null,
     initials: 'M',
@@ -28,8 +36,8 @@ const data = [
     id: '3',
     name: 'Dolores Patrick',
     type: 'Supplier',
-    date: '07/02/2025',
-    amount: '₹50.00',
+    date: '21/02/2025',
+    amount: '₹785.00',
     overdue: true,
     avatar: 'https://randomuser.me/api/portraits/men/3.jpg',
   },
@@ -37,8 +45,8 @@ const data = [
     id: '4',
     name: 'Julia Martineze',
     type: 'Party',
-    date: '07/02/2025',
-    amount: '₹50.00',
+    date: '12/12/2023',
+    amount: '₹500.00',
     overdue: true,
     initials: 'J',
     bgColor: '#3498db',
@@ -47,8 +55,8 @@ const data = [
     id: '5',
     name: 'Papito Belerick',
     type: 'Supplier',
-    date: '07/02/2025',
-    amount: '₹50.00',
+    date: '10/11/2025',
+    amount: '₹7120.00',
     overdue: true,
     initials: 'P',
     bgColor: '#f4a261',
@@ -57,7 +65,7 @@ const data = [
     id: '6',
     name: 'John Drew',
     type: 'Party',
-    date: '07/02/2025',
+    date: '8/06/2024',
     amount: '₹50.00',
     overdue: true,
     initials: 'D',
@@ -82,6 +90,8 @@ const typeColors = {
 };
 
 const PartyList = ({searchText}) => {
+  const navigation = useNavigation();
+
   const filteredData = data.filter(party =>
     party.name.toLowerCase().includes(searchText.toLowerCase()),
   );
@@ -90,40 +100,44 @@ const PartyList = ({searchText}) => {
     const isLastItem = index === filteredData.length - 1;
 
     return (
-      <View style={[styles.row, isLastItem && {borderBottomWidth: 0}]}>
-        {item.avatar ? (
-          <Image source={{uri: item.avatar}} style={styles.avatar} />
-        ) : (
-          <View style={[styles.avatar, {backgroundColor: item.bgColor}]}>
-            <Text style={styles.avatarText}>{item.initials}</Text>
-          </View>
-        )}
-        <View style={styles.details}>
-          <View style={styles.nameRow}>
-            <Text style={styles.name}>{item.name}</Text>
-            <View
-              style={[
-                styles.typeBadge,
-                {backgroundColor: typeColors[item.type] + '20'},
-              ]}>
+      <TouchableOpacity
+        onPress={() => navigation.navigate('partyDetails', {party: item})}
+        activeOpacity={0.8}>
+        <View style={[styles.row, isLastItem && {borderBottomWidth: 0}]}>
+          {item.avatar ? (
+            <Image source={{uri: item.avatar}} style={styles.avatar} />
+          ) : (
+            <View style={[styles.avatar, {backgroundColor: item.bgColor}]}>
+              <Text style={styles.avatarText}>{item.initials}</Text>
+            </View>
+          )}
+          <View style={styles.details}>
+            <View style={styles.nameRow}>
+              <Text style={styles.name}>{item.name}</Text>
               <View
                 style={[
-                  styles.typeDot,
-                  {backgroundColor: typeColors[item.type]},
-                ]}
-              />
-              <Text style={[styles.typeText, {color: typeColors[item.type]}]}>
-                {item.type}
-              </Text>
+                  styles.typeBadge,
+                  {backgroundColor: typeColors[item.type] + '20'},
+                ]}>
+                <View
+                  style={[
+                    styles.typeDot,
+                    {backgroundColor: typeColors[item.type]},
+                  ]}
+                />
+                <Text style={[styles.typeText, {color: typeColors[item.type]}]}>
+                  {item.type}
+                </Text>
+              </View>
             </View>
+            <Text style={styles.subText}>Last transaction on {item.date}</Text>
           </View>
-          <Text style={styles.subText}>Last transaction on {item.date}</Text>
+          <View style={styles.amount}>
+            {item.overdue && <Text style={styles.overdue}>overdue</Text>}
+            <Text style={styles.amountText}>{item.amount}</Text>
+          </View>
         </View>
-        <View style={styles.amount}>
-          {item.overdue && <Text style={styles.overdue}>overdue</Text>}
-          <Text style={styles.amountText}>{item.amount}</Text>
-        </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -157,6 +171,7 @@ const PartyList = ({searchText}) => {
     </>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
@@ -241,11 +256,13 @@ const styles = StyleSheet.create({
     color: '#8F939E',
     fontSize: 12,
     fontWeight: '400',
+    marginRight: 10,
   },
   amountText: {
     color: '#F56359',
     fontWeight: '500',
     fontSize: 14,
+    marginRight: 10,
   },
   noResultsContainer: {
     paddingVertical: 20,

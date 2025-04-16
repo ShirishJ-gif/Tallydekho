@@ -194,7 +194,7 @@
 
 // export default BottomNav;
 
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -260,6 +260,20 @@ const QuickActionsModal = ({visible, onClose}) => {
       subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
     },
   ];
+
+  const navigationMap = {
+    'Sales Invoice': 'salesInvoice',
+    'Purchase Invoice': 'purchaseInvoice',
+    'Sales Orders': 'salesOrders',
+    'Purchase Orders': 'purchaseOrders',
+    'Payment Voucher': 'paymentVoucher',
+    'Reciept Voucher': 'recieptVoucher',
+    'Contra Voucher': 'contraVoucher',
+    'Journal Voucher': 'journalVoucher',
+    'Credit Note': 'creditNote',
+    'Debit Note': 'debitNote',
+    'Delivery Note': 'deliveryNote',
+  };
 
   useEffect(() => {
     if (!visible) {
@@ -327,32 +341,13 @@ const QuickActionsModal = ({visible, onClose}) => {
                             key={index}
                             style={styles.subOptionItem}
                             onPress={() => {
-                              onClose(); // Close the modal before navigation
-                              setTimeout(() => {
-                                if (sub === 'Sales Invoice') {
-                                  navigation.navigate('salesInvoice');
-                                } else if (sub === 'Purchase Invoice') {
-                                  navigation.navigate('purchaseInvoice');
-                                } else if (sub === 'Sales Orders') {
-                                  navigation.navigate('salesOrders');
-                                } else if (sub === 'Purchase Orders') {
-                                  navigation.navigate('purchaseOrders');
-                                } else if (sub === 'Payment Voucher') {
-                                  navigation.navigate('paymentVoucher');
-                                } else if (sub === 'Reciept Voucher') {
-                                  navigation.navigate('recieptVoucher');
-                                } else if (sub === 'Contra Voucher') {
-                                  navigation.navigate('contraVoucher');
-                                } else if (sub === 'Journal Voucher') {
-                                  navigation.navigate('journalVoucher');
-                                } else if (sub === 'Credit Note') {
-                                  navigation.navigate('creditNote');
-                                } else if (sub === 'Debit Note') {
-                                  navigation.navigate('debitNote');
-                                } else if (sub === 'Delivery Note') {
-                                  navigation.navigate('deliveryNote');
-                                }
-                              }, 300); // Small delay to ensure modal closes first
+                              onClose(); // Close the modal first
+                              const routeName = navigationMap[sub];
+                              if (routeName) {
+                                setTimeout(() => {
+                                  navigation.navigate(routeName);
+                                }, 300); // Delay to ensure modal closes
+                              }
                             }}>
                             <Text style={styles.subOptionText}>{sub}</Text>
                           </TouchableOpacity>

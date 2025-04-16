@@ -57,6 +57,7 @@ import Warehouses from './src/pages/Warehouses';
 import WarehouseDetail from './src/components/stocksManagement/WarehouseDetails';
 import Parties from './src/pages/Parties';
 import CreateParty from './src/components/parties/CreateParty';
+import PartyDetails from './src/components/parties/PartyDetails';
 
 const Stack = createNativeStackNavigator();
 
@@ -101,6 +102,7 @@ export default function App() {
           <Stack.Screen name="warehouseDetail" component={WarehouseDetail} />
           <Stack.Screen name="parties" component={Parties} />
           <Stack.Screen name="createParty" component={CreateParty} />
+          <Stack.Screen name="partyDetails" component={PartyDetails} />
           <Stack.Screen name="ledger" component={Ledger} />
           <Stack.Screen name="report" component={Reports} />
           {/* <Stack.Screen name="filter" component={FilterScreen} /> */}

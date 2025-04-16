@@ -19,7 +19,7 @@ const StockCards = () => {
         <StatCard icon="barcode" title="Number of SKUs" value="12" />
       </View>
 
-      <View style={styles.statsRow}>
+      <View style={styles.statsRow2}>
         <StatCard
           icon="warehouse"
           title="Total Warehouses"
@@ -69,12 +69,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 10,
   },
+  statsRow2: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
   statCard: {
     flex: 1,
     paddingLeft: 8,
     paddingTop: 12,
     paddingBottom: 12,
-    margin: 5,
+    margin: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
     borderWidth: 1,

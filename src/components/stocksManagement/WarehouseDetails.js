@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,8 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import Colors from '../../utils/Colors';
 import BottomNav from '../common/NavBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useNavigation} from '@react-navigation/native';
 
 const WarehouseDetail = ({route}) => {
   const {warehouse} = route.params;
@@ -23,13 +25,16 @@ const WarehouseDetail = ({route}) => {
     value = 12000,
     products = [],
   } = warehouse;
+  const navigation = useNavigation();
 
   return (
     <>
       <View style={styles.headerContainer}>
-        <Ionicons name="chevron-back" size={24} color="#6F7C97" />
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="chevron-back" size={24} color="#8F939E" />
+        </TouchableOpacity>
         <Text style={styles.title}>{name}</Text>
-        <Ionicons name="settings" size={24} color="#6F7C97" />
+        <Ionicons name="document" size={24} color="#8F939E" />
       </View>
 
       <ScrollView style={styles.container}>
@@ -43,25 +48,63 @@ const WarehouseDetail = ({route}) => {
             borderColor: Colors.border,
           }}>
           <View style={styles.infoRow}>
+            {/* Category */}
             <View style={styles.infoBox}>
-              <Text style={styles.label}>Category</Text>
+              <View style={{}}>
+                <Icon
+                  name="apps"
+                  size={18}
+                  color="#8F939E"
+                  style={{marginRight: 4}}
+                />
+                <Text style={styles.label}>Category</Text>
+              </View>
+
               <View style={[styles.badge, {backgroundColor: `${color}20`}]}>
                 <View style={[styles.dot, {backgroundColor: color}]} />
                 <Text style={[styles.badgeText, {color}]}>{category}</Text>
               </View>
             </View>
 
+            {/* Location */}
             <View style={styles.infoBox}>
+              <Icon
+                name="map-marker"
+                size={18}
+                color="#8F939E"
+                style={{marginRight: 4}}
+              />
               <Text style={styles.label}>Location</Text>
+
               <Text style={styles.valueText}>{location}</Text>
             </View>
 
+            {/* Stock Info */}
             <View style={styles.infoBox}>
-              <Text style={styles.label}>Stocks</Text>
-              <Text style={[styles.stock, {color: '#16C47F'}]}>
-                {stock} in stocks
-              </Text>
-              <Text style={styles.value}>item(s) value ₹{value}</Text>
+              <Icon
+                name="cube-outline"
+                size={18}
+                color="#8F939E"
+                style={{marginRight: 4}}
+              />
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                <Text
+                  style={{color: '#16C47F', fontWeight: '400', fontSize: 12}}>
+                  {stock}
+                </Text>
+                <Text style={{color: '#8F939E', fontSize: 12}}> in stocks</Text>
+              </View>
+
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <Text style={styles.value}>
+                  item(s) value <Text style={styles.amount}>₹{value}</Text>
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -80,8 +123,8 @@ const WarehouseDetail = ({route}) => {
             <MaterialCommunityIcons name="magnify" size={20} color="#6F7C97" />
             <TextInput
               placeholder="Search for recent transactions..."
-              placeholderTextColor={'#000'}
-              style={{flex: 1, marginLeft: 8 , color:'#000'}}
+              placeholderTextColor={'#8F939E'}
+              style={{flex: 1, marginLeft: 8, color: '#000'}}
             />
             <MaterialCommunityIcons
               name="filter-variant"
@@ -150,7 +193,7 @@ const styles = StyleSheet.create({
   },
   container: {padding: 16, backgroundColor: Colors.backgroundColorPrimary},
   title: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '600',
     textAlign: 'center',
     flex: 1,
@@ -162,11 +205,18 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: '#F7F9FC',
     borderRadius: 12,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
   },
-  label: {fontSize: 12, color: '#666', marginBottom: 6},
-  valueText: {fontSize: 14, fontWeight: '500'},
-  stock: {fontSize: 14, fontWeight: '600'},
-  value: {fontSize: 12, color: '#888', marginTop: 4},
+  label: {fontSize: 12, color: '#8F939E', marginBottom: 6, fontWeight: '400'},
+  valueText: {fontSize: 14, fontWeight: '400', color: '#494D58'},
+  stock: {fontSize: 12, fontWeight: '400', color: '#8F939E'},
+  value: {fontSize: 12, color: '#8F939E', marginTop: 6},
+  amount: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#494D58',
+  },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
