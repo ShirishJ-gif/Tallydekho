@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback} from 'react';
 import {View, StyleSheet, Text, TextInput, ScrollView} from 'react-native';
 import Header from '../components/common/Header';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../utils/Colors';
 import {Card} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -11,6 +11,14 @@ import BottomNav from '../components/common/NavBar';
 const Parties = () => {
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
+
+  //  Clear search text when screen is focused
+  useFocusEffect(
+    useCallback(() => {
+      setSearchText('');
+    }, []),
+  );
+
   return (
     <>
       <Header

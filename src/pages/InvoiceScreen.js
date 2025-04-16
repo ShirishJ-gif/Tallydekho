@@ -14,6 +14,7 @@ import Header from '../components/common/Header';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../utils/Colors';
+import TableNew from '../components/Invoice/TableWithApi';
 
 const InvoiceScreen = () => {
   const navigation = useNavigation();
@@ -42,8 +43,10 @@ const InvoiceScreen = () => {
           billTo="Samsung Electronics Company Limited"
           status="Paid" // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
         />
-        <Table></Table>
-        <Narration></Narration>
+        <Table />
+        {/* <TableNew/> */}
+
+        <Narration />
       </ScrollView>
       <View style={styles.bottomcontainer}>
         <TouchableOpacity style={styles.button}>

@@ -288,6 +288,18 @@ const Profile = ({route, navigation}) => {
     {label: 'Hindi', value: 'Hindi'},
     {label: 'French', value: 'French'},
     {label: 'Spanish', value: 'Spanish'},
+    {label: 'German', value: 'German'},
+    {label: 'Italian', value: 'Italian'},
+    {label: 'Portuguese', value: 'Portuguese'},
+    {label: 'Chinese', value: 'Chinese'},
+    {label: 'Arabic', value: 'Arabic'},
+    {label: 'Japanese', value: 'Japanese'},
+    {label: 'Russian', value: 'Russian'},
+    {label: 'Korean', value: 'Korean'},
+    {label: 'Turkish', value: 'Turkish'},
+    {label: 'Dutch', value: 'Dutch'},
+    {label: 'Swedish', value: 'Swedish'},
+    {label: 'Greek', value: 'Greek'},
   ]);
 
   // State for Currency Dropdown
@@ -299,21 +311,21 @@ const Profile = ({route, navigation}) => {
   const [currency, setCurrency] = useState('₹ Rupee');
   const [currencyItems, setCurrencyItems] = useState([
     {label: '₹ Rupee', value: '₹ Rupee'},
-    {label: '$ Dollar (USD)', value: '$ Dollar (USD)'},
+    {label: '$ Dollar ', value: '$ Dollar'},
     {label: '€ Euro', value: '€ Euro'},
-    {label: '£ Pound (GBP)', value: '£ Pound (GBP)'},
-    {label: '¥ Yen (JPY)', value: '¥ Yen (JPY)'},
-    {label: '₩ Won (KRW)', value: '₩ Won (KRW)'},
-    {label: '₽ Ruble (RUB)', value: '₽ Ruble (RUB)'},
-    {label: 'R$ Real (BRL)', value: 'R$ Real (BRL)'},
-    {label: '₺ Lira (TRY)', value: '₺ Lira (TRY)'},
-    {label: 'د.إ Dirham (AED)', value: 'د.إ Dirham (AED)'},
-    {label: '₪ Shekel (ILS)', value: '₪ Shekel (ILS)'},
-    {label: '₦ Naira (NGN)', value: '₦ Naira (NGN)'},
-    {label: '₫ Dong (VND)', value: '₫ Dong (VND)'},
-    {label: '฿ Baht (THB)', value: '฿ Baht (THB)'},
-    {label: 'CHF Franc (CHF)', value: 'CHF Franc (CHF)'},
-    {label: 'A$ Dollar (AUD)', value: 'A$ Dollar (AUD)'},
+    {label: '£ Pound ', value: '£ Pound (GBP)'},
+    {label: '¥ Yen ', value: '¥ Yen (JPY)'},
+    {label: '₩ Won ', value: '₩ Won (KRW)'},
+    {label: '₽ Ruble ', value: '₽ Ruble (RUB)'},
+    {label: 'R$ Real ', value: 'R$ Real (BRL)'},
+    {label: '₺ Lira ', value: '₺ Lira (TRY)'},
+    {label: 'د.إ Dirham ', value: 'د.إ Dirham (AED)'},
+    {label: '₪ Shekel ', value: '₪ Shekel (ILS)'},
+    {label: '₦ Naira ', value: '₦ Naira (NGN)'},
+    {label: '₫ Dong ', value: '₫ Dong (VND)'},
+    {label: '฿ Baht ', value: '฿ Baht (THB)'},
+    {label: 'CHF Franc ', value: 'CHF Franc (CHF)'},
+    {label: 'A$ Dollar ', value: 'A$ Dollar (AUD)'},
   ]);
 
   // State for profile data
@@ -384,11 +396,12 @@ const Profile = ({route, navigation}) => {
         title="Profile"
         leftIcon="chevron-left"
         rightIcon="log-out"
+        rightIconColor="#F56359"
         onLeftPress={() => navigation.navigate('settings')}
       />
       <View style={styles.container}>
-        {/* Profile Card */}
-        <Card style={styles.profileCard}>
+        {/* Profile Section */}
+        <View style={styles.profileCard}>
           <View style={styles.profileContent}>
             <View style={styles.avatarWrapper}>
               <Avatar.Image size={80} source={{uri: profileImage}} />
@@ -407,9 +420,10 @@ const Profile = ({route, navigation}) => {
             <Text style={styles.phone}>{profileData.phone}</Text>
             <Text style={styles.email}>{profileData.email}</Text>
           </View>
-        </Card>
+        </View>
 
-        <Card style={styles.quickActionsCard}>
+        {/* Quick Actions Section */}
+        <View style={styles.quickActionsCard}>
           <View style={styles.quickActionsHeader}>
             <Text style={styles.quickActionsTitle}>Quick Actions</Text>
             <Feather name="more-horizontal" size={24} color="#6F7C97" />
@@ -468,7 +482,7 @@ const Profile = ({route, navigation}) => {
               />
             </View>
           </View>
-        </Card>
+        </View>
       </View>
     </>
   );
@@ -487,7 +501,8 @@ const styles = StyleSheet.create({
     padding: 20,
     borderRadius: 12,
     alignItems: 'center',
-    elevation: 3,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   profileContent: {
     alignItems: 'center',
@@ -529,15 +544,13 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   quickActionsCard: {
-    width: '92%',
+    width: '90%',
     backgroundColor: Colors.white,
     padding: 20,
     marginTop: 20,
     borderRadius: 12,
-    elevation: 3,
-    shadowColor: Colors.black,
-    shadowOpacity: 0.1,
-    shadowOffset: {width: 0, height: 2},
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   quickActionsTitle: {
     fontSize: 16,
@@ -560,7 +573,7 @@ const styles = StyleSheet.create({
   actionItem: {
     flex: 1,
     alignItems: 'center',
-    padding: 15,
+    padding: 10,
     borderRadius: 20,
     marginHorizontal: 5,
     borderWidth: 1,

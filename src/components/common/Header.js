@@ -20,6 +20,8 @@ const Header = ({
   rightIconType = 'Feather',
   onLeftPress,
   onRightPress,
+  rightIconColor = '#8F939E', // Default color 
+  leftIconColor = '#8F939E',
   style,
 }) => {
   const navigation = useNavigation();
@@ -31,7 +33,7 @@ const Header = ({
     <View style={[styles.header, style]}>
       <TouchableOpacity
         onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
-        <LeftIconComponent name={leftIcon} size={24} color="#8F939E" />
+        <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
       </TouchableOpacity>
 
       <TextSemibold
@@ -45,7 +47,11 @@ const Header = ({
       <View style={styles.rightIconContainer}>
         {rightIcon && (
           <TouchableOpacity onPress={onRightPress}>
-            <RightIconComponent name={rightIcon} size={24} color="#8F939E" />
+            <RightIconComponent
+              name={rightIcon}
+              size={24}
+              color={rightIconColor}
+            />
           </TouchableOpacity>
         )}
       </View>

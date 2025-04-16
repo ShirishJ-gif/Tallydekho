@@ -55,6 +55,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Header from '../common/Header';
+import Colors from '../../utils/Colors';
 
 // Sample data for dynamic rendering (can be fetched from an API or state)
 const planData = {
@@ -160,9 +161,9 @@ const SubscriptionScreen = ({navigation}) => {
               accessibilityLabel="Feature Icon"
             />
             <View style={styles.featureList}>
-              <Text>Advanced Financial Reports</Text>
-              <Text>Automated Tax Calculations</Text>
-              <Text>Priority Customer Support</Text>
+              <Text style={{color: '#fff'}}>Advanced Financial Reports</Text>
+              <Text style={{color: '#fff'}}>Automated Tax Calculations</Text>
+              <Text style={{color: '#fff'}}>Priority Customer Support</Text>
             </View>
             <Pressable
               style={styles.upgradeButton}
@@ -188,7 +189,7 @@ const SubscriptionScreen = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F8F9FC'},
+  container: {flex: 1, padding: 10, backgroundColor: Colors.backgroundColorPrimary},
   planCard: {
     backgroundColor: '#1a3c34',
     padding: 15,

@@ -12,7 +12,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 const PartyInfo = () => {
   const [partyType, setPartyType] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
-  const partyTypes = ['Other', 'Customer', 'Vendor', 'Supplier'];
+  const partyTypes = ['Other', 'Party', 'Vendor', 'Supplier'];
 
   return (
     <View style={styles.container}>
@@ -35,7 +35,7 @@ const PartyInfo = () => {
             alignItems: 'center',
           }}>
           <Text style={{color: partyType ? '#000' : '#aaa'}}>
-            {partyType || 'Customer, vendor, supplier'}
+            {partyType || 'Party, Vendor, Supplier'}
           </Text>
           <Icon
             name={showDropdown ? 'chevron-up' : 'chevron-down'}
