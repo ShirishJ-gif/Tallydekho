@@ -64,7 +64,7 @@ export default function App() {
         <Stack.Screen name="sync" component={SyncTally} />
         <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
         <Stack.Screen name="pairNew" component={PairTallynew} />
-        <Stack.Screen name="dashboard" component={Dashboard} />
+        <Stack.Screen name="dashboard"  component={Dashboard} />
         {/* <Stack.Screen name="dashboard" component={DashboardNew} /> */}
         <Stack.Screen name="notification" component={NotificationsScreen} />
         <Stack.Screen name="sales" component={SalesScreen} />
