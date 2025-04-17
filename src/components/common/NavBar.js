@@ -116,12 +116,12 @@
 //         flexDirection: 'row',
 //         justifyContent: 'space-around',
 //         alignItems: 'center',
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         paddingVertical: 10,
 //         borderColor: '#ddd',
 //     },
 //     navItem: { alignItems: 'center' },
-//     navText: { fontSize: 12, color: '#000' },
+//     navText: { fontSize: 12, color: Colors.black },
 //     plusButton: { justifyContent: 'center', alignItems: 'center' },
 //     plusIconContainer: {
 //         backgroundColor: '#009688',
@@ -144,7 +144,7 @@
 //     },
 //     headerText: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
 //     actionContainer: {
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         borderRadius: 10,
 //         marginVertical: 5,
 //         overflow: 'hidden',
@@ -167,11 +167,11 @@
 //         alignItems: 'center',
 //         marginRight: 10,
 //     },
-//     actionText: { fontSize: 16, color: '#000', flex: 1 },
+//     actionText: { fontSize: 16, color: Colors.black, flex: 1 },
 
 //     // Child Container (Sub-options)
 //     subOptionsContainer: {
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         marginBottom: 5,
 //         borderRadius: 10,
 //         overflow: 'hidden',
@@ -181,7 +181,7 @@
 //         paddingVertical: 10,
 //         paddingLeft: 30,
 //     },
-//     subOptionText: { fontSize: 14, color: '#000' },
+//     subOptionText: { fontSize: 14, color: Colors.black },
 
 //     closeButton: {
 //         alignSelf: 'center',
@@ -194,7 +194,7 @@
 
 // export default BottomNav;
 
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -206,6 +206,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useNavigationState} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const QuickActionsModal = ({visible, onClose}) => {
   const navigation = useNavigation();
@@ -215,18 +216,18 @@ const QuickActionsModal = ({visible, onClose}) => {
   const quickActions = [
     {
       id: '1',
-      name: 'Invoice',
-      icon: 'file-text',
-      iconBg: '#07624C',
-      iconBorderColor: '#00503D',
-      subOptions: ['Sales Invoice', 'Purchase Invoice'],
-    },
-    {
-      id: '2',
       name: 'Quotations',
       icon: 'file',
       iconBg: '#F35613',
       iconBorderColor: '#B93800',
+      subOptions: [],
+    },
+    {
+      id: '2',
+      name: 'Invoice',
+      icon: 'file-text',
+      iconBg: '#07624C',
+      iconBorderColor: '#00503D',
       subOptions: ['Sales Invoice', 'Purchase Invoice'],
     },
     {
@@ -235,7 +236,7 @@ const QuickActionsModal = ({visible, onClose}) => {
       icon: 'shopping-cart',
       iconBg: '#15439D',
       iconBorderColor: '#001B52',
-      subOptions: ['Sales Orders', 'Purchase Invoice'],
+      subOptions: ['Sales Orders', 'Purchase Orders'],
     },
     {
       id: '4',
@@ -259,6 +260,20 @@ const QuickActionsModal = ({visible, onClose}) => {
       subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
     },
   ];
+
+  const navigationMap = {
+    'Sales Invoice': 'salesInvoice',
+    'Purchase Invoice': 'purchaseInvoice',
+    'Sales Orders': 'salesOrders',
+    'Purchase Orders': 'purchaseOrders',
+    'Payment Voucher': 'paymentVoucher',
+    'Reciept Voucher': 'recieptVoucher',
+    'Contra Voucher': 'contraVoucher',
+    'Journal Voucher': 'journalVoucher',
+    'Credit Note': 'creditNote',
+    'Debit Note': 'debitNote',
+    'Delivery Note': 'deliveryNote',
+  };
 
   useEffect(() => {
     if (!visible) {
@@ -326,30 +341,13 @@ const QuickActionsModal = ({visible, onClose}) => {
                             key={index}
                             style={styles.subOptionItem}
                             onPress={() => {
-                              onClose(); // Close the modal before navigation
-                              setTimeout(() => {
-                                if (sub === 'Sales Invoice') {
-                                  navigation.navigate('salesInvoice');
-                                } else if (sub === 'Purchase Invoice') {
-                                  navigation.navigate('purchaseInvoice');
-                                } else if (sub === 'Sales Orders') {
-                                  navigation.navigate('salesOrders');
-                                } else if (sub === 'Payment Voucher') {
-                                  navigation.navigate('paymentVoucher');
-                                } else if (sub === 'Reciept Voucher') {
-                                  navigation.navigate('recieptVoucher');
-                                } else if (sub === 'Contra Voucher') {
-                                  navigation.navigate('contraVoucher');
-                                 } else if (sub === 'Journal Voucher') {
-                                  navigation.navigate('journalVoucher');
-                                } else if (sub === 'Credit Note') {
-                                  navigation.navigate('creditNote');
-                                } else if (sub === 'Debit Note') {
-                                  navigation.navigate('debitNote');
-                                } else if (sub === 'Delivery Note') {
-                                  navigation.navigate('deliveryNote');
-                                }
-                              }, 300); // Small delay to ensure modal closes first
+                              onClose(); // Close the modal first
+                              const routeName = navigationMap[sub];
+                              if (routeName) {
+                                setTimeout(() => {
+                                  navigation.navigate(routeName);
+                                }, 300); // Delay to ensure modal closes
+                              }
                             }}>
                             <Text style={styles.subOptionText}>{sub}</Text>
                           </TouchableOpacity>
@@ -434,7 +432,7 @@ const styles = StyleSheet.create({
   //   flexDirection: 'row',
   //   justifyContent: 'space-around',
   //   alignItems: 'center',
-  //   backgroundColor: '#fff',
+  //   backgroundColor: Colors.white,
   //   paddingVertical: 10,
   //   borderColor: '#ddd',
   // },
@@ -442,17 +440,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     borderColor: '#ddd',
-    shadowColor: '#000', // Black color for shadow
+    shadowColor: Colors.black, // Black color for shadow
     shadowOffset: {width: 0, height: -4}, // Matches 0px -4px
     shadowOpacity: 0.05, // Approximation of #0000000D (which is ~5% opacity)
     shadowRadius: 12, // Matches blur radius 12px
     elevation: 4, // Android shadow equivalent
   },
   navItem: {alignItems: 'center'},
-  navText: {fontSize: 12, color: '#000'},
+  navText: {fontSize: 12, color: Colors.black},
   plusButton: {justifyContent: 'center', alignItems: 'center'},
   plusIconContainer: {
     backgroundColor: '#009688',
@@ -480,7 +478,7 @@ const styles = StyleSheet.create({
     color: '#1F2736',
   },
   actionContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginVertical: 5,
     overflow: 'hidden',
@@ -504,11 +502,11 @@ const styles = StyleSheet.create({
     marginRight: 10,
     borderWidth: 1,
   },
-  actionText: {fontSize: 16, color: '#000', flex: 1},
+  actionText: {fontSize: 16, color: Colors.black, flex: 1},
 
   // Child Container (Sub-options)
   subOptionsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginBottom: 5,
     borderRadius: 10,
     overflow: 'hidden',
@@ -518,7 +516,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 30,
   },
-  subOptionText: {fontSize: 14, color: '#8F939E'},
+  subOptionText: {fontSize: 14, color: Colors.secondaryText},
 
   closeButton: {
     alignSelf: 'center',

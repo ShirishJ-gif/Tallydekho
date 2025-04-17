@@ -3,6 +3,7 @@ import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
 import {Card, Avatar} from 'react-native-paper';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const stockData = [
   {
@@ -58,33 +59,36 @@ const ProductList = () => {
         data={stockData}
         keyExtractor={item => item.id}
         renderItem={({item, index}) => (
-          <Card
-            style={[
-              styles.productCard,
-              index !== stockData.length - 1 && styles.productBorder,
-            ]}
-            mode="contained">
-            <View style={styles.productRow}>
-              <Avatar.Text size={40} label={item.icon} />
-              <View style={styles.productDetails}>
-                <Text style={styles.productTitle}>{item.name}</Text>
-                <Text style={styles.productSku}>SKU: {item.sku}</Text>
-              </View>
-              <View style={styles.productRight}>
-                {/* Warehouse Tag with Icon */}
-                <View style={styles.warehouseTag}>
-                  <Feather
-                    name="map-pin"
-                    size={18}
-                    color="#6F7C97"
-                    style={styles.warehouseIcon}
-                  />
-                  <Text style={styles.warehouseText}>{item.warehouse}</Text>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('stockMovement')}>
+            <Card
+              style={[
+                styles.productCard,
+                index !== stockData.length - 1 && styles.productBorder,
+              ]}
+              mode="contained">
+              <View style={styles.productRow}>
+                <Avatar.Text size={40} label={item.icon} />
+                <View style={styles.productDetails}>
+                  <Text style={styles.productTitle}>{item.name}</Text>
+                  <Text style={styles.productSku}>SKU: {item.sku}</Text>
                 </View>
-                <Text style={styles.stockStatus}>{item.stock}</Text>
+                <View style={styles.productRight}>
+                  {/* Warehouse Tag with Icon */}
+                  <View style={styles.warehouseTag}>
+                    <Feather
+                      name="map-pin"
+                      size={18}
+                      color="#6F7C97"
+                      style={styles.warehouseIcon}
+                    />
+                    <Text style={styles.warehouseText}>{item.warehouse}</Text>
+                  </View>
+                  <Text style={styles.stockStatus}>{item.stock}</Text>
+                </View>
               </View>
-            </View>
-          </Card>
+            </Card>
+          </TouchableOpacity>
         )}
       />
     </View>
@@ -93,12 +97,12 @@ const ProductList = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   productsHeader: {
     flexDirection: 'row',
@@ -113,12 +117,12 @@ const styles = StyleSheet.create({
   productCard: {
     marginVertical: 5,
     padding: 10,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   productBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
     paddingBottom: 10,
   },
   productRow: {
@@ -154,7 +158,7 @@ const styles = StyleSheet.create({
   },
   warehouseText: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   stockStatus: {
     fontSize: 12,

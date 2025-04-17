@@ -13,6 +13,8 @@ import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
+import Colors from '../utils/Colors';
+import TableNew from '../components/Invoice/TableWithApi';
 
 const InvoiceScreen = () => {
   const navigation = useNavigation();
@@ -41,8 +43,10 @@ const InvoiceScreen = () => {
           billTo="Samsung Electronics Company Limited"
           status="Paid" // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
         />
-        <Table></Table>
-        <Narration></Narration>
+        <Table />
+        {/* <TableNew/> */}
+
+        <Narration />
       </ScrollView>
       <View style={styles.bottomcontainer}>
         <TouchableOpacity style={styles.button}>
@@ -62,12 +66,12 @@ const InvoiceScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F8F8',
+    backgroundColor: Colors.backgroundColorPrimary,
     padding: 16,
   },
   bottomcontainer: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   button: {
     backgroundColor: '#07624C',
@@ -79,7 +83,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 14,
     fontWeight: 'bold',
     marginLeft: 6,
@@ -94,7 +98,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   shareText: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 14,
     marginLeft: 6,
   },

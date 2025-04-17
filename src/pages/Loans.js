@@ -8,6 +8,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import LoansBody from '../components/loans/LoansBody';
 import LoanCard from '../components/loans/CardList';
 import CardList from '../components/loans/CardList';
+import Colors from '../utils/Colors';
 
 const LoansScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -93,11 +94,15 @@ const LoansScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   mainContainer: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
-    backgroundColor: '#FFFFFF',
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
     borderRadius: 15, // Added border radius for main container
   },
   borderedContainer: {
@@ -105,13 +110,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
-    backgroundColor: '#FFFFFF',
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
     borderBottomEndRadius: 15,
   },
   divider: {
     width: 1,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     height: '100%',
   },
   salesSection: {
@@ -132,12 +137,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   amount: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
   },
   decimal: {
     fontSize: 14,

@@ -8,6 +8,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const ReferenceRemarksForm = () => {
   const [selectedRef, setSelectedRef] = useState('');
@@ -24,7 +25,7 @@ const ReferenceRemarksForm = () => {
           <Text style={styles.title}>Reference</Text>
           <Text style={styles.label}>Credit Reference</Text>
           <TouchableOpacity onPress={toggleDropdown} style={styles.dropdown}>
-            <Text style={{color: selectedRef ? '#000' : '#999'}}>
+            <Text style={{color: selectedRef ? Colors.black : '#999'}}>
               {selectedRef || 'Return, Discount, Damaged Goods, etc.'}
             </Text>
             <Ionicons
@@ -60,10 +61,10 @@ const ReferenceRemarksForm = () => {
             multiline
             numberOfLines={4}
             placeholder="Describe the item or service, including quantity, rate, and any special notes."
-            placeholderTextColor={'#8F939E'}
+            placeholderTextColor={Colors.secondaryText}
             value={remarks}
             onChangeText={setRemarks}
-            maxLength={2000}
+            maxLength={1000}
           />
           <Text style={styles.charCount}>{`${remarks.length}/1000`}</Text>
         </View>
@@ -84,27 +85,27 @@ const styles = StyleSheet.create({
     backgroundColor: '#f2f2f2',
   },
   box: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 12,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   title: {
     fontWeight: '600',
     fontSize: 16,
     marginBottom: 4,
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   label: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 8,
   },
   dropdown: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 14,
@@ -113,30 +114,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dropdownMenu: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#fff',
     borderRadius: 10,
     marginTop: 6,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   dropdownItem: {
     padding: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   textArea: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 12,
     padding: 12,
     minHeight: 130,
     textAlignVertical: 'top',
     marginTop: 4,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   charCount: {
     textAlign: 'right',
-    color: '#8F939E',
+    color: Colors.secondaryText,
     fontSize: 12,
     marginTop: 4,
   },
@@ -147,7 +148,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
     fontWeight: '600',
     fontSize: 16,
   },

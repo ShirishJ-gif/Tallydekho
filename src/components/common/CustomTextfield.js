@@ -1,4 +1,3 @@
-
 // import React from 'react';
 // import { TextInput } from 'react-native-paper';
 
@@ -9,7 +8,7 @@
 //       value={value}
 //       onChangeText={onChangeText}
 //       mode="flat"
-//       left={leftIcon ? <TextInput.Icon icon={() => leftIcon(24, '#000')} /> : null}
+//       left={leftIcon ? <TextInput.Icon icon={() => leftIcon(24, Colors.black)} /> : null}
 //       right={isDropdown ? <TextInput.Icon icon="chevron-down" /> : null}
 //       placeholder={placeholder}
 //       placeholderTextColor="#8F9393"
@@ -18,7 +17,7 @@
 //       style={{
 //         width: '100%',
 //         marginBottom: 15,
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         borderWidth: 1,
 //         borderColor: '#ccc',
 //         borderRadius: 8,
@@ -30,8 +29,8 @@
 //       theme={{
 //         colors: {
 //           primary: 'transparent',
-//           text: '#000',
-//           background: '#fff',
+//           text: Colors.black,
+//           background: Colors.white,
 //         },
 //       }}
 //     />
@@ -40,12 +39,18 @@
 
 // export default CustomTextInput;
 
-
 import React from 'react';
-import { View } from 'react-native';
-import { TextInput } from 'react-native-paper';
+import {View} from 'react-native';
+import {TextInput} from 'react-native-paper';
+import Colors from '../../utils/Colors';
 
-const CustomTextInput = ({ placeholder, value, onChangeText, isDropdown, leftIcon }) => {
+const CustomTextInput = ({
+  placeholder,
+  value,
+  onChangeText,
+  isDropdown,
+  leftIcon,
+}) => {
   return (
     <View
       style={{
@@ -53,15 +58,18 @@ const CustomTextInput = ({ placeholder, value, onChangeText, isDropdown, leftIco
         borderWidth: 1,
         borderColor: '#ccc',
         overflow: 'hidden',
-        backgroundColor: '#fff',
+        backgroundColor: Colors.white,
         marginBottom: 10,
-      }}
-    >
+      }}>
       <TextInput
         value={value}
         onChangeText={onChangeText}
         mode="flat"
-        left={leftIcon ? <TextInput.Icon icon={() => leftIcon(24, '#000')} /> : null}
+        left={
+          leftIcon ? (
+            <TextInput.Icon icon={() => leftIcon(24, Colors.black)} />
+          ) : null
+        }
         right={isDropdown ? <TextInput.Icon icon="chevron-down" /> : null}
         placeholder={placeholder}
         placeholderTextColor="#8F9393"
@@ -75,7 +83,7 @@ const CustomTextInput = ({ placeholder, value, onChangeText, isDropdown, leftIco
         theme={{
           colors: {
             primary: 'transparent',
-            text: '#000',
+            text: Colors.black,
             background: 'transparent',
           },
         }}

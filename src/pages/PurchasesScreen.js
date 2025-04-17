@@ -8,6 +8,7 @@ import {categoryColors} from '../utils/Constants';
 import Header from '../components/common/Header';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
+import Colors from '../utils/Colors';
 
 const PurchasesScreen = () => {
   const navigation = useNavigation();
@@ -18,9 +19,10 @@ const PurchasesScreen = () => {
       <Header
         title="Purchases"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
         <FlatList
@@ -58,7 +60,7 @@ const PurchasesScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 16,
     marginTop: 10,
     marginBottom: 10,
@@ -83,10 +85,10 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   containernew: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 16,
     borderRadius: 10,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     marginTop: 10,
   },
   headernew: {

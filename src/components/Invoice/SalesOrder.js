@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {getStatusStyle} from '../../utils/Constants'; // Ensure this import is correct
+import Colors from '../../utils/Colors';
 
 const InvoiceComponent = ({
   fromName,
@@ -12,7 +13,6 @@ const InvoiceComponent = ({
   billTo,
   status,
 }) => {
-
   // // Check if status is passed correctly
   // console.log('Status:', status); // Make sure this matches one of the cases ('Paid', 'Unpaid', etc.)
 
@@ -108,14 +108,14 @@ const InvoiceComponent = ({
 const styles = StyleSheet.create({
   container: {
     padding: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginBottom: 20,
   },
   section: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     marginTop: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   avatarcontainer: {
     marginLeft: 15,
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   avatarText: {
-    color: 'white',
+    color: Colors.white,
     fontWeight: 'bold',
     fontSize: 14,
   },
@@ -171,11 +171,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 3,
     marginLeft: 30,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   address: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginBottom: 2,
     marginLeft: 30,
   },
@@ -184,15 +184,15 @@ const styles = StyleSheet.create({
   },
   orderNumber: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   invoiceDetail: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   boldText: {
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   statuscontainer: {
     alignItems: 'flex-start',
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 6,
     marginRight: 8,
-    borderWidth:1
+    borderWidth: 1,
   },
   statusbadgeText: {
     fontSize: 14,

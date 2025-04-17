@@ -5,6 +5,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {getStatusStyle} from '../../utils/Constants';
 import {useNavigation} from '@react-navigation/native';
 import FilterModalTwo from '../Modal/FilterModalTwo';
+import Colors from '../../utils/Colors';
 
 const RecievablesBody = () => {
   const [selectedFilter, setSelectedFilter] = useState('All');
@@ -70,7 +71,7 @@ const RecievablesBody = () => {
         <FilterModalTwo
           isVisible={isFilterModalVisible}
           setIsVisible={setFilterModalVisible}
-          setFilterModalVisible ={setFilterModalVisible}
+          setFilterModalVisible={setFilterModalVisible}
         />
       )}
 
@@ -161,7 +162,7 @@ const RecievablesBody = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
   },
   header: {
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   filterContainer: {
     flexDirection: 'row',
@@ -190,13 +191,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   activeFilter: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
   },
   paymentItem: {
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   paymentDetails: {
     flexDirection: 'column',
@@ -227,7 +228,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     flex: 1,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   amountRow: {
     flexDirection: 'row',
@@ -236,13 +237,13 @@ const styles = StyleSheet.create({
   },
   paymentDate: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   paymentAmount: {
     fontSize: 16,
     fontWeight: '500',
     marginRight: 2,
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   statusBadge: {
     marginRight: 1,

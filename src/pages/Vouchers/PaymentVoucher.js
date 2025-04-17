@@ -1,9 +1,26 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import CustomerSelector from '../../components/notes/CustomerSelector';
+import Remarks from '../../components/voucher/Remarks';
+import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
+import Colors from '../../utils/Colors';
 
 const Paymentvoucher = ({navigation}) => {
+  const [vendorModalVisible, setVendorModalVisible] = useState(false);
+
+  const [customerList, setCustomerList] = useState([
+    'John Doeloe',
+    'John Doesmatik',
+  ]);
+
+  const handleAddVendor = vendor => {
+    if (vendor && vendor.businessName?.trim() !== '') {
+      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
+    }
+    setVendorModalVisible(false);
+  };
+
   return (
     <>
       <Header
@@ -14,22 +31,34 @@ const Paymentvoucher = ({navigation}) => {
       <ScrollView style={styles.container}>
         <CustomerSelector
           heading="Party Information"
-          subHeading="Vendor"
-          customerList={['John Doeloe', 'John Doemastik']}
+          subHeading="Customer Name"
+          // customerList={['John Doeloe', 'John Doemastik']}
+          customerList={customerList}
+          onAddNewCustomer={() => setVendorModalVisible(true)}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
           onCustomerSelect={name => console.log('Selected customer:', name)}
           showEntryMode={true}
           showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+          // onAddNewCustomer={() => console.log('Add New pressed')}
         />
+        <AddNewVendorBottomSheet
+          visible={vendorModalVisible}
+          onClose={() => setVendorModalVisible(false)}
+          onAddVendor={handleAddVendor}
+        />
+        <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default Paymentvoucher;

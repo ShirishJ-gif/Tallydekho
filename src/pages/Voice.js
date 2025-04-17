@@ -221,7 +221,7 @@
 //     textAlign: 'center',
 //     borderRadius: 5,
 //     marginVertical: 3,
-//     shadowColor: '#000',
+//     shadowColor: Colors.black,
 //     shadowOffset: {width: 0, height: 1},
 //     shadowOpacity: 0.2,
 //     shadowRadius: 1,
@@ -393,7 +393,7 @@
 //   container: {
 //     flex: 1,
 //     padding: 20,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     justifyContent: 'center',
 //     alignItems: 'center',
 //   },
@@ -451,177 +451,178 @@
 
 // export default VoiceTest;
 
-import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  PermissionsAndroid,
-  Platform,
-} from 'react-native';
+// import React, {useEffect, useState} from 'react';
+// import {
+//   View,
+//   Text,
+//   TouchableOpacity,
+//   StyleSheet,
+//   PermissionsAndroid,
+//   Platform,
+// } from 'react-native';
+// import Colors from '../utils/Colors';
 
-let Voice;
-try {
-  Voice = require('@react-native-community/voice').default;
-} catch (e) {
-  console.error('Failed to load Voice module:', e);
-}
+// let Voice;
+// try {
+//   Voice = require('@react-native-community/voice').default;
+// } catch (e) {
+//   console.error('Failed to load Voice module:', e);
+// }
 
-const VoiceTest = () => {
-  const [isRecording, setIsRecording] = useState(false);
-  const [results, setResults] = useState([]);
-  const [error, setError] = useState(null);
-  const [wordList, setWordList] = useState([
-    // Pretend these came from API
-    'apple',
-    'banana',
-    'orange',
-    'grape',
-  ]);
+// const VoiceTest = () => {
+//   const [isRecording, setIsRecording] = useState(false);
+//   const [results, setResults] = useState([]);
+//   const [error, setError] = useState(null);
+//   const [wordList, setWordList] = useState([
+//     // Pretend these came from API
+//     'apple',
+//     'banana',
+//     'orange',
+//     'grape',
+//   ]);
 
-  const requestMicPermission = async () => {
-    if (Platform.OS === 'android') {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-        {
-          title: 'Microphone Permission',
-          message: 'App needs access to your microphone',
-          buttonPositive: 'OK',
-        },
-      );
-      return granted === PermissionsAndroid.RESULTS.GRANTED;
-    }
-    return true;
-  };
+//   const requestMicPermission = async () => {
+//     if (Platform.OS === 'android') {
+//       const granted = await PermissionsAndroid.request(
+//         PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+//         {
+//           title: 'Microphone Permission',
+//           message: 'App needs access to your microphone',
+//           buttonPositive: 'OK',
+//         },
+//       );
+//       return granted === PermissionsAndroid.RESULTS.GRANTED;
+//     }
+//     return true;
+//   };
 
-  useEffect(() => {
-    if (!Voice) {
-      setError('Voice module not available');
-      return;
-    }
+//   useEffect(() => {
+//     if (!Voice) {
+//       setError('Voice module not available');
+//       return;
+//     }
 
-    Voice.onSpeechStart = () => {
-      setIsRecording(true);
-      setError(null);
-    };
+//     Voice.onSpeechStart = () => {
+//       setIsRecording(true);
+//       setError(null);
+//     };
 
-    Voice.onSpeechEnd = () => {
-      setIsRecording(false);
-    };
+//     Voice.onSpeechEnd = () => {
+//       setIsRecording(false);
+//     };
 
-    Voice.onSpeechResults = e => {
-      const spokenWords = e.value || [];
-      const matched = spokenWords.filter(word =>
-        wordList.some(item => item.toLowerCase() === word.toLowerCase()),
-      );
+//     Voice.onSpeechResults = e => {
+//       const spokenWords = e.value || [];
+//       const matched = spokenWords.filter(word =>
+//         wordList.some(item => item.toLowerCase() === word.toLowerCase()),
+//       );
 
-      if (matched.length > 0) {
-        setResults(matched);
-      } else {
-        setResults(['No match found']);
-      }
-    };
+//       if (matched.length > 0) {
+//         setResults(matched);
+//       } else {
+//         setResults(['No match found']);
+//       }
+//     };
 
-    Voice.onSpeechError = e => {
-      setError(e.error?.message || 'Speech recognition error');
-      setIsRecording(false);
-    };
+//     Voice.onSpeechError = e => {
+//       setError(e.error?.message || 'Speech recognition error');
+//       setIsRecording(false);
+//     };
 
-    return () => {
-      Voice.destroy()
-        .then(() => Voice.removeAllListeners())
-        .catch(err => console.error('Cleanup error:', err));
-    };
-  }, [wordList]);
+//     return () => {
+//       Voice.destroy()
+//         .then(() => Voice.removeAllListeners())
+//         .catch(err => console.error('Cleanup error:', err));
+//     };
+//   }, [wordList]);
 
-  const startListening = async () => {
-    if (!Voice) return;
-    const hasPermission = await requestMicPermission();
-    if (!hasPermission) {
-      setError('Microphone permission denied');
-      return;
-    }
+//   const startListening = async () => {
+//     if (!Voice) return;
+//     const hasPermission = await requestMicPermission();
+//     if (!hasPermission) {
+//       setError('Microphone permission denied');
+//       return;
+//     }
 
-    try {
-      setResults([]);
-      await Voice.start('en-US');
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+//     try {
+//       setResults([]);
+//       await Voice.start('en-US');
+//     } catch (err) {
+//       setError(err.message);
+//     }
+//   };
 
-  const stopListening = async () => {
-    if (!Voice) return;
-    try {
-      await Voice.stop();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+//   const stopListening = async () => {
+//     if (!Voice) return;
+//     try {
+//       await Voice.stop();
+//     } catch (err) {
+//       setError(err.message);
+//     }
+//   };
 
-  const toggleMic = () => {
-    if (isRecording) {
-      stopListening();
-    } else {
-      startListening();
-    }
-  };
+//   const toggleMic = () => {
+//     if (isRecording) {
+//       stopListening();
+//     } else {
+//       startListening();
+//     }
+//   };
 
-  return (
-    <View style={styles.container}>
-      <TouchableOpacity style={styles.micContainer} onPress={toggleMic}>
-        <Text style={styles.micText}>{isRecording ? 'Stop' : 'Mic'}</Text>
-      </TouchableOpacity>
+//   return (
+//     <View style={styles.container}>
+//       <TouchableOpacity style={styles.micContainer} onPress={toggleMic}>
+//         <Text style={styles.micText}>{isRecording ? 'Stop' : 'Mic'}</Text>
+//       </TouchableOpacity>
 
-      <View style={styles.resultContainer}>
-        {results.map((res, idx) => (
-          <Text key={idx} style={styles.resultText}>
-            {res}
-          </Text>
-        ))}
-        {error && <Text style={styles.errorText}>{error}</Text>}
-      </View>
-    </View>
-  );
-};
+//       <View style={styles.resultContainer}>
+//         {results.map((res, idx) => (
+//           <Text key={idx} style={styles.resultText}>
+//             {res}
+//           </Text>
+//         ))}
+//         {error && <Text style={styles.errorText}>{error}</Text>}
+//       </View>
+//     </View>
+//   );
+// };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F2F2F2',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  micContainer: {
-    backgroundColor: '#007AFF',
-    paddingVertical: 20,
-    paddingHorizontal: 40,
-    borderRadius: 100,
-    marginBottom: 30,
-  },
-  micText: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  resultContainer: {
-    backgroundColor: '#fff',
-    padding: 20,
-    borderRadius: 12,
-    width: '100%',
-    alignItems: 'center',
-  },
-  resultText: {
-    fontSize: 18,
-    color: '#333',
-    marginVertical: 5,
-  },
-  errorText: {
-    color: 'red',
-    marginTop: 10,
-  },
-});
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     backgroundColor: '#F2F2F2',
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//     padding: 20,
+//   },
+//   micContainer: {
+//     backgroundColor: '#007AFF',
+//     paddingVertical: 20,
+//     paddingHorizontal: 40,
+//     borderRadius: 100,
+//     marginBottom: 30,
+//   },
+//   micText: {
+//     color: Colors.white,
+//     fontSize: 20,
+//     fontWeight: 'bold',
+//   },
+//   resultContainer: {
+//     backgroundColor: Colors.white,
+//     padding: 20,
+//     borderRadius: 12,
+//     width: '100%',
+//     alignItems: 'center',
+//   },
+//   resultText: {
+//     fontSize: 18,
+//     color: '#333',
+//     marginVertical: 5,
+//   },
+//   errorText: {
+//     color: 'red',
+//     marginTop: 10,
+//   },
+// });
 
-export default VoiceTest;
+// export default VoiceTest;

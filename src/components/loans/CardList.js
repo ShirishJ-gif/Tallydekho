@@ -1,5 +1,6 @@
 import React from 'react';
 import {View, Text, FlatList, Image, StyleSheet} from 'react-native';
+import Colors from '../../utils/Colors';
 
 const data = [
   {
@@ -11,7 +12,7 @@ const data = [
     balance: '₹5,432.10',
     lastUpdated: '08/28',
     image: 'https://randomuser.me/api/portraits/men/1.jpg',
-    color: '#00A86B', 
+    color: '#00A86B',
   },
   {
     id: '2',
@@ -73,12 +74,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   card: {
-    marginTop:10,
+    marginTop: 10,
     width: 242,
     borderRadius: 15,
     padding: 15,
     marginRight: 15,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 5,
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: Colors.white,
   },
   cardNumber: {
     fontSize: 14,
@@ -107,13 +108,13 @@ const styles = StyleSheet.create({
   },
   user: {
     fontSize: 14,
-    color: '#fff',
+    color: Colors.white,
     marginTop: 5,
   },
   balance: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: Colors.white,
     marginTop: 10,
   },
   updatedText: {

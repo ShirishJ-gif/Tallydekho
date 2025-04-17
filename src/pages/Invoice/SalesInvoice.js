@@ -1,11 +1,14 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
-import PartyInformation from '../../components/salesInvoice/PartyInformation';
-import TaxesAndDiscounts from '../../components/salesInvoice/Taxes';
-import LogisticsForm from '../../components/salesInvoice/Logistics';
-import ProductServices from '../../components/salesInvoice/ProductServices';
-import Footer from '../../components/salesInvoice/Footer';
 import Header from '../../components/common/Header';
+import CustomerSelector from '../../components/notes/CustomerSelector';
+import ProductandSevices from '../../components/orders/Products&Services';
+import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
+import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
+import ProductServices from '../../components/salesInvoice/ProductServices';
+import Colors from '../../utils/Colors';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
@@ -18,18 +21,41 @@ const SalesInvoiceScreen = ({navigation}) => {
         onRightPress={''}
       />
       <ScrollView style={styles.container}>
-        <PartyInformation></PartyInformation>
+        <CustomerSelector
+          heading="Party Information"
+          subHeading="Vendor"
+          customerList={['John Doeloe', 'John Doemastik']}
+          entryLabel="Type"
+          entrySubLabel="Optional(Default)"
+          onCustomerSelect={name => console.log('Selected customer:', name)}
+          showEntryMode={true}
+          showAddNew={true}
+          onAddNewCustomer={() => console.log('Add New pressed')}
+        />
+        <ProductandSevices
+          showInvoice={false}
+          title="Product/Services"
+          onProductSelect={product => console.log('Product selected:', product)}
+          showDispatch={false}
+          showDeliveryLocation={false}
+          showSwitch={false}
+        />
         <ProductServices></ProductServices>
-        <TaxesAndDiscounts></TaxesAndDiscounts>
-        <LogisticsForm></LogisticsForm>
-        {/* <Footer></Footer> */}
+        <TaxesAndDiscounts />
+        <LogisticsForm />
+        <Summary />
+        <RemarksPaymentTerms />
       </ScrollView>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default SalesInvoiceScreen;

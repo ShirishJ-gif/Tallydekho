@@ -16,6 +16,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import BottomNav from '../components/common/NavBar';
+import Colors from '../utils/Colors';
 
 const expenses = [
   {
@@ -49,9 +50,10 @@ const ExpenseScreen = () => {
       <Header
         title="Expenses"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
         <View style={{}}>
@@ -131,7 +133,7 @@ const ExpenseScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 16,
     marginTop: 10,
     marginBottom: 10,
@@ -150,7 +152,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   expenseContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 10,
     marginTop: 20,
@@ -161,19 +163,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between', // Ensures the amount stays at the end
     paddingVertical: 12,
     paddingHorizontal: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     marginBottom: 8,
   },
   activeTab: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   tabText: {
     color: '#999',
   },
   activeTabText: {
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
   },
   icon: {
     width: 30,
@@ -183,7 +185,7 @@ const styles = StyleSheet.create({
   expenseName: {
     flex: 1,
     fontWeight: 'bold',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   expenseAmount: {
     fontWeight: 'bold',
@@ -200,10 +202,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   containernew: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 16,
     borderRadius: 10,
-    shadowColor: '#000',
+    shadowColor: Colors.black,
     marginTop: 10,
   },
 });

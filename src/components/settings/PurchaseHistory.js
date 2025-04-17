@@ -9,32 +9,68 @@ import {
   ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Colors from '../../utils/Colors';
+import Header from '../common/Header';
 
 const PurchaseHistory = ({navigation}) => {
-  const handleBack = () => {
-    navigation.goBack();
-  };
-
   const [search, setSearch] = useState('');
 
   const historyData = [
-    {id: '1', title: 'ITune+', date: 'Renew 12 Feb', amount: '₹500,000'},
-    {id: '2', title: 'ICloud+', date: 'Renew 12 Feb', amount: '₹500,000'},
-    {id: '3', title: 'ITune+', date: 'Renew 12 Feb', amount: '₹500,000'},
+    {id: '1', title: 'ITune+', date: 'Renew 10 January', amount: '₹200,000'},
+    {id: '2', title: 'ICloud+', date: 'Renew 12 Febuary', amount: '₹500,000'},
+    {id: '3', title: 'ITune+', date: 'Renew 22 March', amount: '₹100,000'},
+    {
+      id: '4',
+      title: 'Spotify Premium',
+      date: 'Renew 05 April',
+      amount: '₹300,000',
+    },
+    {id: '5', title: 'Netflix', date: 'Renew 18 May', amount: '₹150,000'},
+    {id: '6', title: 'Amazon Prime', date: 'Renew 25 June', amount: '₹80,000'},
+    {
+      id: '7',
+      title: 'Disney+ Hotstar',
+      date: 'Renew 30 July',
+      amount: '₹120,000',
+    },
+    {
+      id: '8',
+      title: 'YouTube Premium',
+      date: 'Renew 02 August',
+      amount: '₹90,000',
+    },
+    {
+      id: '9',
+      title: 'Apple One',
+      date: 'Renew 15 September',
+      amount: '₹250,000',
+    },
+    {
+      id: '10',
+      title: 'Google Drive',
+      date: 'Renew 10 October',
+      amount: '₹60,000',
+    },
+    {id: '11', title: 'Dropbox', date: 'Renew 01 November', amount: '₹110,000'},
+    {
+      id: '12',
+      title: 'Notion Plus',
+      date: 'Renew 20 December',
+      amount: '₹70,000',
+    },
   ];
+  const filteredData = historyData.filter(item => {
+    const searchLower = search.toLowerCase();
+    return (
+      item.title.toLowerCase().includes(searchLower) ||
+      item.date.toLowerCase().includes(searchLower) ||
+      item.amount.toLowerCase().includes(searchLower)
+    );
+  });
 
   return (
     <ScrollView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={handleBack}>
-          <Icon name="chevron-left" size={24} color="#6F7C97" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Purchase History</Text>
-        <View style={{width: 24}} />
-      </View>
-
+      <Header title="Purchase history" leftIcon="chevron-left" />
       {/* Search Bar */}
       <View style={styles.searchContainer}>
         <Icon
@@ -46,7 +82,7 @@ const PurchaseHistory = ({navigation}) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Search history"
-          placeholderTextColor={'#8F939E'}
+          placeholderTextColor={Colors.secondaryText}
           value={search}
           onChangeText={setSearch}
         />
@@ -57,7 +93,7 @@ const PurchaseHistory = ({navigation}) => {
       <View style={styles.historyContainer}>
         <Text style={styles.sectionTitle}>Credit consumption history</Text>
         <FlatList
-          data={historyData}
+          data={filteredData}
           scrollEnabled={false}
           removeClippedSubviews={false}
           keyExtractor={item => item.id}
@@ -79,8 +115,7 @@ const PurchaseHistory = ({navigation}) => {
                   <Icon name="file" size={20} color="#6F7C97" />
                 </TouchableOpacity>
               </View>
-              {/* Divider Between Items */}
-              {index < historyData.length - 1 && (
+              {index < filteredData.length - 1 && (
                 <View style={styles.divider} />
               )}
             </View>
@@ -94,25 +129,13 @@ const PurchaseHistory = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FC',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 15,
-    backgroundColor: '#fff',
-  },
-  headerTitle: {
-    flex: 1,
-    textAlign: 'center',
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1F2937',
+    backgroundColor: Colors.backgroundColorPrimary,
+    
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 8,
     marginHorizontal: 15,
@@ -126,7 +149,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   historyContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginHorizontal: 15,
     marginTop: 15,
     padding: 15,
@@ -135,7 +158,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
     marginBottom: 10,
     marginLeft: 5,
   },
@@ -174,7 +197,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     marginVertical: 8,
   },
 });

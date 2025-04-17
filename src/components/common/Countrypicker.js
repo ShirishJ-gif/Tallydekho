@@ -7,7 +7,8 @@ import {
   TextInput,
   StyleSheet,
 } from 'react-native';
-import { countries } from '../../utils/Constants';
+import {countries} from '../../utils/Constants';
+import Colors from '../../utils/Colors';
 
 const CountryPickernew = ({
   onSelect,
@@ -16,6 +17,7 @@ const CountryPickernew = ({
   Icons,
   setShowButton,
   setCountryCode,
+  style,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
@@ -34,7 +36,7 @@ const CountryPickernew = ({
   };
 
   return (
-    <View style={styles.inputRow}>
+    <View style={[styles.inputRow, style]}>
       <TouchableOpacity
         style={styles.countryPickerButton}
         onPress={toggleDropdown}>
@@ -49,6 +51,7 @@ const CountryPickernew = ({
       <TextInput
         style={styles.input}
         placeholder="Phone Number"
+        placeholderTextColor={Colors.secondaryText}
         keyboardType="numeric"
         value={phoneNumber}
         onChangeText={setPhoneNumber}
@@ -85,9 +88,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.border,
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     width: '100%',
     paddingHorizontal: 10,
     marginBottom: 10,
@@ -121,7 +124,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 50,
     left: 0,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 5,

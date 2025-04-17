@@ -4,10 +4,9 @@ import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../common/NavBar';
 import Header from '../common/Header';
 import RecievablesBody from './RecievablesDetailBody';
-
+import Colors from '../../utils/Colors';
 
 const ReceivablesDetail = ({route}) => {
-
   const navigation = useNavigation();
 
   return (
@@ -15,9 +14,10 @@ const ReceivablesDetail = ({route}) => {
       <Header
         title="Receivables Detail"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
 
       <ScrollView style={styles.container}>
@@ -30,8 +30,11 @@ const ReceivablesDetail = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
- 
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default ReceivablesDetail;

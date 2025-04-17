@@ -11,13 +11,17 @@ import {Calendar} from 'react-native-calendars';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {months, monthsShort} from '../utils/Constants';
 import Icon from 'react-native-vector-icons/Feather';
+import Colors from '../utils/Colors';
 
-const years = Array.from(
-  {length: 100},
-  (_, i) => new Date().getFullYear() - 25 + i,
-);
-
-const CustomCalendar = () => {
+const CustomCalendar = ({
+  label = 'Filter by date range',
+  style,
+  width = '',
+}) => {
+  const years = Array.from(
+    {length: 100},
+    (_, i) => new Date().getFullYear() - 25 + i,
+  );
   const [selectedDate, setSelectedDate] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
@@ -77,11 +81,13 @@ const CustomCalendar = () => {
       <TouchableOpacity
         style={styles.button}
         onPress={() => setShowCalendar(true)}>
-        <View style={styles.infoContainer}>
-          <Icon name="calendar" size={20} color="#898E9A" />
-          <Text style={styles.buttonText}>
-            {selectedDate ? formatDate(selectedDate) : 'Filter by date range'}
-          </Text>
+        <View style={[{...styles.infoContainer, width}, style]}>
+          <View style={[{flexDirection: 'row'}]}>
+            <Icon name="calendar" size={20} color="#898E9A" />
+            <Text style={styles.buttonText}>
+              {selectedDate ? formatDate(selectedDate) : label}
+            </Text>
+          </View>
           <Icon name="chevron-down" size={20} color="#898E9A" />
         </View>
       </TouchableOpacity>
@@ -141,8 +147,8 @@ const CustomCalendar = () => {
                 renderHeader={() => null}
                 renderArrow={() => null}
                 theme={{
-                  backgroundColor: '#fff',
-                  calendarBackground: '#fff',
+                  backgroundColor: Colors.white,
+                  calendarBackground: Colors.white,
                   textSectionTitleColor: '#9291A5',
                   todayTextColor: '#16C47F',
                 }}
@@ -175,10 +181,10 @@ const CustomCalendar = () => {
                         style={{
                           color:
                             isSelected || isToday
-                              ? '#fff'
+                              ? Colors.white
                               : state === 'disabled'
                               ? '#d9e1e8'
-                              : '#000',
+                              : Colors.black,
                           fontWeight: isSelected || isToday ? 'bold' : 'normal',
                         }}>
                         {date.day}
@@ -197,7 +203,7 @@ const CustomCalendar = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   button: {
     flexDirection: 'row',
@@ -209,7 +215,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     fontSize: 14,
     fontWeight: '500',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   modalContainer: {
     flex: 1,
@@ -218,7 +224,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   calendarWrapper: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     padding: 15,
     borderRadius: 10,
     elevation: 5,
@@ -232,26 +238,26 @@ const styles = StyleSheet.create({
   infoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
     paddingHorizontal: 5,
     paddingVertical: 5,
+    justifyContent: 'space-between',
   },
   dropdown: {
     width: 140,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   dropdownText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   dropdownContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   closeButton: {
     marginTop: 10,

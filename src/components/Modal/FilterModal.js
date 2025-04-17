@@ -156,7 +156,7 @@
 //   },
 //   modalContent: {
 //     width: '90%',
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     borderRadius: 10,
 //     padding: 20, // Keep padding for modal content
 //   },
@@ -197,7 +197,7 @@
 //     marginBottom: 15,
 //   },
 //   dropdownModal: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     borderRadius: 8,
 //     padding: 10,
 //     position: 'absolute',
@@ -217,19 +217,19 @@
 //     alignItems: 'center',
 //     marginBottom: 15,
 //     borderWidth: 1,
-//     borderColor: '#f0eff4',
+//     borderColor: Colors.border,
 //   },
 //   switchText:{
 //     marginLeft:10,
 //   },
 //   searchButton: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     paddingVertical: 10,
 //     paddingHorizontal: 10,
 //     alignItems: 'center',
 //     borderRadius: 8,
 //     borderWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //   },
 //   searchButtonText: {
 //     color: '#07624C',
@@ -242,7 +242,7 @@
 //     alignItems: 'center',
 //     backgroundColor: '#F4F5FA',
 //     borderWidth: 1,
-//     borderColor: '#f0eff4',
+//     borderColor: Colors.border,
 //     paddingHorizontal: 10,
 //     justifyContent: 'space-between', // Space between checkbox+text and button
 //   },
@@ -253,7 +253,7 @@
 //   checkboxLabel: {
 //     marginLeft: 5, // Space between checkbox and text
 //     fontSize: 16,
-//     color: '#000',
+//     color: Colors.black,
 //   },
 // });
 
@@ -452,7 +452,7 @@
 //     margin: 0,
 //   },
 //   modalContent: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     padding: 20,
 //     borderTopLeftRadius: 10,
 //     borderTopRightRadius: 10,
@@ -508,7 +508,7 @@
 //     color: '#333',
 //   },
 //   dropdownList: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     borderRadius: 5,
 //     borderWidth: 1,
 //     borderColor: '#ddd',
@@ -575,7 +575,7 @@
 //     borderRadius: 5,
 //   },
 //   searchButtonText: {
-//     color: '#fff',
+//     color: Colors.white,
 //     fontSize: 16,
 //   },
 // });
@@ -595,6 +595,7 @@ import {
 import Modal from 'react-native-modal';
 import Icon from 'react-native-vector-icons/Feather';
 import {Checkbox} from 'react-native-paper';
+import Colors from '../../utils/Colors';
 
 const FilterModal = ({isVisible, setIsVisible}) => {
   const [isDateRangeOpen, setDateRangeOpen] = useState(false);
@@ -773,7 +774,7 @@ const FilterModal = ({isVisible, setIsVisible}) => {
               <View>
                 <Checkbox
                   status={checked ? 'checked' : 'unchecked'}
-                  color={checked ? '#2E7D32' : '#000'}
+                  color={checked ? '#2E7D32' : Colors.black}
                   uncheckedColor="#000"
                 />
               </View>
@@ -801,7 +802,7 @@ const styles = StyleSheet.create({
     margin: 0,
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 20,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
@@ -844,9 +845,9 @@ const styles = StyleSheet.create({
   dropdown: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     padding: 10,
   },
@@ -859,7 +860,7 @@ const styles = StyleSheet.create({
     color: '#5D616C',
   },
   dropdownList: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: '#ddd',
@@ -883,9 +884,9 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     paddingHorizontal: 10,
     marginHorizontal: 5,
@@ -922,11 +923,11 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   searchButton: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 8,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderWidth: 1,
   },
   searchButtonText: {

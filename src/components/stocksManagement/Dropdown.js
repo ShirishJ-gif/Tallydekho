@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const DropdownButton = ({title}) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,11 +14,11 @@ const DropdownButton = ({title}) => {
         paddingHorizontal: 6,
         paddingVertical: 8,
         borderRadius: 8,
-        backgroundColor: '#fff',
+        backgroundColor: Colors.white,
         marginRight: 8,
       }}
       onPress={() => setIsOpen(!isOpen)}>
-      <Text style={{color: '#8F939E', marginRight: 4}}>{title}</Text>
+      <Text style={{color: Colors.secondaryText, marginRight: 4}}>{title}</Text>
       <Ionicons name="chevron-down" size={16} color="#A0A3B1" />
     </TouchableOpacity>
   );

@@ -5,6 +5,7 @@ import CashflowCard from './CashFlowCard';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
 import {financialMetrics} from '../../utils/Constants';
+import Colors from '../../utils/Colors';
 
 const NetCashCard = () => {
   const navigation = useNavigation();
@@ -89,7 +90,7 @@ const NetCashCard = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
   },
   header: {
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 12,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   rowContainer: {
     flexDirection: 'row',
@@ -137,10 +138,10 @@ const styles = StyleSheet.create({
   //   alignItems: 'center',
   //   paddingVertical: 10,
   //   paddingHorizontal: 12,
-  //   backgroundColor: '#fff',
+  //   backgroundColor: Colors.white,
   //   marginBottom: 10,
   //   borderRadius: 8,
-  //   shadowColor: '#000',
+  //   shadowColor: Colors.black,
   //   shadowOffset: {width: 0, height: 4},
   //   shadowOpacity: 0.04,
   //   shadowRadius: 16,
@@ -151,12 +152,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   metricAmountContainer: {
-    width: 80,
+    width: 100,
     alignItems: 'center',
     justifyContent: 'center',
   },
   metricChangeContainer: {
-    width: 130,
+    width: 150,
     alignItems: 'flex-end',
     justifyContent: 'center',
   },

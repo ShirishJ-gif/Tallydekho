@@ -1,0 +1,305 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+} from 'react-native';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Colors from '../../utils/Colors';
+import BottomNav from '../common/NavBar';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useNavigation} from '@react-navigation/native';
+
+const WarehouseDetail = ({route}) => {
+  const {warehouse} = route.params;
+  const {
+    name,
+    location,
+    category,
+    stock,
+    color,
+    value = 12000,
+    products = [],
+  } = warehouse;
+  const navigation = useNavigation();
+
+  return (
+    <>
+      <View style={styles.headerContainer}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="chevron-back" size={24} color="#8F939E" />
+        </TouchableOpacity>
+        <Text style={styles.title}>{name}</Text>
+        <Ionicons name="document" size={24} color="#8F939E" />
+      </View>
+
+      <ScrollView style={styles.container}>
+        <View
+          style={{
+            backgroundColor: Colors.white,
+            paddingVertical: 12,
+            paddingHorizontal: 10,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: Colors.border,
+          }}>
+          <View style={styles.infoRow}>
+            {/* Category */}
+            <View style={styles.infoBox}>
+              <View style={{}}>
+                <Icon
+                  name="apps"
+                  size={18}
+                  color="#8F939E"
+                  style={{marginRight: 4}}
+                />
+                <Text style={styles.label}>Category</Text>
+              </View>
+
+              <View style={[styles.badge, {backgroundColor: `${color}20`}]}>
+                <View style={[styles.dot, {backgroundColor: color}]} />
+                <Text style={[styles.badgeText, {color}]}>{category}</Text>
+              </View>
+            </View>
+
+            {/* Location */}
+            <View style={styles.infoBox}>
+              <Icon
+                name="map-marker"
+                size={18}
+                color="#8F939E"
+                style={{marginRight: 4}}
+              />
+              <Text style={styles.label}>Location</Text>
+
+              <Text style={styles.valueText}>{location}</Text>
+            </View>
+
+            {/* Stock Info */}
+            <View style={styles.infoBox}>
+              <Icon
+                name="cube-outline"
+                size={18}
+                color="#8F939E"
+                style={{marginRight: 4}}
+              />
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                <Text
+                  style={{color: '#16C47F', fontWeight: '400', fontSize: 12}}>
+                  {stock}
+                </Text>
+                <Text style={{color: '#8F939E', fontSize: 12}}> in stocks</Text>
+              </View>
+
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <Text style={styles.value}>
+                  item(s) value <Text style={styles.amount}>₹{value}</Text>
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+
+        <View
+          style={{
+            backgroundColor: '#FDFFFF',
+            marginTop: 10,
+            borderRadius: 8,
+            borderWidth: 1,
+            borderColor: Colors.border,
+          }}>
+          <Text style={styles.productsHeader}>Products</Text>
+
+          <View style={styles.searchBar}>
+            <MaterialCommunityIcons name="magnify" size={20} color="#6F7C97" />
+            <TextInput
+              placeholder="Search for recent transactions..."
+              placeholderTextColor={'#8F939E'}
+              style={{flex: 1, marginLeft: 8, color: '#000'}}
+            />
+            <MaterialCommunityIcons
+              name="filter-variant"
+              size={20}
+              color="#6F7C97"
+            />
+          </View>
+
+          {products.map((product, index) => (
+            <View key={index} style={styles.productItem}>
+              <MaterialCommunityIcons
+                name="speaker"
+                size={24}
+                color={index === 2 ? '#FFC107' : '#A78BFA'}
+              />
+              <View style={{flex: 1, marginLeft: 12}}>
+                <Text style={styles.productName} numberOfLines={1}>
+                  {product.name}
+                </Text>
+                <Text style={styles.productDetails}>
+                  Qty: {product.quantity} • Last move {product.lastMove}
+                </Text>
+              </View>
+              {index !== 2 ? (
+                <TouchableOpacity>
+                  <Text style={styles.editBtn}>Edit</Text>
+                </TouchableOpacity>
+              ) : (
+                <Text style={{color: '#8F939E'}}>{stock} in stock</Text>
+              )}
+            </View>
+          ))}
+
+          <View style={{borderTopWidth: 1, borderColor: Colors.border}}>
+            <View style={styles.actionRow}>
+              <TouchableOpacity style={styles.importBtn}>
+                <MaterialCommunityIcons name="import" size={20} color="#555" />
+                <Text style={styles.importText}>Import Product</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.transferBtn}>
+                <MaterialCommunityIcons
+                  name="swap-horizontal"
+                  size={20}
+                  color="#fff"
+                />
+                <Text style={styles.transferText}>Transfer Stock</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+      <BottomNav />
+    </>
+  );
+};
+
+const styles = StyleSheet.create({
+  headerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 20,
+    paddingHorizontal: 15,
+    backgroundColor: '#fff',
+  },
+  container: {padding: 16, backgroundColor: Colors.backgroundColorPrimary},
+  title: {
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
+    flex: 1,
+    color: '#494D58',
+  },
+  infoRow: {flexDirection: 'row', justifyContent: 'space-between'},
+  infoBox: {
+    width: '30%',
+    padding: 10,
+    backgroundColor: '#F7F9FC',
+    borderRadius: 12,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+  },
+  label: {fontSize: 12, color: '#8F939E', marginBottom: 6, fontWeight: '400'},
+  valueText: {fontSize: 14, fontWeight: '400', color: '#494D58'},
+  stock: {fontSize: 12, fontWeight: '400', color: '#8F939E'},
+  value: {fontSize: 12, color: '#8F939E', marginTop: 6},
+  amount: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#494D58',
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 4,
+    borderRadius: 6,
+  },
+  dot: {width: 6, height: 12, backgroundColor: '#000', marginRight: 6},
+  badgeText: {fontSize: 12, fontWeight: '500'},
+  productsHeader: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#494D58',
+    marginVertical: 16,
+    marginLeft: 12,
+  },
+  searchBar: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: '#F7F9FC',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 8,
+    marginBottom: 10,
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  productItem: {
+    backgroundColor: '#fff',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 12,
+    borderColor: Colors.border,
+    borderWidth: 1,
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  productName: {fontSize: 14, fontWeight: '600'},
+  productDetails: {fontSize: 12, color: '#999', marginTop: 4},
+  editBtn: {
+    backgroundColor: '#F1F1F1',
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    fontSize: 12,
+    color: '#555',
+  },
+  actionRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 16,
+  },
+  importBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#EDEDED',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+  },
+  importText: {
+    fontSize: 14,
+    fontWeight: '500',
+    marginLeft: 8,
+    color: '#333',
+  },
+  transferBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#16C47F',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+  },
+  transferText: {
+    fontSize: 14,
+    fontWeight: '500',
+    marginLeft: 8,
+    color: '#fff',
+  },
+});
+
+export default WarehouseDetail;

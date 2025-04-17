@@ -43,8 +43,8 @@
 //   },
 //   syncLogo: {width: 24, height: 24, marginRight: 10},
 //   syncTextContainer: {flex: 1},
-//   syncText: {color: '#fff', fontWeight: 'bold'},
-//   syncSubText: {color: '#fff'},
+//   syncText: {color: Colors.white, fontWeight: 'bold'},
+//   syncSubText: {color: Colors.white},
 // };
 
 // export default SyncScrollable;
@@ -108,8 +108,8 @@
 //   },
 //   syncLogo: {width: 24, height: 24, marginRight: 10},
 //   syncTextContainer: {flex: 1},
-//   syncText: {color: '#fff', fontWeight: 'bold'},
-//   syncSubText: {color: '#fff'},
+//   syncText: {color: Colors.white, fontWeight: 'bold'},
+//   syncSubText: {color: Colors.white},
 // };
 
 // export default SyncScrollable;
@@ -117,6 +117,7 @@
 import React, {useRef, useEffect, useState} from 'react';
 import {View, Text, Image, FlatList, Dimensions, Animated} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import Colors from '../../utils/Colors';
 
 const SyncScrollable = () => {
   const {width} = Dimensions.get('window'); // Get full screen width
@@ -219,8 +220,8 @@ const styles = {
   },
   syncLogo: {width: 24, height: 24, marginRight: 10},
   syncTextContainer: {flex: 1},
-  syncText: {color: '#fff', fontWeight: 'bold'},
-  syncSubText: {color: '#fff'},
+  syncText: {color: Colors.white, fontWeight: 'bold'},
+  syncSubText: {color: Colors.white},
 
   // Indicator styles
   indicatorContainer: {

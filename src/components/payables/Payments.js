@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 const PayablesPayments = ({title}) => {
   const [activeTab, setActiveTab] = useState('All');
   const navigation = useNavigation();
@@ -132,7 +133,7 @@ const PayablesPayments = ({title}) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     padding: 10,
   },
@@ -141,13 +142,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     paddingHorizontal: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     marginBottom: 6,
   },
   divider: {
     height: 1,
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     marginHorizontal: 5,
   },
   sectionHeader: {
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
   },
   tabsContainer: {
     flexDirection: 'row',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
     borderRadius: 5,
     padding: 5,
   },
@@ -179,7 +180,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   activeTab: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   tabText: {
     fontSize: 12,
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   activeTabText: {
-    color: '#000',
+    color: Colors.black,
   },
   iconContainer: {
     width: 35,
@@ -203,7 +204,7 @@ const styles = StyleSheet.create({
   },
   listTitle: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   listDate: {
     fontSize: 12,
@@ -212,11 +213,11 @@ const styles = StyleSheet.create({
   listAmount: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#1F1F1F',
+    color: Colors.primaryText,
   },
   invoiceContainer: {
     marginTop: 10,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     padding: 10,
   },

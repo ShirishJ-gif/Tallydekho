@@ -13,6 +13,7 @@ import {globalStyles, Icons} from '../utils/Constants';
 import CountryPickernew from '../components/common/Countrypicker';
 import Logo from '../components/common/Logo';
 import {TextMedium, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -51,7 +52,7 @@ const LoginScreen = ({navigation}) => {
         {/* Logo and Text in same row */}
         <Logo />
 
-        <TextSemibold fontSize={36} color={'#494d58'}>
+        <TextSemibold fontSize={36} color={Colors.primaryTitle}>
           Enter your WhatsApp Number
         </TextSemibold>
 
@@ -68,7 +69,7 @@ const LoginScreen = ({navigation}) => {
         {/* OTP Button */}
         {showButton && (
           <TouchableOpacity style={styles.button} onPress={handleSendOTP}>
-            <TextMedium fontSize={18} color={'#fff'}>
+            <TextMedium fontSize={18} color={Colors.white}>
               Send OTP
             </TextMedium>
           </TouchableOpacity>
@@ -81,7 +82,7 @@ const LoginScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   backgroundContainer: {
     position: 'relative',

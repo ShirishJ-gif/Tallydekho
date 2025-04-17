@@ -73,7 +73,7 @@
 //         marginTop: 15,
 //     },
 //     iconBackground: {
-//         backgroundColor: '#fff',
+//         backgroundColor: Colors.white,
 //         width: 50,
 //         height: 50,
 //         borderRadius: 25,
@@ -98,7 +98,7 @@
 //         color: "#fff",
 //     },
 //     heading: {
-//         color: 'white',
+//         color: Colors.white,
 //         marginTop: 10,
 //     },
 //     subText: {
@@ -118,7 +118,7 @@
 //         borderColor: '#3d8574',
 //         textAlign: 'center',
 //         fontSize: 24,
-//         color: '#fff',
+//         color: Colors.white,
 //         borderRadius: 10,
 //         backgroundColor: '#00513b'
 //     },
@@ -127,7 +127,7 @@
 //         marginTop: 30,
 //     },
 //     submitButton: {
-//         backgroundColor: 'white',
+//         backgroundColor: Colors.white,
 //         paddingVertical: 15,
 //         width: '100%',
 //         borderRadius: 30,
@@ -156,6 +156,7 @@ import {
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles, Icons} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const PairTallywithPasskey = ({navigation}) => {
   const [pairKey, setPairKey] = useState(['', '', '', '']);
@@ -205,7 +206,7 @@ const PairTallywithPasskey = ({navigation}) => {
         <Image source={require('../assets/logo.png')} style={styles.logo} />
         <Text style={styles.tallyDekhoText}>Tallydekho</Text>
       </View>
-      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
+      <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Input Your Tally Pair Key
       </TextSemibold>
       <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
@@ -248,7 +249,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   iconBackground: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     width: 50,
     height: 50,
     borderRadius: 25,
@@ -270,7 +271,7 @@ const styles = StyleSheet.create({
     marginLeft: 15,
     fontSize: 24,
     fontWeight: '500',
-    color: '#fff',
+    color: Colors.white,
   },
   heading: {
     marginTop: 10,
@@ -291,12 +292,12 @@ const styles = StyleSheet.create({
     borderColor: '#3d8574',
     textAlign: 'center',
     fontSize: 24,
-    color: '#fff',
+    color: Colors.white,
     borderRadius: 10,
     backgroundColor: '#00513b',
   },
   errorText: {
-    color: '#fff',
+    color: Colors.white,
     textAlign: 'start',
     marginTop: 15,
     marginLeft: 5,
@@ -306,7 +307,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   submitButton: {
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     paddingVertical: 15,
     width: '100%',
     borderRadius: 30,

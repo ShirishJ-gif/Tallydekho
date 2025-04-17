@@ -5,6 +5,7 @@ import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import PayablesPayments from '../components/payables/Payments';
+import Colors from '../utils/Colors';
 
 const PayableScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -15,13 +16,13 @@ const PayableScreen = ({route}) => {
       <Header
         title="Payable"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
         <PayableCard label={'Total Payables'}></PayableCard>
-
 
         <PayablesPayments title={'Outstanding Payments'} />
         {/* 
@@ -35,7 +36,11 @@ const PayableScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   // title: {
   //   fontSize: 22,
   //   fontWeight: 'bold',

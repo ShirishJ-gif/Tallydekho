@@ -4,6 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../common/NavBar';
 import Header from '../common/Header';
 import PayablesBody from './PayablesDetailBody';
+import Colors from '../../utils/Colors';
 
 const PayablesDetail = ({route}) => {
   const navigation = useNavigation();
@@ -13,9 +14,10 @@ const PayablesDetail = ({route}) => {
       <Header
         title="Payables Detail"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
 
       <ScrollView style={styles.container}>
@@ -28,7 +30,11 @@ const PayablesDetail = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
 });
 
 export default PayablesDetail;

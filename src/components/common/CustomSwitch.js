@@ -1,5 +1,6 @@
 import React, {useState, useRef} from 'react';
 import {View, TouchableOpacity, Animated, StyleSheet} from 'react-native';
+import Colors from '../../utils/Colors';
 
 const CustomSwitch = () => {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 20,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
 });
 

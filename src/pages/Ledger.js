@@ -7,26 +7,25 @@ import BottomNav from '../components/common/NavBar';
 
 import AccountList from '../components/ledger/AccountList';
 import Header from '../components/common/Header';
+import Colors from '../utils/Colors';
 
 const Ledger = ({navigation}) => {
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        navigation.reset({
+          index: 0,
+          routes: [{name: 'dashboard'}],
+        });
+        return true; // Prevent default back action
+      };
 
-  
-useFocusEffect(
-  React.useCallback(() => {
-    const onBackPress = () => {
-      navigation.reset({
-        index: 0,
-        routes: [{name: 'dashboard'}],
-      });
-      return true; // Prevent default back action
-    };
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
-    BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-    return () =>
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-  }, [navigation]),
-);
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+    }, [navigation]),
+  );
 
   const [selectedTab, setSelectedTab] = useState('7D'); // Default selected tab
 
@@ -65,7 +64,7 @@ useFocusEffect(
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: Colors.backgroundColorPrimary,
     marginTop: 10,
     paddingHorizontal: 16,
   },
@@ -84,7 +83,7 @@ const styles = StyleSheet.create({
   },
   activeTab: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 8,
     paddingVertical: 8,
     alignItems: 'center',
@@ -94,7 +93,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   activeTabText: {
-    color: '#000',
+    color: Colors.black,
     fontWeight: 'bold',
   },
 });

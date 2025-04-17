@@ -2,8 +2,11 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {Card} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Colors from '../../utils/Colors';
+import {useNavigation} from '@react-navigation/native';
 
 const StockCards = () => {
+  const navigation = useNavigation();
   return (
     <>
       {/* Stats Row */}
@@ -16,24 +19,31 @@ const StockCards = () => {
         <StatCard icon="barcode" title="Number of SKUs" value="12" />
       </View>
 
-      <View style={styles.statsRow}>
-        <StatCard icon="warehouse" title="Total Warehouses" value="13" />
+      <View style={styles.statsRow2}>
+        <StatCard
+          icon="warehouse"
+          title="Total Warehouses"
+          value="13"
+          onPress={() => navigation.navigate('warehouse')}
+        />
         <StatCard
           icon="alert-circle-outline"
           title="Total Low Stock Item"
           value="130"
+          onPress={() => navigation.navigate('parties')}
         />
       </View>
     </>
   );
 };
 
-const StatCard = ({icon, title, value}) => {
+const StatCard = ({icon, title, value, onPress}) => {
+  const navigation = useNavigation();
   const formattedValue = value.toString();
   const [integerPart, decimalPart] = formattedValue.split('.');
 
   return (
-    <Card style={styles.statCard} mode="contained">
+    <Card style={styles.statCard} mode="contained" onPress={onPress}>
       <View style={styles.cardContent}>
         {/* Icon inside circular container */}
         <View style={styles.iconContainer}>
@@ -59,16 +69,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 10,
   },
+  statsRow2: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
   statCard: {
     flex: 1,
     paddingLeft: 8,
     paddingTop: 12,
     paddingBottom: 12,
-    margin: 5,
-    backgroundColor: 'white',
+    margin: 2,
+    backgroundColor: Colors.white,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   cardContent: {
     flexDirection: 'row',
@@ -85,16 +100,16 @@ const styles = StyleSheet.create({
   },
   statTitle: {
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   decimalValue: {
     fontSize: 14,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
 });
 

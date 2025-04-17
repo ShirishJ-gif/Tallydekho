@@ -196,6 +196,7 @@ import {useRoute} from '@react-navigation/native';
 import {globalStyles} from '../utils/Constants';
 import Logo from '../components/common/Logo';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const OtpScreen = ({navigation}) => {
   const [otp, setOtp] = useState(['', '', '', '']);
@@ -297,13 +298,16 @@ const OtpScreen = ({navigation}) => {
           <Logo />
           <TextSemibold
             fontSize={36}
-            color={'#494d58'}
+            color={Colors.primaryTitle}
             fontWeight={500}
             style={styles.title}>
             We’ve sent code to your WhatsApp number
           </TextSemibold>
 
-          <TextRegular fontSize={14} color={'#8f939e'} style={styles.subtitle}>
+          <TextRegular
+            fontSize={14}
+            color={Colors.secondaryText}
+            style={styles.subtitle}>
             Code has been sent to {countryCode}
             {phoneNumber}
           </TextRegular>
@@ -328,7 +332,10 @@ const OtpScreen = ({navigation}) => {
           ) : null}
 
           <TouchableOpacity style={styles.button} onPress={handleContinueOTP}>
-            <TextRegular fontSize={18} color={'#fff'} style={styles.buttonText}>
+            <TextRegular
+              fontSize={18}
+              color={Colors.white}
+              style={styles.buttonText}>
               Continue
             </TextRegular>
           </TouchableOpacity>
@@ -353,7 +360,7 @@ const OtpScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   backgroundContainer: {
     flex: 1,
@@ -387,7 +394,7 @@ const styles = StyleSheet.create({
     height: 72,
     borderWidth: 2,
     borderRadius: 8,
-    borderColor: '#f0eff4',
+    borderColor: Colors.border,
     textAlign: 'center',
     fontSize: 24,
     marginHorizontal: 4,

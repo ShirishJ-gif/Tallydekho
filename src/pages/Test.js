@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons'; // For icons
 import RNPickerSelect from 'react-native-picker-select'; // For dropdowns
+import Colors from '../utils/Colors';
 
 const TestScreen = () => {
   // State for form data
@@ -265,7 +266,7 @@ const TestScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollContent: {
     padding: 16,
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.black,
     marginBottom: 16,
   },
   subTitle: {
@@ -294,7 +295,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
     marginBottom: 12,
   },
   row: {
@@ -328,7 +329,7 @@ const styles = StyleSheet.create({
   },
   customerText: {
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
     marginLeft: 12,
   },
   phoneInput: {
@@ -358,7 +359,7 @@ const styles = StyleSheet.create({
   },
   quantityText: {
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
     marginHorizontal: 12,
   },
   priceInput: {
@@ -375,7 +376,7 @@ const pickerSelectStyles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
     marginBottom: 12,
   },
   inputAndroid: {
@@ -385,7 +386,7 @@ const pickerSelectStyles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 16,
-    color: '#000',
+    color: Colors.black,
     marginBottom: 12,
   },
 });

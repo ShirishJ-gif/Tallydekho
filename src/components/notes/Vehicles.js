@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import CustomSwitch from '../common/CustomSwitch';
+import Colors from '../../utils/Colors';
 
 const VehicleInfo = () => {
   return (
@@ -52,9 +53,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   optional: {
     fontSize: 14,
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 10,
     fontSize: 12,
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   inputBox: {
     backgroundColor: '#F0F2F5',
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
     fontWeight: '600',
     fontSize: 16,
   },

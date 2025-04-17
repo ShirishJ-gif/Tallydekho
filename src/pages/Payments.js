@@ -5,6 +5,7 @@ import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import PaymentBody from '../components/payments/PaymentsBody';
 import PaymentCard from '../components/payments/PaymentsCard';
+import Colors from '../utils/Colors';
 
 const PaymentsScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -15,9 +16,10 @@ const PaymentsScreen = ({route}) => {
       <Header
         title="Payments"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
         <PaymentCard label={'Total Payments'} />
@@ -35,7 +37,11 @@ const PaymentsScreen = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   // title: {
   //   fontSize: 22,
   //   fontWeight: 'bold',

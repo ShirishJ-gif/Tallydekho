@@ -60,19 +60,19 @@
 
 // const styles = StyleSheet.create({
 //   card: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.white,
 //     padding: 15,
 //     borderRadius: 10,
 //     marginTop: 15,
 //   },
 //   name: {
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //     marginTop: 5,
 //     marginBottom: 5,
 //     fontSize: 12,
 //   },
 //   sectionTitle: {fontSize: 16, fontWeight: 'bold', marginBottom: 10},
-//   sectionsubTitle: {marginBottom: 10, fontSize: 12, color: '#8F939E'},
+//   sectionsubTitle: {marginBottom: 10, fontSize: 12, color: Colors.secondaryText},
 //   entryModeContainer: {
 //     flexDirection: 'row',
 //     justifyContent: 'space-between',
@@ -83,14 +83,14 @@
 //     alignItems: 'center',
 //     padding: 10,
 //     borderWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //     borderRadius: 5,
 //     width: '48%',
 //   },
 //   selectedCustomer: {
-//     color: '#8F939E',
+//     color: Colors.secondaryText,
 //   },
-//   selectedMode: {borderColor: '#F0EFF4', backgroundColor: '#fff'},
+//   selectedMode: {borderColor: Colors.border, backgroundColor: Colors.white},
 //   entryModeText: {marginLeft: 5, fontSize: 14},
 //   dropdown: {
 //     flexDirection: 'row',
@@ -98,7 +98,7 @@
 //     justifyContent: 'space-between',
 //     padding: 10,
 //     borderWidth: 1,
-//     borderColor: '#F0EFF4',
+//     borderColor: Colors.border,
 //     borderRadius: 5,
 //     marginBottom: 10,
 //   },
@@ -118,6 +118,7 @@ import {
 import {RadioButton} from 'react-native-paper';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import Colors from '../../utils/Colors';
 
 const allCustomers = ['John Doe', 'John Doeloe', 'John Doemastik'];
 
@@ -269,19 +270,23 @@ const PartyInformation = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 15,
     borderRadius: 10,
     marginTop: 15,
   },
   name: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginTop: 5,
     marginBottom: 5,
     fontSize: 12,
   },
   sectionTitle: {fontSize: 16, fontWeight: 'bold', marginBottom: 10},
-  sectionsubTitle: {marginBottom: 10, fontSize: 12, color: '#8F939E'},
+  sectionsubTitle: {
+    marginBottom: 10,
+    fontSize: 12,
+    color: Colors.secondaryText,
+  },
   entryModeContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -292,11 +297,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     width: '48%',
   },
-  selectedMode: {borderColor: '#F0EFF4', backgroundColor: '#fff'},
+  selectedMode: {borderColor: Colors.border, backgroundColor: Colors.white},
   entryModeText: {marginLeft: 5, fontSize: 14},
   dropdown: {
     flexDirection: 'row',
@@ -304,17 +309,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
     marginBottom: 10,
   },
   selectedCustomer: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0EFF4',
+    backgroundColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -325,36 +330,36 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     flex: 1,
-    color: '#000',
+    color: Colors.black,
   },
   dropdownContainer: {
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 5,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     marginBottom: 10,
     paddingBottom: 5,
   },
   searchBar: {
     padding: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
-    color: '#000',
+    borderBottomColor: Colors.border,
+    color: Colors.black,
   },
   addNewCustomer: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
     // borderBottomWidth: 1,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   addNewCustomerText: {
-    color: '#8F939E',
+    color: Colors.secondaryText,
     marginLeft: 15,
   },
   dropdownItem: {
     padding: 10,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   selectedCustomerContainer: {
     flexDirection: 'row',
@@ -367,11 +372,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 10,
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: Colors.border,
   },
   dropdownItemText: {
     fontSize: 14,
-    color: '#000',
+    color: Colors.black,
   },
 });
 

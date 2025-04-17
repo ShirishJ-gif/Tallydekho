@@ -3,6 +3,7 @@ import {View, Text, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
+import Colors from '../utils/Colors';
 
 const CashinHand = ({route}) => {
   const {label, amount, change} = route.params;
@@ -28,7 +29,11 @@ const CashinHand = ({route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 10, backgroundColor: '#F5F5F5'},
+  container: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
   title: {
     fontSize: 22,
     fontWeight: 'bold',

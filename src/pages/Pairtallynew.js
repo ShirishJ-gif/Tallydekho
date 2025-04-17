@@ -15,6 +15,7 @@ import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
 
 const PairTallynew = ({navigation}) => {
   const progress = useRef(new Animated.Value(0)).current;
@@ -93,7 +94,7 @@ const PairTallynew = ({navigation}) => {
   return (
     <BackgroundWrapper>
       <Logolight></Logolight>
-      <TextSemibold fontSize={36} color={'#fff'} style={styles.heading}>
+      <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Pairing with Tally
       </TextSemibold>
       <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
     top: '50%',
     transform: [{translateY: -10}],
     fontWeight: 'bold',
-    color: '#fff',
+    color: Colors.white,
     fontSize: 14,
   },
   buttonContainer: {
@@ -210,7 +211,7 @@ const styles = StyleSheet.create({
   },
   Button: {
     marginTop: 30,
-    backgroundColor: 'white',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     width: '100%',
     borderRadius: 30,

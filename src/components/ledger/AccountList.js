@@ -71,6 +71,7 @@ import React from 'react';
 import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import {useNavigation} from '@react-navigation/native';
+import Colors from '../../utils/Colors';
 
 const accounts = [
   {id: '1', name: 'Account 1', balance: '₹350.00', openingBalance: '₹350.00'},
@@ -139,15 +140,15 @@ const AccountList = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F8F9FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   accountBox: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 15,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   headerContainer: {
     flexDirection: 'row',
@@ -162,19 +163,19 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     padding: 15,
     borderRadius: 10,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
   },
   iconWrapper: {
     width: 40,
     height: 40,
     backgroundColor: '#F4F5FA',
     borderWidth: 1,
-    borderColor: '#F0EFF4',
+    borderColor: Colors.border,
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
@@ -198,16 +199,15 @@ const styles = StyleSheet.create({
   balanceText: {
     fontSize: 16,
     fontWeight: '500',
-    color: '#494D58',
+    color: Colors.primaryTitle,
   },
   decimalText: {
-    color: '#8F939E', // Different color for the decimal part
+    color: Colors.secondaryText, // Different color for the decimal part
     fontWeight: '500',
   },
   balance: {
     fontSize: 16,
     fontWeight: 'bold',
-   
   },
 });
 
