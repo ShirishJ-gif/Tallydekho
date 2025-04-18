@@ -159,31 +159,33 @@ const Dashboard = ({navigation}) => {
           <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} />
         </View>
       </View>
+      <ScrollView>
+        <View
+          style={isSearching ? styles.searchingcontainer : styles.container}>
+          {/* Conditional Rendering: Show Search Results or Dashboard */}
+          {isSearching ? (
+            <FlatList
+              data={filteredItems}
+              removeClippedSubviews={false}
+              scrollEnabled={false}
+              keyExtractor={item => item.id.toString()}
+              style={styles.dropdown}
+              renderItem={({item}) => (
+                <View style={styles.dropdownItem}>
+                  <Text style={styles.dropdownText}>{item.name}</Text>
+                  <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => onButtonPress(item)}>
+                    <Text style={styles.buttonText}>{item.type}</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            />
+          ) : (
+            <>
+              {/* Dashboard Content */}
 
-      <View style={isSearching ? styles.searchingcontainer : styles.container}>
-        {/* Conditional Rendering: Show Search Results or Dashboard */}
-        {isSearching ? (
-          <FlatList
-            data={filteredItems}
-            removeClippedSubviews={false}
-            keyExtractor={item => item.id.toString()}
-            style={styles.dropdown}
-            renderItem={({item}) => (
-              <View style={styles.dropdownItem}>
-                <Text style={styles.dropdownText}>{item.name}</Text>
-                <TouchableOpacity
-                  style={styles.button}
-                  onPress={() => onButtonPress(item)}>
-                  <Text style={styles.buttonText}>{item.type}</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          />
-        ) : (
-          <>
-            {/* Dashboard Content */}
-
-            {/* <ScrollView
+              {/* <ScrollView
               style={styles.scrollContainer}
               showsVerticalScrollIndicator={false}>
               <View style={styles.syncBanner}>
@@ -202,8 +204,7 @@ const Dashboard = ({navigation}) => {
                 <Icon name="chevron-right" size={24} color="#fff" />
               </View> */}
 
-            <ScrollView>
-              <SyncScrollable></SyncScrollable>
+              <SyncScrollable />
 
               <View
                 style={{
@@ -223,6 +224,7 @@ const Dashboard = ({navigation}) => {
               <FlatList
                 data={data}
                 removeClippedSubviews={false}
+                scrollEnabled={false}
                 keyExtractor={(item, index) => index.toString()}
                 renderItem={({item, index}) => (
                   <OverviewCard
@@ -246,14 +248,13 @@ const Dashboard = ({navigation}) => {
                     }}
                   />
                 )}
-                scrollEnabled={false}
               />
 
               <NetCashCard />
-            </ScrollView>
-          </>
-        )}
-      </View>
+            </>
+          )}
+        </View>
+      </ScrollView>
 
       {!isSearching && <BottomNav />}
     </>
@@ -312,18 +313,20 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   modalTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
-  scrollContainer: {flex: 1, marginTop: 10},
-  syncBanner: {
-    backgroundColor: '#07624C',
-    padding: 10,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  syncLogo: {width: 24, height: 24, marginRight: 10},
-  syncTextContainer: {flex: 1},
-  syncText: {color: Colors.white, fontWeight: 'bold'},
-  syncSubText: {color: Colors.white},
+
+  // scrollContainer: {flex: 1, marginTop: 100},
+  // syncBanner: {
+  //   backgroundColor: '#07624C',
+  //   padding: 10,
+  //   borderRadius: 8,
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  // },
+  // syncLogo: {width: 24, height: 24, marginRight: 10},
+  // syncTextContainer: {flex: 1},
+  // syncText: {color: Colors.white, fontWeight: 'bold'},
+  // syncSubText: {color: Colors.white},
+
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',

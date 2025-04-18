@@ -23,13 +23,14 @@ const SalesInvoiceScreen = ({navigation}) => {
       <ScrollView style={styles.container}>
         <CustomerSelector
           heading="Party Information"
-          subHeading="Vendor"
+          subHeading="Customer Name"
           customerList={['John Doeloe', 'John Doemastik']}
           entryLabel="Type"
           entrySubLabel="Optional(Default)"
           onCustomerSelect={name => console.log('Selected customer:', name)}
           showEntryMode={true}
           showAddNew={true}
+          salesLedgerfield={true}
           onAddNewCustomer={() => console.log('Add New pressed')}
         />
         <ProductandSevices
@@ -40,7 +41,7 @@ const SalesInvoiceScreen = ({navigation}) => {
           showDeliveryLocation={false}
           showSwitch={false}
         />
-        <ProductServices></ProductServices>
+        {/* <ProductServices></ProductServices> */}
         <TaxesAndDiscounts />
         <LogisticsForm />
         <Summary />

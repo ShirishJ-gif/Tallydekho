@@ -9,6 +9,7 @@ import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import ValidityPeriodDropdown from '../../components/orders/ValidityPeriod';
 
 const SaleOrders = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -65,6 +66,7 @@ const SaleOrders = ({navigation}) => {
         <TaxesAndDiscounts />
         <LogisticsCard showDeliveryDate={false} showRefNumber={false} />
         <Summary />
+        <ValidityPeriodDropdown />
         <Remarks />
       </ScrollView>
     </>

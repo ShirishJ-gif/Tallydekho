@@ -97,8 +97,8 @@ const AccountDetails = () => {
       <Header
         title="Ledgers"
         rightIcon="file"
-        // leftIcon="chevron-left"
-        // onLeftPress={() => navigation.goBack}
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
       />
 
       <ScrollView style={styles.container}>

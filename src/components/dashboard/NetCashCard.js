@@ -64,10 +64,34 @@ const NetCashCard = () => {
         />
       </View>
 
-      <View style={styles.metricsContainer}>
+      {/* <View style={styles.metricsContainer}>
         {financialMetrics.map((item, index) => (
           <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
             <View style={styles.metricRow}>
+              <View style={styles.metricLabelContainer}>
+                <Text style={styles.metricLabel}>{item.label}</Text>
+              </View>
+              <View style={styles.metricAmountContainer}>
+                <Text style={styles.metricAmount}>{item.amount}</Text>
+              </View>
+              <View style={styles.metricChangeContainer}>
+                <Text style={[styles.metricChange, {color: item.changeColor}]}>
+                  {item.change}
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ))}
+      </View> */}
+
+      <View style={styles.metricsContainer}>
+        {financialMetrics.map((item, index) => (
+          <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
+            <View
+              style={[
+                styles.metricRow,
+                index === financialMetrics.length - 1 && {borderBottomWidth: 0}, // remove border for last item
+              ]}>
               <View style={styles.metricLabelContainer}>
                 <Text style={styles.metricLabel}>{item.label}</Text>
               </View>
@@ -130,8 +154,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 6,
-    borderBottomWidth: 0.5,
-    borderBottomColor: '#E0E0E0',
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   // metricRow: {
   //   flexDirection: 'row',

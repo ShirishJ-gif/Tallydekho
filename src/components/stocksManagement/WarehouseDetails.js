@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState , useEffect} from 'react';
 import {
   View,
   Text,
@@ -26,6 +26,15 @@ const WarehouseDetail = ({route}) => {
     products = [],
   } = warehouse;
   const navigation = useNavigation();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filteredProducts, setFilteredProducts] = useState(products);
+
+  useEffect(() => {
+    const filtered = products.filter(product =>
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    );
+    setFilteredProducts(filtered);
+  }, [searchQuery, products]);
 
   return (
     <>
@@ -101,9 +110,10 @@ const WarehouseDetail = ({route}) => {
               </View>
 
               <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <Text style={styles.value}>
-                  item(s) value <Text style={styles.amount}>₹{value}</Text>
-                </Text>
+                <View>
+                  <Text style={styles.value}>item(s) value</Text>
+                  <Text style={[styles.amount, {marginTop: 2}]}>₹{value}</Text>
+                </View>
               </View>
             </View>
           </View>
@@ -125,38 +135,60 @@ const WarehouseDetail = ({route}) => {
               placeholder="Search for recent transactions..."
               placeholderTextColor={'#8F939E'}
               style={{flex: 1, marginLeft: 8, color: '#000'}}
+              value={searchQuery}
+              onChangeText={text => setSearchQuery(text)}
             />
+
             <MaterialCommunityIcons
               name="filter-variant"
               size={20}
               color="#6F7C97"
             />
           </View>
-
-          {products.map((product, index) => (
-            <View key={index} style={styles.productItem}>
-              <MaterialCommunityIcons
-                name="speaker"
-                size={24}
-                color={index === 2 ? '#FFC107' : '#A78BFA'}
-              />
-              <View style={{flex: 1, marginLeft: 12}}>
-                <Text style={styles.productName} numberOfLines={1}>
-                  {product.name}
-                </Text>
-                <Text style={styles.productDetails}>
-                  Qty: {product.quantity} • Last move {product.lastMove}
-                </Text>
-              </View>
-              {index !== 2 ? (
-                <TouchableOpacity>
-                  <Text style={styles.editBtn}>Edit</Text>
-                </TouchableOpacity>
-              ) : (
-                <Text style={{color: '#8F939E'}}>{stock} in stock</Text>
-              )}
-            </View>
-          ))}
+          <View
+            style={{
+              maxHeight: products.length > 4 ? 4 * 72 : 'auto', // Assuming 72px per product row
+            }}>
+            <ScrollView
+              scrollEnabled={products.length > 3}
+              nestedScrollEnabled={true}
+              showsVerticalScrollIndicator={false}>
+              {filteredProducts.map((product, index) => (
+                <View key={index} style={styles.productItem}>
+                  <View
+                    style={{
+                      height: 30,
+                      width: 30,
+                      borderRadius: 16,
+                      backgroundColor: '#8639EB',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}>
+                    <MaterialCommunityIcons
+                      name="cube"
+                      size={24}
+                      color={index === 2 ? '#FFF1BE' : '#A78BFA'}
+                    />
+                  </View>
+                  <View style={{flex: 1, marginLeft: 12}}>
+                    <Text style={styles.productName} numberOfLines={1}>
+                      {product.name}
+                    </Text>
+                    <Text style={styles.productDetails}>
+                      Qty: {product.quantity} • Last move {product.lastMove}
+                    </Text>
+                  </View>
+                  {index !== 2 ? (
+                    <TouchableOpacity>
+                      <Text style={styles.editBtn}>Edit</Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <Text style={{color: '#8F939E'}}>{stock} in stock</Text>
+                  )}
+                </View>
+              ))}
+            </ScrollView>
+          </View>
 
           <View style={{borderTopWidth: 1, borderColor: Colors.border}}>
             <View style={styles.actionRow}>

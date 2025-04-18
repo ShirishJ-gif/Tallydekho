@@ -12,6 +12,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import PersonalInfoForm from './PersonalInformation';
 import Colors from '../../utils/Colors';
+import Icon from 'react-native-vector-icons/Feather';
 
 const PartyInformation = ({
   heading = 'Party Information',
@@ -124,7 +125,7 @@ const PartyInformation = ({
                 <TouchableOpacity
                   style={styles.customerItem}
                   onPress={() => handleSelect(item)}>
-                  <Ionicons name="person" size={20} />
+                  <Icon name="users" size={20} color="#6F7C97" />
                   <Text style={styles.customerText}>{item}</Text>
                 </TouchableOpacity>
               )}

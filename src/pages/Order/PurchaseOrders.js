@@ -31,7 +31,7 @@ const PurchaseOrders = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
         rightIcon={'user-plus'}
-        onRightPress={''}
+        // onRightPress={''}
       />
       <ScrollView style={styles.container}>
         <PartyInformation

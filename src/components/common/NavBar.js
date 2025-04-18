@@ -459,6 +459,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth:1,
+    borderColor:'#FFF'
   },
   modalContainer: {
     flex: 1,

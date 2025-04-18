@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   FlatList,
   StyleSheet,
-  Switch,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
+import Icon from 'react-native-vector-icons/Feather';
 
 const CustomerSelector = ({
   heading = 'Party Information',
@@ -21,25 +21,38 @@ const CustomerSelector = ({
   onCustomerSelect,
   showEntryMode = true,
   showAddNew = true,
+  salesLedgerfield = false,
   onAddNewCustomer,
 }) => {
-  const [dropdownVisible, setDropdownVisible] = useState(false);
+  // States for Customer Dropdown
+  const [customerDropdownVisible, setCustomerDropdownVisible] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [search, setSearch] = useState('');
+  const [customerSearch, setCustomerSearch] = useState('');
 
-  const toggleDropdown = () => setDropdownVisible(!dropdownVisible);
+  // States for Sales Ledger Dropdown
+  const [salesDropdownVisible, setSalesDropdownVisible] = useState(false);
+  const [selectedLedger, setSelectedLedger] = useState(null);
+  const [ledgerSearch, setLedgerSearch] = useState('');
 
-  const handleSelect = name => {
+  const handleCustomerSelect = name => {
     setSelectedCustomer(name);
-    setSearch('');
-    setDropdownVisible(false);
-    onCustomerSelect?.(name); // Trigger callback
+    setCustomerSearch('');
+    setCustomerDropdownVisible(false);
+    onCustomerSelect?.(name);
   };
 
-  const handleRemove = () => setSelectedCustomer(null);
+  const handleLedgerSelect = name => {
+    setSelectedLedger(name);
+    setLedgerSearch('');
+    setSalesDropdownVisible(false);
+  };
 
   const filteredCustomers = customerList.filter(c =>
-    c.toLowerCase().includes(search.toLowerCase()),
+    c.toLowerCase().includes(customerSearch.toLowerCase()),
+  );
+
+  const filteredLedgers = customerList.filter(c =>
+    c.toLowerCase().includes(ledgerSearch.toLowerCase()),
   );
 
   return (
@@ -59,22 +72,24 @@ const CustomerSelector = ({
         </>
       )}
 
+      {/* Customer Dropdown */}
       <Text style={styles.subHeading}>{subHeading}</Text>
       <View style={styles.addCustomerBox}>
         <View style={styles.customerBoxContent}>
           {selectedCustomer ? (
             <View style={styles.chip}>
               <Text>{selectedCustomer}</Text>
-              <TouchableOpacity onPress={handleRemove}>
+              <TouchableOpacity onPress={() => setSelectedCustomer(null)}>
                 <Ionicons name="close" size={14} style={{marginLeft: 4}} />
               </TouchableOpacity>
             </View>
           ) : (
             <Text style={{color: '#666', flex: 1}}>Select Customer</Text>
           )}
-          <TouchableOpacity onPress={toggleDropdown}>
+          <TouchableOpacity
+            onPress={() => setCustomerDropdownVisible(prev => !prev)}>
             <Ionicons
-              name={dropdownVisible ? 'chevron-up' : 'chevron-down'}
+              name={customerDropdownVisible ? 'chevron-up' : 'chevron-down'}
               size={20}
               color={Colors.IconColor}
               style={{marginLeft: 8}}
@@ -83,7 +98,7 @@ const CustomerSelector = ({
         </View>
       </View>
 
-      {dropdownVisible && (
+      {customerDropdownVisible && (
         <View style={styles.dropdown}>
           <View style={styles.searchBox}>
             <Ionicons
@@ -95,12 +110,11 @@ const CustomerSelector = ({
             <TextInput
               placeholder="Search for parties..."
               style={styles.input}
-              value={search}
-              onChangeText={setSearch}
+              value={customerSearch}
+              onChangeText={setCustomerSearch}
               placeholderTextColor={Colors.secondaryText}
             />
           </View>
-
           <View style={styles.dropdownListSection}>
             {showAddNew && (
               <TouchableOpacity
@@ -110,7 +124,6 @@ const CustomerSelector = ({
                 <Text style={styles.addNewText}>Add New Customer</Text>
               </TouchableOpacity>
             )}
-
             <FlatList
               data={filteredCustomers}
               keyExtractor={item => item}
@@ -119,8 +132,8 @@ const CustomerSelector = ({
               renderItem={({item}) => (
                 <TouchableOpacity
                   style={styles.customerItem}
-                  onPress={() => handleSelect(item)}>
-                  <Ionicons name="person" size={20} />
+                  onPress={() => handleCustomerSelect(item)}>
+                  <Icon name="users" size={20} color="#6F7C97" />
                   <Text style={styles.customerText}>{item}</Text>
                 </TouchableOpacity>
               )}
@@ -128,9 +141,76 @@ const CustomerSelector = ({
           </View>
         </View>
       )}
+
+      {/* Sales Ledger Dropdown */}
+      {salesLedgerfield && (
+        <>
+          <Text style={[styles.subHeading, {marginTop: 10}]}>Sales Ledger</Text>
+          <View style={styles.addCustomerBox}>
+            <View style={styles.customerBoxContent}>
+              {selectedLedger ? (
+                <View style={styles.chip}>
+                  <Text>{selectedLedger}</Text>
+                  <TouchableOpacity onPress={() => setSelectedLedger(null)}>
+                    <Ionicons name="close" size={14} style={{marginLeft: 4}} />
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <Text style={{color: '#666', flex: 1}}>Select Ledger</Text>
+              )}
+              <TouchableOpacity
+                onPress={() => setSalesDropdownVisible(prev => !prev)}>
+                <Ionicons
+                  name={salesDropdownVisible ? 'chevron-up' : 'chevron-down'}
+                  size={20}
+                  color={Colors.IconColor}
+                  style={{marginLeft: 8}}
+                />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {salesDropdownVisible && (
+            <View style={styles.dropdown}>
+              <View style={styles.searchBox}>
+                <Ionicons
+                  name="search"
+                  size={18}
+                  color="#8F939E"
+                  style={{marginRight: 6}}
+                />
+                <TextInput
+                  placeholder="Search for ledgers..."
+                  style={styles.input}
+                  value={ledgerSearch}
+                  onChangeText={setLedgerSearch}
+                  placeholderTextColor={Colors.secondaryText}
+                />
+              </View>
+              <View style={styles.dropdownListSection}>
+                <FlatList
+                  data={filteredLedgers}
+                  keyExtractor={item => item}
+                  removeClippedSubviews={false}
+                  scrollEnabled={false}
+                  renderItem={({item}) => (
+                    <TouchableOpacity
+                      style={styles.customerItem}
+                      onPress={() => handleLedgerSelect(item)}>
+                      <Icon name="users" size={20} color="#6F7C97" />
+                      <Text style={styles.customerText}>{item}</Text>
+                    </TouchableOpacity>
+                  )}
+                />
+              </View>
+            </View>
+          )}
+        </>
+      )}
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     padding: 12,

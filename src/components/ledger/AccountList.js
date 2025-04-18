@@ -70,6 +70,7 @@
 import React from 'react';
 import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 
@@ -120,7 +121,7 @@ const AccountList = () => {
         <View style={styles.headerContainer}>
           <Text style={styles.header}>Accounts</Text>
           <TouchableOpacity>
-            <Icon name="bars" size={20} color="#8F939E" />
+            <Ionicons name="filter" size={20} color="#8F939E" />
           </TouchableOpacity>
         </View>
 
