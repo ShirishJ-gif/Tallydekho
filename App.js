@@ -58,6 +58,7 @@ import WarehouseDetail from './src/components/stocksManagement/WarehouseDetails'
 import Parties from './src/pages/Parties';
 import CreateParty from './src/components/parties/CreateParty';
 import PartyDetails from './src/components/parties/PartyDetails';
+import BankStatements from './src/components/bankBalance/BankStatements';
 
 const Stack = createNativeStackNavigator();
 
@@ -112,6 +113,7 @@ export default function App() {
           <Stack.Screen name="payment" component={PaymentsScreen} />
           <Stack.Screen name="payable" component={PayableScreen} />
           <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
+          <Stack.Screen name="bankStatements" component={BankStatements}  />
           <Stack.Screen name="CashinHand" component={CashinHand} />
           <Stack.Screen name="loans" component={LoansScreen} />
           <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />

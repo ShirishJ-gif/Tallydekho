@@ -1,6 +1,8 @@
 import React from 'react';
-import {View, Text, FlatList, Image, StyleSheet} from 'react-native';
+import {View, Text, FlatList, Image, StyleSheet , TouchableOpacity} from 'react-native';
 import Colors from '../../utils/Colors';
+import {useNavigation} from '@react-navigation/native';
+
 
 const data = [
   {
@@ -38,22 +40,32 @@ const data = [
   },
 ];
 
-const Card = ({item}) => (
-  <View style={[styles.card, {backgroundColor: item.color}]}>
-    <View style={styles.header}>
-      <Image source={{uri: item.image}} style={styles.profileImage} />
-      <View style={styles.textContainer}>
-        <Text style={styles.title}>{item.name}</Text>
-        <Text style={styles.cardNumber}>{item.maskedCard}</Text>
+const Card = ({item}) => {
+  const navigation = useNavigation();
+
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => navigation.navigate('bankStatements', {card: item})}>
+      <View style={[styles.card, {backgroundColor: item.color}]}>
+        <View style={styles.header}>
+          <Image source={{uri: item.image}} style={styles.profileImage} />
+          <View style={styles.textContainer}>
+            <Text style={styles.title}>{item.name}</Text>
+            <Text style={styles.cardNumber}>{item.maskedCard}</Text>
+          </View>
+        </View>
+        <Text style={styles.user}>
+          {item.user} • {item.date}
+        </Text>
+        <Text style={styles.balance}>{item.balance}</Text>
+        <Text style={styles.updatedText}>
+          Last updated at {item.lastUpdated}
+        </Text>
       </View>
-    </View>
-    <Text style={styles.user}>
-      {item.user} • {item.date}
-    </Text>
-    <Text style={styles.balance}>{item.balance}</Text>
-    <Text style={styles.updatedText}>Last updated at {item.lastUpdated}</Text>
-  </View>
-);
+    </TouchableOpacity>
+  );
+};
 
 const CardList = () => {
   return (
