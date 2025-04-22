@@ -1,5 +1,3 @@
-
-
 import React, {useState, useEffect, useRef} from 'react';
 import {View, Text, StyleSheet, Animated, TouchableOpacity} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
@@ -158,9 +156,6 @@ const styles = StyleSheet.create({
 
 export default OverviewCard;
 
-
-
-
 // import React, {useState, useEffect, useRef} from 'react';
 // import {View, Text, StyleSheet, Animated, TouchableOpacity} from 'react-native';
 // import Icon from 'react-native-vector-icons/Feather';
@@ -318,10 +313,6 @@ export default OverviewCard;
 
 // export default OverviewCard;
 
-
-
-
-
 // const OverviewCard = ({
 //   title,
 //   amount,
@@ -434,12 +425,7 @@ export default OverviewCard;
 //   );
 // };
 
-
-
-
-
-
-//Socket 
+//Socket
 
 // import React, { useState, useEffect, useRef } from 'react';
 // import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
@@ -599,7 +585,6 @@ export default OverviewCard;
 
 // export default OverviewCard;
 
-
 //backend
 
 // Backend using Node.js and Socket.IO
@@ -607,7 +592,7 @@ export default OverviewCard;
 
 // io.on('connection', (socket) => {
 //   console.log('A user connected');
-  
+
 //   // Send data to the client every 5 seconds
 //   setInterval(() => {
 //     const data = [20, 30, 25, 25]; // Example percentages for categories

@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     padding: 14,
-    borderRadius: 12,
+    borderRadius: 4,
     borderWidth: 1,
     borderColor: Colors.border,
   },

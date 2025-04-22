@@ -26,7 +26,9 @@ const BankStatements = ({route}) => {
       />
       <ScrollView style={styles.container}>
         <BankStatementCard />
-        <BankTable />
+        <View style={{marginTop:12}}>
+          <BankTable />
+        </View>
       </ScrollView>
       <View style={styles.bottomcontainer}>
         <TouchableOpacity style={styles.button}>

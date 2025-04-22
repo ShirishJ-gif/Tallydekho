@@ -52,7 +52,7 @@ const Dashboard = ({navigation}) => {
       index: '0',
       title: 'Expenses',
       amount: '₹130.00',
-      percentage: 50,
+      // percentage: 50,
       color: '#FF5733',
       categories: ['Direct', 'Indirect'],
       icon: 'trending-down',
@@ -61,7 +61,7 @@ const Dashboard = ({navigation}) => {
       index: '1',
       title: 'Sales',
       amount: '₹130.00',
-      percentage: 75,
+      // percentage: 75,
       color: '#33B5E5',
       categories: [
         'Online Sales',
@@ -75,7 +75,7 @@ const Dashboard = ({navigation}) => {
       index: '2',
       title: 'Purchases',
       amount: '₹130.00',
-      percentage: 30,
+      // percentage: 30,
       color: '#8BC34A',
       categories: [
         'Raw Materials',
@@ -156,7 +156,7 @@ const Dashboard = ({navigation}) => {
               setIsSearching(text.length > 2);
             }}
           />
-          <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} />
+          {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
         </View>
       </View>
       <ScrollView>
@@ -230,7 +230,7 @@ const Dashboard = ({navigation}) => {
                   <OverviewCard
                     title={item.title}
                     amount={item.amount}
-                    percentage={item.percentage}
+                    // percentage={item.percentage}
                     color={item.color}
                     categories={item.categories}
                     icon={item.icon}
