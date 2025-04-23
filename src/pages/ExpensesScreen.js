@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 10,
-    marginTop: 20,
+    marginTop: 10,
   },
   expenseItem: {
     flexDirection: 'row',

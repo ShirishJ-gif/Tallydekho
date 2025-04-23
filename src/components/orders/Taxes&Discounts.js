@@ -477,7 +477,7 @@ const TaxesAndDiscounts = () => {
             <View>
               <Checkbox
                 status={selectedProducts[product.id] ? 'checked' : 'unchecked'}
-                color="#2E7D32"
+                color="#16C47F"
                 uncheckedColor="#000"
                 theme={{colors: {ripple: 'transparent'}}} // Optional
               />
@@ -493,7 +493,7 @@ const TaxesAndDiscounts = () => {
           <View>
             <Checkbox
               status={applyToInvoice ? 'checked' : 'unchecked'}
-              color="#2E7D32"
+              color="#16C47F"
               uncheckedColor="#000"
               theme={{colors: {ripple: 'transparent'}}} // optional, won't matter now
             />
