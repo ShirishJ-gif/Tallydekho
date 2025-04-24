@@ -1,4 +1,5 @@
-import React from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useEffect, useState} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import LoginScreen from './src/pages/Login';
@@ -63,11 +64,23 @@ import BankStatements from './src/components/bankBalance/BankStatements';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
+  const [initialRoute, setInitialRoute] = useState(null);
+
+  useEffect(() => {
+    const checkOnboardingStatus = async () => {
+      const done = await AsyncStorage.getItem('onboardingDone');
+      setInitialRoute(done === 'true' ? 'dashboard' : 'login');
+    };
+    checkOnboardingStatus();
+  }, []);
+
+  if (!initialRoute) return null; // or show a splash/loading indicator
+
   return (
     <>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="dashboard"
+          initialRouteName={initialRoute}
           screenOptions={{headerShown: false, animation: 'none'}}>
           <Stack.Screen name="login" component={LoginScreen} />
           <Stack.Screen name="otp" component={OtpScreen} />
@@ -113,7 +126,7 @@ export default function App() {
           <Stack.Screen name="payment" component={PaymentsScreen} />
           <Stack.Screen name="payable" component={PayableScreen} />
           <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
-          <Stack.Screen name="bankStatements" component={BankStatements}  />
+          <Stack.Screen name="bankStatements" component={BankStatements} />
           <Stack.Screen name="CashinHand" component={CashinHand} />
           <Stack.Screen name="loans" component={LoansScreen} />
           <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />

@@ -8,6 +8,7 @@ import {
   Animated,
   AppState,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import LinearGradient from 'react-native-linear-gradient';
 import {UIActivityIndicator} from 'react-native-indicators';
 import {BackHandler} from 'react-native';
@@ -45,12 +46,16 @@ const PairTallynew = ({navigation}) => {
     const updateProgress = () => {
       intervalRef.current = setInterval(() => {
         setProgressText(prev => {
-          if (prev >= 100) {
-            clearInterval(intervalRef.current);
-            setLoading(true);
-            setTimeout(() => navigation.replace('dashboard'), 2000);
-            return 100;
-          }
+         if (prev >= 100) {
+           clearInterval(intervalRef.current);
+           setLoading(true);
+           setTimeout(async () => {
+             await AsyncStorage.setItem('onboardingDone', 'true');
+             navigation.replace('dashboard');
+           }, 2000);
+           return 100;
+         }
+
           return prev + 10;
         });
       }, 500);
