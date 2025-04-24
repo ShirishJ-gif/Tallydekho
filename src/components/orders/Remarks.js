@@ -68,9 +68,9 @@ const Remarks = () => {
         </View>
 
         {/* Next Button */}
-        <TouchableOpacity style={styles.button}>
+        {/* <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Next</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </ScrollView>
     </>
   );
@@ -79,8 +79,6 @@ const Remarks = () => {
 const styles = StyleSheet.create({
   container: {
     marginTop: 10,
-    paddingBottom: 20,
-    backgroundColor: '#f2f2f2',
   },
   box: {
     backgroundColor: Colors.white,
@@ -140,17 +138,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 4,
   },
-  button: {
-    backgroundColor: '#07624C',
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: Colors.white,
-    fontWeight: '600',
-    fontSize: 16,
-  },
+  // button: {
+  //   backgroundColor: '#07624C',
+  //   borderRadius: 10,
+  //   paddingVertical: 14,
+  //   alignItems: 'center',
+  // },
+  // buttonText: {
+  //   color: Colors.white,
+  //   fontWeight: '600',
+  //   fontSize: 16,
+  // },
 });
 
 export default Remarks;

@@ -59,6 +59,7 @@ import ProductandSevices from '../../components/notes/ProductServices';
 import VehicleSection from '../../components/notes/Vehicles';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const DeliveryNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -110,12 +111,13 @@ const DeliveryNote = ({navigation}) => {
           showAmountWithCurrency={false}
         />
         <VehicleSection />
-
-        {/* Scrollable Button */}
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Next</Text>
-        </TouchableOpacity>
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };
@@ -125,18 +127,6 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingBottom: 10, // Ensure enough space for button
     backgroundColor: Colors.backgroundColorPrimary,
-  },
-  button: {
-    marginTop: 20,
-    backgroundColor: '#07624C',
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: Colors.white,
-    fontWeight: '600',
-    fontSize: 16,
   },
 });
 

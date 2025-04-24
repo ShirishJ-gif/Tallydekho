@@ -6,6 +6,7 @@ import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const CreditNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -41,6 +42,12 @@ const CreditNote = ({navigation}) => {
         <ProductandSevices showSwitchWithtext={false} />
         <ReferenceRemarksForm />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

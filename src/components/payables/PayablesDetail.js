@@ -21,7 +21,7 @@ const PayablesDetail = ({route}) => {
       />
 
       <ScrollView style={styles.container}>
-        <PayablesBody></PayablesBody>
+        <PayablesBody />
         {/* <Payments title={"Invoices"} /> */}
       </ScrollView>
       <BottomNav />

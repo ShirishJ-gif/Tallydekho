@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   },
   iconWrapper: {
     backgroundColor: '#ECEFF7',
-    borderRadius: 20,
+    borderRadius: 25,
     padding: 10,
     marginRight: 10,
     borderWidth: 1,

@@ -5,6 +5,7 @@ import CustomerSelector from '../../components/notes/CustomerSelector';
 import Remarks from '../../components/voucher/Remarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const Paymentvoucher = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -49,6 +50,12 @@ const Paymentvoucher = ({navigation}) => {
         />
         <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

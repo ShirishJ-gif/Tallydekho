@@ -8,6 +8,7 @@ import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentT
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const PurchaseInvoice = ({navigation}) => {
   return (
@@ -39,6 +40,12 @@ const PurchaseInvoice = ({navigation}) => {
         <Summary />
         <RemarksPaymentTerms />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

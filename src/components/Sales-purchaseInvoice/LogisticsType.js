@@ -6,60 +6,67 @@ import {
   TouchableOpacity,
   FlatList,
   StyleSheet,
+  ScrollView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 
 const LogisticsType = ({
   subHeading = 'Logistics type',
-  LogisticsList = ['Air', 'Water', 'Land'],
+  LogisticsList = ['Packing', 'Delivery', 'Round Off', 'Tally '],
   onCustomerSelect,
   showAddNew = true,
   onAddNewCustomer,
 }) => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const [search, setSearch] = useState('');
-  const [selectedCustomers, setSelectedCustomers] = useState([]);
+  const [selectedLogistics, setSelectedLogistics] = useState([]);
 
   const toggleDropdown = () => setDropdownVisible(!dropdownVisible);
 
   const handleSelect = name => {
     let updatedSelection = [];
-    if (selectedCustomers.includes(name)) {
-      updatedSelection = selectedCustomers.filter(item => item !== name);
+    if (selectedLogistics.includes(name)) {
+      updatedSelection = selectedLogistics.filter(item => item !== name);
     } else {
-      updatedSelection = [...selectedCustomers, name];
+      updatedSelection = [...selectedLogistics, name];
     }
-    setSelectedCustomers(updatedSelection);
+    setSelectedLogistics(updatedSelection);
     onCustomerSelect?.(updatedSelection); // Send array of selected items
   };
 
   const handleRemove = name => {
-    const updated = selectedCustomers.filter(item => item !== name);
-    setSelectedCustomers(updated);
+    const updated = selectedLogistics.filter(item => item !== name);
+    setSelectedLogistics(updated);
     onCustomerSelect?.(updated);
   };
 
-  const filteredCustomers = LogisticsList.filter(c =>
+  const filteredLogistics = LogisticsList.filter(c =>
     c.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <View style={styles.container}>
       <Text style={styles.subHeading}>{subHeading}</Text>
-      <View style={styles.addCustomerBox}>
-        <View style={styles.customerBoxContent}>
-          {selectedCustomers.length > 0 ? (
-            <View style={{flexDirection: 'row', flexWrap: 'wrap', gap: 6}}>
-              {selectedCustomers.map((item, index) => (
-                <View key={index} style={styles.chip}>
-                  <Text>{item}</Text>
-                  <TouchableOpacity onPress={() => handleRemove(item)}>
-                    <Ionicons name="close" size={14} style={{marginLeft: 4}} />
-                  </TouchableOpacity>
-                </View>
-              ))}
-            </View>
+      <View style={styles.addLogisticsBox}>
+        <View style={styles.logisticBoxContent}>
+          {selectedLogistics.length > 0 ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <View style={{flexDirection: 'row', gap: 6}}>
+                {selectedLogistics.map((item, index) => (
+                  <View key={index} style={styles.chip}>
+                    <Text>{item}</Text>
+                    <TouchableOpacity onPress={() => handleRemove(item)}>
+                      <Ionicons
+                        name="close"
+                        size={14}
+                        style={{marginLeft: 4}}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                ))}
+              </View>
+            </ScrollView>
           ) : (
             <Text style={{color: '#666', flex: 1}}>Select Logistics</Text>
           )}
@@ -99,22 +106,47 @@ const LogisticsType = ({
                 style={styles.addNew}
                 onPress={onAddNewCustomer}>
                 <Ionicons name="add" size={22} color={Colors.IconColor} />
-                <Text style={styles.addNewText}>New Logistics Type</Text>
+                <Text style={styles.addNewText}> Add New Logistics</Text>
               </TouchableOpacity>
             )}
 
             <FlatList
-              data={filteredCustomers}
+              data={filteredLogistics}
               keyExtractor={item => item}
               removeClippedSubviews={false}
               scrollEnabled={false}
               renderItem={({item}) => (
-                <TouchableOpacity
-                  style={styles.customerItem}
-                  onPress={() => handleSelect(item)}>
-                  <Ionicons name="sync" size={20} />
-                  <Text style={styles.customerText}>{item}</Text>
-                </TouchableOpacity>
+                <View style={styles.customerItem}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flex: 1,
+                    }}>
+                    {/* Touchable left side (checkbox + text) */}
+                    <TouchableOpacity
+                      style={{flexDirection: 'row', alignItems: 'center'}}
+                      onPress={() => handleSelect(item)}>
+                      <Ionicons
+                        name={
+                          selectedLogistics.includes(item)
+                            ? 'checkbox'
+                            : 'square-outline'
+                        }
+                        size={20}
+                        color={'#34C759'}
+                        style={{marginRight: 8}}
+                      />
+                      <Text style={styles.customerText}>{item}</Text>
+                    </TouchableOpacity>
+
+                    {/* Non-touchable right side */}
+                    <Text style={{color: '#4CAF50', fontSize: 12}}>
+                      Available
+                    </Text>
+                  </View>
+                </View>
               )}
             />
           </View>
@@ -130,7 +162,7 @@ const styles = StyleSheet.create({
     color: Colors.secondaryText,
     fontSize: 12,
   },
-  customerBoxContent: {
+  logisticBoxContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -147,18 +179,20 @@ const styles = StyleSheet.create({
     marginLeft: 4,
     marginRight: 4,
   },
-  addCustomerBox: {
+  addLogisticsBox: {
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 6,
-    padding: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
     width: '100%',
     backgroundColor: Colors.white,
+    minHeight: 48,
   },
   chip: {
     flexDirection: 'row',
     backgroundColor: '#F0F2F9',
-    borderRadius: 20,
+    borderRadius: 14,
     paddingHorizontal: 10,
     paddingVertical: 4,
     alignItems: 'center',

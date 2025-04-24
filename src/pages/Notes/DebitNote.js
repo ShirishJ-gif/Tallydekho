@@ -6,6 +6,7 @@ import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const DebitNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -55,8 +56,14 @@ const DebitNote = ({navigation}) => {
           // showDeliveryLocation = {false}
           onProductSelect={product => console.log('Product selected:', product)}
         />
-        <ReferenceRemarksForm></ReferenceRemarksForm>
+        <ReferenceRemarksForm/>
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

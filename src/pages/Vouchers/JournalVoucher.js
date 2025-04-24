@@ -5,6 +5,7 @@ import PartyInformation from '../../components/voucher/PartyInformation';
 import Remarks from '../../components/voucher/Remarks';
 import TransactionDetails from '../../components/voucher/TransactionDetails';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const JournalVoucher = ({navigation}) => {
   return (
@@ -28,6 +29,12 @@ const JournalVoucher = ({navigation}) => {
 
         <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

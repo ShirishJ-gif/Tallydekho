@@ -33,8 +33,8 @@ const ReceivablesScreen = ({route}) => {
             </Text>
           }
         />
-        <Payments title={'Outstanding Payments'} />
-        {/* <PaymentNew/> */}
+        {/* <Payments title={'Outstanding Payments'} /> */}
+        <PaymentNew />
 
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>

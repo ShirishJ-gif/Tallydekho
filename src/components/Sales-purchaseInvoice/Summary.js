@@ -30,7 +30,7 @@ const Summary = () => {
           </TouchableOpacity>
         </View>
         <View style={styles.rightSection}>
-          <Feather name="refresh-ccw" size={16} color="#6B7280" />
+          <Feather name="refresh-ccw" size={18} color="#6B7280" />
           <Text style={styles.amountText}>₹125,000</Text>
         </View>
       </View>
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   amountText: {
     color: '#16C47F',
     fontWeight: 'bold',
-    fontSize: 14,
+    fontSize: 20,
     marginLeft: 5,
   },
   detailsContainer: {

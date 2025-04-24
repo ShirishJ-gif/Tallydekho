@@ -146,10 +146,11 @@ const BankBalanceBody = () => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 10,
     backgroundColor: Colors.white,
     borderRadius: 12,
     marginTop: 10,
+    marginBottom: 16,
   },
   header: {
     flexDirection: 'row',
@@ -174,8 +175,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 50,
-    height: 50,
+    width: 40,
+    height: 40,
     borderRadius: 25,
     backgroundColor: '#F7F9FC',
     justifyContent: 'center',

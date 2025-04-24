@@ -9,42 +9,35 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import {useNavigation} from '@react-navigation/native';
 
 const PaymentNew = () => {
   const [activeTab, setActiveTab] = useState('All');
-
-  const data3 = [
-    {name: 'Sales Revenue', date: 'Jan 20, 2025', amount: '₹500,000'},
-    {name: 'Vendor Payments', date: 'Jan 18, 2025', amount: '₹125,000'},
-    {name: 'Sales Revenue', date: 'Jan 20, 2025', amount: '₹500,000'},
-    {name: 'Vendor Payments', date: 'Jan 18, 2025', amount: '₹125,000'},
-    {name: 'Marketing Expenses', date: 'Jan 14 , 2025', amount: '₹50.00'},
-  ];
-
+  const navigation = useNavigation();
   const data4 = [
     {
       name: 'Marqus Horizon',
-      amount: '₹50.00',
+      amount: '₹5000.00',
     },
     {
       name: 'Diego Ashley',
-      amount: '₹50.00',
+      amount: '₹2550.00',
     },
     {
       name: 'Dolores Patrick',
-      amount: '₹50.00',
+      amount: '₹1050.00',
     },
     {
       name: 'Julia Martinez',
-      amount: '₹50.00',
+      amount: '₹9500.00',
     },
     {
       name: 'Papito Balareik',
-      amount: '₹50.00',
+      amount: '₹6150.00',
     },
     {
       name: 'John drew',
-      amount: '₹50.00',
+      amount: '₹850.00',
     },
   ];
 
@@ -61,111 +54,118 @@ const PaymentNew = () => {
     '#264653', // Dark Teal
   ];
 
-  const assignedColors = {}; // Store assigned colors to avoid duplicates
+  const OVERDUE_COLORS = [
+    '#264653', // Dark Teal
+    '#F4A261', // Warm Yellow
+    '#D62828', // Brick Red
+    '#2A9D8F', // Turquoise Green
+    '#457B9D', // Muted Blue
+    '#1D3557', // Navy Blue
+    '#6A0572', // Deep Purple
+    '#FF9F1C', // Orange
+    '#4ECDC4', // Teal
+    '#FF6B6B', // Soft Red
+  ];
 
-  const getUniqueColor = name => {
-    if (assignedColors[name]) return assignedColors[name]; // Return existing color if assigned
+  const assignedColors = {};
 
-    // Pick a color that hasn't been assigned yet
-    const availableColors = COLORS.filter(
+  const getUniqueColor = (name, tab) => {
+    const palette = tab === 'Overdue' ? OVERDUE_COLORS : COLORS;
+
+    if (assignedColors[name + tab]) return assignedColors[name + tab];
+
+    const availableColors = palette.filter(
       color => !Object.values(assignedColors).includes(color),
     );
 
     const color =
       availableColors.length > 0
-        ? availableColors[0] // Take first available color
-        : COLORS[Math.floor(Math.random() * COLORS.length)]; // Fallback: random from list if all used
+        ? availableColors[0]
+        : palette[Math.floor(Math.random() * palette.length)];
 
-    assignedColors[name] = color; // Store assigned color
+    assignedColors[name + tab] = color;
     return color;
   };
 
   return (
-    <>
-      <View style={styles.container}>
-        {/* Section Header */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Outstanding Payments</Text>
-          <Feather name="more-horizontal" size={20} color="#555" />
-        </View>
+    <View style={styles.container}>
+      {/* Section Header */}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Outstanding Payments</Text>
+        <Feather name="more-horizontal" size={20} color="#555" />
+      </View>
 
-        {/* Tabs */}
-        <View style={styles.tabsContainer}>
-          {['All', 'Overdue'].map(tab => (
-            <TouchableOpacity
-              key={tab}
-              onPress={() => setActiveTab(tab)}
-              style={[styles.tab, activeTab === tab && styles.activeTab]}>
-              <Text
-                style={[
-                  styles.tabText,
-                  activeTab === tab && styles.activeTabText,
-                ]}>
-                {tab}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+      {/* Tabs */}
+      <View style={styles.tabsContainer}>
+        {['All', 'Overdue'].map(tab => (
+          <TouchableOpacity
+            key={tab}
+            onPress={() => setActiveTab(tab)}
+            style={[styles.tab, activeTab === tab && styles.activeTab]}>
+            <Text
+              style={[
+                styles.tabText,
+                activeTab === tab && styles.activeTabText,
+              ]}>
+              {tab}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
 
-        {/* Conditional FlatList Rendering */}
-        {activeTab === 'Overdue' ? (
-          <FlatList
-            data={data3}
-            removeClippedSubviews={false}
-            keyExtractor={(item, index) => index.toString()}
-            renderItem={({item, index}) => (
-              <>
+      {/* Conditional FlatList Rendering */}
+      <FlatList
+        data={
+          activeTab === 'Overdue'
+            ? [...data4].sort(
+                (a, b) =>
+                  parseFloat(b.amount.replace('₹', '').replace(',', '')) -
+                  parseFloat(a.amount.replace('₹', '').replace(',', '')),
+              )
+            : data4
+        }
+        scrollEnabled={false}
+        removeClippedSubviews={false}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({item, index}) => {
+          const currentData =
+            activeTab === 'Overdue'
+              ? [...data4].sort(
+                  (a, b) =>
+                    parseFloat(b.amount.replace('₹', '').replace(',', '')) -
+                    parseFloat(a.amount.replace('₹', '').replace(',', '')),
+                )
+              : data4;
+
+          return (
+            <>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('receivablesDetail')}>
                 <View style={styles.listItem}>
-                  <View style={styles.iconContainer}>
-                    <Feather name="file-text" size={20} color="#555" />
+                  <View
+                    style={[
+                      styles.circularContainer,
+                      {backgroundColor: getUniqueColor(item.name, activeTab)},
+                    ]}>
+                    <Text style={styles.initialText}>
+                      {item.name.charAt(0).toUpperCase()}
+                    </Text>
                   </View>
+
                   <View style={styles.listTextContainer}>
                     <Text style={styles.listTitle}>{item.name}</Text>
-                    <Text style={styles.listDate}>{item.date}</Text>
                   </View>
                   <Text style={styles.listAmount}>{item.amount}</Text>
                 </View>
-                {index !== data3.length - 1 && <View style={styles.divider} />}
-              </>
-            )}
-          />
-        ) : (
-          <FlatList
-            data={data4}
-            removeClippedSubviews={false}
-            keyExtractor={(item, index) => index.toString()}
-            renderItem={({item, index}) => {
-              // Generate a random background color
-
-              return (
-                <>
-                  <View style={styles.listItem}>
-                    {/* Circular Container with Initial */}
-                    <View
-                      style={[
-                        styles.circularContainer,
-                        {backgroundColor: getUniqueColor(item.name)},
-                      ]}>
-                      <Text style={styles.initialText}>
-                        {item.name.charAt(0).toUpperCase()}
-                      </Text>
-                    </View>
-
-                    <View style={styles.listTextContainer}>
-                      <Text style={styles.listTitle}>{item.name}</Text>
-                    </View>
-                    <Text style={styles.listAmount}>{item.amount}</Text>
-                  </View>
-                  {index !== data4.length - 1 && (
-                    <View style={styles.divider} />
-                  )}
-                </>
-              );
-            }}
-          />
-        )}
-      </View>
-    </>
+              </TouchableOpacity>
+              {index !== currentData.length - 1 && (
+                <View style={styles.divider} />
+              )}
+            </>
+          );
+        }}
+      />
+    </View>
   );
 };
 
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   circularContainer: {
     width: 35,
     height: 35,
-    borderRadius: 11,
+    borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,

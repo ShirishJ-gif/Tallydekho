@@ -486,7 +486,6 @@ const TaxesAndDiscounts = () => {
         </View>
       ))}
 
-      {/* Apply to entire invoice */}
       <View style={styles.applyInvoiceWrapper}>
         <TouchableWithoutFeedback
           onPress={() => setApplyToInvoice(!applyToInvoice)}>

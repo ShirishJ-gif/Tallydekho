@@ -71,11 +71,6 @@ const Remarks = ({showReference = true, showRemarks = true}) => {
           <Text style={styles.charCount}>{`${remarks.length}/1000`}</Text>
         </View>
       )}
-
-      {/* Next Button */}
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>Next</Text>
-      </TouchableOpacity>
     </ScrollView>
   );
 };
@@ -83,8 +78,6 @@ const Remarks = ({showReference = true, showRemarks = true}) => {
 const styles = StyleSheet.create({
   container: {
     marginTop: 10,
-    paddingBottom: 20,
-    backgroundColor: '#f2f2f2',
   },
   box: {
     backgroundColor: Colors.white,
@@ -142,17 +135,6 @@ const styles = StyleSheet.create({
     color: Colors.secondaryText,
     fontSize: 12,
     marginTop: 4,
-  },
-  button: {
-    backgroundColor: '#07624C',
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: Colors.white,
-    fontWeight: '600',
-    fontSize: 16,
   },
 });
 

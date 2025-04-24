@@ -54,7 +54,7 @@ const Ledger = ({navigation}) => {
             </TouchableOpacity>
           ))}
         </View>
-        <AccountList></AccountList>
+        <AccountList/>
       </View>
       <BottomNav />
     </>
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
     marginTop: 10,
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
   },
   tabContainer: {
     flexDirection: 'row',

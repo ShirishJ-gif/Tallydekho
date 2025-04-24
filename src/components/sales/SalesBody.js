@@ -61,7 +61,7 @@ const SalesBody = () => {
         {/* Section Header */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{activeTab}</Text>
-          <Feather name="more-horizontal" size={20} color="#555" />
+          <Feather name="more-horizontal" size={20} color="#898E9A" />
         </View>
 
         {/* Tabs */}
@@ -93,7 +93,7 @@ const SalesBody = () => {
               <>
                 <View style={styles.listItem}>
                   <View style={styles.iconContainer}>
-                    <Feather name="file-text" size={20} color="#555" />
+                    <Feather name="file-text" size={20} color="#6F7C97" />
                   </View>
                   <View style={styles.listTextContainer}>
                     <Text style={styles.listTitle}>{item.name}</Text>
@@ -204,10 +204,10 @@ const styles = StyleSheet.create({
     color: Colors.black,
   },
   iconContainer: {
-    width: 35,
-    height: 35,
+    width: 40,
+    height: 40,
     borderRadius: 20,
-    backgroundColor: '#F0F0F0',
+    backgroundColor: '#F4F5FA',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -218,14 +218,16 @@ const styles = StyleSheet.create({
   listTitle: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#1F1F1F',
   },
   listDate: {
     fontSize: 12,
-    color: 'gray',
+    color: '#8F939E',
   },
   listAmount: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#1F1F1F',
   },
   invoiceContainer: {
     marginTop: 10,

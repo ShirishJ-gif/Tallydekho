@@ -158,9 +158,10 @@ const PartyDetails = ({route}) => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 10,
     backgroundColor: Colors.backgroundColorPrimary,
     flex: 1,
+    marginBottom: 4,
   },
   searchContainer: {
     flexDirection: 'row',

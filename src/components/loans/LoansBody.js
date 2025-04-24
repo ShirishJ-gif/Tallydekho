@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useMemo} from 'react';
 import {
   View,
   Text,
@@ -14,8 +14,17 @@ import FilterModal from '../Modal/FilterModal';
 import Colors from '../../utils/Colors';
 
 const LoansBody = () => {
-  const [isFilterModalVisible, setFilterModalVisible] = useState(false);
+  const [isFilterVisible, setIsFilterVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('7D');
+
+  const filterModal = useMemo(() => {
+    return (
+      <FilterModal
+        isVisible={isFilterVisible}
+        setIsVisible={setIsFilterVisible}
+      />
+    );
+  }, [isFilterVisible]);
 
   const payments = [
     {
@@ -53,9 +62,10 @@ const LoansBody = () => {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerText}>Recent Transactions</Text>
-        <TouchableOpacity onPress={() => setFilterModalVisible(true)}>
+        <TouchableOpacity onPress={() => setIsFilterVisible(true)}>
           <MaterialIcons name="more-horiz" size={24} color="#898E9A" />
         </TouchableOpacity>
+        {filterModal}
       </View>
 
       {/* Transaction List */}
@@ -120,25 +130,17 @@ const LoansBody = () => {
           );
         }}
       />
-
-      {/* Filter Modal */}
-      <Modal
-        visible={isFilterModalVisible}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setFilterModalVisible(false)}>
-        <FilterModal onClose={() => setFilterModalVisible(false)} />
-      </Modal>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 10,
     backgroundColor: Colors.white,
     borderRadius: 12,
     marginTop: 10,
+    marginBottom: 16,
   },
   header: {
     flexDirection: 'row',
@@ -163,8 +165,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 50,
-    height: 50,
+    width: 40,
+    height: 40,
     borderRadius: 25,
     backgroundColor: '#F7F9FC',
     justifyContent: 'center',

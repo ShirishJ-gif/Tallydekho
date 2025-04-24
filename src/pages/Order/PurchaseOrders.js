@@ -8,6 +8,7 @@ import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
 import LogisticsCard from '../../components/orders/Logistics';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const PurchaseOrders = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -65,6 +66,12 @@ const PurchaseOrders = ({navigation}) => {
         <LogisticsCard />
         <Remarks />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

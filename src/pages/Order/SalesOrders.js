@@ -10,6 +10,7 @@ import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import ValidityPeriodDropdown from '../../components/orders/ValidityPeriod';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const SaleOrders = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -69,6 +70,12 @@ const SaleOrders = ({navigation}) => {
         <ValidityPeriodDropdown />
         <Remarks />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Next"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };

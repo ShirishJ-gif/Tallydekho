@@ -21,7 +21,7 @@ const Header = ({}) => {
       <TouchableOpacity>
         <Feather name="file" size={24} color="#8F939E" />
       </TouchableOpacity>
-      <TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate('createParty')}>
         <Feather
           name="user-plus"
           size={24}

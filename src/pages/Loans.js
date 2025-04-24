@@ -6,7 +6,6 @@ import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import Feather from 'react-native-vector-icons/Feather';
 import LoansBody from '../components/loans/LoansBody';
-import LoanCard from '../components/loans/CardList';
 import CardList from '../components/loans/CardList';
 import Colors from '../utils/Colors';
 
@@ -86,7 +85,7 @@ const LoansScreen = ({route}) => {
           </View>
         </View>
         <CardList />
-        <LoansBody></LoansBody>
+        <LoansBody />
       </ScrollView>
       <BottomNav />
     </>
@@ -103,7 +102,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.white,
-    borderRadius: 15, // Added border radius for main container
+    borderRadius: 15, 
   },
   borderedContainer: {
     flexDirection: 'row',

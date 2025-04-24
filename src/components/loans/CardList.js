@@ -92,9 +92,9 @@ const styles = StyleSheet.create({
     padding: 15,
     marginRight: 15,
     shadowColor: Colors.black,
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
+    // shadowOpacity: 0.1,
+    // shadowRadius: 10,
+    // elevation: 5,
   },
   header: {
     flexDirection: 'row',
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   },
   updatedText: {
     fontSize: 12,
-    color: '#ddd',
+    color: '#FFFFFF',
     marginTop: 5,
   },
 });

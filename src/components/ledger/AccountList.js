@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     color: Colors.primaryTitle,
   },
   decimalText: {
-    color: Colors.secondaryText, // Different color for the decimal part
+    color: Colors.secondaryText,
     fontWeight: '500',
   },
   balance: {

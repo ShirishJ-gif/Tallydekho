@@ -9,6 +9,7 @@ import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
 import ProductServices from '../../components/salesInvoice/ProductServices';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../../components/common/BottomButton';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
@@ -18,7 +19,7 @@ const SalesInvoiceScreen = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
         rightIcon={'user-plus'}
-        onRightPress={''}
+        onRightPress={() => navigation.navigate('createParty')}
       />
       <ScrollView style={styles.container}>
         <CustomerSelector
@@ -47,6 +48,12 @@ const SalesInvoiceScreen = ({navigation}) => {
         <Summary />
         <RemarksPaymentTerms />
       </ScrollView>
+      <CustomBottomButton
+        onPress={() => console.log('Pressed')}
+        buttonText="Submit"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+      />
     </>
   );
 };
