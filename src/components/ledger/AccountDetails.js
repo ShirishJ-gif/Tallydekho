@@ -365,7 +365,9 @@ const AccountDetails = () => {
             <View style={{marginTop: 10}}>
               <Text style={styles.accountText}>{item.account}</Text>
             </View>
-            <Text style={styles.refText}>{item.ref}</Text>
+            <View style={{backgroundColor: '#F4F5FA'}}>
+              <Text style={styles.refText}>{item.ref}</Text>
+            </View>
           </View>
           <Text style={styles.dateText}>Transactions Date {item.date}</Text>
         </View>

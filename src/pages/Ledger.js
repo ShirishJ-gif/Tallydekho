@@ -1,10 +1,13 @@
 import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  BackHandler,
+} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import {BackHandler} from 'react-native';
-
 import BottomNav from '../components/common/NavBar';
-
 import AccountList from '../components/ledger/AccountList';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
@@ -54,7 +57,7 @@ const Ledger = ({navigation}) => {
             </TouchableOpacity>
           ))}
         </View>
-        <AccountList/>
+        <AccountList />
       </View>
       <BottomNav />
     </>
@@ -67,6 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundColorPrimary,
     marginTop: 10,
     paddingHorizontal: 10,
+    marginBottom: 6,
   },
   tabContainer: {
     flexDirection: 'row',

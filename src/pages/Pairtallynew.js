@@ -46,15 +46,15 @@ const PairTallynew = ({navigation}) => {
     const updateProgress = () => {
       intervalRef.current = setInterval(() => {
         setProgressText(prev => {
-         if (prev >= 100) {
-           clearInterval(intervalRef.current);
-           setLoading(true);
-           setTimeout(async () => {
-             await AsyncStorage.setItem('onboardingDone', 'true');
-             navigation.replace('dashboard');
-           }, 2000);
-           return 100;
-         }
+          if (prev >= 100) {
+            clearInterval(intervalRef.current);
+            setLoading(true);
+            setTimeout(async () => {
+              await AsyncStorage.setItem('onboardingDone', 'true');
+              navigation.replace('dashboard');
+            }, 2000);
+            return 100;
+          }
 
           return prev + 10;
         });
@@ -98,7 +98,7 @@ const PairTallynew = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight></Logolight>
+      <Logolight/>
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Pairing with Tally
       </TextSemibold>

@@ -216,8 +216,8 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   iconContainer: {
-    width: 42,
-    height: 42,
+    width: 36,
+    height: 36,
     borderRadius: 20,
     backgroundColor: Colors.backgroundColorPrimary,
     alignItems: 'center',

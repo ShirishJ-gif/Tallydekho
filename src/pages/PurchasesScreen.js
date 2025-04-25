@@ -34,7 +34,7 @@ const PurchasesScreen = () => {
           )}
           removeClippedSubviews={false}
         />
-        <RecentPurchases></RecentPurchases>
+        <RecentPurchases />
         <View style={styles.containernew}>
           {/* Heading with Icon */}
           <View style={styles.headernew}>
@@ -52,7 +52,7 @@ const PurchasesScreen = () => {
           />
         </View>
       </ScrollView>
-      <BottomNav></BottomNav>
+      <BottomNav />
     </>
   );
 };
@@ -61,28 +61,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     marginTop: 10,
     marginBottom: 10,
-  },
-  card: {
-    padding: 16,
-    marginVertical: 8,
-    borderRadius: 10,
-    backgroundColor: '#f9f9f9',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 5,
-  },
-  rowBetween: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  icon: {
-    marginRight: 10,
   },
   containernew: {
     backgroundColor: Colors.white,

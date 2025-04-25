@@ -19,11 +19,11 @@ const CashinHand = ({route}) => {
         onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-        <Text style={styles.title}>{label}</Text>
+        {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
-        <Text style={styles.change}>Change: {change}</Text>
+        <Text style={styles.change}>Change: {change}</Text> */}
       </View>
-      <BottomNav></BottomNav>
+      <BottomNav/>
     </>
   );
 };
@@ -34,20 +34,20 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 12,
-  },
-  amount: {
-    fontSize: 18,
-    marginBottom: 6,
-    color: '#333',
-  },
-  change: {
-    fontSize: 16,
-    color: '#777',
-  },
+  // title: {
+  //   fontSize: 22,
+  //   fontWeight: 'bold',
+  //   marginBottom: 12,
+  // },
+  // amount: {
+  //   fontSize: 18,
+  //   marginBottom: 6,
+  //   color: '#333',
+  // },
+  // change: {
+  //   fontSize: 16,
+  //   color: '#777',
+  // },
 });
 
 export default CashinHand;

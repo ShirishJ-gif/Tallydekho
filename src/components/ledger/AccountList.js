@@ -68,7 +68,14 @@
 // };
 
 import React from 'react';
-import {View, Text, FlatList, StyleSheet, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
@@ -78,6 +85,28 @@ const accounts = [
   {id: '1', name: 'Account 1', balance: '₹350.00', openingBalance: '₹350.00'},
   {id: '2', name: 'Account 2', balance: '₹450.50', openingBalance: '₹450.50'},
   {id: '3', name: 'Account 3', balance: '₹560.75', openingBalance: '₹560.75'},
+  {
+    id: '4',
+    name: 'Account 4',
+    balance: '₹1,200.00',
+    openingBalance: '₹1,200.00',
+  },
+  {id: '5', name: 'Account 5', balance: '₹980.25', openingBalance: '₹980.25'},
+  {
+    id: '6',
+    name: 'Account 6',
+    balance: '₹2,300.00',
+    openingBalance: '₹2,300.00',
+  },
+  {id: '7', name: 'Account 7', balance: '₹750.50', openingBalance: '₹750.50'},
+  {
+    id: '8',
+    name: 'Account 8',
+    balance: '₹1,100.00',
+    openingBalance: '₹1,100.00',
+  },
+  {id: '9', name: 'Account 9', balance: '₹640.75', openingBalance: '₹640.75'},
+  {id: '10', name: 'Account 10', balance: '₹500.00', openingBalance: '₹500.00'},
 ];
 
 const AccountList = () => {
@@ -96,7 +125,7 @@ const AccountList = () => {
   const renderItem = ({item}) => (
     <TouchableOpacity
       style={styles.card}
-      onPress={() => navigation.navigate('accountDetails', {account: item})}>
+      onPress={() => navigation.navigate('accountdetailsNew', {account: item})}>
       {/* Circular Icon Container with Greyish Background */}
       <View style={styles.iconWrapper}>
         <Icon name="user" size={22} color="#8F939E" />
@@ -115,7 +144,7 @@ const AccountList = () => {
   );
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <View style={styles.accountBox}>
         {/* Header with Icon */}
         <View style={styles.headerContainer}>
@@ -135,7 +164,7 @@ const AccountList = () => {
           showsVerticalScrollIndicator={false}
         />
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

@@ -60,6 +60,7 @@ import Parties from './src/pages/Parties';
 import CreateParty from './src/components/parties/CreateParty';
 import PartyDetails from './src/components/parties/PartyDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
+import AccountDetailsNew from './src/components/ledger/AccountDetailsNew';
 
 const Stack = createNativeStackNavigator();
 
@@ -143,6 +144,10 @@ export default function App() {
           />
           <Stack.Screen name="payablesDetail" component={PayablesDetail} />
           <Stack.Screen name="accountDetails" component={AccountDetails} />
+          <Stack.Screen
+            name="accountdetailsNew"
+            component={AccountDetailsNew}
+          />
           {/* <Stack.Screen name="voice" component={SpeechToTextScreen} /> */}
           {/* 
         <Stack.Screen name="paymentTest" component={PaymentTest} /> */}
@@ -153,50 +158,3 @@ export default function App() {
     </>
   );
 }
-
-// import React, { useEffect } from 'react';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { NavigationContainer } from '@react-navigation/native';
-// import { createNativeStackNavigator } from '@react-navigation/native-stack';
-// import Getstarted from './src/components/screen/Login/GetStartedScreen';
-// import TermsAndConditions from './src/components/screen/policies/Terms&Conditions';
-// import PrivacyPolicyScreen from './src/components/screen/policies/PrivacyPolicy';
-// import PairTallywithPasskey from './src/components/screen/syncTally/PairTallywithPasskey';
-// import LoginScreen from './src/components/screen/Login/Login';
-// import SyncTally from './src/components/screen/syncTally/SyncTally';
-// import PairTallynew from './src/components/screen/syncTally/Pairtallynew';
-// import OtpScreen from './src/components/screen/Login/otpscreennew';
-
-// const Stack = createNativeStackNavigator();
-
-// export default function App() {
-//   const [initialRoute, setInitialRoute] = React.useState('Login');
-
-//   useEffect(() => {
-//     const checkLoginStatus = async () => {
-//       const token = await AsyncStorage.getItem('userToken');
-//       if (token) {
-//         setInitialRoute('Sync');
-//       } else {
-//         const started = await AsyncStorage.getItem('hasStarted');
-//         setInitialRoute(started ? 'Login' : 'Getstarted');
-//       }
-//     };
-//     checkLoginStatus();
-//   }, []);
-
-//   return (
-//     <NavigationContainer>
-//       <Stack.Navigator initialRouteName={initialRoute} screenOptions={{ headerShown: false }}>
-//         <Stack.Screen name="Getstarted" component={Getstarted} />
-//         <Stack.Screen name="Login" component={LoginScreen} />
-//         <Stack.Screen name="otp1" component={OtpScreen} />
-//         <Stack.Screen name="Terms" component={TermsAndConditions} />
-//         <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
-//         <Stack.Screen name="Sync" component={SyncTally} />
-//         <Stack.Screen name="Pairwithpasskey" component={PairTallywithPasskey} />
-//         <Stack.Screen name="pairnew" component={PairTallynew} />
-//       </Stack.Navigator>
-//     </NavigationContainer>
-//   );
-// }
