@@ -6,6 +6,8 @@ import Remarks from '../../components/voucher/Remarks';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import PaymentComponent from '../../components/voucher/Payment';
+import CategoryComponent from '../../components/voucher/CategoryComponent';
 
 const Recieptvoucher = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -48,6 +50,8 @@ const Recieptvoucher = ({navigation}) => {
           onClose={() => setVendorModalVisible(false)}
           onAddVendor={handleAddVendor}
         />
+        <PaymentComponent/>
+        <CategoryComponent/>
         <Remarks showReference={false} showRemarks={true} />
       </ScrollView>
       <CustomBottomButton

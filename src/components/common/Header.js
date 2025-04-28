@@ -20,7 +20,7 @@ const Header = ({
   rightIconType = 'Feather',
   onLeftPress,
   onRightPress,
-  rightIconColor = '#8F939E', // Default color 
+  rightIconColor = '#8F939E', // Default color
   leftIconColor = '#8F939E',
   style,
 }) => {

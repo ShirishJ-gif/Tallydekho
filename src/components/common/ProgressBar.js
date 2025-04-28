@@ -57,5 +57,4 @@ const styles = StyleSheet.create({
 
 export default AnimatedProgressBar;
 
-
 // <AnimatedProgressBar>
