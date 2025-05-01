@@ -43,7 +43,7 @@ const settingsData = [
         id: '6',
         icon: 'settings',
         name: 'Integrations',
-        screen: 'integrations',
+        screen: 'scanner',
       },
     ],
   },

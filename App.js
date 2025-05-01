@@ -41,11 +41,6 @@ import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/Filter/FilterPerfect';
 import FilterScreenNew from './src/pages/Filter/Filternew';
 import AccountDetails from './src/components/ledger/AccountDetails';
-
-import TestScreen from './src/pages/Test';
-import PaymentTest from './src/pages/PaymentTestComponent';
-import SpeechToTextScreen from './src/pages/Voice';
-
 import EditProfile from './src/components/settings/EditProfile';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
@@ -61,6 +56,7 @@ import CreateParty from './src/components/parties/CreateParty';
 import PartyDetails from './src/components/parties/PartyDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
 import AccountDetailsNew from './src/components/ledger/AccountDetailsNew';
+import ScannerScreen from './src/pages/Scanner';
 
 const Stack = createNativeStackNavigator();
 
@@ -134,6 +130,8 @@ export default function App() {
           <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
           <Stack.Screen name="profile" component={Profile} />
           <Stack.Screen name="editProfile" component={EditProfile} />
+
+          <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen
             name="Invoice&Quotation"
             component={InvoiceQuotations}
