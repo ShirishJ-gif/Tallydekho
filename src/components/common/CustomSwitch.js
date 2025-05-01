@@ -17,7 +17,7 @@ const CustomSwitch = () => {
 
   const switchBackgroundColor = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: ['#ccc', '#4cd964'], // Gray when off, Green when on
+    outputRange: ['#ccc', '#16C47F'], // Gray when off, Green when on
   });
 
   const translateX = animation.interpolate({
@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   switchThumb: {
-    width: 20,
-    height: 20,
+    width: 18,
+    height: 18,
     borderRadius: 20,
     backgroundColor: Colors.white,
   },

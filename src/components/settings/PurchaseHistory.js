@@ -130,7 +130,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    
   },
   searchContainer: {
     flexDirection: 'row',
@@ -138,7 +137,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 8,
-    marginHorizontal: 15,
+    marginHorizontal: 12,
     marginTop: 10,
   },
   searchIcon: {
@@ -150,9 +149,9 @@ const styles = StyleSheet.create({
   },
   historyContainer: {
     backgroundColor: Colors.white,
-    marginHorizontal: 15,
-    marginTop: 15,
-    padding: 15,
+    marginHorizontal: 12,
+    marginTop: 12,
+    padding: 12,
     borderRadius: 8,
   },
   sectionTitle: {
@@ -166,7 +165,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 6,
+    padding: 5,
     borderRadius: 8,
   },
   cardLeft: {

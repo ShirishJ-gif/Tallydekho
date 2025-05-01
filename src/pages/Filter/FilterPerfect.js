@@ -14,7 +14,7 @@ import Icon from 'react-native-vector-icons/Feather';
 import {Checkbox} from 'react-native-paper';
 import {RadioButton} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 
 const FilterScreen3 = () => {
   const [selectedStock, setSelectedStock] = useState('yes');
@@ -412,65 +412,8 @@ const FilterScreen3 = () => {
                   <Text>No</Text>
                 </View>
               </RadioButton.Group>
-
-              {/* <RadioButton.Group
-                onValueChange={value => setSelectedStock(value)}
-                value={selectedStock}>
-                <View style={styles.radioButtonRow}>
-                  <RadioButton.Item
-                    value="no"
-                    mode="android"
-                    rippleColor="transparent"
-                    color={selectedStock === 'no' ? '#16C47F' : 'gray'}
-                  />
-                  <Text>No</Text>
-                </View>
-                <View style={styles.radioButtonRow}>
-                  <RadioButton.Item
-                    value="yes"
-                    color="#16C47F"
-                    mode="android"
-                    rippleColor="transparent"
-                  />
-                  <Text>Yes</Text>
-                </View>
-              </RadioButton.Group> */}
             </View>
           </View>
-
-          {/* <View style={styles.section}>
-            <Text style={styles.sectionTitle}>No Stock</Text>
-            <View style={styles.toggleContainer}>
-              <TouchableOpacity
-                style={[
-                  styles.toggleButton,
-                  noStock && styles.toggleButtonActive,
-                ]}
-                onPress={() => setNoStock(true)}>
-                <Text
-                  style={[
-                    styles.toggleText,
-                    noStock && styles.toggleTextActive,
-                  ]}>
-                  YES
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.toggleButton,
-                  !noStock && styles.toggleButtonActive,
-                ]}
-                onPress={() => setNoStock(false)}>
-                <Text
-                  style={[
-                    styles.toggleText,
-                    !noStock && styles.toggleTextActive,
-                  ]}>
-                  NO
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View> */}
         </ScrollView>
 
         {/* Footer Buttons */}
@@ -611,8 +554,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    // borderBottomLeftRadius:20,
-    // borderBottomRightRadius:20
   },
   checkboxContainer: {
     flexDirection: 'row',
@@ -666,3 +607,436 @@ const styles = StyleSheet.create({
 });
 
 export default FilterScreen3;
+
+
+// import React, {useState, useCallback} from 'react';
+// import {
+//   View,
+//   Text,
+//   TextInput,
+//   TouchableOpacity,
+//   StyleSheet,
+//   FlatList,
+//   ScrollView,
+//   Modal,
+//   TouchableWithoutFeedback,
+//   Pressable,
+//   Dimensions,
+// } from 'react-native';
+// import Icon from 'react-native-vector-icons/Feather';
+// import {Checkbox, RadioButton} from 'react-native-paper';
+// import Colors from '../../utils/Colors'; // Adjust path as needed
+
+// const {height} = Dimensions.get('window');
+
+// const FilterModalThree = ({visible, onClose, onApply, initialFilters = {}}) => {
+//   const [filters, setFilters] = useState({
+//     category: initialFilters.category || 'Filter by date range',
+//     warehouseLocation: initialFilters.warehouseLocation || 'Warehouse Location',
+//     lowStock: initialFilters.lowStock || 'Low stock',
+//     agedInventory: initialFilters.agedInventory || 'Aged inventory',
+//     fastMovingItems: initialFilters.fastMovingItems || 'Fast-Moving items',
+//     vendorWiseFilter: initialFilters.vendorWiseFilter || 'Vendor-Wise Filter',
+//     noStock: initialFilters.noStock || 'yes',
+//     saveAsDefault: initialFilters.saveAsDefault || false,
+//     searchQuery: initialFilters.searchQuery || '',
+//   });
+
+//   const [openDropdown, setOpenDropdown] = useState(null); // Single state for dropdown visibility
+//   const [searchQuery, setSearchQuery] = useState(filters.searchQuery);
+
+//   // Dropdown options
+//   const dropdownOptions = {
+//     category: ['Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'Custom Range'],
+//     warehouseLocation: ['Location A', 'Location B', 'Location C', 'Location D'],
+//     lowStock: ['Below 10', 'Below 50', 'Below 100', 'Below 200'],
+//     agedInventory: [
+//       'Over 30 Days',
+//       'Over 60 Days',
+//       'Over 90 Days',
+//       'Over 200 Days',
+//     ],
+//     fastMovingItems: ['Top 10', 'Top 50', 'Top 100', 'Top 200'],
+//     vendorWiseFilter: ['Vendor A', 'Vendor B', 'Vendor C', 'Vendor D'],
+//   };
+
+//   // Toggle dropdown
+//   const toggleDropdown = useCallback(
+//     dropdown => {
+//       setOpenDropdown(openDropdown === dropdown ? null : dropdown);
+//     },
+//     [openDropdown],
+//   );
+
+//   // Handle dropdown selection
+//   const handleSelect = useCallback((key, value) => {
+//     setFilters(prev => ({...prev, [key]: value}));
+//     setOpenDropdown(null);
+//   }, []);
+
+//   // Handle search input
+//   const handleSearchInput = useCallback(text => {
+//     setSearchQuery(text);
+//     setFilters(prev => ({...prev, searchQuery: text}));
+//   }, []);
+
+//   // Handle radio button for noStock
+//   const handleNoStockChange = useCallback(value => {
+//     setFilters(prev => ({...prev, noStock: value}));
+//   }, []);
+
+//   // Handle checkbox for saveAsDefault
+//   const handleSaveAsDefault = useCallback(() => {
+//     setFilters(prev => ({...prev, saveAsDefault: !prev.saveAsDefault}));
+//   }, []);
+
+//   // Apply filters
+//   const handleApplyFilters = useCallback(() => {
+//     onApply(filters);
+//     onClose();
+//   }, [filters, onApply, onClose]);
+
+//   // Reset filters
+//   const handleResetFilters = useCallback(() => {
+//     setFilters({
+//       category: 'Filter by date range',
+//       warehouseLocation: 'Warehouse Location',
+//       lowStock: 'Low stock',
+//       agedInventory: 'Aged inventory',
+//       fastMovingItems: 'Fast-Moving items',
+//       vendorWiseFilter: 'Vendor-Wise Filter',
+//       noStock: 'yes',
+//       saveAsDefault: false,
+//       searchQuery: '',
+//     });
+//     setSearchQuery('');
+//     setOpenDropdown(null);
+//   }, []);
+
+//   // Render dropdown
+//   const renderDropdown = (key, label, icon) => (
+//     <View style={styles.section}>
+//       <Text style={styles.sectionTitle}>{label}</Text>
+//       <TouchableOpacity
+//         style={styles.dropdown}
+//         onPress={() => toggleDropdown(key)}>
+//         <Icon
+//           name={icon}
+//           size={20}
+//           color="#6F7C97"
+//           style={styles.dropdownIcon}
+//         />
+//         <Text style={styles.dropdownText}>{filters[key]}</Text>
+//         <Icon
+//           name={openDropdown === key ? 'chevron-up' : 'chevron-down'}
+//           size={20}
+//           color="#6F7C97"
+//         />
+//       </TouchableOpacity>
+//       {openDropdown === key && (
+//         <FlatList
+//           data={dropdownOptions[key]}
+//           keyExtractor={item => item}
+//           renderItem={({item}) => (
+//             <TouchableOpacity
+//               style={styles.dropdownItem}
+//               onPress={() => handleSelect(key, item)}>
+//               <Text style={styles.dropdownItemText}>{item}</Text>
+//             </TouchableOpacity>
+//           )}
+//           style={styles.dropdownList}
+//         />
+//       )}
+//     </View>
+//   );
+
+//   return (
+//     <Modal
+//       visible={visible}
+//       animationType="slide"
+//       transparent={true}
+//       onRequestClose={onClose}>
+//       <TouchableWithoutFeedback onPress={onClose}>
+//         <View style={styles.modalOverlay}>
+//           <TouchableWithoutFeedback>
+//             <View style={styles.modalContent}>
+//               {/* Header */}
+//               <View style={styles.header}>
+//                 <Text style={styles.headerText}>Filter</Text>
+//                 <TouchableOpacity onPress={onClose}>
+//                   <Icon name="x" size={24} color="#6F7C97" />
+//                 </TouchableOpacity>
+//               </View>
+
+//               {/* Search Bar */}
+//               <View style={styles.searchContainer}>
+//                 <Icon
+//                   name="search"
+//                   size={20}
+//                   color="#6F7C97"
+//                   style={styles.searchIcon}
+//                 />
+//                 <TextInput
+//                   placeholder="Search by invoice or amount"
+//                   style={styles.searchInput}
+//                   placeholderTextColor="#838F9A"
+//                   value={searchQuery}
+//                   onChangeText={handleSearchInput}
+//                 />
+//               </View>
+
+//               {/* Scrollable Filters */}
+//               <ScrollView contentContainerStyle={styles.scrollContent}>
+//                 {renderDropdown('category', 'Category', 'calendar')}
+//                 {renderDropdown(
+//                   'warehouseLocation',
+//                   'Warehouse Location',
+//                   'map-pin',
+//                 )}
+//                 {renderDropdown('lowStock', 'Low Stock', 'alert-triangle')}
+//                 {renderDropdown('agedInventory', 'Aged Inventory', 'clock')}
+//                 {renderDropdown(
+//                   'fastMovingItems',
+//                   'Fast-Moving Items',
+//                   'trending-up',
+//                 )}
+//                 {renderDropdown(
+//                   'vendorWiseFilter',
+//                   'Vendor-Wise Filter',
+//                   'user',
+//                 )}
+
+//                 {/* No Stock Radio Buttons */}
+//                 <Text style={styles.sectionTitle}>No Stock</Text>
+//                 <View style={styles.radioButtonContainer}>
+//                   <View
+//                     style={[
+//                       styles.radioBorder,
+//                       filters.noStock === 'yes' && styles.selectedBorder,
+//                     ]}>
+//                     <RadioButton.Group
+//                       onValueChange={handleNoStockChange}
+//                       value={filters.noStock}>
+//                       <View style={styles.radioButtonRow}>
+//                         <RadioButton.Item
+//                           value="yes"
+//                           color="#16C47F"
+//                           mode="android"
+//                           rippleColor="transparent"
+//                         />
+//                         <Text>Yes</Text>
+//                       </View>
+//                     </RadioButton.Group>
+//                   </View>
+//                   <View
+//                     style={[
+//                       styles.radioBorder,
+//                       filters.noStock === 'no' && styles.selectedBorder,
+//                     ]}>
+//                     <RadioButton.Group
+//                       onValueChange={handleNoStockChange}
+//                       value={filters.noStock}>
+//                       <View style={styles.radioButtonRow}>
+//                         <RadioButton.Item
+//                           value="no"
+//                           color="#16C47F"
+//                           mode="android"
+//                           rippleColor="transparent"
+//                         />
+//                         <Text>No</Text>
+//                       </View>
+//                     </RadioButton.Group>
+//                   </View>
+//                 </View>
+//               </ScrollView>
+
+//               {/* Footer */}
+//               <View style={styles.footer}>
+//                 <View style={styles.checkboxContainer}>
+//                   <Checkbox
+//                     status={filters.saveAsDefault ? 'checked' : 'unchecked'}
+//                     onPress={handleSaveAsDefault}
+//                     color="#2E7D32"
+//                     uncheckedColor="#000"
+//                   />
+//                   <Text style={styles.checkboxText}>Save as default</Text>
+//                 </View>
+//                 <View style={styles.footerButtons}>
+//                   <TouchableOpacity
+//                     style={styles.resetButton}
+//                     onPress={handleResetFilters}>
+//                     <Text style={styles.resetButtonText}>Reset</Text>
+//                   </TouchableOpacity>
+//                   <TouchableOpacity
+//                     style={styles.searchButton}
+//                     onPress={handleApplyFilters}>
+//                     <Text style={styles.searchButtonText}>Apply</Text>
+//                   </TouchableOpacity>
+//                 </View>
+//               </View>
+//             </View>
+//           </TouchableWithoutFeedback>
+//         </View>
+//       </TouchableWithoutFeedback>
+//     </Modal>
+//   );
+// };
+
+// const styles = StyleSheet.create({
+//   modalOverlay: {
+//     flex: 1,
+//     backgroundColor: 'rgba(0, 0, 0, 0.5)',
+//     justifyContent: 'flex-end',
+//   },
+//   modalContent: {
+//     backgroundColor: Colors.white,
+//     borderTopLeftRadius: 20,
+//     borderTopRightRadius: 20,
+//     maxHeight: height * 0.9,
+//     paddingTop: 10,
+//   },
+//   header: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     alignItems: 'center',
+//     padding: 20,
+//     borderBottomWidth: 1,
+//     borderBottomColor: Colors.border,
+//   },
+//   headerText: {
+//     fontSize: 20,
+//     fontWeight: 'bold',
+//     color: '#333',
+//   },
+//   scrollContent: {
+//     padding: 20,
+//     paddingBottom: 100,
+//   },
+//   searchContainer: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     backgroundColor: '#F4F5FA',
+//     borderRadius: 5,
+//     paddingHorizontal: 10,
+//     marginHorizontal: 20,
+//     marginBottom: 20,
+//   },
+//   searchIcon: {
+//     marginRight: 10,
+//   },
+//   searchInput: {
+//     flex: 1,
+//     height: 40,
+//     color: '#333',
+//   },
+//   section: {
+//     marginBottom: 20,
+//   },
+//   sectionTitle: {
+//     fontSize: 14,
+//     color: '#666',
+//     marginBottom: 5,
+//   },
+//   dropdown: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     backgroundColor: Colors.white,
+//     borderWidth: 1,
+//     borderColor: Colors.border,
+//     borderRadius: 5,
+//     padding: 10,
+//   },
+//   dropdownIcon: {
+//     marginRight: 10,
+//   },
+//   dropdownText: {
+//     flex: 1,
+//     fontSize: 16,
+//     color: Colors.secondaryText,
+//   },
+//   dropdownList: {
+//     backgroundColor: Colors.white,
+//     borderRadius: 5,
+//     borderWidth: 1,
+//     borderColor: '#ddd',
+//     marginTop: 5,
+//     maxHeight: 200,
+//     zIndex: 1000,
+//   },
+//   dropdownItem: {
+//     padding: 10,
+//     borderBottomWidth: 1,
+//     borderBottomColor: '#ddd',
+//   },
+//   dropdownItemText: {
+//     fontSize: 16,
+//     color: Colors.secondaryText,
+//   },
+//   radioButtonContainer: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     marginBottom: 12,
+//   },
+//   radioBorder: {
+//     flex: 1,
+//     borderWidth: 1,
+//     borderColor: Colors.border,
+//     padding: 10,
+//     borderRadius: 20,
+//     marginRight: 10,
+//   },
+//   radioButtonRow: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//   },
+//   selectedBorder: {
+//     borderColor: '#16C47F',
+//   },
+//   footer: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     alignItems: 'center',
+//     padding: 12,
+//     backgroundColor: '#F4F5FA',
+//     borderTopWidth: 1,
+//     borderTopColor: Colors.border,
+//   },
+//   checkboxContainer: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//   },
+//   checkboxText: {
+//     fontSize: 14,
+//     color: '#333',
+//   },
+//   footerButtons: {
+//     flexDirection: 'row',
+//   },
+//   resetButton: {
+//     backgroundColor: Colors.white,
+//     paddingVertical: 10,
+//     paddingHorizontal: 20,
+//     borderRadius: 18,
+//     borderWidth: 1,
+//     borderColor: Colors.border,
+//     marginRight: 10,
+//   },
+//   resetButtonText: {
+//     color: '#666',
+//     fontSize: 16,
+//   },
+//   searchButton: {
+//     backgroundColor: Colors.white,
+//     paddingVertical: 10,
+//     paddingHorizontal: 20,
+//     borderRadius: 18,
+//     borderWidth: 1,
+//     borderColor: Colors.border,
+//   },
+//   searchButtonText: {
+//     color: '#07624C',
+//     fontSize: 16,
+//   },
+// });
+
+// export default FilterModalThree;

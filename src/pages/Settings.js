@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingTop: 4,
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   header: {
     flexDirection: 'row',
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    marginTop: 20,
+    marginTop: 14,
     marginBottom: 10,
     color: Colors.primaryTitle,
   },

@@ -10,7 +10,8 @@ import {
 import Colors from '../../utils/Colors';
 import CustomDatePicker from '../Sales-purchaseInvoice/CustomDatePicker';
 import AmountInputWithCurrency from '../notes/AmountWithCurrency';
-import Icon from 'react-native-vector-icons/Feather'; // Kept since you imported it (maybe you plan to use later)
+import Icon from 'react-native-vector-icons/Feather';
+import CustomCalendar from '../../pages/Calender';
 
 const PaymentComponent = () => {
   const [paymentMethod, setPaymentMethod] = useState('');
@@ -85,7 +86,19 @@ const PaymentComponent = () => {
       <Text style={styles.sectionTitle}>Payment</Text>
 
       <Text style={styles.label}>Date</Text>
-      <CustomDatePicker />
+
+      {/* <CustomDatePicker/> */}
+
+      <View style={styles.dateBox}>
+        <CustomCalendar
+          width="100%"
+          label="Date"
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}
+        />
+      </View>
 
       <AmountInputWithCurrency label="Payment amount" />
 
@@ -98,7 +111,7 @@ const PaymentComponent = () => {
           <Text
             style={[
               styles.selectFieldText,
-              !paymentMethod && {color: '#8F939E'}, 
+              !paymentMethod && {color: '#8F939E'},
             ]}>
             {paymentMethod ? paymentMethod : 'Select Payment Method'}
           </Text>
@@ -199,6 +212,7 @@ const styles = {
     color: '#8F939E',
     fontSize: 12,
     fontWeight: '400',
+    marginBottom: 10,
   },
   labelDifferent: {
     color: '#8F939E',
@@ -241,6 +255,15 @@ const styles = {
     height: 24,
     resizeMode: 'contain',
     marginRight: 10,
+  },
+  dateBox: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 4,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 };
 

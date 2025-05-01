@@ -42,9 +42,9 @@ const StockManagement = () => {
         // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
-        <FilterBar></FilterBar>
-        <StockCards></StockCards>
-        <ProductList></ProductList>
+        <FilterBar />
+        <StockCards />
+        <ProductList />
       </ScrollView>
       <BottomNav />
     </>
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
-    backgroundColor:Colors.backgroundColorPrimary,
+    backgroundColor: Colors.backgroundColorPrimary,
   },
 });
 

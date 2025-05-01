@@ -190,7 +190,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {RadioButton} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 
 const DropdownButton = ({title, icon}) => {
   return (

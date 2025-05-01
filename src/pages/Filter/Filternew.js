@@ -13,7 +13,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {RadioButton} from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 
 const DropdownButton = ({title, icon, selectedValue, onSelect}) => {
   return (

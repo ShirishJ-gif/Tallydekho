@@ -1,5 +1,6 @@
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
+import Colors from '../../utils/Colors';
 
 const CustomBottomButton = ({
   onPress,
@@ -27,6 +28,8 @@ const styles = StyleSheet.create({
   bottomcontainer: {
     padding: 16,
     backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
   },
   Button: {
     flexDirection: 'row',

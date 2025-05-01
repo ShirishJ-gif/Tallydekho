@@ -38,6 +38,14 @@ const stockData = [
     warehouse: 'A Warehouse',
     icon: '📀',
   },
+  {
+    id: '5',
+    name: 'Black JBL portable Bluetooth Speaker',
+    sku: 'PRD-1001-XYZ',
+    stock: '24 in stock',
+    warehouse: 'A Warehouse',
+    icon: '📀',
+  },
 ];
 
 const ProductList = () => {
@@ -74,7 +82,6 @@ const ProductList = () => {
                   <Text style={styles.productSku}>SKU: {item.sku}</Text>
                 </View>
                 <View style={styles.productRight}>
-                  {/* Warehouse Tag with Icon */}
                   <View style={styles.warehouseTag}>
                     <Feather
                       name="map-pin"
@@ -100,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 12,
-    marginBottom: 10,
+    marginBottom: 14,
     borderWidth: 1,
     borderColor: Colors.border,
   },
@@ -115,8 +122,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   productCard: {
-    marginVertical: 5,
-    padding: 10,
+    paddingVertical: 10,
     backgroundColor: Colors.white,
     borderRadius: 10,
   },
@@ -136,10 +142,12 @@ const styles = StyleSheet.create({
   productTitle: {
     fontSize: 14,
     fontWeight: 'bold',
+    color: '#1F1F1F',
   },
   productSku: {
     fontSize: 12,
     color: '#888',
+    marginTop: 4,
   },
   productRight: {
     alignItems: 'flex-end',

@@ -21,7 +21,7 @@ const SyncTally = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight></Logolight>
+      <Logolight/>
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Would you like to sync with Tally?
       </TextSemibold>

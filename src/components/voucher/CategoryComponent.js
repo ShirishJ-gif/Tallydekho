@@ -159,6 +159,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 1,
+    color: '#494D58',
   },
   subheading: {
     fontSize: 12,
