@@ -69,7 +69,7 @@ const PurchaseHistory = ({navigation}) => {
   });
 
   return (
-    <ScrollView style={styles.container}>
+    <>
       <Header title="Purchase history" leftIcon="chevron-left" />
       {/* Search Bar */}
       <View style={styles.searchContainer}>
@@ -90,43 +90,48 @@ const PurchaseHistory = ({navigation}) => {
       </View>
 
       {/* Credit Consumption History Section */}
-      <View style={styles.historyContainer}>
-        <Text style={styles.sectionTitle}>Credit consumption history</Text>
-        <FlatList
-          data={filteredData}
-          scrollEnabled={false}
-          removeClippedSubviews={false}
-          keyExtractor={item => item.id}
-          renderItem={({item, index}) => (
-            <View>
-              <View style={styles.card}>
-                <View style={styles.cardLeft}>
-                  <View style={styles.iconContainer}>
-                    <Icon name="file-text" size={20} color="#6F7C97" />
+      <ScrollView>
+        <View style={styles.historyContainer}>
+          <Text style={styles.sectionTitle}>Credit consumption history</Text>
+          <FlatList
+            data={filteredData}
+            scrollEnabled={false}
+            removeClippedSubviews={false}
+            keyExtractor={item => item.id}
+            renderItem={({item, index}) => (
+              <View>
+                <View style={styles.card}>
+                  <View style={styles.cardLeft}>
+                    <View style={styles.iconContainer}>
+                      <Icon name="file-text" size={20} color="#6F7C97" />
+                    </View>
+                    <View style={styles.cardTextContainer}>
+                      <Text style={styles.cardTitle}>{item.title}</Text>
+                      <Text style={styles.cardSubtitle}>
+                        {item.date} • {item.amount}
+                      </Text>
+                    </View>
                   </View>
-                  <View style={styles.cardTextContainer}>
-                    <Text style={styles.cardTitle}>{item.title}</Text>
-                    <Text style={styles.cardSubtitle}>
-                      {item.date} • {item.amount}
-                    </Text>
-                  </View>
+                  <TouchableOpacity>
+                    <Icon name="file" size={20} color="#6F7C97" />
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity>
-                  <Icon name="file" size={20} color="#6F7C97" />
-                </TouchableOpacity>
+                {index < filteredData.length - 1 && (
+                  <View style={styles.divider} />
+                )}
               </View>
-              {index < filteredData.length - 1 && (
-                <View style={styles.divider} />
-              )}
-            </View>
-          )}
-        />
-      </View>
-    </ScrollView>
+            )}
+          />
+        </View>
+      </ScrollView>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
+  // wrapperContainer: {
+  //   backgroundColor: Colors.backgroundColorPrimary,
+  // },
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
@@ -138,7 +143,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     marginHorizontal: 12,
-    marginTop: 10,
+    margin: 10,
   },
   searchIcon: {
     marginRight: 10,
@@ -150,7 +155,7 @@ const styles = StyleSheet.create({
   historyContainer: {
     backgroundColor: Colors.white,
     marginHorizontal: 12,
-    marginTop: 12,
+    marginBottom: 12,
     padding: 12,
     borderRadius: 8,
   },

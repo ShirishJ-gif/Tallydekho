@@ -57,6 +57,8 @@ import PartyDetails from './src/components/parties/PartyDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
 import AccountDetailsNew from './src/components/ledger/AccountDetailsNew';
 import ScannerScreen from './src/pages/Scanner';
+import BarcodeScannerScreen from './src/pages/Camera';
+import CameraScreen from './src/pages/Camera';
 
 const Stack = createNativeStackNavigator();
 
@@ -130,16 +132,17 @@ export default function App() {
           <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
           <Stack.Screen name="profile" component={Profile} />
           <Stack.Screen name="editProfile" component={EditProfile} />
-
           <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen
             name="Invoice&Quotation"
             component={InvoiceQuotations}
           />
+
           <Stack.Screen
             name="receivablesDetail"
             component={ReceivablesDetail}
           />
+          <Stack.Screen name="barcodeScanner" component={CameraScreen} />
           <Stack.Screen name="payablesDetail" component={PayablesDetail} />
           <Stack.Screen name="accountDetails" component={AccountDetails} />
           <Stack.Screen
