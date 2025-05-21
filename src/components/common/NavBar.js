@@ -518,8 +518,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 30,
   },
-  subOptionText: {fontSize: 14, color: Colors.secondaryText},
-
+  subOptionText: {
+    fontSize: 14, 
+    color: Colors.secondaryText
+  },
   closeButton: {
     alignSelf: 'center',
     marginTop: 15,
