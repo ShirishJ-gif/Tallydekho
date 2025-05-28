@@ -9,9 +9,11 @@ import LogisticsCard from '../../components/orders/Logistics';
 import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import ProductEntryModal from '../Filter/AddNewProductModal';
 
 const PurchaseOrders = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
 
   const [customerList, setCustomerList] = useState([
     'John Doeloe',
@@ -67,10 +69,14 @@ const PurchaseOrders = ({navigation}) => {
         <Remarks />
       </ScrollView>
       <CustomBottomButton
-        onPress={() => console.log('Pressed')}
+        onPress={() => setModalVisible(true)}
         buttonText="Next"
         buttonColor="#07624C"
         textColor="#FFFFFF"
+      />
+      <ProductEntryModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
       />
     </>
   );

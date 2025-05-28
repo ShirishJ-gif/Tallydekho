@@ -13,7 +13,7 @@ import CustomBottomButton from '../../components/common/BottomButton';
 const PurchaseInvoice = ({navigation}) => {
   return (
     <>
-      <Header></Header>
+      <Header />
       <ScrollView style={styles.container}>
         <CustomerSelector
           heading="Party Information"
