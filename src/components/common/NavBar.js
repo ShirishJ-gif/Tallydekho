@@ -459,8 +459,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth:1,
-    borderColor:'#FFF'
+    borderWidth: 1,
+    borderColor: '#FFF',
   },
   modalContainer: {
     flex: 1,
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
   },
   modalContent: {
     backgroundColor: '#f8f9fa',
-    padding: 20,
+    padding: 16,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
@@ -519,8 +519,8 @@ const styles = StyleSheet.create({
     paddingLeft: 30,
   },
   subOptionText: {
-    fontSize: 14, 
-    color: Colors.secondaryText
+    fontSize: 14,
+    color: Colors.secondaryText,
   },
   closeButton: {
     alignSelf: 'center',
