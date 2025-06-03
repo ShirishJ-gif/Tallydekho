@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import PayablesPayments from '../components/payables/Payments';
@@ -30,7 +29,7 @@ const PayableScreen = ({route}) => {
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
       </View>
-      <BottomNav></BottomNav>
+
     </>
   );
 };

@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import BottomNav from '../common/NavBar';
 import Header from '../common/Header';
 import RecievablesBody from './RecievablesDetailBody';
 import Colors from '../../utils/Colors';
@@ -21,10 +20,9 @@ const ReceivablesDetail = ({route}) => {
       />
 
       <ScrollView style={styles.container}>
-        <RecievablesBody></RecievablesBody>
+        <RecievablesBody/>
         {/* <Payments title={"Invoices"} /> */}
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

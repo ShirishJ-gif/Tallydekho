@@ -2,8 +2,6 @@ import React from 'react';
 import {View, StyleSheet, ScrollView} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
-
-import BottomNav from '../components/common/NavBar';
 import StockCards from '../components/stocksManagement/StockCards';
 import ProductList from '../components/stocksManagement/ProductsList';
 import FilterBar from '../components/stocksManagement/Dropdown';
@@ -38,7 +36,7 @@ const StockManagement = () => {
         // leftIcon="chevron-left"
         rightIconType="Ionicons"
         rightIcon="filter"
-        // onLeftPress={() => navigation.navigate('dashboard')}
+        // onLeftPress={() => }
         // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
@@ -46,7 +44,6 @@ const StockManagement = () => {
         <StockCards />
         <ProductList />
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

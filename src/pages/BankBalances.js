@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import CardList from '../components/loans/CardList';
@@ -24,7 +23,7 @@ const BankBalancesScreen = ({route}) => {
         <CardList />
         <BankBalanceBody />
       </ScrollView>
-      <BottomNav />
+
     </>
   );
 };

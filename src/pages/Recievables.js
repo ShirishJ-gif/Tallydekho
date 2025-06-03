@@ -6,7 +6,6 @@ import {useNavigation} from '@react-navigation/native';
 import Payments from '../components/recievables/Payments';
 import PaymentNew from '../components/recievables/PaymentsNew';
 import PaymentCard from '../components/payments/PaymentsCard';
-import BottomNav from '../components/common/NavBar';
 import Colors from '../utils/Colors';
 
 const ReceivablesScreen = ({route}) => {
@@ -40,7 +39,7 @@ const ReceivablesScreen = ({route}) => {
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
       </ScrollView>
-      <BottomNav />
+     
     </>
   );
 };

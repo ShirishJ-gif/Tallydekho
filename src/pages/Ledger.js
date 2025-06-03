@@ -7,28 +7,11 @@ import {
   BackHandler,
 } from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import AccountList from '../components/ledger/AccountList';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 
 const Ledger = ({navigation}) => {
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        navigation.reset({
-          index: 0,
-          routes: [{name: 'dashboard'}],
-        });
-        return true; // Prevent default back action
-      };
-
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [navigation]),
-  );
 
   const [selectedTab, setSelectedTab] = useState('7D'); // Default selected tab
 
@@ -59,7 +42,6 @@ const Ledger = ({navigation}) => {
         </View>
         <AccountList />
       </View>
-      <BottomNav />
     </>
   );
 };

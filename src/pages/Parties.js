@@ -6,7 +6,6 @@ import Colors from '../utils/Colors';
 import {Card} from 'react-native-paper';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import PartyList from '../components/parties/Partylist';
-import BottomNav from '../components/common/NavBar';
 
 const Parties = () => {
   const [searchText, setSearchText] = useState('');
@@ -59,7 +58,6 @@ const Parties = () => {
         </View>
         <PartyList searchText={searchText} />
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

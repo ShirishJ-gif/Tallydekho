@@ -3,7 +3,6 @@ import {View, StyleSheet, ScrollView} from 'react-native';
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../utils/Colors';
-import BottomNav from '../components/common/NavBar';
 import WarehouseList from '../components/stocksManagement/WarehouseList';
 
 const Warehouses = () => {
@@ -21,7 +20,7 @@ const Warehouses = () => {
       <ScrollView style={styles.container}>
         <WarehouseList />
       </ScrollView>
-      <BottomNav />
+     
     </>
   );
 };

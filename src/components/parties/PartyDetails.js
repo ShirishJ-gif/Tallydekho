@@ -16,7 +16,6 @@ import Feather from 'react-native-vector-icons/Feather';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import InvoiceCard from '../purchases/PurchasesInvoices';
 import Colors from '../../utils/Colors';
-import BottomNav from '../common/NavBar';
 
 const PartyDetails = ({route}) => {
   const [searchText, setSearchText] = useState('');
@@ -151,7 +150,6 @@ const PartyDetails = ({route}) => {
           />
         </View>
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

@@ -26,7 +26,7 @@ const SalesScreen = () => {
           <SalesBody />
         </View>
       </ScrollView>
-      <BottomNav />
+    
     </>
   );
 };
@@ -37,9 +37,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 12,
     marginTop: 10,
+    marginBottom:10
+    
   },
   contentContainer: {
-    paddingBottom: 10,
+    // paddingBottom: 10,
   },
 });
 

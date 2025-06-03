@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Colors from '../../utils/Colors';
-import BottomNav from '../common/NavBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
@@ -209,7 +208,6 @@ const WarehouseDetail = ({route}) => {
           </View>
         </View>
       </ScrollView>
-      <BottomNav />
     </>
   );
 };

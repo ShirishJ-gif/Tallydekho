@@ -52,7 +52,7 @@ const PurchasesScreen = () => {
           />
         </View>
       </ScrollView>
-      <BottomNav />
+    
     </>
   );
 };

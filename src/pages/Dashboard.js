@@ -33,7 +33,7 @@ const Dashboard = ({navigation}) => {
         if (navigation.canGoBack()) {
           navigation.goBack();
         } else {
-          navigation.navigate('dashboard');
+          navigation.navigate('MainTabs');
         }
         return false; // Allow default behavior if no navigation back is possible
       };
@@ -107,7 +107,7 @@ const Dashboard = ({navigation}) => {
           setIsSearching(false); // Exit search mode
           setSearchQuery(''); // Clear the search query
         } else {
-          navigation.navigate('dashboard');
+          navigation.navigate('MainTabs', {screen: 'dashboard'});
         }
       }}
     />
@@ -256,7 +256,7 @@ const Dashboard = ({navigation}) => {
         </View>
       </ScrollView>
 
-      {!isSearching && <BottomNav />}
+      {!isSearching}
     </>
   );
 };

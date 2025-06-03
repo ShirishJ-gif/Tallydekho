@@ -2,7 +2,6 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import PaymentBody from '../components/payments/PaymentsBody';
 import PaymentCard from '../components/payments/PaymentsCard';
 import Colors from '../utils/Colors';
@@ -23,7 +22,7 @@ const PaymentsScreen = ({route}) => {
       />
       <View style={styles.container}>
         <PaymentCard label={'Total Payments'} />
-        <PaymentBody></PaymentBody>
+        <PaymentBody/>
 
         {/* <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
@@ -31,7 +30,7 @@ const PaymentsScreen = ({route}) => {
 
          */}
       </View>
-      <BottomNav></BottomNav>
+   
     </>
   );
 };

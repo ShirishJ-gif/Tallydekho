@@ -51,7 +51,7 @@ const PairTallynew = ({navigation}) => {
             setLoading(true);
             setTimeout(async () => {
               await AsyncStorage.setItem('onboardingDone', 'true');
-              navigation.replace('dashboard');
+              navigation.replace('MainTabs');
             }, 2000);
             return 100;
           }

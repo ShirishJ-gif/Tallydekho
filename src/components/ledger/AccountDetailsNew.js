@@ -11,7 +11,6 @@ import {
 import {useRoute} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Header from '../common/Header';
-import BottomNav from '../common/NavBar';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 
@@ -220,7 +219,9 @@ const AccountDetailsNew = () => {
         title="Ledgers"
         rightIcon="file"
         leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
+        onLeftPress={() => navigation.navigate('ledger')}
+
+      
       />
 
       <ScrollView style={styles.container}>
@@ -256,7 +257,7 @@ const AccountDetailsNew = () => {
           contentContainerStyle={styles.listContent}
         />
       </ScrollView>
-      <BottomNav />
+   
     </>
   );
 };

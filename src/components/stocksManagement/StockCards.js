@@ -28,7 +28,7 @@ const StockCards = () => {
         />
         <StatCard
           icon="alert-circle-outline"
-          title="Total Low Stock Item"
+          title="Low Stock Items"
           value="130"
           onPress={() => navigation.navigate('parties')}
         />

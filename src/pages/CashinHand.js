@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 
@@ -23,7 +22,6 @@ const CashinHand = ({route}) => {
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
       </View>
-      <BottomNav/>
     </>
   );
 };

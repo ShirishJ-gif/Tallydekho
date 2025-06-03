@@ -385,21 +385,14 @@ const BottomNav = () => {
       <View style={styles.navContainer}>
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => {
-            if (currentRoute !== 'dashboard') {
-              navigation.reset({
-                index: 0,
-                routes: [{name: 'dashboard'}],
-              });
-            }
-          }}>
+          onPress={() => navigation.navigate('MainTabs', {screen: 'dashboard'})}>
           <Icon name="home" size={24} color="#000" />
           <Text style={styles.navText}>Home</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => navigation.navigate('stocks')}>
+          onPress={() => navigation.navigate('MainTabs', {screen: 'stocks'})}>
           <Icon name="bar-chart-2" size={24} color="#000" />
           <Text style={styles.navText}>Stocks</Text>
         </TouchableOpacity>
@@ -412,13 +405,14 @@ const BottomNav = () => {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => navigation.navigate('ledger')}>
+          onPress={() => navigation.navigate('MainTabs', {screen: 'ledger'})}>
           <Icon name="settings" size={24} color="#000" />
           <Text style={styles.navText}>Ledger</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => navigation.navigate('report')}>
+          onPress={() => navigation.navigate('MainTabs', {screen: 'report'})}>
           <Icon name="file" size={24} color="#000" />
           <Text style={styles.navText}>Reports</Text>
         </TouchableOpacity>

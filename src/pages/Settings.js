@@ -72,7 +72,7 @@ const SettingsScreen = () => {
   return (
     <>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.navigate('dashboard')}>
+        <TouchableOpacity onPress={() => navigation.navigate('MainTabs')}>
           <Icon name="chevron-left" size={24} color="#6F7C97" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Settings</Text>
