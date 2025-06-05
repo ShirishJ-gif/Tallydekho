@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingVertical: 20,
     paddingHorizontal: 15,
-    borderBottomWidth:1,
-    borderBottomColor:Colors.border
+    // borderBottomWidth:1,
+    // borderBottomColor:Colors.border
   },
   headerTitle: {
     // fontSize: 18,

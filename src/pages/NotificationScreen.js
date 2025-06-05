@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
   },
 
   /* Tabs */
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   },
   tab: {
     paddingVertical: 8,
-    paddingHorizontal: 15,
+    paddingHorizontal: 14,
   },
   tabText: {
     fontSize: 14,

@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     backgroundColor: '#fff',
   },
-  container: {padding: 16, backgroundColor: Colors.backgroundColorPrimary},
+  container: {padding: 10, backgroundColor: Colors.backgroundColorPrimary},
   title: {
     fontSize: 18,
     fontWeight: '600',

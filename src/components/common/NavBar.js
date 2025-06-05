@@ -220,7 +220,7 @@ const QuickActionsModal = ({visible, onClose}) => {
       icon: 'file',
       iconBg: '#F35613',
       iconBorderColor: '#B93800',
-      subOptions: [],
+      subOptions: ['Quotation'],
     },
     {
       id: '2',
@@ -262,6 +262,7 @@ const QuickActionsModal = ({visible, onClose}) => {
   ];
 
   const navigationMap = {
+    'Quotation' : 'quotation',
     'Sales Invoice': 'salesInvoice',
     'Purchase Invoice': 'purchaseInvoice',
     'Sales Orders': 'salesOrders',

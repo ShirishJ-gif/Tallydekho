@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#fff',
     borderRadius: 14,
-    padding: 16,
+    padding: 12,
   },
   headerRow: {
     flexDirection: 'row',

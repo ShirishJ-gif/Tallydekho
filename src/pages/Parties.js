@@ -92,9 +92,9 @@ const PartyCard = ({icon, title, value, onPress}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   statsRow: {
     flexDirection: 'row',

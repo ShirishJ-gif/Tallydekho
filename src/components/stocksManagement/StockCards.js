@@ -77,8 +77,8 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     paddingLeft: 8,
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingTop: 10,
+    paddingBottom: 8,
     margin: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,

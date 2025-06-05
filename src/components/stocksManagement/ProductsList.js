@@ -105,7 +105,7 @@ const ProductList = () => {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.white,
-    padding: 12,
+    padding: 10,
     borderRadius: 12,
     marginBottom: 14,
     borderWidth: 1,

@@ -322,6 +322,7 @@ import AccountDetailsNew from './src/components/ledger/AccountDetailsNew';
 import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
+import Quotation from './src/pages/Quotation';
 
 // Custom Bottom Nav
 
@@ -336,22 +337,21 @@ function MainTabs() {
       tabBar={props => <BottomNav {...props} />}
       screenOptions={{headerShown: false, animation: 'shift'}}>
       <Tab.Screen name="dashboard" component={Dashboard} />
-      <Tab.Screen name="sales" component={SalesScreen} />
-      <Tab.Screen name="expenses" component={ExpenseScreen} />
-      <Tab.Screen name="purchases" component={PurchasesScreen} />
       <Tab.Screen name="report" component={Reports} />
       <Tab.Screen name="stocks" component={StockManagement} />
       <Tab.Screen name="ledger" component={Ledger} />
-      <Stack.Screen name="notification" component={NotificationsScreen} />
-      <Stack.Screen name="receivable" component={ReceivablesScreen} />
+      {/* <Tab.Screen name="sales" component={SalesScreen} />
+      <Tab.Screen name="expenses" component={ExpenseScreen} />
+      <Tab.Screen name="purchases" component={PurchasesScreen} /> */}
+      {/* <Stack.Screen name="receivable" component={ReceivablesScreen} />
       <Stack.Screen name="payment" component={PaymentsScreen} />
       <Stack.Screen name="payable" component={PayableScreen} />
       <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
       <Stack.Screen name="CashinHand" component={CashinHand} />
       <Stack.Screen name="loans" component={LoansScreen} />
-      <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} />
-      <Stack.Screen name="accountdetailsNew" component={AccountDetailsNew} />
-      <Stack.Screen name="payablesDetail" component={PayablesDetail} />
+      <Stack.Screen name="receivablesDetail" component={ReceivablesDetail} /> */}
+      {/* <Stack.Screen name="accountdetailsNew" component={AccountDetailsNew} /> */}
+      {/* <Stack.Screen name="payablesDetail" component={PayablesDetail} /> */}
       {/* <Stack.Screen name="warehouse" component={Warehouses} />
       <Stack.Screen name="warehouseDetail" component={WarehouseDetail} />
       <Stack.Screen name="parties" component={Parties} />
@@ -380,7 +380,6 @@ export default function App() {
         <Stack.Navigator
           initialRouteName={initialRoute}
           screenOptions={{headerShown: false}}>
-          {/* Screens without bottom nav */}
           <Stack.Screen name="login" component={LoginScreen} />
           <Stack.Screen name="otp" component={OtpScreen} />
           <Stack.Screen name="getStarted" component={Getstarted} />
@@ -390,20 +389,23 @@ export default function App() {
             component={PairTallywithPasskey}
           />
           <Stack.Screen name="pairNew" component={PairTallynew} />
-          {/* Screens with bottom nav */}
           <Stack.Screen name="MainTabs" component={MainTabs} />
           <Stack.Screen name="settings" component={SettingsScreen} />
-          <Stack.Screen name="ledger" component={Ledger} />
-
-          <Stack.Screen name="stocks" component={StockManagement} />
+          <Stack.Screen name="notification" component={NotificationsScreen} />
+          {/* <Stack.Screen name="ledger" component={Ledger} />
+          <Stack.Screen name="stocks" component={StockManagement} /> */}
           {/* <Stack.Screen name="notification" component={NotificationsScreen} /> */}
-          <Stack.Screen name="report" component={Reports} />
+          {/* <Stack.Screen name="report" component={Reports} /> */}
+          <Stack.Screen name="sales" component={SalesScreen} />
+          <Stack.Screen name="expenses" component={ExpenseScreen} />
+          <Stack.Screen name="purchases" component={PurchasesScreen} />
           <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
           <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
           <Stack.Screen name="salesOrders" component={SaleOrders} />
           <Stack.Screen name="purchaseOrders" component={PurchaseOrders} />
           <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
           <Stack.Screen name="recieptVoucher" component={Recieptvoucher} />
+          <Stack.Screen name="quotation" component={Quotation} />
           <Stack.Screen name="contraVoucher" component={Contravoucher} />
           <Stack.Screen name="journalVoucher" component={JournalVoucher} />
           <Stack.Screen name="creditNote" component={CreditNote} />
@@ -415,7 +417,17 @@ export default function App() {
           <Stack.Screen name="parties" component={Parties} />
           <Stack.Screen name="createParty" component={CreateParty} />
           <Stack.Screen name="partyDetails" component={PartyDetails} />
-
+          <Stack.Screen name="receivable" component={ReceivablesScreen} />
+          <Stack.Screen name="payment" component={PaymentsScreen} />
+          <Stack.Screen name="payable" component={PayableScreen} />
+          <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
+          <Stack.Screen name="CashinHand" component={CashinHand} />
+          <Stack.Screen name="loans" component={LoansScreen} />
+          <Stack.Screen
+            name="receivablesDetail"
+            component={ReceivablesDetail}
+          />
+          <Stack.Screen name="payablesDetail" component={PayablesDetail} />
           <Stack.Screen name="filter" component={FilterScreen} />
           <Stack.Screen name="filter2" component={FilterScreenNew} />
           <Stack.Screen name="filter3" component={FilterScreen3} />

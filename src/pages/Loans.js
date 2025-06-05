@@ -100,7 +100,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.white,
-    borderRadius: 15, 
+    borderRadius: 20, 
+    marginTop:4
   },
   borderedContainer: {
     flexDirection: 'row',
@@ -109,7 +110,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.white,
-    borderBottomEndRadius: 15,
+    borderBottomRightRadius: 15,
+    borderBottomLeftRadius:15
   },
   divider: {
     width: 1,

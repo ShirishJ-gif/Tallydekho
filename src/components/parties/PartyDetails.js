@@ -156,7 +156,7 @@ const PartyDetails = ({route}) => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     flex: 1,
     marginBottom: 4,

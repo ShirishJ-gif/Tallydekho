@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
     marginTop: 10,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     marginBottom: 6,
   },
   tabContainer: {

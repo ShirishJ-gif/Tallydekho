@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    padding: 16,
+    padding: 8,
   },
   searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 16},
   searchContainer: {
