@@ -55,6 +55,10 @@ const QuotationsSummary = () => {
               <Text style={styles.amount}>₹5,000</Text>
             </View>
             <View style={styles.row}>
+              <Text style={styles.textGray}>Logistics</Text>
+              <Text style={styles.amount}>₹5,000</Text>
+            </View>
+            <View style={styles.row}>
               <Text style={styles.textGray}>Logistic Tax</Text>
               <Text style={styles.amount}>₹5,000</Text>
             </View>

@@ -6,7 +6,7 @@ import {Colors} from 'react-native/Libraries/NewAppScreen';
 import EntryType from '../components/Quotations/EntryType';
 import QuotationsSummary from '../components/Quotations/Summary';
 import TermsAndConditions from '../components/Quotations/Terms&Conditions';
-import QuotationDetails from '../components/Quotations/QuotationsDetails';
+import AddLogisticsSection from '../components/Quotations/AddLogistics';
 
 const Quotation = ({navigation}) => {
   return (
@@ -17,21 +17,15 @@ const Quotation = ({navigation}) => {
         onLeftPress={() => navigation.goBack()}
       />
       <ScrollView style={styles.container}>
-        <EntryType
-          labelOne="Quotation No."
-          labelTwo="Quotation Date"
-          labelThree="Customer Name"
-          labelFour="Quotation Validity"
-          labelFive="Reference No. (Optional)"
-          labelSix='Narration/Notes'
-        />
-        <QuotationDetails />
+        <EntryType />
+        {/* <QuotationDetails /> */}
+        <AddLogisticsSection/>
         <QuotationsSummary />
         <TermsAndConditions />
       </ScrollView>
       <CustomBottomButton
         onPress={() => console.log('Pressed')}
-        buttonText="Submit Delivery Note"
+        buttonText="Submit Quotation"
         buttonColor="#07624C"
         textColor="#FFFFFF"
         showSecondButton="true"

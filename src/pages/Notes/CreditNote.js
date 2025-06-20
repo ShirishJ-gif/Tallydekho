@@ -1,27 +1,13 @@
 import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import ProductandSevices from '../../components/notes/ProductServices';
 import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
-import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import CreditNoteInfo from '../../components/notes/CreditNoteInfo';
 
 const CreditNote = ({navigation}) => {
-  const [vendorModalVisible, setVendorModalVisible] = useState(false);
-  const [customerList, setCustomerList] = useState([
-    'John Doeloe',
-    'John Doesmatik',
-  ]);
-
-  const handleAddVendor = vendor => {
-    if (vendor && vendor.businessName?.trim() !== '') {
-      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-    }
-    setVendorModalVisible(false);
-  };
-
   return (
     <>
       <Header
@@ -30,23 +16,17 @@ const CreditNote = ({navigation}) => {
         onLeftPress={() => navigation.goBack()}
       />
       <ScrollView style={styles.container}>
-        <CustomerSelector
-          customerList={customerList}
-          onAddNewCustomer={() => setVendorModalVisible(true)}
-        />
-        <AddNewVendorBottomSheet
-          visible={vendorModalVisible}
-          onClose={() => setVendorModalVisible(false)}
-          onAddVendor={handleAddVendor} // 👈 pass the callback here
-        />
-        <ProductandSevices showSwitchWithtext={false} />
-        <ReferenceRemarksForm />
+        <CreditNoteInfo />
+        <Summary showPaymentDropdown={false} />
       </ScrollView>
       <CustomBottomButton
         onPress={() => console.log('Pressed')}
-        buttonText="Next"
+        buttonText="Submit Credit Note"
         buttonColor="#07624C"
         textColor="#FFFFFF"
+        showSecondButton={true}
+        secondButtonText="Share PDF"
+        // secondButtonColor="#F7F9FC"
       />
     </>
   );

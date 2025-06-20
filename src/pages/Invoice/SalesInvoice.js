@@ -1,56 +1,36 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import ProductandSevices from '../../components/orders/Products&Services';
-import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
-import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
-import Summary from '../../components/Sales-purchaseInvoice/Summary';
-import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
-import ProductServices from '../../components/salesInvoice/ProductServices';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import SalesInvoiceInfo from '../../components/Sales-purchaseInvoice/SalesInvoiceInfo';
+import PaymentCollection from '../../components/Sales-purchaseInvoice/PaymentCollection';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
     <>
       <Header
-        title="Create Sales Invoice"
+        title="Invoice Creation"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
         rightIcon={'user-plus'}
         onRightPress={() => navigation.navigate('createParty')}
       />
       <ScrollView style={styles.container}>
-        <CustomerSelector
-          heading="Party Information"
-          subHeading="Customer Name"
-          customerList={['John Doeloe', 'John Doemastik']}
-          entryLabel="Type"
-          entrySubLabel="Optional(Default)"
-          onCustomerSelect={name => console.log('Selected customer:', name)}
-          showEntryMode={true}
-          showAddNew={true}
-          salesLedgerfield={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+        <SalesInvoiceInfo />
+        <AddSection
+          stockHeading="Item/Services"
+          stockButtonText="Add Product ＋"
         />
-        <ProductandSevices
-          showInvoice={false}
-          title="Product/Services"
-          onProductSelect={product => console.log('Product selected:', product)}
-          showDispatch={false}
-          showDeliveryLocation={false}
-          showSwitch={false}
-        />
-        {/* <ProductServices></ProductServices> */}
-        <TaxesAndDiscounts />
-        <LogisticsForm />
-        <Summary />
-        <RemarksPaymentTerms />
+
+        <PaymentCollection />
+        <Summary showPaymentDropdown={true} />
       </ScrollView>
       <CustomBottomButton
         onPress={() => console.log('Pressed')}
-        buttonText="Submit"
+        buttonText="Submit Invoice"
         buttonColor="#07624C"
         textColor="#FFFFFF"
       />

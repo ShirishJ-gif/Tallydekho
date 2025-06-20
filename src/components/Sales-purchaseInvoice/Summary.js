@@ -2,8 +2,9 @@ import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import PaymentDropdown from './PaymentStatus';
 
-const Summary = () => {
+const Summary = ({showPaymentDropdown = false}) => {
   const [expanded, setExpanded] = useState(true);
 
   return (
@@ -40,6 +41,10 @@ const Summary = () => {
         <View style={styles.detailsContainer}>
           <View style={styles.innerContainer}>
             <View style={styles.row}>
+              <Text style={styles.textGray}>Subtotal</Text>
+              <Text style={styles.amount}>₹5,000</Text>
+            </View>
+            <View style={styles.row}>
               <Text style={styles.textGray}>Taxes</Text>
               <Text style={styles.amount}>₹5,000</Text>
             </View>
@@ -54,6 +59,7 @@ const Summary = () => {
           </View>
         </View>
       )}
+      {showPaymentDropdown && <PaymentDropdown />}
     </View>
   );
 };

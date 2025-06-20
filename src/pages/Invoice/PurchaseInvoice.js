@@ -1,50 +1,29 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/Sales-purchaseInvoice/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
-import ProductandSevices from '../../components/orders/Products&Services';
-import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
-import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import PurchaseInvoiceInfo from '../../components/Sales-purchaseInvoice/PurchaseInvoiceInfo';
+import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
 
 const PurchaseInvoice = ({navigation}) => {
   return (
     <>
       <Header />
       <ScrollView style={styles.container}>
-        <CustomerSelector
-          heading="Party Information"
-          subHeading="Vendor"
-          customerList={['John Doeloe', 'John Doemastik']}
-          entryLabel="Type"
-          entrySubLabel="Optional(Default)"
-          onCustomerSelect={name => console.log('Selected customer:', name)}
-          showEntryMode={true}
-          showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
-        />
-        <ProductandSevices
-          showInvoice={false}
-          title="Product/Services"
-          onProductSelect={product => console.log('Product selected:', product)}
-          showDispatch={false}
-          showDeliveryLocation={false}
-          showSwitch={false}
-        />
-
-        <TaxesAndDiscounts />
-        <LogisticsForm />
-        <Summary />
-        <RemarksPaymentTerms />
+        <PurchaseInvoiceInfo />
+        <AddSection stockButtonText="Add Product ＋" />
+        <Summary showPaymentDropdown={true} />
       </ScrollView>
       <CustomBottomButton
         onPress={() => console.log('Pressed')}
-        buttonText="Next"
+        buttonText="Save as Draft"
         buttonColor="#07624C"
         textColor="#FFFFFF"
+        showSecondButton={true}
+        secondButtonText="Submit Invoice"
+        // secondButtonColor="#F7F9FC"
       />
     </>
   );

@@ -1,0 +1,124 @@
+import React, {useState} from 'react';
+import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
+import Icon from 'react-native-vector-icons/Ionicons';
+import CustomSwitch from '../common/CustomSwitch';
+import Colors from '../../utils/Colors';
+
+const upiApps = [
+  {id: 'bhim', name: 'BHIM', logo: require('../../assets/bhim.jpg')},
+  {id: 'gpay', name: 'G Pay', logo: require('../../assets/gpay.png')},
+  {id: 'phonepe', name: 'PhonePe', logo: require('../../assets/phonepay.png')},
+  {id: 'paytm', name: 'Paytm', logo: require('../../assets/paytm.jpg')},
+];
+
+const PaymentCollection = () => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [selectedApp, setSelectedApp] = useState(upiApps[0]);
+
+  const selectApp = app => {
+    setSelectedApp(app);
+    setDropdownOpen(false);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>Payment Collection</Text>
+
+      <View style={styles.row}>
+        <CustomSwitch />
+        <Text style={styles.label}>Collect Payment Now</Text>
+      </View>
+
+      <Text style={styles.selectLabel}>Select UPI</Text>
+
+      <TouchableOpacity
+        style={styles.dropdown}
+        onPress={() => setDropdownOpen(!dropdownOpen)}>
+        <Image source={selectedApp.logo} style={styles.logo} />
+        <Icon
+          name={dropdownOpen ? 'chevron-up' : 'chevron-down'}
+          size={20}
+          color="#000"
+        />
+      </TouchableOpacity>
+
+      {dropdownOpen && (
+        <View style={styles.dropdownList}>
+          {upiApps.map(app => (
+            <TouchableOpacity
+              key={app.id}
+              style={styles.dropdownItem}
+              onPress={() => selectApp(app)}>
+              <Image source={app.logo} style={styles.logo} />
+              <Text style={styles.appName}>{app.name}</Text>
+              {selectedApp.id === app.id && (
+                <Icon name="checkmark-circle" size={20} color="green" />
+              )}
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 10,
+    padding: 12,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+  },
+  heading: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 10,
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+  },
+  label: {
+    fontSize: 14,
+    color: '#8F939E',
+  },
+  selectLabel: {
+    marginTop: 16,
+    fontSize: 14,
+    marginBottom: 6,
+    color: '#8F939E',
+  },
+  dropdown: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 6,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logo: {
+    width: 80,
+    height: 34,
+    resizeMode: 'contain',
+  },
+  dropdownList: {
+    marginTop: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    backgroundColor: '#fff',
+  },
+  dropdownItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 8,
+    justifyContent: 'space-between',
+  },
+  appName: {
+    flex: 1,
+  },
+});
+
+export default PaymentCollection;
