@@ -35,7 +35,6 @@ const Summary = ({showPaymentDropdown = false}) => {
           <Text style={styles.amountText}>₹125,000</Text>
         </View>
       </View>
-
       {/* Expanded Details */}
       {expanded && (
         <View style={styles.detailsContainer}>

@@ -779,9 +779,9 @@ const AddProductModal = ({visible, onClose}) => {
     'OnePlus Nord CE 3 Lite',
   ];
   
-  const filteredProduct = productList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  // const filteredProduct = productList.filter(name =>
+  //   name.toLowerCase().includes(searchQuery.toLowerCase()),
+  // );
 
   const renderDropdown = (
     items,
@@ -1065,11 +1065,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: '#8F939E',
   },
-  label2: {
-    fontSize: 13,
-    fontWeight: '500',
-    color: '#333',
-  },
   input: {
     borderWidth: 1,
     borderColor: Colors.border,
@@ -1270,16 +1265,24 @@ const styles = StyleSheet.create({
   subtotalRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
-    paddingTop: 10,
+    marginTop: 10,
+    marginBottom: 10,
     borderTopWidth: 1,
-    marginBottom: 16,
     borderTopColor: Colors.border,
+    backgroundColor: '#fff',
+    borderRadius: 10,
+  },
+  label2: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#8F939E',
+    padding: 8,
   },
   subtotalValue: {
     color: '#0A8F52',
     fontWeight: 'bold',
     fontSize: 16,
+    padding: 8,
   },
   dropdownList: {
     backgroundColor: '#fff',

@@ -41,11 +41,8 @@ const PurchaseInvoiceInfo = () => {
   const [invoiceDate, setInvoiceDate] = useState(null);
   const [referenceNumber, setReferenceNumber] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
-
   const [searchQuery, setSearchQuery] = useState('');
-
   const [showVendorModal, setShowVendorModal] = useState(false);
-
   const filteredPeople = peopleList.filter(name =>
     name.toLowerCase().includes(searchQuery.toLowerCase()),
   );

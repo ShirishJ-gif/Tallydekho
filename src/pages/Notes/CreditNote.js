@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
@@ -37,6 +36,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     backgroundColor: Colors.backgroundColorPrimary,
+    marginBottom: 3,
   },
 });
 

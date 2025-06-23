@@ -30,7 +30,6 @@ const PaymentCollection = () => {
       </View>
 
       <Text style={styles.selectLabel}>Select UPI</Text>
-
       <TouchableOpacity
         style={styles.dropdown}
         onPress={() => setDropdownOpen(!dropdownOpen)}>

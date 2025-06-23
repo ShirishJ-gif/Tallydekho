@@ -1,12 +1,10 @@
 import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import ProductandSevices from '../../components/notes/ProductServices';
-import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
-import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import DebitNoteInfo from '../../components/notes/DebitNoteInfo';
 
 const DebitNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -31,38 +29,17 @@ const DebitNote = ({navigation}) => {
         onLeftPress={() => navigation.goBack()}
       />
       <ScrollView style={styles.container}>
-        <CustomerSelector
-          heading="Party Information"
-          subHeading="Vendor"
-          // customerList={['John Doeloe', 'John Doesmatik']}
-          customerList={customerList}
-          onAddNewCustomer={() => setVendorModalVisible(true)}
-          entryLabel="Type"
-          entrySubLabel="Optional(Default)"
-          onCustomerSelect={name => console.log('Selected customer:', name)}
-          showEntryMode={true}
-          showAddNew={true}
-        />
-        <AddNewVendorBottomSheet
-          visible={vendorModalVisible}
-          onClose={() => setVendorModalVisible(false)}
-          onAddVendor={handleAddVendor}
-        />
-        <ProductandSevices
-          showInvoice={false}
-          showSwitchWithtext={false}
-          title="Product/Services"
-          // allProducts={['Keyboard', 'Mouse', 'Monitor']}
-          // showDeliveryLocation = {false}
-          onProductSelect={product => console.log('Product selected:', product)}
-        />
-        <ReferenceRemarksForm/>
+      <DebitNoteInfo/>
+        <Summary showPaymentDropdown={false} />
       </ScrollView>
       <CustomBottomButton
         onPress={() => console.log('Pressed')}
-        buttonText="Next"
+        buttonText="Submit Credit Note"
         buttonColor="#07624C"
         textColor="#FFFFFF"
+        showSecondButton={true}
+        secondButtonText="Share PDF"
+        // secondButtonColor="#F7F9FC"
       />
     </>
   );
@@ -73,6 +50,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     backgroundColor: Colors.backgroundColorPrimary,
+    marginBottom: 3,
   },
 });
 

@@ -197,6 +197,7 @@ const SalesOrderInfo = () => {
         ) : null}
       </View>
 
+
       {/* Shared Date Picker */}
       {showCalendar && (
         <CustomCalendarnew

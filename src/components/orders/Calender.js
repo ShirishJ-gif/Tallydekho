@@ -26,12 +26,12 @@ const CustomCalendarnew = ({visible, initialDate, onSelectDate, onClose}) => {
             markedDates={{
               [selectedDate.toISOString().split('T')[0]]: {
                 selected: true,
-                selectedColor: '#2196F3',
+                selectedColor: '#16C47F',
               },
             }}
             theme={{
               todayTextColor: '#00adf5',
-              selectedDayBackgroundColor: '#2196F3',
+              selectedDayBackgroundColor: '#16C47F',
               arrowColor: '#2196F3',
             }}
           />
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     paddingVertical: 5,
     paddingHorizontal: 10,
-    backgroundColor: '#2196F3',
+    backgroundColor: '#16C47F',
     borderRadius: 5,
   },
   closeText: {

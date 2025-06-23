@@ -83,7 +83,7 @@ const AddVendorModal = ({
               <Text style={styles.label}>{billingAddressLabel}</Text>
               <TextInput
                 style={[styles.input, {height: 60}]}
-                placeholder="Enter billing address"
+                placeholder="-"
                 placeholderTextColor="#8F939E"
                 multiline
                 value={billingAddress}
@@ -96,7 +96,7 @@ const AddVendorModal = ({
                 <Text style={styles.label}>{shippingAddressLabel}</Text>
                 <TextInput
                   style={[styles.input, {height: 60}]}
-                  placeholder="Enter shipping address"
+                  placeholder="-"
                   placeholderTextColor="#8F939E"
                   multiline
                   value={shippingAddress}

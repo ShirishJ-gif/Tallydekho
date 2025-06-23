@@ -226,6 +226,27 @@ export const financialMetrics = [
   },
 ];
 
+export const peopleList = [
+  'Amit Sharma',
+  'Ravi Kumar',
+  'Priya Soni',
+  'Neha Agarwal',
+  'Karan Mehta',
+  'Deepak Jain',
+  'Riya Singh',
+  'Arjun Verma',
+  'Swati Joshi',
+  'Nikhil Bansal',
+];
+
+export const referenceInvoice = [
+  'Purchase Invoice',
+  'Sales Invoice',
+  'Contra Invoice',
+  'Delivery Invoice',
+  'Regular Invoice',
+];
+
 export const globalStyles = {
   textSemibold: (fontSize = 36) => ({
     fontFamily: 's',
