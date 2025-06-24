@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
-import CustomSwitch from '../common/CustomSwitch';
+import CustomSwitchTwo from '../common/CustomSwitchTwo';
 
 const DispatchInfo = () => {
   const [dispatchMethod, setDispatchMethod] = useState('Transport');
@@ -96,7 +96,7 @@ const DispatchInfo = () => {
       {/* Vehicle Info Toggle */}
       <View style={styles.toggleRow}>
         <Text style={styles.vehicleLabel}>Vehicle Information</Text>
-        <CustomSwitch
+        <CustomSwitchTwo
           isOn={showVehicleInfo}
           onToggle={() => setShowVehicleInfo(!showVehicleInfo)}
         />
@@ -108,7 +108,7 @@ const DispatchInfo = () => {
           <Text style={styles.label}>Name</Text>
           <TextInput
             style={styles.input}
-            placeholder="-"
+            placeholder=""
             placeholderTextColor="#8F939E"
           />
 
@@ -118,7 +118,7 @@ const DispatchInfo = () => {
               <TextInput
                 keyboardType="numeric"
                 style={styles.input}
-                placeholder="-"
+                placeholder=""
                 placeholderTextColor="#8F939E"
               />
             </View>
@@ -126,7 +126,7 @@ const DispatchInfo = () => {
               <Text style={styles.label}>Vehicle Number</Text>
               <TextInput
                 style={styles.input}
-                placeholder="-"
+                placeholder=""
                 placeholderTextColor="#8F939E"
               />
             </View>
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: '400',
     color: '#8F939E',
-    marginTop: 16,
+    marginTop: 14,
     marginBottom: 4,
     fontSize: 14,
   },
@@ -224,10 +224,10 @@ const styles = StyleSheet.create({
     color: '#333',
     backgroundColor: '#fff',
     fontSize: 14,
-    minHeight: 48,
+    height: 40,
   },
   notesBox: {
-    height: 90,
+    height: 50,
     textAlignVertical: 'top',
   },
   toggleRow: {

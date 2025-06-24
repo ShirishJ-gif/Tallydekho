@@ -39,7 +39,7 @@ const DeliveryNote = ({navigation}) => {
 
 const styles = StyleSheet.create({
   scrollContent: {
-    padding: 10,
+    padding: 8,
     paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },

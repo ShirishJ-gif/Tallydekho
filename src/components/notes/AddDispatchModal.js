@@ -136,7 +136,14 @@ const AddDispatchModal = ({visible, onClose}) => {
         style={styles.backdrop}>
         <View style={styles.modal}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.header}>Add Dispatch Items</Text>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <Text style={styles.header}>Add Dispatch Items</Text>
+              <TouchableOpacity onPress={onClose}>
+                <Icon name="close" color={'#6F7C97'} size={26} />
+              </TouchableOpacity>
+            </View>
+
             <Text style={styles.subtext}>Fill The Form For Information</Text>
 
             {/* Product Name */}
@@ -210,7 +217,7 @@ const AddDispatchModal = ({visible, onClose}) => {
             <View style={{marginBottom: 10}}>
               <Text style={styles.label}>Narration/Notes</Text>
               <TextInput
-                style={[styles.input, {height: 80}]}
+                style={[styles.input, {height: 60}]}
                 multiline
                 placeholder="Enter Notes"
                 placeholderTextColor="#8F939E"

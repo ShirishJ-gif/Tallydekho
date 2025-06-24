@@ -7,19 +7,6 @@ import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import DebitNoteInfo from '../../components/notes/DebitNoteInfo';
 
 const DebitNote = ({navigation}) => {
-  const [vendorModalVisible, setVendorModalVisible] = useState(false);
-
-  const [customerList, setCustomerList] = useState([
-    'John Doeloe',
-    'John Doesmatik',
-  ]);
-
-  const handleAddVendor = vendor => {
-    if (vendor && vendor.businessName?.trim() !== '') {
-      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-    }
-    setVendorModalVisible(false);
-  };
 
   return (
     <>
@@ -48,7 +35,7 @@ const DebitNote = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     marginBottom: 3,
   },

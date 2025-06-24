@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
+import CustomSwitchTwo from '../common/CustomSwitchTwo';
 
 const upiApps = [
   {id: 'bhim', name: 'BHIM', logo: require('../../assets/bhim.jpg')},
@@ -14,10 +14,16 @@ const upiApps = [
 const PaymentCollection = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState(upiApps[0]);
+  const [isSwitchOn, setIsSwitchOn] = useState(false);
 
   const selectApp = app => {
     setSelectedApp(app);
     setDropdownOpen(false);
+  };
+
+  const toggleSwitch = () => {
+    setIsSwitchOn(prev => !prev);
+    setDropdownOpen(false); // Close dropdown when toggling off
   };
 
   return (
@@ -25,37 +31,41 @@ const PaymentCollection = () => {
       <Text style={styles.heading}>Payment Collection</Text>
 
       <View style={styles.row}>
-        <CustomSwitch />
+        <CustomSwitchTwo isOn={isSwitchOn} onToggle={toggleSwitch} />
         <Text style={styles.label}>Collect Payment Now</Text>
       </View>
 
-      <Text style={styles.selectLabel}>Select UPI</Text>
-      <TouchableOpacity
-        style={styles.dropdown}
-        onPress={() => setDropdownOpen(!dropdownOpen)}>
-        <Image source={selectedApp.logo} style={styles.logo} />
-        <Icon
-          name={dropdownOpen ? 'chevron-up' : 'chevron-down'}
-          size={20}
-          color="#000"
-        />
-      </TouchableOpacity>
+      {isSwitchOn && (
+        <>
+          <Text style={styles.selectLabel}>Select UPI</Text>
+          <TouchableOpacity
+            style={styles.dropdown}
+            onPress={() => setDropdownOpen(!dropdownOpen)}>
+            <Image source={selectedApp.logo} style={styles.logo} />
+            <Icon
+              name={dropdownOpen ? 'chevron-up' : 'chevron-down'}
+              size={20}
+              color="#000"
+            />
+          </TouchableOpacity>
 
-      {dropdownOpen && (
-        <View style={styles.dropdownList}>
-          {upiApps.map(app => (
-            <TouchableOpacity
-              key={app.id}
-              style={styles.dropdownItem}
-              onPress={() => selectApp(app)}>
-              <Image source={app.logo} style={styles.logo} />
-              <Text style={styles.appName}>{app.name}</Text>
-              {selectedApp.id === app.id && (
-                <Icon name="checkmark-circle" size={20} color="green" />
-              )}
-            </TouchableOpacity>
-          ))}
-        </View>
+          {dropdownOpen && (
+            <View style={styles.dropdownList}>
+              {upiApps.map(app => (
+                <TouchableOpacity
+                  key={app.id}
+                  style={styles.dropdownItem}
+                  onPress={() => selectApp(app)}>
+                  <Image source={app.logo} style={styles.logo} />
+                  <Text style={styles.appName}>{app.name}</Text>
+                  {selectedApp.id === app.id && (
+                    <Icon name="checkmark-circle" size={20} color="green" />
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+        </>
       )}
     </View>
   );

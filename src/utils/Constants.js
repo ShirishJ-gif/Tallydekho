@@ -148,6 +148,49 @@ export const categoryColors = {
   'Vendor Services': '#F56359',
 };
 
+ export const quickActions = [
+    {
+      id: '1',
+      name: 'Quotations',
+      icon: 'file',
+      iconBg: '#F35613',
+      iconBorderColor: '#B93800',
+      subOptions: ['Quotation'],
+    },
+    {
+      id: '2',
+      name: 'Invoice',
+      icon: 'file-text',
+      iconBg: '#07624C',
+      iconBorderColor: '#00503D',
+      subOptions: ['Sales Invoice', 'Purchase Invoice'],
+    },
+    {
+      id: '3',
+      name: 'Order',
+      icon: 'shopping-cart',
+      iconBg: '#15439D',
+      iconBorderColor: '#001B52',
+      subOptions: ['Sales Orders', 'Purchase Orders'],
+    },
+    {
+      id: '4',
+      name: 'Voucher',
+      icon: 'credit-card',
+      iconBg: '#FF9900',
+      iconBorderColor: '#B05400',
+      subOptions: ['Voucher'],
+    },
+    {
+      id: '5',
+      name: 'Notes',
+      icon: 'clipboard',
+      iconBg: '#7818C3',
+      iconBorderColor: '#3D006D',
+      subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
+    },
+  ];
+
 export const getStatusStyle = status => {
   switch (status) {
     case 'Paid':

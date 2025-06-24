@@ -108,7 +108,7 @@ const EntryType = () => {
           )
         ) : null}
       </View>
-      <View style={{marginTop:12}}>
+      <View style={{marginTop: 12}}>
         <View style={styles.field}>
           <Text style={styles.label}>Quotation Validity</Text>
           <CustomDatePicker />
@@ -143,7 +143,9 @@ const EntryType = () => {
         showShippingAddress={true} // or false
         showfirstButton={false}
         showSecondButton={true}
-        headerText='Add New Customer'
+        headerText="Add New Customer"
+        vendorNameLabel="Name"
+        placeholderName="Party A"
       />
     </View>
   );

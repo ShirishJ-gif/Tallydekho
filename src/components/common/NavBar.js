@@ -1,4 +1,4 @@
-import React, {useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useNavigationState} from '@react-navigation/native';
+import {quickActions} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
 
 const QuickActionsModal = ({visible, onClose}) => {
@@ -17,61 +18,13 @@ const QuickActionsModal = ({visible, onClose}) => {
   const [expandedItem, setExpandedItem] = useState(null);
   const [selectedAction, setSelectedAction] = useState(null);
 
-  const quickActions = [
-    {
-      id: '1',
-      name: 'Quotations',
-      icon: 'file',
-      iconBg: '#F35613',
-      iconBorderColor: '#B93800',
-      subOptions: ['Quotation'],
-    },
-    {
-      id: '2',
-      name: 'Invoice',
-      icon: 'file-text',
-      iconBg: '#07624C',
-      iconBorderColor: '#00503D',
-      subOptions: ['Sales Invoice', 'Purchase Invoice'],
-    },
-    {
-      id: '3',
-      name: 'Order',
-      icon: 'shopping-cart',
-      iconBg: '#15439D',
-      iconBorderColor: '#001B52',
-      subOptions: ['Sales Orders', 'Purchase Orders'],
-    },
-    {
-      id: '4',
-      name: 'Voucher',
-      icon: 'credit-card',
-      iconBg: '#FF9900',
-      iconBorderColor: '#B05400',
-      subOptions: [
-        'Voucher',
-      ],
-    },
-    {
-      id: '5',
-      name: 'Notes',
-      icon: 'clipboard',
-      iconBg: '#7818C3',
-      iconBorderColor: '#3D006D',
-      subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
-    },
-  ];
-
   const navigationMap = {
-    'Quotation' : 'quotation',
+    Quotation: 'quotation',
     'Sales Invoice': 'salesInvoice',
     'Purchase Invoice': 'purchaseInvoice',
     'Sales Orders': 'salesOrders',
     'Purchase Orders': 'purchaseOrders',
-    'Payment Voucher': 'paymentVoucher',
-    'Reciept Voucher': 'recieptVoucher',
-    'Contra Voucher': 'contraVoucher',
-    'Journal Voucher': 'journalVoucher',
+    Voucher: 'paymentVoucher',
     'Credit Note': 'creditNote',
     'Debit Note': 'debitNote',
     'Delivery Note': 'deliveryNote',
@@ -187,7 +140,9 @@ const BottomNav = () => {
       <View style={styles.navContainer}>
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => navigation.navigate('MainTabs', {screen: 'dashboard'})}>
+          onPress={() =>
+            navigation.navigate('MainTabs', {screen: 'dashboard'})
+          }>
           <Icon name="home" size={24} color="#000" />
           <Text style={styles.navText}>Home</Text>
         </TouchableOpacity>
@@ -255,8 +210,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth:1,
-    borderColor:'#FFF'
+    borderWidth: 1,
+    borderColor: '#FFF',
   },
   modalContainer: {
     flex: 1,

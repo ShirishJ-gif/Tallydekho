@@ -20,9 +20,10 @@ const Header = ({
   rightIconType = 'Feather',
   onLeftPress,
   onRightPress,
-  rightIconColor = '#8F939E', // Default color
+  rightIconColor = '#8F939E',
   leftIconColor = '#8F939E',
   style,
+  hideBottomBorder = false, // New prop
 }) => {
   const navigation = useNavigation();
 
@@ -30,7 +31,12 @@ const Header = ({
   const RightIconComponent = iconSets[rightIconType] || Feather;
 
   return (
-    <View style={[styles.header, style]}>
+    <View
+      style={[
+        styles.header,
+        !hideBottomBorder && styles.headerBorder, // Conditionally apply border
+        style,
+      ]}>
       <TouchableOpacity
         onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
         <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
@@ -67,18 +73,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingVertical: 20,
     paddingHorizontal: 15,
-    // borderBottomWidth:1,
-    // borderBottomColor:Colors.border
+  },
+  headerBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   headerTitle: {
-    // fontSize: 18,
-    // fontWeight: '600',
     textAlign: 'center',
-    // color: Colors.primaryTitle,
-    flex: 1, // Keeps the title centered
+    flex: 1,
   },
   rightIconContainer: {
-    width: 30, // Reserves space to prevent shifting
+    width: 30,
     alignItems: 'flex-end',
   },
 });

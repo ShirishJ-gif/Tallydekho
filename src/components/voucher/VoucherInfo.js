@@ -10,6 +10,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import CustomCalendarnew from '../orders/Calender';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const VoucherInfo = () => {
   const [voucherNumber, setVoucherNumber] = useState('');
@@ -35,7 +36,8 @@ const VoucherInfo = () => {
   return (
     <View style={styles.container}>
       <View style={styles.switchRow}>
-        <Text style={styles.label}>Regular</Text>
+      <ToolTip label='Regular'/>
+        {/* <Text style={styles.label}>Regular</Text> */}
         <CustomSwitch />
       </View>
 

@@ -27,7 +27,7 @@ import PurchasesScreen from './src/pages/PurchasesScreen';
 import CreateSalesInvoice from './src/pages/Invoice/SalesInvoice';
 import PurchaseInvoice from './src/pages/Invoice/PurchaseInvoice';
 import SaleOrders from './src/pages/Order/SalesOrders';
-import Paymentvoucher from './src/pages/Vouchers/PaymentVoucher';
+import Paymentvoucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';

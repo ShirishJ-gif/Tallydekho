@@ -11,6 +11,7 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const peopleList = [
   'Amit Sharma',
@@ -58,7 +59,8 @@ const PurchaseOrderInfo = () => {
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={{marginLeft: 'auto', flexDirection: 'row', gap: 8}}>
-          <Text style={styles.label}>Regular</Text>
+        <ToolTip label='Regular'/>
+          {/* <Text style={styles.label}>Regular</Text> */}
           <CustomSwitch />
         </View>
       </View>
@@ -184,6 +186,8 @@ const PurchaseOrderInfo = () => {
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
+        vendorNameLabel=" Vendor Name"
+        placeholderName="Party A"
       />
 
       {/* Custom Calendar Component */}

@@ -11,10 +11,10 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
-import AddProductSection from '../Quotations/AddProduct';
 import {peopleList} from '../../utils/Constants';
 import DispatchInfo from './VehicleAndDispatch';
 import AddDispatchSection from './AddDispatchSection';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const DeliveryNoteInfo = () => {
   const [deliveryNoteNumber, setDeliveryNoteNumber] = useState('');
@@ -71,7 +71,8 @@ const DeliveryNoteInfo = () => {
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={styles.switchRow}>
-          <Text style={styles.label}>Regular</Text>
+          {/* <Text style={styles.label}>Regular</Text> */}
+          <ToolTip label="Regular" />
           <CustomSwitch />
         </View>
       </View>

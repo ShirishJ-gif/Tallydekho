@@ -5,7 +5,6 @@ import Icon from 'react-native-vector-icons/Ionicons';
 // import AddProductSection from './AddProduct';
 import AddLogisticModal from '../Sales-purchaseInvoice/LogisticModal';
 
-
 const AddLogisticsSection = ({
   logisticsHeading = 'Logistics/Shipping',
   logisticsButtonText = 'Add Logistics ＋',
@@ -18,9 +17,9 @@ const AddLogisticsSection = ({
     const newLogistic = {
       logisticsCenter: 'Deltamas Logistics Center',
       amount: '2000',
-      trackingNo: '34234235345',
+      trackingNo: '3423423534',
       taxRate: 'Single Tax Rate',
-      remarks: '-',
+      remarks: 'lorem ipsum solati do pol ghyut sum solati do pol  ',
     };
     setLogistics(prev => [...prev, newLogistic]);
   };
@@ -60,8 +59,14 @@ const AddLogisticsSection = ({
               </View>
             </View>
 
-            <View style={{paddingTop: 4, paddingLeft: 8}}>
-              <Text style={styles.remarks}>Remarks: {item.remarks}</Text>
+            <View style={{paddingTop: 4}}>
+              <Text style={styles.remarks}>
+                <Text style={{}}>Remarks : </Text>
+                <Text
+                  style={{color: '#494D58', fontWeight: '500', fontSize: 14}}>
+                  {item.remarks}
+                </Text>
+              </Text>
             </View>
           </View>
         ))}
@@ -108,7 +113,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Colors.border,
     paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
   },
   detailItem: {
     flex: 1,

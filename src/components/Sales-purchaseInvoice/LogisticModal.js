@@ -34,7 +34,13 @@ const AddLogisticModal = ({visible, onClose}) => {
       <View style={styles.backdrop}>
         <View style={styles.modal}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.header}>Add Logistic</Text>
+            <View
+              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <Text style={styles.header}>Add Logistic</Text>
+              <TouchableOpacity onPress={onClose}>
+                <Icon name="close" color={'#6F7C97'} size={26} />
+              </TouchableOpacity>
+            </View>
             <Text style={styles.subtext}>Fill The Form For Information</Text>
 
             {/* Logistics Type */}
@@ -73,7 +79,8 @@ const AddLogisticModal = ({visible, onClose}) => {
                 <Text style={styles.label}>Amount</Text>
                 <TextInput
                   style={styles.input}
-                  placeholder="Enter amount"
+                  placeholder="122"
+                  placeholderTextColor="#8F939E"
                   value={amount}
                   keyboardType="numeric"
                   onChangeText={setAmount}
@@ -86,7 +93,8 @@ const AddLogisticModal = ({visible, onClose}) => {
                 </Text>
                 <TextInput
                   style={styles.input}
-                  placeholder="-"
+                  placeholder="122"
+                  placeholderTextColor="#8F939E"
                   value={trackingNumber}
                   onChangeText={setTrackingNumber}
                 />
@@ -100,6 +108,7 @@ const AddLogisticModal = ({visible, onClose}) => {
             <TextInput
               style={[styles.input, {height: 60}]}
               placeholder="-"
+              placeholderTextColor="#8F939E"
               value={remarks}
               multiline
               onChangeText={setRemarks}
@@ -156,8 +165,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 16,
-    maxHeight: '60%',
-    flex: 1,
+    maxHeight: '72%',
   },
   header: {
     fontSize: 18,
@@ -174,7 +182,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: '#8F939E',
     marginBottom: 6,
-    marginTop: 12,
+    marginTop: 10,
   },
   input: {
     borderWidth: 1,
@@ -200,7 +208,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#FFF',
     paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingVertical: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

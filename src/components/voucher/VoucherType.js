@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
+import CustomBottomButton from '../common/BottomButton';
+import CustomBottomButtonTwo from '../common/CustomBottomButton';
 
 // Dummy Data (Assumed to be declared somewhere globally)
 const dummyParties = ['Amit Enterprises', 'Global Traders', 'Sharma Stores'];
@@ -96,9 +98,11 @@ const PaymentMethodDropdown = ({
   toggleDropdown,
 }) => (
   <>
-    <TouchableOpacity style={styles.dropdown} onPress={toggleDropdown}>
+    <TouchableOpacity
+      style={[styles.dropdown, {justifyContent: 'space-around'}]}
+      onPress={toggleDropdown}>
       <Icon name="card-outline" size={20} />
-      <Text style={[styles.dropdownText, {marginLeft: 6}]}>{selected}</Text>
+      <Text style={[styles.dropdownText, {marginLeft: 0}]}>{selected}</Text>
       <Icon name="chevron-down-outline" size={20} />
     </TouchableOpacity>
 
@@ -131,7 +135,7 @@ const PaymentMethodDropdown = ({
 const VoucherForm = () => {
   const [selectedVoucher, setSelectedVoucher] = useState('Payment');
   const [showVoucherDropdown, setShowVoucherDropdown] = useState(false);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('Cash');
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('Bank');
   const [showPaymentDropdown, setShowPaymentDropdown] = useState(false);
 
   // Inputs
@@ -193,6 +197,7 @@ const VoucherForm = () => {
       {/* Conditional Sections */}
       {['Payment', 'Receipt'].includes(selectedVoucher) && (
         <>
+          {/* Party Name and Invoice */}
           <Text style={styles.label}>Party Name</Text>
           <SearchableDropdown
             placeholder="Search Name"
@@ -209,16 +214,17 @@ const VoucherForm = () => {
             data={dummyInvoices}
           />
 
+          {/* Amount and Payment Method */}
           <View style={styles.row}>
-            <View style={[styles.halfInput, {marginRight: 8}]}>
+            <View style={[styles.inputWrapper, {flex: 0.55, marginRight: 8}]}>
               <LabeledInput
                 label="Amount"
-                placeholder="-"
+                placeholder=""
                 keyboardType="numeric"
               />
             </View>
 
-            <View style={styles.halfInput}>
+            <View style={[styles.inputWrapper, {flex: 0.45}]}>
               <Text style={styles.label}>Payment Methods</Text>
               <PaymentMethodDropdown
                 selected={selectedPaymentMethod}
@@ -229,20 +235,26 @@ const VoucherForm = () => {
             </View>
           </View>
 
-          <Text style={styles.label}>Bank Name</Text>
-          <SearchableDropdown
-            placeholder="Search Bank"
-            value={bankSearch}
-            onChange={setBankSearch}
-            data={dummyBanks}
-          />
+          {/* Conditionally show Bank Name and Ref No only if NOT Cash */}
+          {selectedPaymentMethod !== 'Cash' && (
+            <>
+              <Text style={styles.label}>Bank Name</Text>
+              <SearchableDropdown
+                placeholder="Search Bank"
+                value={bankSearch}
+                onChange={setBankSearch}
+                data={dummyBanks}
+              />
 
-          <LabeledInput label="Reference No." placeholder="-" />
+              <LabeledInput label="Reference No." placeholder="" />
+            </>
+          )}
+
           <LabeledInput
             label="Narration / Notes"
             placeholder="Enter Notes"
             multiline
-            style={{height: 80}}
+            style={{height: 50}}
           />
         </>
       )}
@@ -266,14 +278,14 @@ const VoucherForm = () => {
           />
 
           <View style={styles.row}>
-            <View style={[styles.halfInput, {marginRight: 8}]}>
+            <View style={[styles.halfInput, {marginRight: 8, flex: 0.55}]}>
               <LabeledInput
                 label="Amount"
-                placeholder="-"
+                placeholder=""
                 keyboardType="numeric"
               />
             </View>
-            <View style={styles.halfInput}>
+            <View style={[styles.halfInput, {flex: 0.45}]}>
               <Text style={styles.label}>Mode</Text>
               <PaymentMethodDropdown
                 selected={selectedPaymentMethod}
@@ -284,12 +296,16 @@ const VoucherForm = () => {
             </View>
           </View>
 
-          <LabeledInput label="Reference No." placeholder="-" />
+          {/* Conditionally show Reference No. only if NOT Cash */}
+          {selectedPaymentMethod !== 'Cash' && (
+            <LabeledInput label="Reference No." placeholder="" />
+          )}
+
           <LabeledInput
             label="Narration / Notes"
             placeholder="Enter Notes"
             multiline
-            style={{height: 80}}
+            style={{height: 50}}
           />
         </>
       )}
@@ -312,15 +328,24 @@ const VoucherForm = () => {
             data={dummyLedgerstwo}
           />
 
-          <LabeledInput label="Amount" placeholder="-" keyboardType="numeric" />
+          <LabeledInput label="Amount" placeholder="" keyboardType="numeric" />
           <LabeledInput
             label="Narration / Notes"
             placeholder="Enter Notes"
             multiline
-            style={{height: 80}}
+            style={{height: 50}}
           />
         </>
       )}
+      <CustomBottomButtonTwo
+        onPress={() => console.log('Pressed')}
+        buttonText="Submit Voucher"
+        buttonColor="#07624C"
+        textColor="#FFFFFF"
+        showSecondButton={true}
+        secondButtonText="Share PDF"
+        // secondButtonColor="#F7F9FC"
+      />
     </View>
   );
 };
@@ -414,6 +439,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     elevation: 4,
     zIndex: 999,
+  },
+  inputWrapper: {
+    paddingHorizontal: 1,
   },
 });
 

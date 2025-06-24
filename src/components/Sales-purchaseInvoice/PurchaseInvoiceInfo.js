@@ -12,6 +12,7 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import AddVendorModal from './VendorModal';
+import ToolTip from './ToolTip';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -54,6 +55,9 @@ const PurchaseInvoiceInfo = () => {
         <View style={{marginLeft: 'auto'}}>
           <CustomSwitch />
         </View>
+      </View>
+      <View style={{marginBottom: 16}}>
+        <ToolTip />
       </View>
 
       <TouchableOpacity style={styles.scanButton}>
@@ -182,6 +186,7 @@ const PurchaseInvoiceInfo = () => {
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
+        placeholderName="Party A"
       />
 
       {/* Reference Number */}
@@ -198,8 +203,6 @@ const PurchaseInvoiceInfo = () => {
     </View>
   );
 };
-
-
 
 const styles = StyleSheet.create({
   container: {
@@ -314,6 +317,5 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
 });
-
 
 export default PurchaseInvoiceInfo;

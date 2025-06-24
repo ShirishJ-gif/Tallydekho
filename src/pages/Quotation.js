@@ -18,8 +18,7 @@ const Quotation = ({navigation}) => {
       />
       <ScrollView style={styles.container}>
         <EntryType />
-        {/* <QuotationDetails /> */}
-        <AddLogisticsSection/>
+        <AddLogisticsSection />
         <QuotationsSummary />
         <TermsAndConditions />
       </ScrollView>

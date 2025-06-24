@@ -1,12 +1,13 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, FlatList} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
 
 const paymentOptions = ['Payment Received', '15 Days', '30 Days', 'Custom'];
 
 const PaymentDropdown = () => {
   const [selectedOption, setSelectedOption] = useState('Payment Received');
-  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [dropdownVisible, setDropdownVisible] = useState(true);
 
   return (
     <View style={styles.container}>
@@ -51,7 +52,7 @@ const PaymentDropdown = () => {
 
 const styles = StyleSheet.create({
   container: {
-    margin: 20,
+    margin: 16,
   },
   label: {
     color: '#8F939E',
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
   },
   dropdownHeader: {
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Colors.border,
     borderRadius: 10,
     padding: 12,
     flexDirection: 'row',
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   dropdownBody: {
     marginTop: 4,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Colors.border,
     borderRadius: 12,
     backgroundColor: '#fff',
     overflow: 'hidden',

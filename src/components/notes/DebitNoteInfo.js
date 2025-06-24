@@ -13,6 +13,7 @@ import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
 import AddProductSection from '../Quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const DebitNoteInfo = () => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
@@ -22,9 +23,7 @@ const DebitNoteInfo = () => {
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [dateValues, setDateValues] = useState({
-    poDate: new Date(),
-    dueDate: new Date(),
-    expectedDate: new Date(),
+  dueDate: new Date(),
   });
 
   const filteredPeople = peopleList.filter(name =>
@@ -52,7 +51,8 @@ const DebitNoteInfo = () => {
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={styles.switchRow}>
-          <Text style={styles.label}>Regular</Text>
+          {/* <Text style={styles.label}>Regular</Text> */}
+          <ToolTip label="Regular" />
           <CustomSwitch />
         </View>
       </View>
@@ -160,7 +160,7 @@ const DebitNoteInfo = () => {
       <View style={styles.field}>
         <Text style={styles.label}>Narration/Notes</Text>
         <TextInput
-          style={[styles.input, {height: 80}]}
+          style={[styles.input, {height: 50}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor="#8F939E"

@@ -165,7 +165,7 @@ const AddSection = ({
       </View>
 
       {/* Modals */}
-      <AddProductModal visible={showProductModal} onClose={handleProductModalClose} />
+      <AddProductModal visible={showProductModal} onClose={handleProductModalClose} showBarcodeBelow={true} showBarcodeAbove={false}  />
       <AddLogisticModal visible={showVendorModal} onClose={handleLogisticsModalClose} />
     </View>
   );

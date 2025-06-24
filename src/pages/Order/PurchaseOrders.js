@@ -5,38 +5,39 @@ import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
 import ProductEntryModal from '../Filter/AddNewProductModal';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
-import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
 import PurchaseOrderInfo from '../../components/orders/PurchaseOrderInfo';
+import AddOrderSection from '../../components/orders/AddOrders';
 
 const PurchaseOrders = ({navigation}) => {
-  const [modalVisible, setModalVisible] = useState(false);
+  // const [modalVisible, setModalVisible] = useState(false);
   return (
     <>
       <Header
         title="Create Purchase Orders"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'user-plus'}
+        // rightIcon={'user-plus'}
         // onRightPress={''}
       />
       <ScrollView style={styles.container}>
         <PurchaseOrderInfo />
-        <AddSection
+        <AddOrderSection
           stockHeading="Item/Services"
           stockButtonText="Add Product ＋"
         />
         <Summary showPaymentDropdown={true} />
       </ScrollView>
       <CustomBottomButton
-        onPress={() => setModalVisible(true)}
+        // onPress={() => setModalVisible(true)}
+        onPress={() => {}}
         buttonText="Submit Invoice"
         buttonColor="#07624C"
         textColor="#FFFFFF"
       />
-      <ProductEntryModal
+      {/* <ProductEntryModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-      />
+      /> */}
     </>
   );
 };
@@ -44,7 +45,7 @@ const PurchaseOrders = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     marginBottom: 3,
   },

@@ -15,8 +15,8 @@ const SalesInvoiceScreen = ({navigation}) => {
         title="Invoice Creation"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'user-plus'}
-        onRightPress={() => navigation.navigate('createParty')}
+        // rightIcon={'user-plus'}
+        // onRightPress={() => navigation.navigate('createParty')}
       />
       <ScrollView style={styles.container}>
         <SalesInvoiceInfo />
@@ -41,7 +41,7 @@ const SalesInvoiceScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     marginBottom: 3,
   },

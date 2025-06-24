@@ -11,6 +11,7 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -77,9 +78,10 @@ const SalesOrderInfo = () => {
 
         <View style={{marginLeft: 'auto'}}>
           <CustomSwitch />
-          <Text style={styles.label1}>Regular</Text>
+          {/* <Text style={styles.label1}>Regular</Text> */}
         </View>
       </View>
+      <ToolTip/>
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
@@ -262,6 +264,8 @@ const SalesOrderInfo = () => {
         showShippingAddress={true} // or false
         showfirstButton={false}
         showSecondButton={true}
+        vendorNameLabel="Name"
+        placeholderName="Party A"
       />
     </View>
   );

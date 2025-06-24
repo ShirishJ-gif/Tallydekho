@@ -5,11 +5,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
 
-
-const AddProductSection = ({
-  
-  stockButtonText = 'Add Quote Items ＋',
-}) => {
+const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   const [showProductModal, setShowProductModal] = useState(false);
   const [stocks, setStocks] = useState([]);
   const [pendingProductAdd, setPendingProductAdd] = useState(false);
@@ -35,17 +31,22 @@ const AddProductSection = ({
   };
 
   const calculateSubtotal = () => {
-    return (
-      stocks.reduce((total, item) => {
-        return total + parseFloat(item.unitPrice || 0);
-      }, 0) * stocks.length
-    );
+    return stocks.reduce((total, item) => {
+      const qty = parseFloat(item.qty) || 0;
+      const unitPrice = parseFloat(item.unitPrice) || 0;
+      const discountPercent = parseFloat(item.discount) || 0;
+      const tax = parseFloat(item.tax) || 0;
+
+      const baseAmount = qty * unitPrice;
+      const discountAmount = (discountPercent / 100) * baseAmount;
+      const subtotal = baseAmount - discountAmount + tax;
+
+      return total + subtotal;
+    }, 0);
   };
 
   return (
     <View style={styles.cardContainer}>
-     
-
       {stocks.map((item, index) => (
         <View key={index} style={styles.stockCard}>
           <View style={styles.row}>
@@ -107,6 +108,9 @@ const AddProductSection = ({
       <AddProductModal
         visible={showProductModal}
         onClose={handleProductModalClose}
+        showBarcodeAbove={false}
+        showBarcodeBelow={false}
+        header='Add Quote Items'
       />
     </View>
   );
@@ -116,7 +120,6 @@ const styles = StyleSheet.create({
   cardContainer: {
     backgroundColor: Colors.white,
     borderRadius: 10,
-  
   },
   heading: {
     fontWeight: '600',

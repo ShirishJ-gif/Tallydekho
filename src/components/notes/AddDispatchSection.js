@@ -29,13 +29,6 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
     }
   };
 
-  const calculateSubtotal = () => {
-    return (
-      stocks.reduce((total, item) => {
-        return total + parseFloat(item.unitPrice || 0);
-      }, 0) * stocks.length
-    );
-  };
 
   return (
     <View style={styles.cardContainer}>
@@ -60,29 +53,27 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
 
           <View style={styles.detailsRow}>
             <View style={styles.detailItem}>
+              <Text style={styles.labelText}>Unit Price</Text>
+              <Text style={styles.valueText}>{item.unitPrice}</Text>
+            </View>
+
+            <View style={styles.detailItem}>
               <Text style={styles.labelText}>Qty</Text>
               <Text style={styles.valueText}>{item.qty}</Text>
             </View>
             <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Discounts</Text>
-              <Text style={styles.valueText}>{item.discount}</Text>
-            </View>
-            <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Unit Price</Text>
-              <Text style={styles.valueText}>{item.unitPrice}</Text>
+              <Text style={styles.labelText}>Amount</Text>
+              <Text style={styles.valueText}>
+                {/* ₹ */}
+                {(
+                  parseFloat(item.qty || '0') *
+                  parseFloat(item.unitPrice || '0')
+                ).toFixed(0)}
+              </Text>
             </View>
           </View>
         </View>
       ))}
-
-      {stocks.length > 0 && (
-        <View style={styles.subtotalRow}>
-          <Text style={styles.subtotalText}>Subtotal</Text>
-          <Text style={styles.amountText}>
-            ₹{calculateSubtotal().toLocaleString()}
-          </Text>
-        </View>
-      )}
 
       <TouchableOpacity
         style={styles.innerCard}

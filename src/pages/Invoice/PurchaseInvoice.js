@@ -1,19 +1,27 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
-import Header from '../../components/Sales-purchaseInvoice/Header';
+// import Header from '../../components/Sales-purchaseInvoice/Header';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
 import PurchaseInvoiceInfo from '../../components/Sales-purchaseInvoice/PurchaseInvoiceInfo';
-import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
+import AddOrderSection from '../../components/orders/AddOrders';
+import Header from '../../components/common/Header';
 
 const PurchaseInvoice = ({navigation}) => {
   return (
     <>
-      <Header />
+      {/* <Header /> */}
+      <Header
+        title=" Create Purchase Invoice"
+        leftIcon="chevron-left"
+        onLeftPress={() => navigation.goBack()}
+        rightIcon={'upload'}
+        // onRightPress={() => navigation.navigate('createParty')}
+      />
       <ScrollView style={styles.container}>
         <PurchaseInvoiceInfo />
-        <AddSection stockButtonText="Add Product ＋" />
+        <AddOrderSection stockButtonText="Add Product ＋" />
         <Summary showPaymentDropdown={true} />
       </ScrollView>
       <CustomBottomButton
@@ -32,7 +40,7 @@ const PurchaseInvoice = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     marginBottom: 3,
   },

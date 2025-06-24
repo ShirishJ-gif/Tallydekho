@@ -11,6 +11,7 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import CustomCalendarnew from '../orders/Calender';
 import AddVendorModal from './VendorModal';
+import ToolTip from './ToolTip';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -47,6 +48,8 @@ const SalesOrderInfo = () => {
     validity: null,
   });
 
+  const [showTooltip, setShowTooltip] = useState(false);
+
   const todayPlaceholder = new Date().toLocaleDateString();
 
   const handleDatePress = fieldKey => {
@@ -77,9 +80,10 @@ const SalesOrderInfo = () => {
 
         <View style={{marginLeft: 'auto'}}>
           <CustomSwitch />
-          <Text style={styles.label1}>Regular</Text>
         </View>
       </View>
+
+      <ToolTip />
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
@@ -197,7 +201,6 @@ const SalesOrderInfo = () => {
         ) : null}
       </View>
 
-
       {/* Shared Date Picker */}
       {showCalendar && (
         <CustomCalendarnew
@@ -218,6 +221,7 @@ const SalesOrderInfo = () => {
         headerText="Add New Customer"
         subText="Fill the Form For information"
         vendorNameLabel="Name"
+        placeholderName="Party A"
       />
     </View>
   );
@@ -241,11 +245,6 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: 8,
-    fontSize: 13,
-    color: '#8F939E',
-  },
-  label1: {
-    marginTop: 6,
     fontSize: 13,
     color: '#8F939E',
   },
