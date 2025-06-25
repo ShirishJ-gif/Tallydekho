@@ -2,9 +2,9 @@ import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import CreditNoteInfo from '../../components/notes/CreditNoteInfo';
+import BottomArea from '../../components/common/BottomArea';
 
 const CreditNote = ({navigation}) => {
   return (
@@ -17,16 +17,8 @@ const CreditNote = ({navigation}) => {
       <ScrollView style={styles.container}>
         <CreditNoteInfo />
         <Summary showPaymentDropdown={false} />
+        <BottomArea />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => console.log('Pressed')}
-        buttonText="Submit Credit Note"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-        showSecondButton={true}
-        secondButtonText="Share PDF"
-        // secondButtonColor="#F7F9FC"
-      />
     </>
   );
 };

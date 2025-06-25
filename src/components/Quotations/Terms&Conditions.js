@@ -31,7 +31,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 10,
     backgroundColor: '#fff',
-    borderRadius: 10,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
   },
   title: {
     fontSize: 18,

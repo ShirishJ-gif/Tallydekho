@@ -1,12 +1,12 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../components/common/Header';
-import CustomBottomButton from '../components/common/BottomButton';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
 import EntryType from '../components/Quotations/EntryType';
 import QuotationsSummary from '../components/Quotations/Summary';
 import TermsAndConditions from '../components/Quotations/Terms&Conditions';
 import AddLogisticsSection from '../components/Quotations/AddLogistics';
+import BottomArea from '../components/common/BottomArea';
+import Colors from '../utils/Colors';
 
 const Quotation = ({navigation}) => {
   return (
@@ -21,15 +21,11 @@ const Quotation = ({navigation}) => {
         <AddLogisticsSection />
         <QuotationsSummary />
         <TermsAndConditions />
+        <BottomArea
+          buttonText="Submit Quotation"
+          secondButtonText="Share PDF"
+        />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => console.log('Pressed')}
-        buttonText="Submit Quotation"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-        showSecondButton="true"
-        secondButtonText="Share PDF"
-      />
     </>
   );
 };
@@ -37,7 +33,7 @@ const Quotation = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
+    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
     marginBottom: 2,
   },

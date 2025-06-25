@@ -2,11 +2,11 @@ import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
 import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import SalesInvoiceInfo from '../../components/Sales-purchaseInvoice/SalesInvoiceInfo';
 import PaymentCollection from '../../components/Sales-purchaseInvoice/PaymentCollection';
+import BottomArea from '../../components/common/BottomArea';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
@@ -24,16 +24,14 @@ const SalesInvoiceScreen = ({navigation}) => {
           stockHeading="Item/Services"
           stockButtonText="Add Product ＋"
         />
-
         <PaymentCollection />
         <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Submit Invoice"
+          showSecondButton={false}
+          onPress={() => console.log('Pressed')}
+        />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => console.log('Pressed')}
-        buttonText="Submit Invoice"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-      />
     </>
   );
 };

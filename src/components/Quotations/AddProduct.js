@@ -1,4 +1,4 @@
-// components/AddProductSection.js
+
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -8,43 +8,91 @@ import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
 const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   const [showProductModal, setShowProductModal] = useState(false);
   const [stocks, setStocks] = useState([]);
-  const [pendingProductAdd, setPendingProductAdd] = useState(false);
-
-  const handleAddStock = () => {
-    const newStock = {
-      productName: 'Product#1',
-      logisticsCenter: 'Deltamas Logistics Center',
-      qty: '199KG',
-      discount: '20%',
-      tax: '500',
-      unitPrice: '200',
-    };
-    setStocks(prev => [...prev, newStock]);
-  };
+  // const [pendingProductAdd, setPendingProductAdd] = useState(false);
 
   const handleProductModalClose = () => {
     setShowProductModal(false);
-    if (pendingProductAdd) {
-      handleAddStock();
-      setPendingProductAdd(false);
-    }
+    // if (pendingProductAdd) {
+    //   handleAddStock();
+    //   setPendingProductAdd(false);
+    // }
   };
 
+  const handleProductSave = productData => {
+    setStocks(prev => [...prev, productData]);
+  };
+
+  // const calculateSubtotal = () => {
+  //   return stocks.reduce((total, item) => {
+  //     const qty = parseFloat(item.qty) || 0;
+  //     const unitPrice = parseFloat(item.unitPrice) || 0;
+  //     const tax = parseFloat(item.tax) || 0;
+
+  //     const baseAmount = qty * unitPrice;
+
+  //     let discountAmount = 0;
+  //     if (
+  //       typeof item.discount === 'string' &&
+  //       item.discount.trim().endsWith('%')
+  //     ) {
+  //       const discountPercent = parseFloat(item.discount) || 0;
+  //       discountAmount = (discountPercent / 100) * baseAmount;
+  //     } else {
+  //       discountAmount = parseFloat(item.discount) || 0;
+  //     }
+
+  //     const subtotal = baseAmount - discountAmount + tax;
+  //     console.log({
+  //       qty,
+  //       unitPrice,
+  //       baseAmount,
+  //       itemDiscount: item.discount,
+  //       discountAmount,
+  //       tax,
+  //       subtotal,
+  //     });
+      
+
+  //     return total + subtotal;
+  //   }, 0);
+  // };
+  
   const calculateSubtotal = () => {
     return stocks.reduce((total, item) => {
       const qty = parseFloat(item.qty) || 0;
       const unitPrice = parseFloat(item.unitPrice) || 0;
-      const discountPercent = parseFloat(item.discount) || 0;
       const tax = parseFloat(item.tax) || 0;
 
       const baseAmount = qty * unitPrice;
-      const discountAmount = (discountPercent / 100) * baseAmount;
+
+      let discountAmount = 0;
+      const discountStr = (item.discount ?? '').toString().trim();
+
+      // Treat both "10%" and "10" as percentage by default
+      const discountPercent = parseFloat(discountStr) || 0;
+      if (discountStr.endsWith('%') || discountStr !== '') {
+        discountAmount = (discountPercent / 100) * baseAmount;
+      } else {
+        discountAmount = 0; // fallback if blank
+      }
+
       const subtotal = baseAmount - discountAmount + tax;
+
+      console.log({
+        qty,
+        unitPrice,
+        baseAmount,
+        itemDiscount: item.discount,
+        discountAmount,
+        tax,
+        subtotal,
+      });
 
       return total + subtotal;
     }, 0);
   };
-
+  
+  
   return (
     <View style={styles.cardContainer}>
       {stocks.map((item, index) => (
@@ -62,7 +110,9 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
             <View style={styles.verticalDivider} />
             <View style={styles.textWithIcon}>
               <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
-              <Text style={styles.boldText}>{item.logisticsCenter}</Text>
+              <Text style={styles.boldText}>
+                {item.logisticsCenter?.split(' ')[0] + '...'}
+              </Text>
             </View>
           </View>
 
@@ -99,7 +149,7 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
       <TouchableOpacity
         style={styles.innerCard}
         onPress={() => {
-          setPendingProductAdd(true);
+          // setPendingProductAdd(true);
           setShowProductModal(true);
         }}>
         <Text style={styles.cardText}>{stockButtonText}</Text>
@@ -110,7 +160,8 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
         onClose={handleProductModalClose}
         showBarcodeAbove={false}
         showBarcodeBelow={false}
-        header='Add Quote Items'
+        header="Add Quote Items"
+        onSave={handleProductSave}
       />
     </View>
   );
@@ -145,7 +196,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   icon: {
-    marginRight: 12,
+    marginRight: 6,
   },
   verticalDivider: {
     width: 1,
@@ -155,7 +206,7 @@ const styles = StyleSheet.create({
   },
   boldText: {
     fontWeight: '600',
-    fontSize: 14,
+    fontSize: 12,
   },
   detailsRow: {
     flexDirection: 'row',

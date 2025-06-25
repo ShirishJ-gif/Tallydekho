@@ -3,10 +3,10 @@ import {StyleSheet, ScrollView} from 'react-native';
 // import Header from '../../components/Sales-purchaseInvoice/Header';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
 import PurchaseInvoiceInfo from '../../components/Sales-purchaseInvoice/PurchaseInvoiceInfo';
 import AddOrderSection from '../../components/orders/AddOrders';
 import Header from '../../components/common/Header';
+import BottomArea from '../../components/common/BottomArea';
 
 const PurchaseInvoice = ({navigation}) => {
   return (
@@ -23,16 +23,11 @@ const PurchaseInvoice = ({navigation}) => {
         <PurchaseInvoiceInfo />
         <AddOrderSection stockButtonText="Add Product ＋" />
         <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Save as Draft"
+          secondButtonText="Submit Invoice"
+        />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => console.log('Pressed')}
-        buttonText="Save as Draft"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-        showSecondButton={true}
-        secondButtonText="Submit Invoice"
-        // secondButtonColor="#F7F9FC"
-      />
     </>
   );
 };

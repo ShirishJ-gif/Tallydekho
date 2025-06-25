@@ -2,14 +2,12 @@ import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
-import ProductEntryModal from '../Filter/AddNewProductModal';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import PurchaseOrderInfo from '../../components/orders/PurchaseOrderInfo';
 import AddOrderSection from '../../components/orders/AddOrders';
+import BottomArea from '../../components/common/BottomArea';
 
 const PurchaseOrders = ({navigation}) => {
-  // const [modalVisible, setModalVisible] = useState(false);
   return (
     <>
       <Header
@@ -26,18 +24,12 @@ const PurchaseOrders = ({navigation}) => {
           stockButtonText="Add Product ＋"
         />
         <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Submit Invoice"
+          showSecondButton={false}
+          onPress={() => console.log('Submitted only')}
+        />
       </ScrollView>
-      <CustomBottomButton
-        // onPress={() => setModalVisible(true)}
-        onPress={() => {}}
-        buttonText="Submit Invoice"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-      />
-      {/* <ProductEntryModal
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-      /> */}
     </>
   );
 };

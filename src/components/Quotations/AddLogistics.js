@@ -11,25 +11,13 @@ const AddLogisticsSection = ({
 }) => {
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [logistics, setLogistics] = useState([]);
-  const [pendingLogisticsAdd, setPendingLogisticsAdd] = useState(false);
-
-  const handleAddLogistics = () => {
-    const newLogistic = {
-      logisticsCenter: 'Deltamas Logistics Center',
-      amount: '2000',
-      trackingNo: '3423423534',
-      taxRate: 'Single Tax Rate',
-      remarks: 'lorem ipsum solati do pol ghyut sum solati do pol  ',
-    };
-    setLogistics(prev => [...prev, newLogistic]);
-  };
 
   const handleLogisticsModalClose = () => {
     setShowVendorModal(false);
-    if (pendingLogisticsAdd) {
-      handleAddLogistics();
-      setPendingLogisticsAdd(false);
-    }
+  };
+
+  const handleLogisticsSave = logisticsData => {
+    setLogistics(prev => [...prev, logisticsData]);
   };
 
   return (
@@ -74,15 +62,16 @@ const AddLogisticsSection = ({
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
-            setPendingLogisticsAdd(true);
             setShowVendorModal(true);
           }}>
           <Text style={styles.cardText}>{logisticsButtonText}</Text>
         </TouchableOpacity>
       </View>
+
       <AddLogisticModal
         visible={showVendorModal}
         onClose={handleLogisticsModalClose}
+        onSave={handleLogisticsSave}
       />
     </View>
   );

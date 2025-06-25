@@ -8,8 +8,6 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../common/BottomButton';
-import CustomBottomButtonTwo from '../common/CustomBottomButton';
 
 // Dummy Data (Assumed to be declared somewhere globally)
 const dummyParties = ['Amit Enterprises', 'Global Traders', 'Sharma Stores'];
@@ -337,15 +335,6 @@ const VoucherForm = () => {
           />
         </>
       )}
-      <CustomBottomButtonTwo
-        onPress={() => console.log('Pressed')}
-        buttonText="Submit Voucher"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-        showSecondButton={true}
-        secondButtonText="Share PDF"
-        // secondButtonColor="#F7F9FC"
-      />
     </View>
   );
 };
@@ -355,7 +344,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 12,
     backgroundColor: '#fff',
-    borderRadius: 8,
+    borderTopRightRadius:8,
+    borderTopLeftRadius:8
   },
   label: {
     fontSize: 14,

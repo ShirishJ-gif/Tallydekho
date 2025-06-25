@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   },
   customOption: {
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: Colors.border,
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
     backgroundColor: '#fafafa',

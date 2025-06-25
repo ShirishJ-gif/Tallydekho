@@ -15,12 +15,13 @@ import CustomBottomButton from '../common/BottomButton';
 
 const logisticTypes = ['Courier', 'Transport', 'Freight', 'Custom'];
 const taxOptions = [
+  'Single Tax Rate',
   'Applied to All Logistics Entries',
   'Excluded from Logistics',
   'Included in Total Amount',
 ];
 
-const AddLogisticModal = ({visible, onClose}) => {
+const AddLogisticModal = ({visible, onClose, onSave}) => {
   const [selectedLogisticType, setSelectedLogisticType] = useState('Purchase');
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [amount, setAmount] = useState('');
@@ -93,7 +94,8 @@ const AddLogisticModal = ({visible, onClose}) => {
                 </Text>
                 <TextInput
                   style={styles.input}
-                  placeholder="122"
+                  placeholder="108643216874"
+                  keyboardType="numeric"
                   placeholderTextColor="#8F939E"
                   value={trackingNumber}
                   onChangeText={setTrackingNumber}
@@ -142,12 +144,34 @@ const AddLogisticModal = ({visible, onClose}) => {
           </ScrollView>
         </View>
         <CustomBottomButton
-          onPress={onClose}
+          onSecondPress={onClose}
           buttonText="Save & Use"
           buttonColor="#07624C"
           textColor="#FFFFFF"
           showSecondButton={true}
           secondButtonText="Save"
+          onPress={() => {
+            const logisticsData = {
+              logisticsCenter: selectedLogisticType,
+              amount: amount,
+              trackingNo: trackingNumber,
+              taxRate: selectedTax,
+              remarks: remarks,
+            };
+
+            if (onSave) {
+              onSave(logisticsData);
+            }
+
+            //Clears data after modal is closed
+            setAmount('');
+            setTrackingNumber('');
+            setRemarks('');
+            setSelectedLogisticType('Purchase');
+            setSelectedTax('');
+
+            onClose();
+          }}
         />
       </View>
     </Modal>

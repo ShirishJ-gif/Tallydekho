@@ -2,15 +2,12 @@ import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
-import LogisticEntryModal from '../Filter/LogisticEntryModal';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
-
 import SalesOrderInfo from '../../components/orders/SalesOrderInfo';
 import AddOrderSection from '../../components/orders/AddOrders';
+import BottomArea from '../../components/common/BottomArea';
 
 const SaleOrders = ({navigation}) => {
-  // const [modalVisible, setModalVisible] = useState(false);
   return (
     <>
       <Header
@@ -28,18 +25,12 @@ const SaleOrders = ({navigation}) => {
         />
 
         <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Submit Sales Order"
+          showSecondButton={false}
+          onPress={() => console.log('Submitted only')}
+        />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => {}}
-        // onPress={() => setModalVisible(true)}
-        buttonText="Submit Sales Order"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-      />
-      {/* <LogisticEntryModal
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-      /> */}
     </>
   );
 };

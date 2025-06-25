@@ -4,6 +4,7 @@ import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
 import VoucherInfo from '../../components/voucher/VoucherInfo';
 import VoucherForm from '../../components/voucher/VoucherType';
+import BottomArea from '../../components/common/BottomArea';
 
 const Paymentvoucher = ({navigation}) => {
   return (
@@ -16,15 +17,7 @@ const Paymentvoucher = ({navigation}) => {
       <ScrollView style={styles.container}>
         <VoucherInfo />
         <VoucherForm />
-        {/* <CustomBottomButton
-          onPress={() => console.log('Pressed')}
-          buttonText="Submit Voucher"
-          buttonColor="#07624C"
-          textColor="#FFFFFF"
-          showSecondButton={true}
-          secondButtonText="Share PDF"
-          // secondButtonColor="#F7F9FC"
-        /> */}
+        <BottomArea buttonText="Submit Voucher" />
       </ScrollView>
     </>
   );

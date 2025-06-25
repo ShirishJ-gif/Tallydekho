@@ -30,39 +30,57 @@ const AddSection = ({
     setStocks(prev => [...prev, newStock]);
   };
 
-  const handleAddLogistics = () => {
-    const newLogistic = {
-      logisticsCenter: 'Deltamas Logistics Center',
-      amount: '2000',
-      trackingNo: '34234235345',
-      taxRate: 'Single Tax Rate',
-      remarks: '-',
-    };
-    setLogistics(prev => [...prev, newLogistic]);
-  };
+ 
 
   const handleProductModalClose = () => {
     setShowProductModal(false);
-    if (pendingProductAdd) {
-      handleAddStock();
-      setPendingProductAdd(false);
-    }
   };
 
   const handleLogisticsModalClose = () => {
     setShowVendorModal(false);
-    if (pendingLogisticsAdd) {
-      handleAddLogistics();
-      setPendingLogisticsAdd(false);
-    }
+  };
+
+  const handleLogisticsSave = logisticsData => {
+    setLogistics(prev => [...prev, logisticsData]);
+  };
+
+  const handleProductSave = productData => {
+    setStocks(prev => [...prev, productData]);
   };
 
   const calculateSubtotal = () => {
-    return (
-      stocks.reduce((total, item) => {
-        return total + parseFloat(item.unitPrice || 0);
-      }, 0) * stocks.length
-    );
+    return stocks.reduce((total, item) => {
+      const qty = parseFloat(item.qty) || 0;
+      const unitPrice = parseFloat(item.unitPrice) || 0;
+      const tax = parseFloat(item.tax) || 0;
+
+      const baseAmount = qty * unitPrice;
+
+      let discountAmount = 0;
+      const discountStr = (item.discount ?? '').toString().trim();
+
+      // Treat both "10%" and "10" as percentage by default
+      const discountPercent = parseFloat(discountStr) || 0;
+      if (discountStr.endsWith('%') || discountStr !== '') {
+        discountAmount = (discountPercent / 100) * baseAmount;
+      } else {
+        discountAmount = 0; // fallback if blank
+      }
+
+      const subtotal = baseAmount - discountAmount + tax;
+
+      console.log({
+        qty,
+        unitPrice,
+        baseAmount,
+        itemDiscount: item.discount,
+        discountAmount,
+        tax,
+        subtotal,
+      });
+
+      return total + subtotal;
+    }, 0);
   };
 
   return (
@@ -75,12 +93,22 @@ const AddSection = ({
           <View key={index} style={styles.stockCard}>
             <View style={styles.row}>
               <View style={styles.textWithIcon}>
-                <Icon name="person" size={18} color="#6F7C97" style={styles.icon} />
+                <Icon
+                  name="person"
+                  size={18}
+                  color="#6F7C97"
+                  style={styles.icon}
+                />
                 <Text style={styles.boldText}>{item.productName}</Text>
               </View>
               <View style={styles.verticalDivider} />
               <View style={styles.textWithIcon}>
-                <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
+                <Icon
+                  name="home"
+                  size={18}
+                  color="#6F7C97"
+                  style={styles.icon}
+                />
                 <Text style={styles.boldText}>{item.logisticsCenter}</Text>
               </View>
             </View>
@@ -108,7 +136,9 @@ const AddSection = ({
         {stocks.length > 0 && (
           <View style={styles.subtotalRow}>
             <Text style={styles.subtotalText}>Subtotal</Text>
-            <Text style={styles.amountText}>₹{calculateSubtotal().toLocaleString()}</Text>
+            <Text style={styles.amountText}>
+              ₹{calculateSubtotal().toLocaleString()}
+            </Text>
           </View>
         )}
 
@@ -148,7 +178,7 @@ const AddSection = ({
               </View>
             </View>
 
-            <View style={{paddingTop: 4, paddingLeft: 8}}>
+            <View style={{paddingTop: 4, paddingLeft: 0}}>
               <Text style={styles.remarks}>Remarks: {item.remarks}</Text>
             </View>
           </View>
@@ -165,8 +195,18 @@ const AddSection = ({
       </View>
 
       {/* Modals */}
-      <AddProductModal visible={showProductModal} onClose={handleProductModalClose} showBarcodeBelow={true} showBarcodeAbove={false}  />
-      <AddLogisticModal visible={showVendorModal} onClose={handleLogisticsModalClose} />
+      <AddProductModal
+        visible={showProductModal}
+        onClose={handleProductModalClose}
+        showBarcodeBelow={true}
+        showBarcodeAbove={false}
+        onSave={handleProductSave}
+      />
+      <AddLogisticModal
+        visible={showVendorModal}
+        onClose={handleLogisticsModalClose}
+        onSave={handleLogisticsSave}
+      />
     </View>
   );
 };

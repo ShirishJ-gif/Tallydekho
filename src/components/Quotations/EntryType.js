@@ -12,6 +12,7 @@ import Colors from '../../utils/Colors';
 import CustomDatePicker from '../Sales-purchaseInvoice/CustomDatePicker';
 import AddProductSection from './AddProduct';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
+import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
 const peopleList = [
   'Amit Sharma',
@@ -36,23 +37,27 @@ const EntryType = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
+        <View style={{marginRight: 8}}>
+          <ToolTip label="Regular" />
+        </View>
         <CustomSwitch />
       </View>
-
-      <View style={styles.rowContainer}>
-        <View style={styles.halfField}>
-          <Text style={styles.label}>Quotation No.</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="QTN-TD-0001"
-            value={quotationNo}
-            onChangeText={setQuotationNo}
-            placeholderTextColor="#8F939E"
-          />
-        </View>
-        <View style={styles.halfField}>
-          <Text style={styles.label}>Quotation Date</Text>
-          <CustomDatePicker />
+      <View style={{marginTop: 10}}>
+        <View style={styles.rowContainer}>
+          <View style={styles.halfField}>
+            <Text style={styles.label}>Quotation No.</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="QTN-TD-0001"
+              value={quotationNo}
+              onChangeText={setQuotationNo}
+              placeholderTextColor="#8F939E"
+            />
+          </View>
+          <View style={styles.halfField}>
+            <Text style={styles.label}>Quotation Date</Text>
+            <CustomDatePicker />
+          </View>
         </View>
       </View>
 
@@ -127,7 +132,7 @@ const EntryType = () => {
       <View style={styles.field}>
         <Text style={styles.label}>Narration/Notes</Text>
         <TextInput
-          style={[styles.input, {height: 80}]}
+          style={[styles.input, {height: 60}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor={'#8F939E'}
@@ -177,7 +182,7 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: Colors.white,
     color: Colors.primaryText,
-    paddingVertical: 14,
+    paddingVertical: 12,
   },
   rowContainer: {
     flexDirection: 'row',
@@ -196,6 +201,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 10,
     backgroundColor: '#fff',
+    paddingVertical: 1,
   },
   input1: {
     flex: 1,

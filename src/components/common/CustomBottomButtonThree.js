@@ -54,9 +54,9 @@ const CustomBottomButtonTwo = ({
 
 const styles = StyleSheet.create({
   bottomcontainer: {
-    padding: 2,
+    padding: 8,
     backgroundColor: '#FFFFFF',
-    marginTop: 4,
+    paddingBottom:10
   },
   button: {
     flexDirection: 'row',

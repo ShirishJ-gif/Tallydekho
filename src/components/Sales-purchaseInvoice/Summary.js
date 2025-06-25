@@ -65,10 +65,9 @@ const Summary = ({showPaymentDropdown = false}) => {
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderTopLeftRadius:8,
+    borderTopRightRadius:8,
     backgroundColor: Colors.white,
-    borderColor: Colors.border,
     marginTop: 10,
   },
   headerContainer: {

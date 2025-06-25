@@ -1,16 +1,10 @@
 import React, {useState} from 'react';
-import {
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Text,
-  View,
-} from 'react-native';
+import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import DeliveryNoteInfo from '../../components/notes/DeliveryNoteInfo';
+import BottomArea from '../../components/common/BottomArea';
 
 const DeliveryNote = ({navigation}) => {
   return (
@@ -23,16 +17,11 @@ const DeliveryNote = ({navigation}) => {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <DeliveryNoteInfo />
         <Summary showPaymentDropdown={false} />
+        <BottomArea
+          buttonText="Submit Delivery Note"
+          onPress={() => console.log('Delivery Note submitted')}
+        />
       </ScrollView>
-      <CustomBottomButton
-        onPress={() => console.log('Pressed')}
-        buttonText="Submit Delivery Note"
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-        showSecondButton={true}
-        secondButtonText="Share PDF"
-        // secondButtonColor="#F7F9FC"
-      />
     </>
   );
 };
