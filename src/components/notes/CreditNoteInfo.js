@@ -1,4 +1,3 @@
-
 import React, {useState} from 'react';
 import {
   View,
@@ -12,10 +11,9 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
-import AddProductSection from '../Quotations/AddProduct';
+import AddProductSection from '../quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
-
 
 const CreditNoteInfo = () => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
@@ -190,7 +188,7 @@ const CreditNoteInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
     flex: 1,

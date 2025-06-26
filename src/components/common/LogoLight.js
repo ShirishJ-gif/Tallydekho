@@ -11,7 +11,7 @@ const Logolight = ({}) => {
 };
 const styles = StyleSheet.create({
   logoRow: {
-    marginTop: 80,
+    marginTop: 50,
     paddingTop: 20,
     flexDirection: 'row',
     marginBottom: 20,

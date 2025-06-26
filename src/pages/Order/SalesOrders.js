@@ -17,14 +17,16 @@ const SaleOrders = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={''}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
         <SalesOrderInfo />
+
         <AddOrderSection
           stockHeading="Item/Products"
           stockButtonText="Add Product ＋"
         />
 
         <Summary showPaymentDropdown={true} />
+        
         <BottomArea
           buttonText="Submit Sales Order"
           showSecondButton={false}
@@ -36,11 +38,10 @@ const SaleOrders = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContent: {
     padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 3,
   },
 });
 

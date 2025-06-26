@@ -18,7 +18,7 @@ const SalesInvoiceScreen = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={() => navigation.navigate('createParty')}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
         <SalesInvoiceInfo />
         <AddSection
           stockHeading="Item/Services"
@@ -37,11 +37,10 @@ const SalesInvoiceScreen = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContent: {
     padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 3,
   },
 });
 

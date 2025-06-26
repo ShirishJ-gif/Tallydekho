@@ -11,7 +11,7 @@ const Logo = ({}) => {
 };
 const styles = StyleSheet.create({
   logoRow: {
-    marginTop: 100,
+    marginTop: 70,
     paddingTop: 20,
     flexDirection: 'row',
     alignItems: 'center', // Ensures vertical alignment

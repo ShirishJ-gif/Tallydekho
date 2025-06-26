@@ -15,54 +15,56 @@ const AddOrderSection = ({
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [stocks, setStocks] = useState([]);
   const [logistics, setLogistics] = useState([]);
-  const [pendingProductAdd, setPendingProductAdd] = useState(false);
-  const [pendingLogisticsAdd, setPendingLogisticsAdd] = useState(false);
 
-  const handleAddStock = () => {
-    const newStock = {
-      productName: 'Product#1',
-      logisticsCenter: 'Deltamas Logistics Center',
-      qty: '199KG',
-      discount: '20%',
-      tax: '500',
-      unitPrice: '200',
-    };
-    setStocks(prev => [...prev, newStock]);
+  const handleProductSave = productData => {
+    setStocks(prev => [...prev, productData]);
   };
 
-  const handleAddLogistics = () => {
-    const newLogistic = {
-      logisticsCenter: 'Deltamas Logistics Center',
-      amount: '2000',
-      trackingNo: '34234235345',
-      taxRate: 'Single Tax Rate',
-      remarks: '-',
-    };
-    setLogistics(prev => [...prev, newLogistic]);
+  const handleLogisticsSave = logisticsData => {
+    setLogistics(prev => [...prev, logisticsData]);
   };
 
   const handleProductModalClose = () => {
     setShowProductModal(false);
-    if (pendingProductAdd) {
-      handleAddStock();
-      setPendingProductAdd(false);
-    }
   };
 
   const handleLogisticsModalClose = () => {
     setShowVendorModal(false);
-    if (pendingLogisticsAdd) {
-      handleAddLogistics();
-      setPendingLogisticsAdd(false);
-    }
   };
 
   const calculateSubtotal = () => {
-    return (
-      stocks.reduce((total, item) => {
-        return total + parseFloat(item.unitPrice || 0);
-      }, 0) * stocks.length
-    );
+    return stocks.reduce((total, item) => {
+      const qty = parseFloat(item.qty) || 0;
+      const unitPrice = parseFloat(item.unitPrice) || 0;
+      const tax = parseFloat(item.tax) || 0;
+
+      const baseAmount = qty * unitPrice;
+
+      let discountAmount = 0;
+      const discountStr = (item.discount ?? '').toString().trim();
+
+      // Treat both "10%" and "10" as percentage by default
+      const discountPercent = parseFloat(discountStr) || 0;
+      if (discountStr.endsWith('%') || discountStr !== '') {
+        discountAmount = (discountPercent / 100) * baseAmount;
+      } else {
+        discountAmount = 0; // fallback if blank
+      }
+
+      const subtotal = baseAmount - discountAmount + tax;
+
+      console.log({
+        qty,
+        unitPrice,
+        baseAmount,
+        itemDiscount: item.discount,
+        discountAmount,
+        tax,
+        subtotal,
+      });
+
+      return total + subtotal;
+    }, 0);
   };
 
   return (
@@ -127,7 +129,6 @@ const AddOrderSection = ({
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
-            setPendingProductAdd(true);
             setShowProductModal(true);
           }}>
           <Text style={styles.cardText}>{stockButtonText}</Text>
@@ -140,13 +141,13 @@ const AddOrderSection = ({
 
         {logistics.map((item, index) => (
           <View key={index} style={styles.logisticsCard}>
-            <View style={{flexDirection: 'row', margin: 8, marginLeft: 20}}>
+            <View style={styles.row}>
               <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
               <Text style={styles.boldText}>{item.logisticsCenter}</Text>
             </View>
 
             <View style={styles.logisticsRow}>
-              <View style={styles.detailItem}>
+              <View style={[styles.detailItem,{marginLeft:10}]}>
                 <Text style={styles.labelText}>Amount</Text>
                 <Text style={styles.valueText}>{item.amount}</Text>
               </View>
@@ -169,7 +170,6 @@ const AddOrderSection = ({
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
-            setPendingLogisticsAdd(true);
             setShowVendorModal(true);
           }}>
           <Text style={styles.cardText}>{logisticsButtonText}</Text>
@@ -182,10 +182,12 @@ const AddOrderSection = ({
         onClose={handleProductModalClose}
         showBarcodeBelow={false}
         showBarcodeAbove={true}
+        onSave={handleProductSave}
       />
       <AddLogisticModal
         visible={showVendorModal}
         onClose={handleLogisticsModalClose}
+        onSave={handleLogisticsSave}
       />
     </View>
   );

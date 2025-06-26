@@ -61,6 +61,7 @@ const EntryType = () => {
         </View>
       </View>
 
+
       <View style={{marginTop: 1}}>
         <Text style={styles.label}>Customer Selection</Text>
         <View style={styles.searchContainer}>
@@ -161,6 +162,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 10,
+    marginTop:2
   },
   header: {
     flexDirection: 'row',

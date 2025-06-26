@@ -266,7 +266,7 @@ const AddProductModal = ({
                     setWarehouseDropdownVisible(true);
                   }}
                 />
-                <Icon name="chevron-down" size={20} style={styles.iconRight} />
+                <Icon name="chevron-down" size={22} style={styles.iconRight} />
               </View>
             </TouchableOpacity>
 
@@ -606,7 +606,7 @@ const styles = StyleSheet.create({
   },
   modernDropdownItemBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: Colors.border,
   },
   modernDropdownItemText: {
     fontSize: 14,

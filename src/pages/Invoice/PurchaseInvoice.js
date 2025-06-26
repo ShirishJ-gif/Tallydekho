@@ -19,7 +19,7 @@ const PurchaseInvoice = ({navigation}) => {
         rightIcon={'upload'}
         // onRightPress={() => navigation.navigate('createParty')}
       />
-      <ScrollView style={styles.container}>
+       <ScrollView contentContainerStyle={styles.scrollContent}>
         <PurchaseInvoiceInfo />
         <AddOrderSection stockButtonText="Add Product ＋" />
         <Summary showPaymentDropdown={true} />
@@ -33,11 +33,10 @@ const PurchaseInvoice = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContent: {
     padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 3,
   },
 });
 

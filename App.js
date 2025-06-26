@@ -27,7 +27,7 @@ import PurchasesScreen from './src/pages/PurchasesScreen';
 import CreateSalesInvoice from './src/pages/Invoice/SalesInvoice';
 import PurchaseInvoice from './src/pages/Invoice/PurchaseInvoice';
 import SaleOrders from './src/pages/Order/SalesOrders';
-import Paymentvoucher from './src/pages/Vouchers/Voucher';
+import Voucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';
@@ -63,6 +63,7 @@ import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
 import Quotation from './src/pages/Quotation';
+
 
 // Custom Bottom Nav
 
@@ -143,7 +144,7 @@ export default function App() {
           <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
           <Stack.Screen name="salesOrders" component={SaleOrders} />
           <Stack.Screen name="purchaseOrders" component={PurchaseOrders} />
-          <Stack.Screen name="paymentVoucher" component={Paymentvoucher} />
+          <Stack.Screen name="voucher" component={Voucher} />
           <Stack.Screen name="quotation" component={Quotation} />
           <Stack.Screen name="creditNote" component={CreditNote} />
           <Stack.Screen name="debitNote" component={DebitNote} />

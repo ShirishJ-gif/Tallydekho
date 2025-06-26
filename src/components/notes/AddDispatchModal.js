@@ -14,7 +14,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../common/BottomButton';
 
-const AddDispatchModal = ({visible, onClose}) => {
+const AddDispatchModal = ({visible, onClose, onSave}) => {
   const [qty, setQty] = useState('');
   const [unit, setUnit] = useState('KG');
   const [unitPrice, setUnitPrice] = useState('');
@@ -24,6 +24,7 @@ const AddDispatchModal = ({visible, onClose}) => {
   const [showUnitDropdown, setShowUnitDropdown] = useState(false);
   const [showCurrencyDropdown, setShowCurrencyDropdown] = useState(false);
   const [showProductDropdown, setShowProductDropdown] = useState(false);
+  const [narration, setNarration] = useState('');
 
   const units = ['KG', 'Litre', 'Box'];
   const currencies = ['INR', 'USD', 'EUR'];
@@ -49,6 +50,47 @@ const AddDispatchModal = ({visible, onClose}) => {
     'Xiaomi Mi Smart Band 7',
     'OnePlus Nord CE 3 Lite',
   ];
+
+  const resetForm = () => {
+    setQty('');
+    setUnit('KG');
+    setUnitPrice('');
+    setCurrency('INR');
+    setProductSearch('');
+    setFilteredProducts([]);
+    setShowUnitDropdown(false);
+    setShowCurrencyDropdown(false);
+    setShowProductDropdown(false);
+    setNarration('');
+  };
+
+  const handleSaveAndUse = () => {
+    const data = {
+      productName: productSearch,
+      quantity: qty,
+      unit,
+      unitPrice,
+      currency,
+      narration,
+    };
+    onSave?.(data);
+    resetForm();
+    onClose();
+  };
+
+  const handleJustSave = () => {
+    const data = {
+      productName: productSearch,
+      quantity: qty,
+      unit,
+      unitPrice,
+      currency,
+      narration,
+    };
+    onSave?.(data);
+    // resetForm();
+    onClose();
+  };
 
   const renderDropdown = (
     items,
@@ -217,18 +259,23 @@ const AddDispatchModal = ({visible, onClose}) => {
             <View style={{marginBottom: 10}}>
               <Text style={styles.label}>Narration/Notes</Text>
               <TextInput
-                style={[styles.input, {height: 60}]}
+                style={[styles.input, {height: 50}]}
                 multiline
                 placeholder="Enter Notes"
                 placeholderTextColor="#8F939E"
+                value={narration}
+                onChangeText={setNarration}
               />
             </View>
           </ScrollView>
         </View>
       </KeyboardAvoidingView>
       <CustomBottomButton
-        onPress={onClose}
-        buttonText="Save"
+        buttonText="Save & Use"
+        secondButtonText="Save"
+        showSecondButton={true}
+        onPress={handleSaveAndUse}
+        onSecondPress={handleJustSave}
         buttonColor="#07624C"
         textColor="#FFFFFF"
       />

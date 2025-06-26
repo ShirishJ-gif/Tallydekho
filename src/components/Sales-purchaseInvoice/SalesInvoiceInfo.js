@@ -44,8 +44,6 @@ const SalesOrderInfo = () => {
   const [showCalendar, setShowCalendar] = useState(false);
   const [dateValues, setDateValues] = useState({
     order: null,
-    due: null,
-    validity: null,
   });
 
   const [showTooltip, setShowTooltip] = useState(false);
@@ -230,7 +228,7 @@ const SalesOrderInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
   },

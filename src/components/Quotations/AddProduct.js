@@ -8,14 +8,9 @@ import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
 const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   const [showProductModal, setShowProductModal] = useState(false);
   const [stocks, setStocks] = useState([]);
-  // const [pendingProductAdd, setPendingProductAdd] = useState(false);
 
   const handleProductModalClose = () => {
     setShowProductModal(false);
-    // if (pendingProductAdd) {
-    //   handleAddStock();
-    //   setPendingProductAdd(false);
-    // }
   };
 
   const handleProductSave = productData => {

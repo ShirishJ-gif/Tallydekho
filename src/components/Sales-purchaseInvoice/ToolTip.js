@@ -94,10 +94,10 @@ const ToolTip = ({label = 'Optional/Regular'}) => {
         useNativeDriver: true,
       }).start();
 
-      // Auto-close tooltip after 3s
+      // Auto-close tooltip after 2s
       timeoutRef.current = setTimeout(() => {
         fadeOutTooltip();
-      }, 3000);
+      }, 2000);
     } else {
       fadeOutTooltip();
     }

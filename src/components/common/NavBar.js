@@ -24,7 +24,7 @@ const QuickActionsModal = ({visible, onClose}) => {
     'Purchase Invoice': 'purchaseInvoice',
     'Sales Orders': 'salesOrders',
     'Purchase Orders': 'purchaseOrders',
-    Voucher: 'paymentVoucher',
+    Voucher: 'voucher',
     'Credit Note': 'creditNote',
     'Debit Note': 'debitNote',
     'Delivery Note': 'deliveryNote',

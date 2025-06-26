@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
-import CustomBottomButtonTwo from './CustomBottomButtonThree';
+import CustomBottomButtonTwo from './CustomBottomButtonTwo';
 
 const BottomArea = ({
   buttonText = 'Submit Credit Note',

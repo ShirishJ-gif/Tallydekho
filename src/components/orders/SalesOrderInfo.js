@@ -274,7 +274,7 @@ const SalesOrderInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
   },

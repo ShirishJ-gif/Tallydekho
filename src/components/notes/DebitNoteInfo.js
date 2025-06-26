@@ -11,7 +11,7 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
-import AddProductSection from '../Quotations/AddProduct';
+import AddProductSection from '../quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 
@@ -23,7 +23,7 @@ const DebitNoteInfo = () => {
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [dateValues, setDateValues] = useState({
-  dueDate: new Date(),
+    dueDate: new Date(),
   });
 
   const filteredPeople = peopleList.filter(name =>
@@ -189,7 +189,7 @@ const DebitNoteInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
     flex: 1,

@@ -210,22 +210,7 @@ const DeliveryNoteInfo = () => {
           ))}
       </View>
 
-      {/* Notes */}
-      {/* <View style={styles.field}>
-        <Text style={styles.label}>Narration/Notes</Text>
-        <TextInput
-          style={[styles.input, {height: 80}]}
-          multiline
-          placeholder="Enter Notes"
-          placeholderTextColor="#8F939E"
-        />
-      </View> */}
-
       <DispatchInfo />
-
-      {/* <View style={{marginTop:10}}>
-        <AddProductSection stockButtonText="Add Dispatch Items ＋" />
-      </View> */}
 
       <View style={{marginTop: 10}}>
         <AddDispatchSection stockButtonText="Add Dispatch Items ＋" />
@@ -251,7 +236,7 @@ const DeliveryNoteInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
     flex: 1,

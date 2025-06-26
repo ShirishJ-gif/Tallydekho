@@ -14,7 +14,7 @@ const DebitNote = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
         <DebitNoteInfo />
         <Summary showPaymentDropdown={false} />
         <BottomArea />
@@ -24,11 +24,10 @@ const DebitNote = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContent: {
     padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 3,
   },
 });
 

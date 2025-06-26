@@ -10,9 +10,9 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import AddVendorModal from './VendorModal';
 import ToolTip from './ToolTip';
+import CustomCalendarnew from '../orders/Calender';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -39,14 +39,31 @@ const PurchaseInvoiceInfo = () => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
-  const [invoiceDate, setInvoiceDate] = useState(null);
+  const [selectedDateField, setSelectedDateField] = useState(null);
   const [referenceNumber, setReferenceNumber] = useState('');
-  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [dateValues, setDateValues] = useState({
+    order: null,
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const filteredPeople = peopleList.filter(name =>
     name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
+
+  const todayPlaceholder = new Date().toLocaleDateString();
+  const handleDatePress = fieldKey => {
+    setSelectedDateField(fieldKey);
+    setShowCalendar(true);
+  };
+
+  const handleDateSelected = date => {
+    setDateValues(prev => ({
+      ...prev,
+      [selectedDateField]: date,
+    }));
+    setShowCalendar(false);
+  };
 
   return (
     <View style={styles.container}>
@@ -109,23 +126,21 @@ const PurchaseInvoiceInfo = () => {
         <View style={styles.inputBox}>
           <Text style={styles.label}>Invoice Date</Text>
           <TouchableOpacity
-            onPress={() => setShowDatePicker(true)}
-            style={styles.input}>
-            <Text>
-              {invoiceDate ? invoiceDate.toLocaleDateString() : 'Select Date'}
-            </Text>
-          </TouchableOpacity>
-          {showDatePicker && (
-            <DateTimePicker
-              value={invoiceDate || new Date()}
-              mode="date"
-              display="default"
-              onChange={(event, selectedDate) => {
-                setShowDatePicker(false);
-                if (selectedDate) setInvoiceDate(selectedDate);
-              }}
+            onPress={() => handleDatePress('order')}
+            style={styles.dateInputBox}>
+            <Icon
+              name="calendar-outline"
+              size={18}
+              color="#6F7C97"
+              style={styles.dateIcon}
             />
-          )}
+            <Text style={styles.dateText}>
+              {dateValues.order
+                ? dateValues.order.toLocaleDateString()
+                : todayPlaceholder}
+            </Text>
+            <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -183,6 +198,15 @@ const PurchaseInvoiceInfo = () => {
         ) : null}
       </View>
 
+      {showCalendar && (
+        <CustomCalendarnew
+          visible={showCalendar}
+          initialDate={dateValues[selectedDateField]}
+          onSelectDate={handleDateSelected}
+          onClose={() => setShowCalendar(false)}
+        />
+      )}
+
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
@@ -207,7 +231,7 @@ const PurchaseInvoiceInfo = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    marginTop: 10,
+    marginTop: 2,
     backgroundColor: Colors.white,
     borderRadius: 10,
   },
@@ -303,7 +327,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.border,
     borderBottomWidth: 1,
   },
   resultText: {
@@ -315,6 +339,17 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#999',
     fontStyle: 'italic',
+  },
+  dateInputBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    borderColor: Colors.border,
+    borderWidth: 1,
+    justifyContent: 'space-between',
   },
 });
 

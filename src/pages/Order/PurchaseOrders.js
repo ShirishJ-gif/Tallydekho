@@ -17,7 +17,7 @@ const PurchaseOrders = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={''}
       />
-      <ScrollView style={styles.container}>
+     <ScrollView contentContainerStyle={styles.scrollContent}>
         <PurchaseOrderInfo />
         <AddOrderSection
           stockHeading="Item/Services"
@@ -35,11 +35,10 @@ const PurchaseOrders = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContent: {
     padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginBottom: 3,
   },
 });
 

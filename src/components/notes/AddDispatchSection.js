@@ -7,28 +7,21 @@ import AddDispatchModal from './AddDispatchModal';
 const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   const [showDispatchModal, setShowDispatchModal] = useState(false);
   const [stocks, setStocks] = useState([]);
-  const [pendingProductAdd, setPendingProductAdd] = useState(false);
-
-  const handleAddStock = () => {
-    const newStock = {
-      productName: 'Product#1',
-      logisticsCenter: 'Deltamas Logistics Center',
-      qty: '199KG',
-      discount: '20%',
-      tax: '500',
-      unitPrice: '200',
-    };
-    setStocks(prev => [...prev, newStock]);
-  };
 
   const handleDispatchModalClose = () => {
     setShowDispatchModal(false);
-    if (pendingProductAdd) {
-      handleAddStock();
-      setPendingProductAdd(false);
-    }
   };
 
+  const handleDispatchSave = dispatchData => {
+    setStocks(prev => [...prev, dispatchData]);
+  };
+
+  const getFormattedAmount = (qty, unitPrice) => {
+    const quantity = parseFloat(qty);
+    const price = parseFloat(unitPrice);
+    if (isNaN(quantity) || isNaN(price)) return '0';
+    return (quantity * price).toFixed(0);
+  };
 
   return (
     <View style={styles.cardContainer}>
@@ -36,19 +29,14 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
         <View key={index} style={styles.stockCard}>
           <View style={styles.row}>
             <View style={styles.textWithIcon}>
-              <Icon
-                name="person"
-                size={18}
-                color="#6F7C97"
-                style={styles.icon}
-              />
+              <Icon name="cube" size={20} color="#6F7C97" style={styles.icon} />
               <Text style={styles.boldText}>{item.productName}</Text>
             </View>
-            <View style={styles.verticalDivider} />
-            <View style={styles.textWithIcon}>
+            {/* <View style={styles.verticalDivider} /> */}
+            {/* <View style={styles.textWithIcon}>
               <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
               <Text style={styles.boldText}>{item.logisticsCenter}</Text>
-            </View>
+            </View> */}
           </View>
 
           <View style={styles.detailsRow}>
@@ -59,16 +47,12 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
 
             <View style={styles.detailItem}>
               <Text style={styles.labelText}>Qty</Text>
-              <Text style={styles.valueText}>{item.qty}</Text>
+              <Text style={styles.valueText}>{item.quantity}</Text>
             </View>
             <View style={styles.detailItem}>
               <Text style={styles.labelText}>Amount</Text>
               <Text style={styles.valueText}>
-                {/* ₹ */}
-                {(
-                  parseFloat(item.qty || '0') *
-                  parseFloat(item.unitPrice || '0')
-                ).toFixed(0)}
+                {getFormattedAmount(item.quantity, item.unitPrice)}
               </Text>
             </View>
           </View>
@@ -78,7 +62,6 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
       <TouchableOpacity
         style={styles.innerCard}
         onPress={() => {
-          setPendingProductAdd(true);
           setShowDispatchModal(true);
         }}>
         <Text style={styles.cardText}>{stockButtonText}</Text>
@@ -87,6 +70,7 @@ const AddDispatchSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
       <AddDispatchModal
         visible={showDispatchModal}
         onClose={handleDispatchModalClose}
+        onSave={handleDispatchSave}
       />
     </View>
   );

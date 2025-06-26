@@ -50,7 +50,7 @@ const settingsData = [
   {
     title: 'Security & Information',
     data: [
-      {id: '7', icon: 'lock', name: 'Access', screen: 'barcodeScanner'},
+      {id: '7', icon: 'lock', name: 'Access', screen: 'barcodeScanne'},
       {id: '8', icon: 'help-circle', name: 'Help', screen: 'help'},
       {
         id: '9',

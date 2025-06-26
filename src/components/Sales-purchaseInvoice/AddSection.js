@@ -15,22 +15,6 @@ const AddSection = ({
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [stocks, setStocks] = useState([]);
   const [logistics, setLogistics] = useState([]);
-  const [pendingProductAdd, setPendingProductAdd] = useState(false);
-  const [pendingLogisticsAdd, setPendingLogisticsAdd] = useState(false);
-
-  const handleAddStock = () => {
-    const newStock = {
-      productName: 'Product#1',
-      logisticsCenter: 'Deltamas Logistics Center',
-      qty: '199KG',
-      discount: '20%',
-      tax: '500',
-      unitPrice: '200',
-    };
-    setStocks(prev => [...prev, newStock]);
-  };
-
- 
 
   const handleProductModalClose = () => {
     setShowProductModal(false);
@@ -145,7 +129,6 @@ const AddSection = ({
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
-            setPendingProductAdd(true);
             setShowProductModal(true);
           }}>
           <Text style={styles.cardText}>{stockButtonText}</Text>
@@ -164,7 +147,7 @@ const AddSection = ({
             </View>
 
             <View style={styles.logisticsRow}>
-              <View style={styles.detailItem}>
+              <View style={[styles.detailItem,{marginLeft:10}]}>
                 <Text style={styles.labelText}>Amount</Text>
                 <Text style={styles.valueText}>{item.amount}</Text>
               </View>
@@ -178,7 +161,7 @@ const AddSection = ({
               </View>
             </View>
 
-            <View style={{paddingTop: 4, paddingLeft: 0}}>
+            <View style={{paddingTop: 4, paddingLeft: 8}}>
               <Text style={styles.remarks}>Remarks: {item.remarks}</Text>
             </View>
           </View>
@@ -187,7 +170,6 @@ const AddSection = ({
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
-            setPendingLogisticsAdd(true);
             setShowVendorModal(true);
           }}>
           <Text style={styles.cardText}>{logisticsButtonText}</Text>
@@ -210,7 +192,6 @@ const AddSection = ({
     </View>
   );
 };
-
 
 const styles = StyleSheet.create({
   container: {
