@@ -22,6 +22,7 @@ const AddProductModal = ({
   showBarcodeAbove = true,
   showBarcodeBelow = false,
   onSave,
+  label1 = 'Warehouse',
 }) => {
   const [qty, setQty] = useState('');
   const [unit, setUnit] = useState('KG');
@@ -248,7 +249,7 @@ const AddProductModal = ({
               </TouchableOpacity>
             )}
 
-            <Text style={styles.label}>Warehouse</Text>
+            <Text style={styles.label}>{label1}</Text>
             <TouchableOpacity
               onPress={() => setWarehouseDropdownVisible(prev => !prev)}
               activeOpacity={0.8}>

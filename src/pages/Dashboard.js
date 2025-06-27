@@ -99,9 +99,10 @@ const Dashboard = ({navigation}) => {
 
   const SearchHeader = () => (
     <Header
+      hideBottomBorder
       title="Search"
       leftIcon="chevron-left"
-      style={{paddingVertical: 0}}
+      style={{paddingVertical: 4}}
       onLeftPress={() => {
         if (isSearching) {
           setIsSearching(false); // Exit search mode
@@ -343,13 +344,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   dropdownItem: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderWidth: 1,
     borderColor: Colors.border,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between', // Ensures button is on the right
+    justifyContent: 'space-between',
   },
   dropdownText: {
     fontSize: 16,

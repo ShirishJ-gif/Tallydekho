@@ -10,6 +10,9 @@ const AddOrderSection = ({
   logisticsHeading = 'Logistics/Shipping',
   stockButtonText = 'Add Stock ＋',
   logisticsButtonText = 'Add Logistics ＋',
+  showBarcodeBelow ,// 👈 add default value
+  showBarcodeAbove ,// 👈 add default value
+  label1
 }) => {
   const [showProductModal, setShowProductModal] = useState(false);
   const [showVendorModal, setShowVendorModal] = useState(false);
@@ -147,7 +150,7 @@ const AddOrderSection = ({
             </View>
 
             <View style={styles.logisticsRow}>
-              <View style={[styles.detailItem,{marginLeft:10}]}>
+              <View style={[styles.detailItem, {marginLeft: 10}]}>
                 <Text style={styles.labelText}>Amount</Text>
                 <Text style={styles.valueText}>{item.amount}</Text>
               </View>
@@ -180,9 +183,10 @@ const AddOrderSection = ({
       <AddProductModal
         visible={showProductModal}
         onClose={handleProductModalClose}
-        showBarcodeBelow={false}
-        showBarcodeAbove={true}
+        showBarcodeBelow={showBarcodeBelow} 
+        showBarcodeAbove={showBarcodeAbove}
         onSave={handleProductSave}
+        label1={label1}
       />
       <AddLogisticModal
         visible={showVendorModal}

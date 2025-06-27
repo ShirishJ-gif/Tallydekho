@@ -23,7 +23,7 @@ const PaymentCollection = () => {
 
   const toggleSwitch = () => {
     setIsSwitchOn(prev => !prev);
-    setDropdownOpen(false); // Close dropdown when toggling off
+    setDropdownOpen(false); 
   };
 
   return (
@@ -59,7 +59,7 @@ const PaymentCollection = () => {
                   <Image source={app.logo} style={styles.logo} />
                   <Text style={styles.appName}>{app.name}</Text>
                   {selectedApp.id === app.id && (
-                    <Icon name="checkmark-circle" size={20} color="green" />
+                    <Icon name="checkmark-circle" size={22} color="#34C759" />
                   )}
                 </TouchableOpacity>
               ))}

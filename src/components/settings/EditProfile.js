@@ -227,13 +227,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
 
 const EditProfile = ({navigation}) => {
-  const [identifierOpen, setIdentifierOpen] = useState(false);
-  const [identifier, setIdentifier] = useState(null);
-  const [identifierItems, setIdentifierItems] = useState([
-    {label: 'GSTIN', value: 'gstin'},
-    {label: 'PAN', value: 'pan'},
-    {label: 'Other', value: 'other'},
-  ]);
+  // const [identifierOpen, setIdentifierOpen] = useState(false);
+  // const [identifier, setIdentifier] = useState(null);
+  // const [identifierItems, setIdentifierItems] = useState([
+  //   {label: 'GSTIN', value: 'gstin'},
+  //   {label: 'PAN', value: 'pan'},
+  //   {label: 'Other', value: 'other'},
+  // ]);
 
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
@@ -354,7 +354,7 @@ const EditProfile = ({navigation}) => {
         </TouchableOpacity>
 
         <Text style={styles.label}>Optional Identifiers</Text>
-        <DropDownPicker
+        {/* <DropDownPicker
           open={identifierOpen}
           value={identifier}
           items={identifierItems}
@@ -365,7 +365,7 @@ const EditProfile = ({navigation}) => {
           placeholderTextColor="#8F939E"
           style={styles.dropdown}
           dropDownContainerStyle={{borderWidth: 0}}
-        />
+        /> */}
 
         <TouchableOpacity
           style={styles.saveButton}

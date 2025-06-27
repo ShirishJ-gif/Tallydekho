@@ -17,11 +17,14 @@ const PurchaseOrders = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={''}
       />
-     <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
         <PurchaseOrderInfo />
         <AddOrderSection
           stockHeading="Item/Services"
           stockButtonText="Add Product ＋"
+          showBarcodeAbove={false}
+          showBarcodeBelow={false}
+          label1='Receiving Warehouse'
         />
         <Summary showPaymentDropdown={true} />
         <BottomArea

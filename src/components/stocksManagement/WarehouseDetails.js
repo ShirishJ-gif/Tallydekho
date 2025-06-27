@@ -12,6 +12,7 @@ import Colors from '../../utils/Colors';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
+import TransferStockModal from './TransferStockModal';
 
 const WarehouseDetail = ({route}) => {
   const {warehouse} = route.params;
@@ -27,6 +28,7 @@ const WarehouseDetail = ({route}) => {
   const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState(products);
+  const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     const filtered = products.filter(product =>
@@ -146,9 +148,9 @@ const WarehouseDetail = ({route}) => {
           </View>
           <View
             style={{
-              maxHeight: products.length > 4 ? 4 * 72 : 'auto', // Assuming 72px per product row
+              maxHeight: products.length > 4 ? 4 * 98 : 'auto', // Assuming 72px per product row
             }}>
-            <ScrollView
+            {/* <ScrollView
               scrollEnabled={products.length > 3}
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={false}>
@@ -186,6 +188,39 @@ const WarehouseDetail = ({route}) => {
                   )}
                 </View>
               ))}
+            </ScrollView> */}
+            <ScrollView
+              scrollEnabled={products.length > 3}
+              nestedScrollEnabled={true}
+              showsVerticalScrollIndicator={false}>
+              {filteredProducts.map((product, index) => (
+                <View key={index} style={styles.productItem}>
+                  <View
+                    style={{
+                      height: 30,
+                      width: 30,
+                      borderRadius: 16,
+                      backgroundColor: '#8639EB',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}>
+                    <MaterialCommunityIcons
+                      name="cube"
+                      size={24}
+                      color={index === 2 ? '#FFF1BE' : '#A78BFA'}
+                    />
+                  </View>
+                  <View style={{flex: 1, marginLeft: 12}}>
+                    <Text style={styles.productName} numberOfLines={2}>
+                      {product.name}
+                    </Text>
+                    <Text style={styles.productDetails}>
+                      Qty: {product.quantity} • Last move {product.lastMove}
+                    </Text>
+                  </View>
+                  <Text style={{color: '#8F939E'}}>{stock} in stock</Text>
+                </View>
+              ))}
             </ScrollView>
           </View>
 
@@ -195,8 +230,9 @@ const WarehouseDetail = ({route}) => {
                 <MaterialCommunityIcons name="import" size={20} color="#555" />
                 <Text style={styles.importText}>Import Product</Text>
               </TouchableOpacity>
-
-              <TouchableOpacity style={styles.transferBtn}>
+              <TouchableOpacity
+                style={styles.transferBtn}
+                onPress={() => setModalVisible(true)}>
                 <MaterialCommunityIcons
                   name="swap-horizontal"
                   size={20}
@@ -206,6 +242,10 @@ const WarehouseDetail = ({route}) => {
               </TouchableOpacity>
             </View>
           </View>
+          <TransferStockModal
+            visible={modalVisible}
+            onClose={() => setModalVisible(false)}
+          />
         </View>
       </ScrollView>
     </>
@@ -259,7 +299,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#494D58',
-    marginVertical: 16,
+    marginVertical: 8,
     marginLeft: 12,
   },
   searchBar: {
@@ -268,18 +308,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#F7F9FC',
     flexDirection: 'row',
     alignItems: 'center',
+    borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 5,
-    borderRadius: 8,
-    marginBottom: 10,
-    marginLeft: 8,
-    marginRight: 8,
+    margin:10
   },
   productItem: {
     backgroundColor: '#fff',
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
+    padding: 8,
     borderRadius: 10,
     marginBottom: 12,
     borderColor: Colors.border,
@@ -289,14 +327,6 @@ const styles = StyleSheet.create({
   },
   productName: {fontSize: 14, fontWeight: '600'},
   productDetails: {fontSize: 12, color: '#999', marginTop: 4},
-  editBtn: {
-    backgroundColor: '#F1F1F1',
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-    fontSize: 12,
-    color: '#555',
-  },
   actionRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -307,7 +337,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#EDEDED',
     paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 18,
     borderRadius: 8,
   },
   importText: {
@@ -321,7 +351,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#16C47F',
     paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingHorizontal: 18,
     borderRadius: 8,
   },
   transferText: {

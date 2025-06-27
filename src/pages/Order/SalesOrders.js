@@ -23,6 +23,8 @@ const SaleOrders = ({navigation}) => {
         <AddOrderSection
           stockHeading="Item/Products"
           stockButtonText="Add Product ＋"
+          showBarcodeAbove={true}
+          showBarcodeBelow={false}
         />
 
         <Summary showPaymentDropdown={true} />
