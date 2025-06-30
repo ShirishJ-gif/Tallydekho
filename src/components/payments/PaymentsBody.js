@@ -82,11 +82,14 @@ const PaymentBody = () => {
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
           return (
-            <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('invoice', {status: item.status})
+              }>
               <View
                 style={[
                   styles.paymentItem,
-                  index === payments.length - 1 && {borderBottomWidth: 0}, // Remove border for last item
+                  index === payments.length - 1 && {borderBottomWidth: 0}, 
                 ]}>
                 <View style={styles.paymentDetails}>
                   <View style={styles.row}>

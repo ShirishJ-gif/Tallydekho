@@ -76,7 +76,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
 
             {/* Amount and Tracking */}
             <View style={styles.row}>
-              <View style={styles.halfInput}>
+              <View style={{flex: 1}}>
                 <Text style={styles.label}>Amount</Text>
                 <TextInput
                   style={styles.input}
@@ -87,7 +87,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                   onChangeText={setAmount}
                 />
               </View>
-              <View style={styles.halfInput}>
+              <View style={{flex: 1}}>
                 <Text style={styles.label}>
                   Tracking Number <Text style={{color: 'red'}}>*</Text>{' '}
                   (Optional)
@@ -222,9 +222,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 10,
-  },
-  halfInput: {
-    flex: 1,
   },
   dropdownInput: {
     borderWidth: 1,

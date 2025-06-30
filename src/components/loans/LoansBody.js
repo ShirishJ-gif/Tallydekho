@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Modal,
 } from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import {getStatusStyle} from '../../utils/Constants';
@@ -16,6 +17,8 @@ import Colors from '../../utils/Colors';
 const LoansBody = () => {
   const [isFilterVisible, setIsFilterVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('7D');
+
+    const navigation = useNavigation();
 
   const filterModal = useMemo(() => {
     return (
@@ -77,56 +80,61 @@ const LoansBody = () => {
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
           return (
-            <View
-              style={[
-                styles.paymentItem,
-                index === payments.length - 1 && {borderBottomWidth: 0},
-              ]}>
-              <View style={styles.paymentDetails}>
-                <View style={styles.row}>
-                  <View style={styles.iconContainer}>
-                    <Feather name="gitlab" size={20} color="#6F7C97" />
-                  </View>
-
-                  <View style={styles.titleStatusContainer}>
-                    <View style={styles.titleRow}>
-                      <Text style={styles.paymentTitle}>{item.title}</Text>
-                      <View
-                        style={[
-                          styles.statusBadge,
-                          {
-                            borderColor: statusStyle.borderColor,
-                            backgroundColor: statusStyle.backgroundColor,
-                          },
-                        ]}>
-                        <View
-                          style={[
-                            styles.statusDot,
-                            {
-                              backgroundColor: statusStyle.dotColor,
-                              borderWidth: 1,
-                              borderColor: statusStyle.dotBorderColor,
-                            },
-                          ]}
-                        />
-                        <Text
-                          style={[
-                            styles.statusText,
-                            {color: statusStyle.textColor},
-                          ]}>
-                          {item.status}
-                        </Text>
-                      </View>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('invoice', {status: item.status})
+              }>
+              <View
+                style={[
+                  styles.paymentItem,
+                  index === payments.length - 1 && {borderBottomWidth: 0},
+                ]}>
+                <View style={styles.paymentDetails}>
+                  <View style={styles.row}>
+                    <View style={styles.iconContainer}>
+                      <Feather name="gitlab" size={20} color="#6F7C97" />
                     </View>
 
-                    <View style={styles.amountRow}>
-                      <Text style={styles.paymentDate}>{item.date}</Text>
-                      <Text style={styles.paymentAmount}>{item.amount}</Text>
+                    <View style={styles.titleStatusContainer}>
+                      <View style={styles.titleRow}>
+                        <Text style={styles.paymentTitle}>{item.title}</Text>
+                        <View
+                          style={[
+                            styles.statusBadge,
+                            {
+                              borderColor: statusStyle.borderColor,
+                              backgroundColor: statusStyle.backgroundColor,
+                            },
+                          ]}>
+                          <View
+                            style={[
+                              styles.statusDot,
+                              {
+                                backgroundColor: statusStyle.dotColor,
+                                borderWidth: 1,
+                                borderColor: statusStyle.dotBorderColor,
+                              },
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              styles.statusText,
+                              {color: statusStyle.textColor},
+                            ]}>
+                            {item.status}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View style={styles.amountRow}>
+                        <Text style={styles.paymentDate}>{item.date}</Text>
+                        <Text style={styles.paymentAmount}>{item.amount}</Text>
+                      </View>
                     </View>
                   </View>
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           );
         }}
       />

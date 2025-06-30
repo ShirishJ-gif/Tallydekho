@@ -103,7 +103,8 @@ const RecievablesBody = () => {
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
           return (
-            <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('invoice', {status:item.status})}>
               <View
                 style={[
                   styles.paymentItem,

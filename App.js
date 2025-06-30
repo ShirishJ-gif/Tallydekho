@@ -64,6 +64,7 @@ import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
 import Quotation from './src/pages/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
+import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 
 
 // Custom Bottom Nav
@@ -177,14 +178,13 @@ export default function App() {
           <Stack.Screen name="editProfile" component={EditProfile} />
           <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen name="invoice" component={InvoiceScreen} />
+          <Stack.Screen name="invoice2" component={InvoiceScreen2} />
+
           <Stack.Screen
             name="Invoice&Quotation"
             component={InvoiceQuotations}
           />
-          <Stack.Screen
-            name="voice"
-            component={SimpleVoiceSearchScreen}
-          />
+          <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
           <Stack.Screen name="barcodeScanner" component={CameraScreen} />
           <Stack.Screen
             name="accountdetailsNew"

@@ -26,7 +26,28 @@ const BankStatements = ({route}) => {
       />
       <ScrollView style={styles.container}>
         <BankStatementCard />
-        <View style={{marginTop:12}}>
+        {/* 
+        <BankStatementCard
+          logo={require('../../assets/hdfc.png')}
+          accountNumber="9221 9239 1111 0001"
+          statementDate="11/1/2025"
+          expPeriod="11/1 to 12/1/2025"
+          companyDetails={[
+            'Samsung Electronics',
+            'Company Limited',
+            '1234 Elm Street',
+            'Apt. 567',
+            'Springfield, IL 62704',
+            'United States',
+          ]}
+          openingBalance={12000}
+          totalCredit={12000}
+          totalDebit={12000}
+          closingBalance={12000}
+          totalTransactions={512}
+        /> */}
+
+        <View style={{marginTop: 12}}>
           <BankTable />
         </View>
       </ScrollView>

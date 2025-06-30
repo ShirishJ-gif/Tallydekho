@@ -84,7 +84,7 @@ const PurchaseInvoiceInfo = () => {
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
-      <View style={styles.dropdownContainer}>
+      <View style={{marginBottom: 16}}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
@@ -152,7 +152,7 @@ const PurchaseInvoiceInfo = () => {
             name="search-outline"
             size={20}
             color="#8F939E"
-            style={styles.iconLeft}
+            style={{marginRight: 8}}
           />
 
           <TextInput
@@ -176,7 +176,7 @@ const PurchaseInvoiceInfo = () => {
               name="add-outline"
               size={24}
               color="#8F939E"
-              style={styles.iconRight}
+              style={{marginRight: 8}}
             />
           </TouchableOpacity>
         </View>
@@ -257,9 +257,6 @@ const styles = StyleSheet.create({
     marginRight: 8,
     fontWeight: '500',
   },
-  dropdownContainer: {
-    marginBottom: 16,
-  },
   dropdownHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -316,12 +313,6 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     color: '#000',
-  },
-  iconLeft: {
-    marginRight: 8,
-  },
-  iconRight: {
-    marginLeft: 8,
   },
   resultItem: {
     flexDirection: 'row',

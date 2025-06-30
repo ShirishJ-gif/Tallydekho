@@ -7,12 +7,7 @@ const BankStatementCard = () => {
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Image
-          source={{
-            uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/HDFC_Bank_Logo.svg/2560px-HDFC_Bank_Logo.svg.png',
-          }}
-          style={styles.logo}
-        />
+        <Image source={require('../../assets/hdfc.png')} style={styles.logo} />
         <Text style={styles.title}>Statement of Account</Text>
       </View>
 
@@ -86,6 +81,93 @@ const BankStatementCard = () => {
   );
 };
 
+
+// const BankStatementCard = ({
+//   logo,
+//   accountNumber,
+//   statementDate,
+//   expPeriod,
+//   companyDetails,
+//   openingBalance,
+//   totalCredit,
+//   totalDebit,
+//   closingBalance,
+//   totalTransactions,
+// }) => {
+//   return (
+//     <View style={styles.container}>
+//       {/* Header */}
+//       <View style={styles.header}>
+//         <Image source={logo} style={styles.logo} />
+//         <Text style={styles.title}>Statement of Account</Text>
+//       </View>
+
+//       {/* Account Info Box */}
+//       <View style={styles.box}>
+//         <View style={styles.row}>
+//           <View style={styles.column}>
+//             <Text style={styles.label}>Account Number</Text>
+//             <Text style={styles.value}>{accountNumber}</Text>
+//           </View>
+//         </View>
+
+//         <View style={styles.horizontalDivider} />
+
+//         <View style={styles.rowWithDivider}>
+//           <View style={styles.column}>
+//             <Text style={styles.label}>Statement date</Text>
+//             <Text style={styles.value}>{statementDate}</Text>
+//           </View>
+
+//           <View style={styles.verticalDivider} />
+
+//           <View style={styles.column}>
+//             <Text style={styles.label}>Exp. Period</Text>
+//             <Text style={styles.value}>{expPeriod}</Text>
+//           </View>
+//         </View>
+//       </View>
+
+//       <View style={styles.sectionDivider} />
+
+//       {/* Bottom Section */}
+//       <View style={styles.bottomSection}>
+//         <View>
+//           {companyDetails?.map((line, index) => (
+//             <Text
+//               key={index}
+//               style={index < 2 ? styles.company : styles.address}>
+//               {line}
+//             </Text>
+//           ))}
+//         </View>
+
+//         <View style={styles.statementBox}>
+//           <Text style={styles.statementText}>
+//             Opening balance <Text style={styles.amount}>₹{openingBalance}</Text>
+//           </Text>
+//           <Text style={styles.statementText}>
+//             Total credit amount{' '}
+//             <Text style={styles.amount}>₹{totalCredit}</Text>
+//           </Text>
+//           <Text style={styles.statementText}>
+//             Total debit amount <Text style={styles.amount}>₹{totalDebit}</Text>
+//           </Text>
+//           <Text style={styles.statementText}>
+//             Closing balance <Text style={styles.amount}>₹{closingBalance}</Text>
+//           </Text>
+//           <Text style={styles.statementText}>
+//             Total Transactions{' '}
+//             <Text style={styles.amount}>{totalTransactions}</Text>
+//           </Text>
+//         </View>
+//       </View>
+//     </View>
+//   );
+// };
+
+
+
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
@@ -101,7 +183,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   logo: {
-    width: 50,
+    width: 120,
     height: 24,
     resizeMode: 'contain',
   },

@@ -18,6 +18,7 @@ const AddVendorModal = ({
   showShippingAddress = false,
   showfirstButton = true,
   showSecondButton = false,
+  onSaveAndUse,
 
   headerText = 'Add New Vendor',
   subText = 'Fill the Form For information',
@@ -172,7 +173,21 @@ const AddVendorModal = ({
 
       {showSecondButton && (
         <CustomBottomButton
-          onPress={onClose}
+          onPress={() => {
+            if (vendorName.trim()) {
+              console.log('Saving and using vendor:', vendorName); // ✅ LOG HERE
+              onClose();
+              onSaveAndUse?.(vendorName.trim());
+              // clear fields
+              setVendorName('');
+              setContactNumber('');
+              setEmail('');
+              setBillingAddress('');
+              setShippingAddress('');
+              setGstin('');
+              setSameAsBilling(false);
+            }
+          }}
           buttonText="Save & Use"
           buttonColor="#07624C"
           textColor="#FFFFFF"

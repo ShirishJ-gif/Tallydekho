@@ -598,9 +598,7 @@
 
 // export default CustomCalendar;
 
-
-
-// Now the most optimized one 
+// Now the most optimized one
 
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
 import {
@@ -637,6 +635,14 @@ const CustomCalendar = ({
     () => months.map((month, index) => ({label: month, value: index})),
     [],
   );
+
+  //Format for better readibility
+  // const formatDate = dateStr =>
+  //   new Date(dateStr).toLocaleDateString('en-GB', {
+  //     day: '2-digit',
+  //     month: 'short',
+  //     year: 'numeric',
+  //   });
 
   // Date state
   const [startDate, setStartDate] = useState(null);
@@ -794,7 +800,20 @@ const CustomCalendar = ({
         <View style={[styles.infoContainer, {width}, style]}>
           <View style={styles.labelContainer}>
             <Icon name="calendar" size={20} color="#898E9A" />
-            <Text style={styles.buttonText}>{label}</Text>
+            <Text style={styles.buttonText}>
+              {startDate && endDate
+                ? `${startDate} to ${endDate}`
+                : startDate
+                ? startDate
+                : label}
+            </Text>
+            {/* <Text style={styles.buttonText}>
+              {startDate && endDate
+                ? `${formatDate(startDate)} to ${formatDate(endDate)}`
+                : startDate
+                ? formatDate(startDate)
+                : label}
+            </Text> */}
           </View>
           <Icon name="chevron-down" size={20} color="#898E9A" />
         </View>

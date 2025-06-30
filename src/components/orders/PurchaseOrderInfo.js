@@ -59,7 +59,7 @@ const PurchaseOrderInfo = () => {
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={{marginLeft: 'auto', flexDirection: 'row', gap: 8}}>
-        <ToolTip label='Regular'/>
+          <ToolTip label="Regular" />
           {/* <Text style={styles.label}>Regular</Text> */}
           <CustomSwitch />
         </View>
@@ -124,7 +124,7 @@ const PurchaseOrderInfo = () => {
             name="search-outline"
             size={20}
             color="#8F939E"
-            style={styles.iconLeft}
+            style={{marginRight: 8}}
           />
           <TextInput
             value={searchQuery}
@@ -269,9 +269,6 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     color: '#000',
-  },
-  iconLeft: {
-    marginRight: 8,
   },
   resultItem: {
     flexDirection: 'row',

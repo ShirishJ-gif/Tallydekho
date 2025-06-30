@@ -125,7 +125,6 @@ const ExpenseScreen = () => {
           />
         </View>
       </ScrollView>
-     
     </>
   );
 };

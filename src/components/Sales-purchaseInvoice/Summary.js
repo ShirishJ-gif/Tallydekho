@@ -86,8 +86,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderTopWidth: 1,
     borderColor: Colors.border,
-    bottomborderWidth: 1,
-    borderColor: '#F0EFF4',
   },
   innerContainer: {
     backgroundColor: '#F7F9FC',

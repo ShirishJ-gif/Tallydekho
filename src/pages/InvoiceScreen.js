@@ -7,17 +7,16 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import Table from '../components/Invoice/Table';
-import InvoiceComponent from '../components/Invoice/SalesOrder';
+import InvoiceComponent from '../components/Invoice/Details';
 import Narration from '../components/Invoice/Narration';
-import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../utils/Colors';
 import TableNew from '../components/Invoice/TableWithApi';
 
-const InvoiceScreen = () => {
-  const navigation = useNavigation();
+const InvoiceScreen = ({route, navigation}) => {
+  const {status} = route.params;
   return (
     <>
       <Header
@@ -41,7 +40,7 @@ const InvoiceScreen = () => {
           invoiceDate="24/11/2024"
           dueDate="28/11/2024"
           billTo="Samsung Electronics Company Limited"
-          status="Paid" // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
+          status={status} // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
         />
         <Table />
         {/* <TableNew/> */}
@@ -67,10 +66,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    padding: 16,
+    padding: 10,
   },
   bottomcontainer: {
-    padding: 16,
+    padding: 10,
     backgroundColor: Colors.white,
   },
   button: {

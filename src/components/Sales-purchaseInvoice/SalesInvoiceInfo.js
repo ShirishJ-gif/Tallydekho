@@ -21,20 +21,7 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const peopleList = [
-  'Amit Sharma',
-  'Ravi Kumar',
-  'Priya Soni',
-  'Neha Agarwal',
-  'Karan Mehta',
-  'Deepak Jain',
-  'Riya Singh',
-  'Arjun Verma',
-  'Swati Joshi',
-  'Nikhil Bansal',
-];
-
-const SalesOrderInfo = () => {
+const SalesInvoiceInfo = () => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
@@ -45,6 +32,22 @@ const SalesOrderInfo = () => {
   const [dateValues, setDateValues] = useState({
     order: null,
   });
+
+  const [peopleList, setPeopleList] = useState([
+    'Amit Sharma',
+    'Ravi Kumar',
+    'Priya Soni',
+    'Neha Agarwal',
+    'Karan Mehta',
+    'Deepak Jain',
+    'Riya Singh',
+    'Arjun Verma',
+    'Swati Joshi',
+    'Nikhil Bansal',
+    'Deepak Jain',
+  ]);
+
+  const [confirmationMessage, setConfirmationMessage] = useState('');
 
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -61,6 +64,19 @@ const SalesOrderInfo = () => {
       [selectedDateField]: date,
     }));
     setShowCalendar(false);
+  };
+
+  const handleVendorSaveAndUse = name => {
+    console.log('New vendor added from modal:', name);
+    setPeopleList(prevList =>
+      prevList.includes(name) ? prevList : [name, ...prevList],
+    );
+
+    setConfirmationMessage(`New vendor "${name}" added`);
+    console.log(peopleList);
+    setShowVendorModal(false);
+
+    setTimeout(() => setConfirmationMessage(''), 3000);
   };
 
   const filteredPeople = peopleList.filter(name =>
@@ -85,7 +101,7 @@ const SalesOrderInfo = () => {
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
-      <View style={styles.dropdownContainer}>
+      <View style={{marginBottom: 16}}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
@@ -133,7 +149,7 @@ const SalesOrderInfo = () => {
               name="calendar-outline"
               size={18}
               color="#6F7C97"
-              style={styles.dateIcon}
+              style={{marginRight: 8}}
             />
             <Text style={styles.dateText}>
               {dateValues.order
@@ -146,6 +162,10 @@ const SalesOrderInfo = () => {
       </View>
 
       {/* Customer Selection */}
+      {confirmationMessage !== '' && (
+        <Text style={styles.confirmationText}>{confirmationMessage}</Text>
+      )}
+
       <View style={{marginTop: 12}}>
         <Text style={styles.label}>Customer Selection</Text>
         <View style={styles.searchContainer}>
@@ -153,7 +173,7 @@ const SalesOrderInfo = () => {
             name="search-outline"
             size={20}
             color="#8F939E"
-            style={styles.iconLeft}
+            style={{marginRight: 8}}
           />
 
           <TextInput
@@ -177,26 +197,30 @@ const SalesOrderInfo = () => {
               name="add-outline"
               size={24}
               color="#8F939E"
-              style={styles.iconRight}
+              style={{marginRight: 8}}
             />
           </TouchableOpacity>
         </View>
 
-        {searchQuery.trim().length > 1 ? (
-          filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={{marginRight: 8}}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
+        {searchQuery.trim().length > 0 &&
+          (filteredPeople.length > 0 ? (
+            filteredPeople.slice(0, 3).map((person, index) => (
+              <TouchableOpacity
+                key={index}
+                style={styles.resultItem}
+                onPress={() => setSearchQuery(person)}>
+                <Icon
+                  name="person-outline"
+                  size={18}
+                  color="#444"
+                  style={{marginRight: 8}}
+                />
+                <Text style={styles.resultText}>{person}</Text>
+              </TouchableOpacity>
+            ))
           ) : (
             <Text style={styles.noResult}>No results found</Text>
-          )
-        ) : null}
+          ))}
       </View>
 
       {/* Shared Date Picker */}
@@ -213,6 +237,7 @@ const SalesOrderInfo = () => {
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
+        onSaveAndUse={handleVendorSaveAndUse} // ✅ pass handler
         showShippingAddress={true}
         showfirstButton={false}
         showSecondButton={true}
@@ -246,9 +271,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#8F939E',
   },
-  dropdownContainer: {
-    marginBottom: 16,
-  },
   dropdownHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -277,7 +299,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   inputBox: {
-    width: '48%',
+    width: '49%',
   },
   input: {
     backgroundColor: Colors.white,
@@ -301,28 +323,26 @@ const styles = StyleSheet.create({
     height: 40,
     color: '#000',
   },
-  iconLeft: {
-    marginRight: 8,
-  },
-  iconRight: {
-    marginLeft: 8,
-  },
   resultItem: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
-    borderBottomColor: '#eee',
-    borderBottomWidth: 1,
+    paddingHorizontal: 12,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 6,
+    borderRadius: 8,
   },
   resultText: {
     fontSize: 15,
     color: '#333',
   },
   noResult: {
-    marginTop: 10,
-    textAlign: 'center',
-    color: '#999',
+    marginTop: 6,
     fontStyle: 'italic',
+    color: '#999',
+    paddingLeft: 8,
   },
   dateInputBox: {
     flexDirection: 'row',
@@ -335,13 +355,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'space-between',
   },
-  dateIcon: {
-    marginRight: 8,
-  },
   dateText: {
     flex: 1,
     color: '#000',
   },
+  confirmationText: {
+    color: '#34C759', // Green success color
+    fontSize: 14,
+    marginBottom: 8,
+    fontWeight: '500',
+  },
 });
 
-export default SalesOrderInfo;
+export default SalesInvoiceInfo;

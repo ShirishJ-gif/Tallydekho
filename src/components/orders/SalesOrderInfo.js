@@ -81,11 +81,11 @@ const SalesOrderInfo = () => {
           {/* <Text style={styles.label1}>Regular</Text> */}
         </View>
       </View>
-      <ToolTip/>
+      <ToolTip />
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
-      <View style={styles.dropdownContainer}>
+      <View style={{marginBottom: 16}}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
@@ -153,7 +153,7 @@ const SalesOrderInfo = () => {
             name="search-outline"
             size={20}
             color="#8F939E"
-            style={styles.iconLeft}
+            style={{marginLeft: 8}}
           />
 
           <TextInput
@@ -177,7 +177,7 @@ const SalesOrderInfo = () => {
               name="add-outline"
               size={24}
               color="#8F939E"
-              style={styles.iconRight}
+              style={{marginLeft: 8}}
             />
           </TouchableOpacity>
         </View>
@@ -297,9 +297,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#8F939E',
   },
-  dropdownContainer: {
-    marginBottom: 16,
-  },
   dropdownHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -352,17 +349,11 @@ const styles = StyleSheet.create({
     height: 40,
     color: '#000',
   },
-  iconLeft: {
-    marginRight: 8,
-  },
-  iconRight: {
-    marginLeft: 8,
-  },
   resultItem: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.border,
     borderBottomWidth: 1,
   },
   resultText: {
