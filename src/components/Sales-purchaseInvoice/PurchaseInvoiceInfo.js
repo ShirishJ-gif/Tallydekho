@@ -13,6 +13,7 @@ import Colors from '../../utils/Colors';
 import AddVendorModal from './VendorModal';
 import ToolTip from './ToolTip';
 import CustomCalendarnew from '../orders/Calender';
+import { peopleList } from '../../utils/Constants';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -22,21 +23,10 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const peopleList = [
-  'Amit Sharma',
-  'Ravi Kumar',
-  'Priya Soni',
-  'Neha Agarwal',
-  'Karan Mehta',
-  'Deepak Jain',
-  'Riya Singh',
-  'Arjun Verma',
-  'Swati Joshi',
-  'Nikhil Bansal',
-];
 
 const PurchaseInvoiceInfo = () => {
   const [ledger, setLedger] = useState('');
+  const [selectedVendor, setSelectedVendor] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -142,6 +132,7 @@ const PurchaseInvoiceInfo = () => {
             <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
           </TouchableOpacity>
         </View>
+
       </View>
 
       {/* Search People */}
@@ -156,9 +147,12 @@ const PurchaseInvoiceInfo = () => {
           />
 
           <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search names..."
+            value={selectedVendor || searchQuery}
+            onChangeText={text => {
+              setSearchQuery(text);
+              setSelectedVendor('');
+            }}
+            placeholder="Search Vendor"
             placeholderTextColor="#8F939E"
             style={styles.input1}
           />
@@ -183,7 +177,12 @@ const PurchaseInvoiceInfo = () => {
 
         {searchQuery.trim().length > 1 ? (
           filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
+            <TouchableOpacity
+              style={styles.resultItem}
+              onPress={() => {
+                setSelectedVendor(filteredPeople[0]);
+                setSearchQuery('');
+              }}>
               <Icon
                 name="person-outline"
                 size={18}
@@ -191,7 +190,7 @@ const PurchaseInvoiceInfo = () => {
                 style={{marginRight: 8}}
               />
               <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
+            </TouchableOpacity>
           ) : (
             <Text style={styles.noResult}>No results found</Text>
           )
@@ -317,12 +316,15 @@ const styles = StyleSheet.create({
   resultItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomColor: Colors.border,
-    borderBottomWidth: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   resultText: {
-    fontSize: 15,
+    fontSize: 14,
     color: '#333',
   },
   noResult: {
@@ -341,6 +343,11 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderWidth: 1,
     justifyContent: 'space-between',
+  },
+  dateText: {
+    flex: 1,
+    color: '#000',
+    marginLeft:8
   },
 });
 

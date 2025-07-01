@@ -14,10 +14,10 @@ import CustomCalendarnew from '../orders/Calender';
 import AddProductSection from '../quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import SearchCustomer from '../common/SearchCustomer';
 
 const DebitNoteInfo = () => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
   const [searchReferenceQuery, setSearchReferenceQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -25,10 +25,6 @@ const DebitNoteInfo = () => {
   const [dateValues, setDateValues] = useState({
     dueDate: new Date(),
   });
-
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   const filteredInvoice = referenceInvoice.filter(name =>
     name.toLowerCase().includes(searchReferenceQuery.toLowerCase()),
@@ -88,44 +84,12 @@ const DebitNoteInfo = () => {
         </View>
       </View>
 
-      {/* Vendor Selection */}
-      <View style={styles.section}>
-        <Text style={styles.label}>Vendor Selection</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={styles.iconLeft}
-          />
-          <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search Vendor"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-          {/* <View style={styles.verticalDivider} />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon name="add-outline" size={24} color="#8F939E" />
-          </TouchableOpacity> */}
-        </View>
-
-        {searchQuery.trim().length > 1 &&
-          (filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={styles.iconLeft}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          ))}
-      </View>
+      <SearchCustomer
+        peopleList={peopleList}
+        onCustomerSelect={customer => console.log('Selected:', customer)}
+        vendorModalHeader="Add New Customer"
+        enableAddCustomer={false}
+      />
 
       {/* Reference Invoice */}
       <View style={styles.section}>
@@ -260,12 +224,6 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   iconLeft: {
-    marginRight: 8,
-  },
-  verticalDivider: {
-    width: 1,
-    height: 20,
-    backgroundColor: '#ccc',
     marginRight: 8,
   },
   resultItem: {

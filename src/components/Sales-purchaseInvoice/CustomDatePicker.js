@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet, Modal} from 'react-native';
 import {Calendar} from 'react-native-calendars';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 
 const formatDate = dateString => {
@@ -22,9 +23,9 @@ const CustomDatePicker = () => {
       <TouchableOpacity
         onPress={() => setCalendarVisible(true)}
         style={styles.inputContainer}>
-        <FontAwesome name="calendar" size={20} color="#8A8A8E" />
+        <Icon name="calendar-outline" size={18} color="#6F7C97" />
         <Text style={styles.dateText}>{selectedDate}</Text>
-        <Feather name="chevron-down" size={18} color="#6B7280" />
+        <Feather name="chevron-down" size={20} color="#6B7280" />
       </TouchableOpacity>
 
       {/* Calendar Modal */}
@@ -60,15 +61,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
-    padding: 12,
+    padding: 8,
     borderRadius: 6,
     justifyContent: 'space-between',
-    borderWidth:1,
-    borderColor:Colors.border
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   dateText: {
     color: '#8A8A8E',
-    fontSize: 16,
+    fontSize: 14,
     marginLeft: 10,
     flex: 1,
   },

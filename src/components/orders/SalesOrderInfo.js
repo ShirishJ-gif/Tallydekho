@@ -12,6 +12,8 @@ import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import SearchCustomer from '../common/SearchCustomer';
+import { peopleList } from '../../utils/Constants';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -21,24 +23,10 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const peopleList = [
-  'Amit Sharma',
-  'Ravi Kumar',
-  'Priya Soni',
-  'Neha Agarwal',
-  'Karan Mehta',
-  'Deepak Jain',
-  'Riya Singh',
-  'Arjun Verma',
-  'Swati Joshi',
-  'Nikhil Bansal',
-];
-
 const SalesOrderInfo = () => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
@@ -62,10 +50,6 @@ const SalesOrderInfo = () => {
     }));
     setShowCalendar(false);
   };
-
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   return (
     <View style={styles.container}>
@@ -145,59 +129,12 @@ const SalesOrderInfo = () => {
         </View>
       </View>
 
-      {/* Customer Selection */}
-      <View style={{marginTop: 12}}>
-        <Text style={styles.label}>Customer Selection</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={{marginLeft: 8}}
-          />
-
-          <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search Customer"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-
-          <View
-            style={{
-              width: 1,
-              height: 20,
-              backgroundColor: '#ccc',
-              marginRight: 8,
-            }}
-          />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon
-              name="add-outline"
-              size={24}
-              color="#8F939E"
-              style={{marginLeft: 8}}
-            />
-          </TouchableOpacity>
-        </View>
-
-        {searchQuery.trim().length > 1 ? (
-          filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={{marginRight: 8}}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          )
-        ) : null}
-      </View>
+      <SearchCustomer
+        peopleList={peopleList}
+        onCustomerSelect={customer => console.log('Selected:', customer)}
+        vendorModalHeader="Add New Customer"
+        enableAddCustomer={true}
+      />
 
       {/* Due Date + Validity Period */}
       <View style={{marginTop: 10}}>
@@ -292,11 +229,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#8F939E',
   },
-  label1: {
-    marginTop: 6,
-    fontSize: 13,
-    color: '#8F939E',
-  },
   dropdownHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -334,37 +266,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderColor: Colors.border,
     borderWidth: 1,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomColor: Colors.border,
-    borderBottomWidth: 1,
-  },
-  resultText: {
-    fontSize: 15,
-    color: '#333',
-  },
-  noResult: {
-    marginTop: 10,
-    textAlign: 'center',
-    color: '#999',
-    fontStyle: 'italic',
   },
   dateInputBox: {
     flexDirection: 'row',

@@ -123,7 +123,7 @@ const Dashboard = ({navigation}) => {
         navigation.navigate('ledger');
         break;
       case 'narration':
-        navigation.navigate('invoice');
+        navigation.navigate('invoice2');
         break;
       default:
         console.warn(`No screen found for type: ${item.type}`);

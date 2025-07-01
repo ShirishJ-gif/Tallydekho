@@ -15,6 +15,7 @@ import {peopleList} from '../../utils/Constants';
 import DispatchInfo from './VehicleAndDispatch';
 import AddDispatchSection from './AddDispatchSection';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import SearchCustomer from '../common/SearchCustomer';
 
 const DeliveryNoteInfo = () => {
   const [deliveryNoteNumber, setDeliveryNoteNumber] = useState('');
@@ -42,10 +43,6 @@ const DeliveryNoteInfo = () => {
     'Document 8',
     'Document 9',
   ];
-
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   const filteredDocument = document.filter(name =>
     name.toLowerCase().includes(searchDocumentQuery.toLowerCase()),
@@ -108,40 +105,12 @@ const DeliveryNoteInfo = () => {
         </View>
       </View>
 
-      {/* Customer Name */}
-      <View style={styles.section}>
-        <Text style={styles.label}>Customer Name</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={styles.iconLeft}
-          />
-          <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search Customer"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-        </View>
-
-        {searchQuery.trim().length > 1 &&
-          (filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={styles.iconLeft}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          ))}
-      </View>
+      <SearchCustomer
+        peopleList={peopleList}
+        onCustomerSelect={customer => console.log('Selected:', customer)}
+        vendorModalHeader="Add New Customer"
+        enableAddCustomer={false}
+      />
 
       {/* Linked Document */}
       <View style={styles.section}>
@@ -309,27 +278,11 @@ const styles = StyleSheet.create({
   iconLeft: {
     marginRight: 8,
   },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomColor: Colors.border,
-    borderBottomWidth: 1,
-  },
-  resultText: {
-    fontSize: 15,
-    color: '#333',
-    marginLeft: 10,
-  },
   noResult: {
     marginTop: 10,
     textAlign: 'center',
     color: '#999',
     fontStyle: 'italic',
-  },
-  field: {
-    marginTop: 10,
-    marginBottom: 16,
   },
   section: {
     marginTop: 12,

@@ -12,23 +12,11 @@ import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
-
-const peopleList = [
-  'Amit Sharma',
-  'Ravi Kumar',
-  'Priya Soni',
-  'Neha Agarwal',
-  'Karan Mehta',
-  'Deepak Jain',
-  'Riya Singh',
-  'Arjun Verma',
-  'Swati Joshi',
-  'Nikhil Bansal',
-];
+import SearchCustomer from '../common/SearchCustomer';
+import {peopleList} from '../../utils/Constants';
 
 const PurchaseOrderInfo = () => {
   const [poNumber, setPoNumber] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
@@ -37,10 +25,6 @@ const PurchaseOrderInfo = () => {
     dueDate: new Date(),
     expectedDate: new Date(),
   });
-
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
 
   const handleDatePress = fieldKey => {
     setSelectedDateField(fieldKey);
@@ -116,51 +100,13 @@ const PurchaseOrderInfo = () => {
         </View>
       </View>
 
-      {/* Vendor Selection */}
-      <View style={{marginTop: 12}}>
-        <Text style={styles.label}>Vendor Selection</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={{marginRight: 8}}
-          />
-          <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder="Search names..."
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-          <View
-            style={{
-              width: 1,
-              height: 20,
-              backgroundColor: '#ccc',
-              marginRight: 8,
-            }}
-          />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon name="add-outline" size={24} color="#8F939E" />
-          </TouchableOpacity>
-        </View>
-
-        {searchQuery.trim().length > 1 ? (
-          filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={{marginRight: 8}}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          )
-        ) : null}
+      <View style={{marginTop: 2}}>
+        <SearchCustomer
+          peopleList={peopleList}
+          onCustomerSelect={customer => console.log('Selected:', customer)}
+          vendorModalHeader="Add New Customer"
+          enableAddCustomer={true}
+        />
       </View>
 
       {/* Expected Delivery Date */}
@@ -255,37 +201,6 @@ const styles = StyleSheet.create({
   },
   chevronIcon: {
     marginLeft: 'auto',
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomColor: '#eee',
-    borderBottomWidth: 1,
-  },
-  resultText: {
-    fontSize: 15,
-    color: '#333',
-  },
-  noResult: {
-    marginTop: 10,
-    textAlign: 'center',
-    color: '#999',
-    fontStyle: 'italic',
   },
 });
 

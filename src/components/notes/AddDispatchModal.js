@@ -9,6 +9,8 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
@@ -173,112 +175,123 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
 
   return (
     <Modal visible={visible} transparent animationType="slide">
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.backdrop}>
-        <View style={styles.modal}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View
-              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.header}>Add Dispatch Items</Text>
-              <TouchableOpacity onPress={onClose}>
-                <Icon name="close" color={'#6F7C97'} size={26} />
-              </TouchableOpacity>
-            </View>
-
-            <Text style={styles.subtext}>Fill The Form For Information</Text>
-
-            {/* Product Name */}
-            <Text style={styles.label}>Product Name</Text>
-            <View style={styles.inputWithIcon}>
-              <Icon name="search" size={20} style={styles.iconLeft} />
-              <TextInput
-                value={productSearch}
-                placeholder="Search Product"
-                placeholderTextColor="#8F939E"
-                style={[styles.input1, {paddingLeft: 20}]}
-                onChangeText={text => {
-                  setProductSearch(text);
-                  if (text.length >= 2) {
-                    const filtered = productList.filter(item =>
-                      item.toLowerCase().includes(text.toLowerCase()),
-                    );
-                    setFilteredProducts(filtered);
-                    setShowProductDropdown(true);
-                  } else {
-                    setShowProductDropdown(false);
-                  }
-                }}
-              />
-            </View>
-
-            {/* Suggestions */}
-            {showProductDropdown && filteredProducts.length > 0 && (
-              <View style={styles.dropdownList}>
-                {filteredProducts.map((item, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    onPress={() => {
-                      setProductSearch(item);
-                      setShowProductDropdown(false);
-                    }}
-                    style={styles.dropdownItem}>
-                    <Text style={styles.dropdownItemText}>{item}</Text>
+      <TouchableWithoutFeedback
+        onPress={() => {
+          Keyboard.dismiss();
+          onClose();
+        }}>
+        <View style={styles.backdrop}>
+          <TouchableWithoutFeedback onPress={() => {}}>
+            <View style={styles.modal}>
+              <ScrollView showsVerticalScrollIndicator={false}>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text style={styles.header}>Add Dispatch Items</Text>
+                  <TouchableOpacity onPress={onClose}>
+                    <Icon name="close" color={'#6F7C97'} size={26} />
                   </TouchableOpacity>
-                ))}
-              </View>
-            )}
+                </View>
 
-            {/* Quantity and Unit Price */}
-            <View style={styles.row}>
-              {renderInputWithDropdown(
-                'QTY. & Unit',
-                '199',
-                qty,
-                setQty,
-                units,
-                unit,
-                setUnit,
-                showUnitDropdown,
-                setShowUnitDropdown,
-              )}
-              {renderInputWithDropdown(
-                'Unit Price',
-                '₹5,000',
-                unitPrice,
-                setUnitPrice,
-                currencies,
-                currency,
-                setCurrency,
-                showCurrencyDropdown,
-                setShowCurrencyDropdown,
-              )}
-            </View>
+                <Text style={styles.subtext}>
+                  Fill The Form For Information
+                </Text>
 
-            {/* Narration */}
-            <View style={{marginBottom: 10}}>
-              <Text style={styles.label}>Narration/Notes</Text>
-              <TextInput
-                style={[styles.input, {height: 50}]}
-                multiline
-                placeholder="Enter Notes"
-                placeholderTextColor="#8F939E"
-                value={narration}
-                onChangeText={setNarration}
-              />
+                {/* Product Name */}
+                <Text style={styles.label}>Product Name</Text>
+                <View style={styles.inputWithIcon}>
+                  <Icon name="search" size={20} style={styles.iconLeft} />
+                  <TextInput
+                    value={productSearch}
+                    placeholder="Search Product"
+                    placeholderTextColor="#8F939E"
+                    style={[styles.input1, {paddingLeft: 20}]}
+                    onChangeText={text => {
+                      setProductSearch(text);
+                      if (text.length >= 2) {
+                        const filtered = productList.filter(item =>
+                          item.toLowerCase().includes(text.toLowerCase()),
+                        );
+                        setFilteredProducts(filtered);
+                        setShowProductDropdown(true);
+                      } else {
+                        setShowProductDropdown(false);
+                      }
+                    }}
+                  />
+                </View>
+
+                {/* Suggestions */}
+                {showProductDropdown && filteredProducts.length > 0 && (
+                  <View style={styles.dropdownList}>
+                    {filteredProducts.map((item, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        onPress={() => {
+                          setProductSearch(item);
+                          setShowProductDropdown(false);
+                        }}
+                        style={styles.dropdownItem}>
+                        <Text style={styles.dropdownItemText}>{item}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+
+                {/* Quantity and Unit Price */}
+                <View style={styles.row}>
+                  {renderInputWithDropdown(
+                    'QTY. & Unit',
+                    '199',
+                    qty,
+                    setQty,
+                    units,
+                    unit,
+                    setUnit,
+                    showUnitDropdown,
+                    setShowUnitDropdown,
+                  )}
+                  {renderInputWithDropdown(
+                    'Unit Price',
+                    '₹5,000',
+                    unitPrice,
+                    setUnitPrice,
+                    currencies,
+                    currency,
+                    setCurrency,
+                    showCurrencyDropdown,
+                    setShowCurrencyDropdown,
+                  )}
+                </View>
+
+                {/* Narration */}
+                <View style={{marginBottom: 10}}>
+                  <Text style={styles.label}>Narration/Notes</Text>
+                  <TextInput
+                    style={[styles.input, {height: 50}]}
+                    multiline
+                    placeholder="Enter Notes"
+                    placeholderTextColor="#8F939E"
+                    value={narration}
+                    onChangeText={setNarration}
+                  />
+                </View>
+              </ScrollView>
             </View>
-          </ScrollView>
+          </TouchableWithoutFeedback>
+          <CustomBottomButton
+            buttonText="Save & Use"
+            secondButtonText="Save"
+            showSecondButton={true}
+            onPress={handleSaveAndUse}
+            onSecondPress={handleJustSave}
+            buttonColor="#07624C"
+            textColor="#FFFFFF"
+          />
         </View>
-      </KeyboardAvoidingView>
-      <CustomBottomButton
-        buttonText="Save & Use"
-        secondButtonText="Save"
-        showSecondButton={true}
-        onPress={handleSaveAndUse}
-        onSecondPress={handleJustSave}
-        buttonColor="#07624C"
-        textColor="#FFFFFF"
-      />
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };

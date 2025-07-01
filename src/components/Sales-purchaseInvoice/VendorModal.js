@@ -7,6 +7,8 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from 'react-native';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../common/BottomButton';
@@ -45,157 +47,173 @@ const AddVendorModal = ({
   }, [billingAddress, sameAsBilling]);
 
   return (
-    <Modal visible={visible} transparent animationType="slide">
-      <View style={styles.backdrop}>
-        <View style={styles.modal}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View
-              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.header}>{headerText}</Text>
-              <TouchableOpacity onPress={onClose}>
-                <Icon name="close" color={'#6F7C97'} size={26} />
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.subtext}>{subText}</Text>
-
-            <View style={styles.formGroup}>
-              <Text style={[styles.label, {marginTop: 6}]}>
-                {vendorNameLabel}
-              </Text>
-              <TextInput
-                style={styles.input}
-                placeholder={placeholderName}
-                placeholderTextColor="#8F939E"
-                value={vendorName}
-                onChangeText={setVendorName}
-              />
-            </View>
-
-            <View style={styles.row}>
-              <View style={styles.halfInput}>
-                <Text style={styles.label}>{contactNumberLabel}</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Phone number"
-                  placeholderTextColor="#8F939E"
-                  keyboardType="phone-pad"
-                  value={contactNumber}
-                  onChangeText={setContactNumber}
-                />
-              </View>
-
-              <View style={styles.halfInput}>
-                <Text style={styles.label}>{emailLabel}</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Email address"
-                  placeholderTextColor="#8F939E"
-                  keyboardType="email-address"
-                  value={email}
-                  onChangeText={setEmail}
-                />
-              </View>
-            </View>
-
-            <View style={styles.formGroup}>
-              <Text style={styles.label}>{billingAddressLabel}</Text>
-              <TextInput
-                style={[styles.input, {height: 50}]}
-                placeholder="-"
-                placeholderTextColor="#8F939E"
-                multiline
-                value={billingAddress}
-                onChangeText={setBillingAddress}
-              />
-            </View>
-
-            {showShippingAddress && (
-              <View style={styles.formGroup}>
-                <TouchableOpacity
-                  style={styles.checkboxContainer}
-                  onPress={() => setSameAsBilling(!sameAsBilling)}
-                  activeOpacity={0.8}>
+    <>
+      <Modal visible={visible} transparent animationType="slide">
+        <TouchableWithoutFeedback
+          onPress={() => {
+            Keyboard.dismiss();
+            onClose();
+          }}>
+          <View style={styles.backdrop}>
+            <TouchableWithoutFeedback onPress={() => {}}>
+              <View style={styles.modal}>
+                <ScrollView showsVerticalScrollIndicator={false}>
                   <View
-                    style={[
-                      styles.checkboxBox,
-                      {backgroundColor: sameAsBilling ? '#34C759' : '#fff'},
-                    ]}>
-                    {sameAsBilling && (
-                      <Icon name="check" size={16} color="#fff" />
-                    )}
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}>
+                    <Text style={styles.header}>{headerText}</Text>
+                    <TouchableOpacity onPress={onClose}>
+                      <Icon name="close" color={'#6F7C97'} size={26} />
+                    </TouchableOpacity>
+                  </View>
+                  <Text style={styles.subtext}>{subText}</Text>
+
+                  <View style={styles.formGroup}>
+                    <Text style={[styles.label, {marginTop: 6}]}>
+                      {vendorNameLabel}
+                    </Text>
+                    <TextInput
+                      style={styles.input}
+                      placeholder={placeholderName}
+                      placeholderTextColor="#8F939E"
+                      value={vendorName}
+                      onChangeText={setVendorName}
+                    />
                   </View>
 
-                  <Text style={styles.checkboxLabel}>
-                    Same as billing address
-                  </Text>
-                </TouchableOpacity>
+                  <View style={styles.row}>
+                    <View style={styles.halfInput}>
+                      <Text style={styles.label}>{contactNumberLabel}</Text>
+                      <TextInput
+                        style={styles.input}
+                        placeholder="Phone number"
+                        placeholderTextColor="#8F939E"
+                        keyboardType="phone-pad"
+                        value={contactNumber}
+                        onChangeText={setContactNumber}
+                      />
+                    </View>
 
-                <Text style={styles.label}>{shippingAddressLabel}</Text>
-                <TextInput
-                  style={[styles.input, {height: 50}]}
-                  placeholder="-"
-                  placeholderTextColor="#8F939E"
-                  multiline
-                  value={shippingAddress}
-                  onChangeText={text => {
-                    setShippingAddress(text);
-                    if (sameAsBilling && text !== billingAddress) {
-                      setSameAsBilling(false);
-                    }
-                  }}
-                  editable={!sameAsBilling}
-                />
+                    <View style={styles.halfInput}>
+                      <Text style={styles.label}>{emailLabel}</Text>
+                      <TextInput
+                        style={styles.input}
+                        placeholder="Email address"
+                        placeholderTextColor="#8F939E"
+                        keyboardType="email-address"
+                        value={email}
+                        onChangeText={setEmail}
+                      />
+                    </View>
+                  </View>
+
+                  <View style={styles.formGroup}>
+                    <Text style={styles.label}>{billingAddressLabel}</Text>
+                    <TextInput
+                      style={[styles.input, {height: 50}]}
+                      placeholder="-"
+                      placeholderTextColor="#8F939E"
+                      multiline
+                      value={billingAddress}
+                      onChangeText={setBillingAddress}
+                    />
+                  </View>
+
+                  {showShippingAddress && (
+                    <View style={styles.formGroup}>
+                      <TouchableOpacity
+                        style={styles.checkboxContainer}
+                        onPress={() => setSameAsBilling(!sameAsBilling)}
+                        activeOpacity={0.8}>
+                        <View
+                          style={[
+                            styles.checkboxBox,
+                            {
+                              backgroundColor: sameAsBilling
+                                ? '#34C759'
+                                : '#fff',
+                            },
+                          ]}>
+                          {sameAsBilling && (
+                            <Icon name="check" size={16} color="#fff" />
+                          )}
+                        </View>
+
+                        <Text style={styles.checkboxLabel}>
+                          Same as billing address
+                        </Text>
+                      </TouchableOpacity>
+
+                      <Text style={styles.label}>{shippingAddressLabel}</Text>
+                      <TextInput
+                        style={[styles.input, {height: 50}]}
+                        placeholder="-"
+                        placeholderTextColor="#8F939E"
+                        multiline
+                        value={shippingAddress}
+                        onChangeText={text => {
+                          setShippingAddress(text);
+                          if (sameAsBilling && text !== billingAddress) {
+                            setSameAsBilling(false);
+                          }
+                        }}
+                        editable={!sameAsBilling}
+                      />
+                    </View>
+                  )}
+
+                  <View style={styles.formGroup}>
+                    <Text style={styles.label}>{gstinLabel}</Text>
+                    <TextInput
+                      style={[styles.input, {height: 50}]}
+                      placeholder="GSTIN/VAT Number"
+                      placeholderTextColor="#8F939E"
+                      value={gstin}
+                      onChangeText={setGstin}
+                    />
+                  </View>
+                </ScrollView>
               </View>
+            </TouchableWithoutFeedback>
+            {showfirstButton && (
+              <CustomBottomButton
+                onPress={onClose}
+                buttonText="Save"
+                buttonColor="#07624C"
+                textColor="#FFFFFF"
+              />
             )}
 
-            <View style={styles.formGroup}>
-              <Text style={styles.label}>{gstinLabel}</Text>
-              <TextInput
-                style={[styles.input, {height: 50}]}
-                placeholder="GSTIN/VAT Number"
-                placeholderTextColor="#8F939E"
-                value={gstin}
-                onChangeText={setGstin}
+            {showSecondButton && (
+              <CustomBottomButton
+                onPress={() => {
+                  if (vendorName.trim()) {
+                    console.log('Saving and using vendor:', vendorName); // ✅ LOG HERE
+                    onClose();
+                    onSaveAndUse?.(vendorName.trim());
+                    // clear fields
+                    setVendorName('');
+                    setContactNumber('');
+                    setEmail('');
+                    setBillingAddress('');
+                    setShippingAddress('');
+                    setGstin('');
+                    setSameAsBilling(false);
+                  }
+                }}
+                buttonText="Save & Use"
+                buttonColor="#07624C"
+                textColor="#FFFFFF"
+                showSecondButton={true}
+                secondButtonText="Save Only"
               />
-            </View>
-          </ScrollView>
-        </View>
-      </View>
-
-      {showfirstButton && (
-        <CustomBottomButton
-          onPress={onClose}
-          buttonText="Save"
-          buttonColor="#07624C"
-          textColor="#FFFFFF"
-        />
-      )}
-
-      {showSecondButton && (
-        <CustomBottomButton
-          onPress={() => {
-            if (vendorName.trim()) {
-              console.log('Saving and using vendor:', vendorName); // ✅ LOG HERE
-              onClose();
-              onSaveAndUse?.(vendorName.trim());
-              // clear fields
-              setVendorName('');
-              setContactNumber('');
-              setEmail('');
-              setBillingAddress('');
-              setShippingAddress('');
-              setGstin('');
-              setSameAsBilling(false);
-            }
-          }}
-          buttonText="Save & Use"
-          buttonColor="#07624C"
-          textColor="#FFFFFF"
-          showSecondButton={true}
-          secondButtonText="Save Only"
-        />
-      )}
-    </Modal>
+            )}
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+    </>
   );
 };
 

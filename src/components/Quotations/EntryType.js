@@ -30,6 +30,7 @@ const peopleList = [
 const EntryType = () => {
   const [quotationNo, setQuotationNo] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCustomer, setSelectedCustomer] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const filteredPeople = peopleList.filter(name =>
     name.toLowerCase().includes(searchQuery.toLowerCase()),
@@ -47,7 +48,7 @@ const EntryType = () => {
           <View style={styles.halfField}>
             <Text style={styles.label}>Quotation No.</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, {height: 40}]}
               placeholder="QTN-TD-0001"
               value={quotationNo}
               onChangeText={setQuotationNo}
@@ -61,7 +62,6 @@ const EntryType = () => {
         </View>
       </View>
 
-
       <View style={{marginTop: 1}}>
         <Text style={styles.label}>Customer Selection</Text>
         <View style={styles.searchContainer}>
@@ -73,8 +73,11 @@ const EntryType = () => {
           />
 
           <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
+            value={selectedCustomer || searchQuery}
+            onChangeText={text => {
+              setSearchQuery(text);
+              setSelectedCustomer('');
+            }}
             placeholder="Search Customer"
             placeholderTextColor="#8F939E"
             style={styles.input1}
@@ -100,7 +103,12 @@ const EntryType = () => {
 
         {searchQuery.trim().length > 1 ? (
           filteredPeople.length > 0 ? (
-            <View style={styles.resultItem}>
+            <TouchableOpacity
+              style={styles.resultItem}
+              onPress={() => {
+                setSelectedCustomer(filteredPeople[0]);
+                setSearchQuery('');
+              }}>
               <Icon
                 name="person-outline"
                 size={18}
@@ -108,7 +116,7 @@ const EntryType = () => {
                 style={{marginRight: 8}}
               />
               <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </View>
+            </TouchableOpacity>
           ) : (
             <Text style={styles.noResult}>No results found</Text>
           )
@@ -162,7 +170,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 10,
-    marginTop:2
+    marginTop: 2,
   },
   header: {
     flexDirection: 'row',
@@ -215,6 +223,20 @@ const styles = StyleSheet.create({
   },
   iconRight: {
     marginLeft: 8,
+  },
+  resultItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  resultText: {
+    fontSize: 14,
+    color: '#333',
   },
 });
 

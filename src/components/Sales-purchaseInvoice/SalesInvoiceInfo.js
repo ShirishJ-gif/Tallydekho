@@ -29,6 +29,7 @@ const SalesInvoiceInfo = () => {
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState('');
   const [dateValues, setDateValues] = useState({
     order: null,
   });
@@ -177,8 +178,11 @@ const SalesInvoiceInfo = () => {
           />
 
           <TextInput
-            value={searchQuery}
-            onChangeText={setSearchQuery}
+            value={selectedCustomer || searchQuery}
+            onChangeText={text => {
+              setSearchQuery(text);
+              setSelectedCustomer('');
+            }}
             placeholder="Search Customer"
             placeholderTextColor="#8F939E"
             style={styles.input1}
@@ -208,7 +212,10 @@ const SalesInvoiceInfo = () => {
               <TouchableOpacity
                 key={index}
                 style={styles.resultItem}
-                onPress={() => setSearchQuery(person)}>
+                onPress={() => {
+                  setSelectedCustomer(person);
+                  setSearchQuery('');
+                }}>
                 <Icon
                   name="person-outline"
                   size={18}

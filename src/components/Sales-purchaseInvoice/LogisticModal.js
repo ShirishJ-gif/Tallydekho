@@ -8,6 +8,8 @@ import {
   TextInput,
   ScrollView,
   FlatList,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
@@ -32,148 +34,166 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
 
   return (
     <Modal visible={visible} transparent animationType="slide">
-      <View style={styles.backdrop}>
-        <View style={styles.modal}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View
-              style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.header}>Add Logistic</Text>
-              <TouchableOpacity onPress={onClose}>
-                <Icon name="close" color={'#6F7C97'} size={26} />
-              </TouchableOpacity>
-            </View>
-            <Text style={styles.subtext}>Fill The Form For Information</Text>
-
-            {/* Logistics Type */}
-            <Text style={styles.label}>Logistics Type</Text>
-            <TouchableOpacity
-              style={styles.dropdownInput}
-              onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
-              <Text style={styles.dropdownText}>{selectedLogisticType}</Text>
-              <Icon name="chevron-down" size={20} color="#888" />
-            </TouchableOpacity>
-            {showTypeDropdown && (
-              <View style={styles.dropdownList}>
-                {logisticTypes.map((item, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    style={styles.dropdownItem}
-                    onPress={() => {
-                      setSelectedLogisticType(item);
-                      setShowTypeDropdown(false);
-                    }}>
-                    <Icon
-                      name="cube-outline"
-                      size={18}
-                      color="#333"
-                      style={{marginRight: 10}}
-                    />
-                    <Text style={styles.dropdownText}>{item}</Text>
+      <TouchableWithoutFeedback
+        onPress={() => {
+          Keyboard.dismiss();
+          onClose();
+        }}>
+        <View style={styles.backdrop}>
+          <TouchableWithoutFeedback onPress={() => {}}>
+            <View style={styles.modal}>
+              <ScrollView showsVerticalScrollIndicator={false}>
+                {/* Header */}
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text style={styles.header}>Add Logistic</Text>
+                  <TouchableOpacity onPress={onClose}>
+                    <Icon name="close" color={'#6F7C97'} size={26} />
                   </TouchableOpacity>
-                ))}
-              </View>
-            )}
+                </View>
 
-            {/* Amount and Tracking */}
-            <View style={styles.row}>
-              <View style={{flex: 1}}>
-                <Text style={styles.label}>Amount</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="122"
-                  placeholderTextColor="#8F939E"
-                  value={amount}
-                  keyboardType="numeric"
-                  onChangeText={setAmount}
-                />
-              </View>
-              <View style={{flex: 1}}>
+                <Text style={styles.subtext}>
+                  Fill The Form For Information
+                </Text>
+
+                {/* Logistics Type */}
+                <Text style={styles.label}>Logistics Type</Text>
+                <TouchableOpacity
+                  style={styles.dropdownInput}
+                  onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
+                  <Text style={styles.dropdownText}>
+                    {selectedLogisticType}
+                  </Text>
+                  <Icon name="chevron-down" size={20} color="#888" />
+                </TouchableOpacity>
+                {showTypeDropdown && (
+                  <View style={styles.dropdownList}>
+                    {logisticTypes.map((item, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        style={styles.dropdownItem}
+                        onPress={() => {
+                          setSelectedLogisticType(item);
+                          setShowTypeDropdown(false);
+                        }}>
+                        <Icon
+                          name="cube-outline"
+                          size={18}
+                          color="#333"
+                          style={{marginRight: 10}}
+                        />
+                        <Text style={styles.dropdownText}>{item}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+
+                {/* Amount and Tracking */}
+                <View style={styles.row}>
+                  <View style={{flex: 1}}>
+                    <Text style={styles.label}>Amount</Text>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="122"
+                      placeholderTextColor="#8F939E"
+                      value={amount}
+                      keyboardType="numeric"
+                      onChangeText={setAmount}
+                    />
+                  </View>
+                  <View style={{flex: 1}}>
+                    <Text style={styles.label}>
+                      Tracking Number <Text style={{color: 'red'}}>*</Text>{' '}
+                      (Optional)
+                    </Text>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="108643216874"
+                      keyboardType="numeric"
+                      placeholderTextColor="#8F939E"
+                      value={trackingNumber}
+                      onChangeText={setTrackingNumber}
+                    />
+                  </View>
+                </View>
+
+                {/* Remarks */}
                 <Text style={styles.label}>
-                  Tracking Number <Text style={{color: 'red'}}>*</Text>{' '}
-                  (Optional)
+                  Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
                 </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder="108643216874"
-                  keyboardType="numeric"
+                  style={[styles.input, {height: 60}]}
+                  placeholder="-"
                   placeholderTextColor="#8F939E"
-                  value={trackingNumber}
-                  onChangeText={setTrackingNumber}
+                  value={remarks}
+                  multiline
+                  onChangeText={setRemarks}
                 />
-              </View>
+
+                {/* Tax on Logistics */}
+                <Text style={styles.label}>Tax on Logistics</Text>
+                <TouchableOpacity
+                  style={styles.dropdownInput}
+                  onPress={() => setShowTaxDropdown(!showTaxDropdown)}>
+                  <Text style={styles.dropdownText}>
+                    {selectedTax || 'Applied to All Logistics Entries'}
+                  </Text>
+                  <Icon name="chevron-down" size={20} color="#888" />
+                </TouchableOpacity>
+                {showTaxDropdown && (
+                  <View style={styles.dropdownList}>
+                    {taxOptions.map((item, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        style={[styles.dropdownItem, {paddingLeft: 12}]}
+                        onPress={() => {
+                          setSelectedTax(item);
+                          setShowTaxDropdown(false);
+                        }}>
+                        <Text style={styles.dropdownText}>{item}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </ScrollView>
+
+              {/* Bottom Button */}
             </View>
+          </TouchableWithoutFeedback>
+          <CustomBottomButton
+            onSecondPress={onClose}
+            buttonText="Save & Use"
+            buttonColor="#07624C"
+            textColor="#FFFFFF"
+            showSecondButton={true}
+            secondButtonText="Save"
+            onPress={() => {
+              const logisticsData = {
+                logisticsCenter: selectedLogisticType,
+                amount,
+                trackingNo: trackingNumber,
+                taxRate: selectedTax,
+                remarks,
+              };
 
-            {/* Remarks */}
-            <Text style={styles.label}>
-              Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
-            </Text>
-            <TextInput
-              style={[styles.input, {height: 60}]}
-              placeholder="-"
-              placeholderTextColor="#8F939E"
-              value={remarks}
-              multiline
-              onChangeText={setRemarks}
-            />
+              if (onSave) {
+                onSave(logisticsData);
+              }
 
-            {/* Tax on Logistics */}
-            <Text style={styles.label}>Tax on Logistics</Text>
-            <TouchableOpacity
-              style={styles.dropdownInput}
-              onPress={() => setShowTaxDropdown(!showTaxDropdown)}>
-              <Text style={styles.dropdownText}>
-                {selectedTax || 'Applied to All Logistics Entries'}
-              </Text>
-              <Icon name="chevron-down" size={20} color="#888" />
-            </TouchableOpacity>
-            {showTaxDropdown && (
-              <View style={styles.dropdownList}>
-                {taxOptions.map((item, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    style={[styles.dropdownItem, {paddingLeft: 12}]}
-                    onPress={() => {
-                      setSelectedTax(item);
-                      setShowTaxDropdown(false);
-                    }}>
-                    <Text style={styles.dropdownText}>{item}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </ScrollView>
+              // Reset form
+              setAmount('');
+              setTrackingNumber('');
+              setRemarks('');
+              setSelectedLogisticType('Purchase');
+              setSelectedTax('');
+              onClose();
+            }}
+          />
         </View>
-        <CustomBottomButton
-          onSecondPress={onClose}
-          buttonText="Save & Use"
-          buttonColor="#07624C"
-          textColor="#FFFFFF"
-          showSecondButton={true}
-          secondButtonText="Save"
-          onPress={() => {
-            const logisticsData = {
-              logisticsCenter: selectedLogisticType,
-              amount: amount,
-              trackingNo: trackingNumber,
-              taxRate: selectedTax,
-              remarks: remarks,
-            };
-
-            if (onSave) {
-              onSave(logisticsData);
-            }
-
-            //Clears data after modal is closed
-            setAmount('');
-            setTrackingNumber('');
-            setRemarks('');
-            setSelectedLogisticType('Purchase');
-            setSelectedTax('');
-
-            onClose();
-          }}
-        />
-      </View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };
