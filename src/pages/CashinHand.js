@@ -1,8 +1,10 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
+import Header from '../components/common/Header';
+import Card from '../components/CashInHand/Card';
+import Payments from '../components/CashInHand/Payments';
 
 const CashinHand = ({route}) => {
   const {label, amount, change} = route.params;
@@ -13,12 +15,16 @@ const CashinHand = ({route}) => {
       <Header
         title="Cash in Hand"
         leftIcon="chevron-left"
-        rightIcon="menu"
+        rightIconType="Ionicons"
+        rightIcon="filter"
         onLeftPress={() => navigation.goBack()}
-        onRightPress={() => console.log('Open Settings')}
+        // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-        {/* <Text style={styles.title}>{label}</Text>
+        <Card label={'Net Cash Available'} />
+        <Payments title={'Cash Balance'} />
+        {/* 
+        <Text style={styles.title}>{label}</Text>
         <Text style={styles.amount}>Amount: {amount}</Text>
         <Text style={styles.change}>Change: {change}</Text> */}
       </View>

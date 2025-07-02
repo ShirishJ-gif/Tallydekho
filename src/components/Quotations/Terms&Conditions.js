@@ -13,7 +13,7 @@ const TermsAndConditions = () => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Terms & Conditions</Text>
-      <Text style={styles.subtitle}>Predefined T&Cfi (Optional)</Text>
+      <Text style={styles.subtitle}>Predefined T&C (Optional)</Text>
 
       {terms.map((item, index) => (
         <View key={index} style={styles.termBox}>

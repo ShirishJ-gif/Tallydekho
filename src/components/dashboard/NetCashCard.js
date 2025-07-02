@@ -13,7 +13,8 @@ const NetCashCard = () => {
   // Map labels to corresponding screen names
   const screenMapping = {
     Receivables: 'receivable',
-    'Payments/Receipts': 'payment',
+    Payments: 'payment',
+    Receipts: 'receipt',
     Payables: 'payable',
     'Bank Balances': 'bankBalances',
     'Cash in Hand': 'CashinHand',

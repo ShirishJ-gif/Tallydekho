@@ -65,6 +65,7 @@ import CameraScreen from './src/pages/Camera';
 import Quotation from './src/pages/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
+import Receipts from './src/pages/Receipts';
 
 
 // Custom Bottom Nav
@@ -160,6 +161,7 @@ export default function App() {
           <Stack.Screen name="receivable" component={ReceivablesScreen} />
           <Stack.Screen name="payment" component={PaymentsScreen} />
           <Stack.Screen name="payable" component={PayableScreen} />
+          <Stack.Screen name="receipt" component={Receipts} />
           <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
           <Stack.Screen name="CashinHand" component={CashinHand} />
           <Stack.Screen name="loans" component={LoansScreen} />
@@ -179,7 +181,6 @@ export default function App() {
           <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen name="invoice" component={InvoiceScreen} />
           <Stack.Screen name="invoice2" component={InvoiceScreen2} />
-
           <Stack.Screen
             name="Invoice&Quotation"
             component={InvoiceQuotations}

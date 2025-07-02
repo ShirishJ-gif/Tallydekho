@@ -69,7 +69,7 @@ const EntryType = () => {
             name="search-outline"
             size={20}
             color="#8F939E"
-            style={styles.iconLeft}
+            style={{marginRight: 8}}
           />
 
           <TextInput
@@ -96,7 +96,7 @@ const EntryType = () => {
               name="add-outline"
               size={24}
               color="#8F939E"
-              style={styles.iconRight}
+              style={{marginLeft: 8}}
             />
           </TouchableOpacity>
         </View>
@@ -141,7 +141,7 @@ const EntryType = () => {
       <View style={styles.field}>
         <Text style={styles.label}>Narration/Notes</Text>
         <TextInput
-          style={[styles.input, {height: 60}]}
+          style={[styles.input, {height: 50}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor={'#8F939E'}
@@ -217,12 +217,6 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     color: '#000',
-  },
-  iconLeft: {
-    marginRight: 8,
-  },
-  iconRight: {
-    marginLeft: 8,
   },
   resultItem: {
     flexDirection: 'row',

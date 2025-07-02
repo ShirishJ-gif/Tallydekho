@@ -304,10 +304,11 @@ const styles = StyleSheet.create({
   },
   modal: {
     backgroundColor: '#F4F5FA',
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
     paddingTop: 16,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
+    paddingBottom: 0,
     maxHeight: '85%',
   },
   header: {
@@ -353,7 +354,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: Colors.border,
     overflow: 'hidden',
   },
   qtyInput: {
@@ -395,7 +396,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: Colors.border,
     elevation: 8,
     zIndex: 1000,
   },

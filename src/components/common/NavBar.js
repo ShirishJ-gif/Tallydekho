@@ -19,7 +19,7 @@ const QuickActionsModal = ({visible, onClose}) => {
   const [selectedAction, setSelectedAction] = useState(null);
 
   const navigationMap = {
-    Quotation: 'quotation',
+    // Quotation: 'quotation',
     'Sales Invoice': 'salesInvoice',
     'Purchase Invoice': 'purchaseInvoice',
     'Sales Orders': 'salesOrders',
@@ -65,7 +65,23 @@ const QuickActionsModal = ({visible, onClose}) => {
                       ]}>
                       <TouchableOpacity
                         style={styles.actionItem}
-                        onPress={() => toggleExpand(item.id)}>
+                        onPress={() => {
+                          const itemName = item.name.trim();
+
+                          if (itemName === 'Quotations') {
+                            onClose();
+                            navigation.navigate('quotation'); // No delay
+                            return;
+                          }
+
+                          if (itemName === 'Voucher') {
+                            onClose();
+                            navigation.navigate('voucher'); // No delay
+                            return;
+                          }
+
+                          toggleExpand(item.id); // Expand others
+                        }}>
                         <View
                           style={[
                             styles.iconContainer,
@@ -89,26 +105,28 @@ const QuickActionsModal = ({visible, onClose}) => {
                       </TouchableOpacity>
                     </View>
 
-                    {expandedItem === item.id && (
-                      <View style={styles.subOptionsContainer}>
-                        {item.subOptions.map((sub, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={styles.subOptionItem}
-                            onPress={() => {
-                              onClose(); // Close the modal first
-                              const routeName = navigationMap[sub];
-                              if (routeName) {
-                                setTimeout(() => {
-                                  navigation.navigate(routeName);
-                                }, 300); // Delay to ensure modal closes
-                              }
-                            }}>
-                            <Text style={styles.subOptionText}>{sub}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    )}
+                    {expandedItem === item.id &&
+                      item.name !== 'Quotations' &&
+                      item.name !== 'Voucher' && (
+                        <View style={styles.subOptionsContainer}>
+                          {item.subOptions.map((sub, index) => (
+                            <TouchableOpacity
+                              key={index}
+                              style={styles.subOptionItem}
+                              onPress={() => {
+                                onClose();
+                                const routeName = navigationMap[sub];
+                                if (routeName) {
+                                  setTimeout(() => {
+                                    navigation.navigate(routeName);
+                                  }, 300);
+                                }
+                              }}>
+                              <Text style={styles.subOptionText}>{sub}</Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      )}
                   </>
                 )}
               />
