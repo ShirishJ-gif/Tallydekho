@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    maxHeight: '85%',
+    maxHeight: '80%',
   },
   header: {
     fontSize: 18,

@@ -1,10 +1,11 @@
-import React, {useState, useMemo} from 'react';
+import React, {useState, useMemo, useRef} from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
@@ -21,7 +22,7 @@ const SearchCustomer = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
-
+  const inputRef = useRef(null);
   const filteredPeople = useMemo(() => {
     return peopleList.filter(person =>
       person.toLowerCase().includes(searchQuery.toLowerCase()),
@@ -32,6 +33,9 @@ const SearchCustomer = ({
     setSelectedCustomer(customer);
     setSearchQuery('');
     onCustomerSelect && onCustomerSelect(customer);
+
+    inputRef.current?.blur(); // ✅ Blur the TextInput
+    Keyboard.dismiss(); // ✅ Ensure the keyboard closes
   };
 
   return (
@@ -46,6 +50,7 @@ const SearchCustomer = ({
           style={styles.iconLeft}
         />
         <TextInput
+          ref={inputRef}
           value={selectedCustomer || searchQuery}
           onChangeText={text => {
             setSearchQuery(text);
@@ -71,22 +76,23 @@ const SearchCustomer = ({
         )}
       </View>
 
-      {searchQuery.trim().length > 1 ? (
-        filteredPeople.length > 0 ? (
+      {searchQuery.trim().length > 1 && filteredPeople.length > 0 ? (
+        filteredPeople.map((customer, index) => (
           <TouchableOpacity
+            key={index}
             style={styles.resultItem}
-            onPress={() => handleSelectCustomer(filteredPeople[0])}>
+            onPress={() => handleSelectCustomer(customer)}>
             <Icon
               name="person-outline"
               size={18}
               color="#444"
               style={{marginRight: 8}}
             />
-            <Text style={styles.resultText}>{filteredPeople[0]}</Text>
+            <Text style={styles.resultText}>{customer}</Text>
           </TouchableOpacity>
-        ) : (
-          <Text style={styles.noResult}>No results found</Text>
-        )
+        ))
+      ) : searchQuery.trim().length > 1 ? (
+        <Text style={styles.noResult}>No results found</Text>
       ) : null}
 
       {enableAddCustomer && (

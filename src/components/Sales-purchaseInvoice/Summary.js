@@ -31,7 +31,7 @@ const Summary = ({showPaymentDropdown = false}) => {
           </TouchableOpacity>
         </View>
         <View style={styles.rightSection}>
-          <Feather name="refresh-ccw" size={18} color="#6B7280" />
+          {/* <Feather name="refresh-ccw" size={18} color="#6B7280" /> */}
           <Text style={styles.amountText}>₹125,000</Text>
         </View>
       </View>

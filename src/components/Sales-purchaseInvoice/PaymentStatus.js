@@ -1,5 +1,11 @@
 import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, StyleSheet, FlatList} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 
@@ -7,33 +13,62 @@ const paymentOptions = ['Payment Received', '15 Days', '30 Days', 'Custom'];
 
 const PaymentDropdown = () => {
   const [selectedOption, setSelectedOption] = useState('Payment Received');
-  const [dropdownVisible, setDropdownVisible] = useState(true);
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [showCustomInput, setShowCustomInput] = useState(false);
+  const [customDays, setCustomDays] = useState('');
+
+  const onOptionPress = option => {
+    if (option === 'Custom') {
+      // open the custom input instead of just selecting
+      setShowCustomInput(true);
+      setDropdownVisible(false);
+    } else {
+      setSelectedOption(option);
+      setShowCustomInput(false);
+      setDropdownVisible(false);
+    }
+  };
+
+  const confirmCustom = () => {
+    const days = customDays.trim();
+    if (days && !isNaN(days)) {
+      setSelectedOption(`${days} Days`);
+      setCustomDays('');
+      setShowCustomInput(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
       <Text style={styles.label}>Payment Status</Text>
 
+      {/* Header */}
       <TouchableOpacity
         style={styles.dropdownHeader}
-        onPress={() => setDropdownVisible(!dropdownVisible)}
+        onPress={() => {
+          setDropdownVisible(v => !v);
+          setShowCustomInput(false);
+        }}
         activeOpacity={0.8}>
         <Text style={styles.selectedText}>{selectedOption}</Text>
-        <Icon name="chevron-down-outline" size={20} color="#999" />
+        <Icon
+          name={dropdownVisible ? 'chevron-up-outline' : 'chevron-down-outline'}
+          size={20}
+          color="#999"
+        />
       </TouchableOpacity>
 
+      {/* Options List */}
       {dropdownVisible && (
         <View style={styles.dropdownBody}>
-          {paymentOptions.map((option, index) => (
+          {paymentOptions.map(option => (
             <TouchableOpacity
-              key={index}
+              key={option}
               style={[
                 styles.option,
                 option === 'Custom' && styles.customOption,
               ]}
-              onPress={() => {
-                setSelectedOption(option);
-                setDropdownVisible(false);
-              }}>
+              onPress={() => onOptionPress(option)}>
               <Text
                 style={[
                   styles.optionText,
@@ -45,10 +80,30 @@ const PaymentDropdown = () => {
           ))}
         </View>
       )}
+
+      {/* Custom Days Input */}
+      {showCustomInput && (
+        <View style={styles.customInputContainer}>
+          <TextInput
+            style={styles.customInput}
+            value={customDays}
+            onChangeText={setCustomDays}
+            placeholder="Enter number of days"
+            placeholderTextColor="#999"
+            keyboardType="numeric"
+            returnKeyType="done"
+            onSubmitEditing={confirmCustom}
+          />
+          <TouchableOpacity
+            style={styles.confirmButton}
+            onPress={confirmCustom}>
+            <Text style={styles.confirmText}>OK</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };
-
 
 const styles = StyleSheet.create({
   container: {
@@ -94,6 +149,32 @@ const styles = StyleSheet.create({
   },
   customText: {
     color: '#555',
+  },
+  customInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  customInput: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 16,
+    color: '#333',
+  },
+  confirmButton: {
+    marginLeft: 8,
+    backgroundColor: '#f1f1f1',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  confirmText: {
+    color: '#555',
+    fontSize: 16,
   },
 });
 

@@ -10,27 +10,29 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableWithoutFeedback,
-  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../common/BottomButton';
 
 const AddDispatchModal = ({visible, onClose, onSave}) => {
-  const [qty, setQty] = useState('');
-  const [unit, setUnit] = useState('KG');
-  const [unitPrice, setUnitPrice] = useState('');
-  const [currency, setCurrency] = useState('INR');
-  const [productSearch, setProductSearch] = useState('');
+  // Product and Warehouse States
+  const [productSearchQuery, setProductSearchQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState([]);
-  const [showUnitDropdown, setShowUnitDropdown] = useState(false);
-  const [showCurrencyDropdown, setShowCurrencyDropdown] = useState(false);
-  const [showProductDropdown, setShowProductDropdown] = useState(false);
+  const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false);
+
+  // Quantity and Pricing States
+  const [quantity, setQuantity] = useState('');
+  const [selectedUnit, setSelectedUnit] = useState('KG');
+  const [unitPrice, setUnitPrice] = useState('');
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
   const [narration, setNarration] = useState('');
 
-  const units = ['KG', 'Litre', 'Box'];
-  const currencies = ['INR', 'USD', 'EUR'];
-  const productList = [
+  // Dropdown Visibility States
+  const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
+  const [isCurrencyDropdownOpen, setIsCurrencyDropdownOpen] = useState(false);
+
+  const productOptions = [
     'Apple iPhone 14 Pro',
     'Samsung Galaxy S23',
     'Sony WH-1000XM5 Headphones',
@@ -43,36 +45,30 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     'HP Envy 6055e Printer',
     'Amazon Echo Dot (5th Gen)',
     'Lenovo ThinkPad X1 Carbon',
-    'Bose SoundLink Revolve+',
-    'Asus ROG Strix G15',
-    'Samsung 4K Smart TV 55"',
-    'JBL Flip 6 Bluetooth Speaker',
-    'Google Pixel 7',
-    'Realme Narzo 60x',
-    'Xiaomi Mi Smart Band 7',
-    'OnePlus Nord CE 3 Lite',
   ];
+  const unitOptions = ['KG', 'Litre', 'Box'];
+  const currencyOptions = ['INR', 'USD', 'EUR'];
 
   const resetForm = () => {
-    setQty('');
-    setUnit('KG');
+    setProductSearchQuery('');
+    setQuantity('');
+    setSelectedUnit('KG');
     setUnitPrice('');
-    setCurrency('INR');
-    setProductSearch('');
-    setFilteredProducts([]);
-    setShowUnitDropdown(false);
-    setShowCurrencyDropdown(false);
-    setShowProductDropdown(false);
+    setSelectedCurrency('INR');
     setNarration('');
+    setIsProductDropdownOpen(false);
+    setIsUnitDropdownOpen(false);
+    setIsCurrencyDropdownOpen(false);
+    setFilteredProducts([]);
   };
 
-  const handleSaveAndUse = () => {
+  const handleSave = () => {
     const data = {
-      productName: productSearch,
-      quantity: qty,
-      unit,
+      productName: productSearchQuery,
+      quantity,
+      unit: selectedUnit,
       unitPrice,
-      currency,
+      currency: selectedCurrency,
       narration,
     };
     onSave?.(data);
@@ -80,37 +76,35 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     onClose();
   };
 
-  const handleJustSave = () => {
-    const data = {
-      productName: productSearch,
-      quantity: qty,
-      unit,
-      unitPrice,
-      currency,
-      narration,
-    };
-    onSave?.(data);
-    // resetForm();
-    onClose();
+  const handleProductSearch = text => {
+    setProductSearchQuery(text);
+    if (text.length >= 2) {
+      const filtered = productOptions.filter(p =>
+        p.toLowerCase().includes(text.toLowerCase()),
+      );
+      setFilteredProducts(filtered);
+      setIsProductDropdownOpen(true);
+    } else {
+      setIsProductDropdownOpen(false);
+    }
   };
 
-  const renderDropdown = (
-    items,
-    selectedValue,
-    onSelect,
-    showDropdown,
-    setShowDropdown,
-  ) => (
+  const selectProduct = product => {
+    setProductSearchQuery(product);
+    setIsProductDropdownOpen(false);
+  };
+
+  const renderDropdownTrigger = (selectedValue, isOpen, setOpen) => (
     <TouchableOpacity
-      style={styles.dropdownTrigger}
-      onPress={() => setShowDropdown(!showDropdown)}
+      style={styles.modernDropdownTrigger}
+      onPress={() => setOpen(!isOpen)}
       activeOpacity={0.7}>
-      <Text style={styles.dropdownText}>{selectedValue}</Text>
+      <Text style={styles.modernDropdownText}>{selectedValue}</Text>
       <Icon
         name="chevron-down-outline"
         size={16}
         color="#6B7280"
-        style={[styles.chevronIcon, showDropdown && styles.chevronRotated]}
+        style={isOpen && {transform: [{rotate: '180deg'}]}}
       />
     </TouchableOpacity>
   );
@@ -119,12 +113,12 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     label,
     placeholder,
     value,
-    onChangeText,
+    onChange,
     dropdownItems,
-    selectedDropdown,
-    onDropdownSelect,
-    showDropdown,
-    setShowDropdown,
+    selectedValue,
+    onSelect,
+    isOpen,
+    setOpen,
   ) => (
     <View style={styles.smallInput}>
       <Text style={styles.label}>{label}</Text>
@@ -135,37 +129,30 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
           placeholderTextColor="#8F939E"
           keyboardType="numeric"
           value={value}
-          onChangeText={onChangeText}
+          onChangeText={onChange}
         />
         <View style={styles.verticalDivider} />
-        {renderDropdown(
-          dropdownItems,
-          selectedDropdown,
-          onDropdownSelect,
-          showDropdown,
-          setShowDropdown,
-        )}
+        {renderDropdownTrigger(selectedValue, isOpen, setOpen)}
       </View>
-      {showDropdown && (
-        <View style={styles.dropdownMenu}>
-          {dropdownItems.map((item, index) => (
+      {isOpen && (
+        <View style={styles.modernDropdownMenu}>
+          {dropdownItems.map((item, idx) => (
             <TouchableOpacity
-              key={item}
-              style={styles.dropdownItem}
+              key={item + idx}
+              style={styles.modernDropdownItem}
               onPress={() => {
-                onDropdownSelect(item);
-                setShowDropdown(false);
-              }}>
+                onSelect(item);
+                setOpen(false);
+              }}
+              activeOpacity={0.6}>
               <Text
                 style={[
-                  styles.dropdownItemText,
-                  selectedDropdown === item && styles.selectedItem,
+                  styles.modernDropdownItemText,
+                  selectedValue === item &&
+                    styles.modernDropdownItemTextSelected,
                 ]}>
                 {item}
               </Text>
-              {selectedDropdown === item && (
-                <Icon name="checkmark" size={16} color="E5E7EB" />
-              )}
             </TouchableOpacity>
           ))}
         </View>
@@ -174,124 +161,112 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
   );
 
   return (
-    <Modal visible={visible} transparent animationType="slide">
-      <TouchableWithoutFeedback
-        onPress={() => {
-          Keyboard.dismiss();
-          onClose();
-        }}>
-        <View style={styles.backdrop}>
-          <TouchableWithoutFeedback onPress={() => {}}>
-            <View style={styles.modal}>
-              <ScrollView showsVerticalScrollIndicator={false}>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                  }}>
-                  <Text style={styles.header}>Add Dispatch Items</Text>
-                  <TouchableOpacity onPress={onClose}>
-                    <Icon name="close" color={'#6F7C97'} size={26} />
-                  </TouchableOpacity>
-                </View>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={onClose} // Android back button
+    >
+      {/* 1) tappable backdrop */}
+      <TouchableWithoutFeedback onPress={onClose}>
+        <View style={styles.backdrop} />
+      </TouchableWithoutFeedback>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.backdrop}>
+        <TouchableWithoutFeedback>
+          <View style={styles.modal}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}>
+                <Text style={styles.header}>Add Dispatch Items</Text>
+                <TouchableOpacity onPress={onClose}>
+                  <Icon name="close" color="#6F7C97" size={26} />
+                </TouchableOpacity>
+              </View>
 
-                <Text style={styles.subtext}>
-                  Fill The Form For Information
-                </Text>
+              <Text style={styles.subtext}>Fill The Form For Information</Text>
 
-                {/* Product Name */}
+              {/* Product Search */}
+              <View>
                 <Text style={styles.label}>Product Name</Text>
                 <View style={styles.inputWithIcon}>
                   <Icon name="search" size={20} style={styles.iconLeft} />
                   <TextInput
-                    value={productSearch}
+                    value={productSearchQuery}
                     placeholder="Search Product"
                     placeholderTextColor="#8F939E"
-                    style={[styles.input1, {paddingLeft: 20}]}
-                    onChangeText={text => {
-                      setProductSearch(text);
-                      if (text.length >= 2) {
-                        const filtered = productList.filter(item =>
-                          item.toLowerCase().includes(text.toLowerCase()),
-                        );
-                        setFilteredProducts(filtered);
-                        setShowProductDropdown(true);
-                      } else {
-                        setShowProductDropdown(false);
-                      }
-                    }}
+                    style={[styles.input1, {paddingLeft: 24}]}
+                    onChangeText={handleProductSearch}
                   />
                 </View>
-
-                {/* Suggestions */}
-                {showProductDropdown && filteredProducts.length > 0 && (
+                {isProductDropdownOpen && filteredProducts.length > 0 && (
                   <View style={styles.dropdownList}>
-                    {filteredProducts.map((item, index) => (
+                    {filteredProducts.map((p, i) => (
                       <TouchableOpacity
-                        key={index}
-                        onPress={() => {
-                          setProductSearch(item);
-                          setShowProductDropdown(false);
-                        }}
-                        style={styles.dropdownItem}>
-                        <Text style={styles.dropdownItemText}>{item}</Text>
+                        key={p + i}
+                        style={styles.dropdownItem}
+                        onPress={() => selectProduct(p)}
+                        activeOpacity={0.6}>
+                        <Text style={styles.dropdownText}>{p}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
                 )}
+              </View>
 
-                {/* Quantity and Unit Price */}
-                <View style={styles.row}>
-                  {renderInputWithDropdown(
-                    'QTY. & Unit',
-                    '199',
-                    qty,
-                    setQty,
-                    units,
-                    unit,
-                    setUnit,
-                    showUnitDropdown,
-                    setShowUnitDropdown,
-                  )}
-                  {renderInputWithDropdown(
-                    'Unit Price',
-                    '₹5,000',
-                    unitPrice,
-                    setUnitPrice,
-                    currencies,
-                    currency,
-                    setCurrency,
-                    showCurrencyDropdown,
-                    setShowCurrencyDropdown,
-                  )}
-                </View>
+              {/* QTY & Unit / Unit Price & Currency */}
+              <View style={styles.row}>
+                {renderInputWithDropdown(
+                  'QTY. & Unit',
+                  '199',
+                  quantity,
+                  setQuantity,
+                  unitOptions,
+                  selectedUnit,
+                  setSelectedUnit,
+                  isUnitDropdownOpen,
+                  setIsUnitDropdownOpen,
+                )}
+                {renderInputWithDropdown(
+                  'Unit Price',
+                  '₹5,000',
+                  unitPrice,
+                  setUnitPrice,
+                  currencyOptions,
+                  selectedCurrency,
+                  setSelectedCurrency,
+                  isCurrencyDropdownOpen,
+                  setIsCurrencyDropdownOpen,
+                )}
+              </View>
 
-                {/* Narration */}
-                <View style={{marginBottom: 10}}>
-                  <Text style={styles.label}>Narration/Notes</Text>
-                  <TextInput
-                    style={[styles.input, {height: 50}]}
-                    multiline
-                    placeholder="Enter Notes"
-                    placeholderTextColor="#8F939E"
-                    value={narration}
-                    onChangeText={setNarration}
-                  />
-                </View>
-              </ScrollView>
-            </View>
-          </TouchableWithoutFeedback>
-          <CustomBottomButton
-            buttonText="Save & Use"
-            secondButtonText="Save"
-            showSecondButton={true}
-            onPress={handleSaveAndUse}
-            onSecondPress={handleJustSave}
-            buttonColor="#07624C"
-            textColor="#FFFFFF"
-          />
-        </View>
-      </TouchableWithoutFeedback>
+              {/* Narration */}
+              <View style={styles.field}>
+                <Text style={styles.label}>Narration/Notes</Text>
+                <TextInput
+                  style={[styles.input, {height: 80}]}
+                  multiline
+                  placeholder="Enter Notes"
+                  placeholderTextColor="#8F939E"
+                  value={narration}
+                  onChangeText={setNarration}
+                />
+              </View>
+            </ScrollView>
+          </View>
+        </TouchableWithoutFeedback>
+
+        <CustomBottomButton
+          onPress={handleSave}
+          buttonText="Save"
+          buttonColor="#07624C"
+          textColor="#FFFFFF"
+        />
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
@@ -306,10 +281,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F5FA',
     paddingHorizontal: 12,
     paddingTop: 16,
+    paddingBottom: 10,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    paddingBottom: 0,
-    maxHeight: '85%',
+    maxHeight: '100%',
   },
   header: {
     fontSize: 18,
@@ -319,6 +294,7 @@ const styles = StyleSheet.create({
   subtext: {
     color: 'gray',
     marginBottom: 16,
+    marginTop: 4,
     fontSize: 13,
   },
   label: {
@@ -338,16 +314,22 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     color: '#000',
   },
+  input1: {
+    flex: 1,
+    fontSize: 14,
+    color: '#000',
+  },
+
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginTop: 1,
   },
   smallInput: {
     flex: 1,
     minWidth: '45%',
     marginHorizontal: 4,
-    marginVertical: 8,
+    marginVertical: 2,
   },
   qtyUnitBox: {
     flexDirection: 'row',
@@ -369,14 +351,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5E7EB',
     marginVertical: 8,
   },
-  dropdownTrigger: {
+  // Modern Dropdown Styles
+  modernDropdownTrigger: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
   },
-  dropdownText: {
+  modernDropdownText: {
     fontSize: 14,
     color: '#374151',
     fontWeight: '500',
@@ -388,7 +371,7 @@ const styles = StyleSheet.create({
   chevronRotated: {
     transform: [{rotate: '180deg'}],
   },
-  dropdownMenu: {
+  modernDropdownMenu: {
     position: 'absolute',
     top: 85,
     left: 0,
@@ -397,21 +380,46 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
+
     elevation: 8,
     zIndex: 1000,
+    overflow: 'hidden',
   },
-  dropdownItem: {
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+  modernDropdownMenuTypeB: {
+    top: 50,
+    left: 0,
+    right: 0,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    zIndex: 1000,
+    overflow: 'hidden',
+  },
+
+  modernDropdownItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    backgroundColor: '#FFFFFF',
+  },
+  modernDropdownItemBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: '#F3F4F6',
   },
-  dropdownItemText: {
+  modernDropdownItemText: {
     fontSize: 14,
     color: '#374151',
+    fontWeight: '500',
   },
-  selectedItem: {
-    fontWeight: 'bold',
+  modernDropdownItemTextSelected: {
+    color: '374151',
+    fontWeight: '600',
+  },
+  dropdownItem: {
+    padding: 12,
   },
   inputWithIcon: {
     flexDirection: 'row',
@@ -429,11 +437,6 @@ const styles = StyleSheet.create({
     left: 12,
     color: '#888',
   },
-  input1: {
-    flex: 1,
-    fontSize: 14,
-    color: '#000',
-  },
   dropdownList: {
     backgroundColor: '#fff',
     borderColor: Colors.border,
@@ -441,6 +444,10 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginTop: 4,
     paddingVertical: 4,
+  },
+  dropdownText: {
+    color: '#333',
+    fontSize: 14,
   },
 });
 

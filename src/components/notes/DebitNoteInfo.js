@@ -15,20 +15,16 @@ import AddProductSection from '../quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
+import SearchReferenceDropdown from './ReferenceSearch';
 
 const DebitNoteInfo = () => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
-  const [searchReferenceQuery, setSearchReferenceQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [dateValues, setDateValues] = useState({
     dueDate: new Date(),
   });
-
-  const filteredInvoice = referenceInvoice.filter(name =>
-    name.toLowerCase().includes(searchReferenceQuery.toLowerCase()),
-  );
 
   const handleDatePress = fieldKey => {
     setSelectedDateField(fieldKey);
@@ -41,6 +37,10 @@ const DebitNoteInfo = () => {
       [selectedDateField]: date,
     }));
     setShowCalendar(false);
+  };
+
+  const handleInvoiceSelect = invoice => {
+    console.log('Selected invoice:', invoice);
   };
 
   return (
@@ -91,34 +91,13 @@ const DebitNoteInfo = () => {
         enableAddCustomer={false}
       />
 
-      {/* Reference Invoice */}
-      <View style={styles.section}>
-        <Text style={styles.label}>Reference Invoice</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={styles.iconLeft}
-          />
-          <TextInput
-            value={searchReferenceQuery}
-            onChangeText={setSearchReferenceQuery}
-            placeholder="Search Reference Invoice"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-        </View>
-
-        {searchReferenceQuery.trim().length > 1 &&
-          (filteredInvoice.length > 0 ? (
-            <View style={styles.resultItem}>
-              <Text style={styles.resultText}>{filteredInvoice[0]}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          ))}
-      </View>
+      <SearchReferenceDropdown
+        label="Reference Invoice"
+        data={referenceInvoice}
+        placeholder="Search Reference Invoice"
+        iconName="document-text-outline"
+        onSelect={handleInvoiceSelect}
+      />
 
       {/* Notes */}
       <View style={styles.field}>
@@ -208,41 +187,6 @@ const styles = StyleSheet.create({
   },
   chevronIcon: {
     marginLeft: 'auto',
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: Colors.white,
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  iconLeft: {
-    marginRight: 8,
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomColor: Colors.border,
-    borderBottomWidth: 1,
-  },
-  resultText: {
-    fontSize: 15,
-    color: '#333',
-    marginLeft: 10,
-  },
-  noResult: {
-    marginTop: 10,
-    textAlign: 'center',
-    color: '#999',
-    fontStyle: 'italic',
   },
   field: {
     marginTop: 10,
