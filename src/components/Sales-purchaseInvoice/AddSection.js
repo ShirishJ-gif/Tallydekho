@@ -147,7 +147,7 @@ const AddSection = ({
             </View>
 
             <View style={styles.logisticsRow}>
-              <View style={[styles.detailItem,{marginLeft:10}]}>
+              <View style={[styles.detailItem, {marginLeft: 10}]}>
                 <Text style={styles.labelText}>Amount</Text>
                 <Text style={styles.valueText}>{item.amount}</Text>
               </View>
@@ -188,6 +188,7 @@ const AddSection = ({
         visible={showVendorModal}
         onClose={handleLogisticsModalClose}
         onSave={handleLogisticsSave}
+        modalHeight={0.8}
       />
     </View>
   );

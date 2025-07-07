@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableWithoutFeedback,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
@@ -91,8 +92,12 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
 
   const selectProduct = product => {
     setProductSearchQuery(product);
-    setIsProductDropdownOpen(false);
+    setTimeout(() => {
+      setIsProductDropdownOpen(false);
+      Keyboard.dismiss();
+    }, 50); // allows UI to process input update
   };
+  
 
   const renderDropdownTrigger = (selectedValue, isOpen, setOpen) => (
     <TouchableOpacity

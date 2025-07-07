@@ -219,9 +219,7 @@ const AccountDetailsNew = () => {
         title="Ledgers"
         rightIcon="file"
         leftIcon="chevron-left"
-        onLeftPress={() => navigation.navigate('ledger')}
-
-      
+        onLeftPress={() => navigation.goBack()}
       />
 
       <ScrollView style={styles.container}>
@@ -257,7 +255,6 @@ const AccountDetailsNew = () => {
           contentContainerStyle={styles.listContent}
         />
       </ScrollView>
-   
     </>
   );
 };
