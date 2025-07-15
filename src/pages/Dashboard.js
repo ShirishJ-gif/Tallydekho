@@ -160,7 +160,7 @@ const Dashboard = ({navigation}) => {
           {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
         </View>
       </View>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={isSearching ? styles.searchingcontainer : styles.container}>
           {/* Conditional Rendering: Show Search Results or Dashboard */}

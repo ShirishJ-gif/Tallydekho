@@ -5,6 +5,7 @@ import Header from '../components/common/Header';
 import PayableCard from '../components/payables/PayableCard';
 import PayablesPayments from '../components/payables/Payments';
 import Colors from '../utils/Colors';
+import PaymentNew from '../components/recievables/PaymentsNew';
 
 const PayableScreen = ({route}) => {
   const {label, amount, change} = route.params;
@@ -13,7 +14,7 @@ const PayableScreen = ({route}) => {
   return (
     <>
       <Header
-        title="Payable"
+        title="Payables"
         leftIcon="chevron-left"
         rightIconType="Ionicons"
         rightIcon="filter"
@@ -21,15 +22,11 @@ const PayableScreen = ({route}) => {
         // onRightPress={() => console.log('Open Settings')}
       />
       <View style={styles.container}>
-        <PayableCard label={'Total Payables'}></PayableCard>
+        <PayableCard label={'Total Payables'} />
 
-        <PayablesPayments title={'Outstanding Payments'} />
-        {/* 
-        <Text style={styles.title}>{label}</Text>
-        <Text style={styles.amount}>Amount: {amount}</Text>
-        <Text style={styles.change}>Change: {change}</Text> */}
+        {/* <PayablesPayments title={'Outstanding Payments'} /> */}
+        <PaymentNew />
       </View>
-
     </>
   );
 };

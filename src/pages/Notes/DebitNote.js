@@ -14,7 +14,9 @@ const DebitNote = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <DebitNoteInfo />
         <Summary showPaymentDropdown={false} />
         <BottomArea />

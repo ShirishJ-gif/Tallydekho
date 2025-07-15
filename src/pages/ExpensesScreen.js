@@ -55,7 +55,7 @@ const ExpenseScreen = () => {
         onLeftPress={() => navigation.goBack()}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <View style={{}}>
           <FlatList
             data={data}

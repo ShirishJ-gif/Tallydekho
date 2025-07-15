@@ -19,7 +19,9 @@ const PurchaseInvoice = ({navigation}) => {
         rightIcon={'upload'}
         // onRightPress={() => navigation.navigate('createParty')}
       />
-       <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <PurchaseInvoiceInfo />
         <AddOrderSection stockButtonText="Add Product ＋" />
         <Summary showPaymentDropdown={true} />

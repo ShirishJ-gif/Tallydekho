@@ -90,7 +90,7 @@ const PurchaseHistory = ({navigation}) => {
       </View>
 
       {/* Credit Consumption History Section */}
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.historyContainer}>
           <Text style={styles.sectionTitle}>Credit consumption history</Text>
           <FlatList

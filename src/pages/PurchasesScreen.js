@@ -24,7 +24,9 @@ const PurchasesScreen = () => {
         onLeftPress={() => navigation.goBack()}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ScrollView style={styles.maincontainer}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.maincontainer}>
         <FlatList
           data={data}
           scrollEnabled={false}

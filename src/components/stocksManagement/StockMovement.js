@@ -23,7 +23,7 @@ const StockMovement = () => {
       />
       <View
         style={{bottomborderWidth: 1, borderColor: 'red', marginTop: 1}}></View>
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         {/* Stock Movement Details */}
         <View style={styles.borderedCard}>
           <View style={styles.headerRow}>

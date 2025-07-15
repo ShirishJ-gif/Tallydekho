@@ -14,7 +14,9 @@ const CreditNote = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <CreditNoteInfo />
         <Summary showPaymentDropdown={false} />
         <BottomArea />

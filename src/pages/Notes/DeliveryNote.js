@@ -14,7 +14,9 @@ const DeliveryNote = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <DeliveryNoteInfo />
         <Summary showPaymentDropdown={false} />
         <BottomArea

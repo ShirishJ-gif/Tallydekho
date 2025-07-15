@@ -34,10 +34,6 @@ const ReceivablesScreen = ({route}) => {
         />
         {/* <Payments title={'Outstanding Payments'} /> */}
         <PaymentNew />
-
-        {/* <Text style={styles.title}>{label}</Text>
-        <Text style={styles.amount}>Amount: {amount}</Text>
-        <Text style={styles.change}>Change: {change}</Text> */}
       </ScrollView>
      
     </>
@@ -50,20 +46,6 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },
-  // title: {
-  //   fontSize: 22,
-  //   fontWeight: 'bold',
-  //   marginBottom: 12,
-  // },
-  // amount: {
-  //   fontSize: 18,
-  //   marginBottom: 6,
-  //   color: '#333',
-  // },
-  // change: {
-  //   fontSize: 16,
-  //   color: '#777',
-  // },
 });
 
 export default ReceivablesScreen;

@@ -14,7 +14,7 @@ const Voucher = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <VoucherInfo />
         <VoucherForm />
         <BottomArea buttonText="Submit Voucher" showSecondButton={true} />

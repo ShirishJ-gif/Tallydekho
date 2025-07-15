@@ -46,13 +46,13 @@ const NetCashCard = () => {
         <CashflowCard
           iconName="trending-up"
           title="Net Cash"
-          amount="606676677.21"
+          amount="60667667.21"
           color={'#54C392'}
         />
         <CashflowCard
           iconName="bar-chart"
           title="Gross Cash"
-          amount="123456897.50"
+          amount="12345687.50"
           color={'#F9DC68'}
         />
       </View>

@@ -17,7 +17,9 @@ const SaleOrders = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={''}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <SalesOrderInfo />
 
         <AddOrderSection
@@ -28,7 +30,7 @@ const SaleOrders = ({navigation}) => {
         />
 
         <Summary showPaymentDropdown={true} />
-        
+
         <BottomArea
           buttonText="Submit Sales Order"
           showSecondButton={false}

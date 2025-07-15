@@ -18,7 +18,9 @@ const SalesInvoiceScreen = ({navigation}) => {
         // rightIcon={'user-plus'}
         // onRightPress={() => navigation.navigate('createParty')}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         <SalesInvoiceInfo />
         <AddSection
           stockHeading="Item/Services"

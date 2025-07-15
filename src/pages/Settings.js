@@ -84,6 +84,7 @@ const SettingsScreen = () => {
           data={settingsData}
           removeClippedSubviews={false}
           keyExtractor={item => item.title}
+          showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({item}) => (
             <View>

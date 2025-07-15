@@ -222,7 +222,7 @@ const AccountDetailsNew = () => {
         onLeftPress={() => navigation.goBack()}
       />
 
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <View style={styles.searchContainer}>
           <Icon
             name="search"

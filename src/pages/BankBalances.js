@@ -18,12 +18,11 @@ const BankBalancesScreen = ({route}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}  style={styles.container}>
         <PayableCard label={'Total Balances'} />
         <CardList />
         <BankBalanceBody />
       </ScrollView>
-
     </>
   );
 };

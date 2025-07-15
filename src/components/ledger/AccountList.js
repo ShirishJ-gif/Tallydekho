@@ -144,7 +144,7 @@ const AccountList = () => {
   );
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={styles.accountBox}>
         {/* Header with Icon */}
         <View style={styles.headerContainer}>
@@ -161,7 +161,7 @@ const AccountList = () => {
           data={accounts}
           keyExtractor={item => item.id}
           renderItem={renderItem}
-          showsVerticalScrollIndicator={false}
+         
         />
       </View>
     </ScrollView>
