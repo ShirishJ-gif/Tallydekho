@@ -10,6 +10,7 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
+
 const Payments = ({title}) => {
   const [activeTab, setActiveTab] = useState('All');
   const navigation = useNavigation();

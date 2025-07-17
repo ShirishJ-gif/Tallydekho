@@ -10,27 +10,13 @@ import Colors from '../../utils/Colors';
 const NetCashCard = () => {
   const navigation = useNavigation();
 
-  // Map labels to corresponding screen names
-  const screenMapping = {
-    Receivables: 'receivable',
-    Payments: 'payment',
-    Receipts: 'receipt',
-    Payables: 'payable',
-    'Bank Balances': 'bankBalances',
-    'Cash in Hand': 'CashinHand',
-    'Loans/ODs': 'loans',
-  };
-
   // Function to handle row click
   const handleRowPress = item => {
-    const screenName = screenMapping[item.label];
-    if (screenName) {
-      navigation.navigate(screenName, {
-        label: item.label,
-        amount: item.amount,
-        change: item.change,
-      });
-    }
+    navigation.navigate('CashDetailScreen', {
+      label: item.label,
+      amount: item.amount,
+      change: item.change,
+    });
   };
 
   return (

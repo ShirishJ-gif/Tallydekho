@@ -24,11 +24,16 @@ const Header = ({
   leftIconColor = '#8F939E',
   style,
   hideBottomBorder = false, // New prop
+  rightIcon2,
+  rightIcon2Type = 'Feather',
+  onRightPress2,
+  rightIcon2Color = '#8F939E',
 }) => {
   const navigation = useNavigation();
 
   const LeftIconComponent = iconSets[leftIconType] || Feather;
   const RightIconComponent = iconSets[rightIconType] || Feather;
+  const RightIconComponent2 = iconSets[rightIcon2Type] || Feather;
 
   return (
     <View
@@ -37,10 +42,12 @@ const Header = ({
         !hideBottomBorder && styles.headerBorder, // Conditionally apply border
         style,
       ]}>
-      <TouchableOpacity
-        onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
-        <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
-      </TouchableOpacity>
+      <View style={styles.leftIconContainer}>
+        <TouchableOpacity
+          onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
+          <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
+        </TouchableOpacity>
+      </View>
 
       <TextSemibold
         style={styles.headerTitle}
@@ -52,11 +59,22 @@ const Header = ({
 
       <View style={styles.rightIconContainer}>
         {rightIcon && (
-          <TouchableOpacity onPress={onRightPress}>
+          <TouchableOpacity
+            onPress={onRightPress}
+            style={{marginLeft: rightIcon2 ? 1 : 0}}>
             <RightIconComponent
               name={rightIcon}
               size={24}
               color={rightIconColor}
+            />
+          </TouchableOpacity>
+        )}
+        {rightIcon2 && (
+          <TouchableOpacity onPress={onRightPress2}>
+            <RightIconComponent2
+              name={rightIcon2}
+              size={24}
+              color={rightIcon2Color}
             />
           </TouchableOpacity>
         )}
@@ -83,8 +101,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   rightIconContainer: {
-    width: 30,
-    alignItems: 'flex-end',
+    flexDirection: 'row',
+    minWidth: 30,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 12,
+  },
+  leftIconContainer: {
+    minWidth: 54, // 2 icons * 24px + gap
+    alignItems: 'flex-start',
+    justifyContent: 'center',
   },
 });
 

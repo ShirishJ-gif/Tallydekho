@@ -12,7 +12,6 @@ import {
 import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {allItems, categoryColors} from '../utils/Constants';

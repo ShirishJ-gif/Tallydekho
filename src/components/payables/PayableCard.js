@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 8,
     borderRadius: 10,
-    marginBottom: 10,
+    // marginBottom: 10, // leave marginBottom out for now
   },
   leftSection: {
     flexDirection: 'row',

@@ -18,7 +18,7 @@ const LoansBody = () => {
   const [isFilterVisible, setIsFilterVisible] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('7D');
 
-    const navigation = useNavigation();
+  const navigation = useNavigation();
 
   const filterModal = useMemo(() => {
     return (
@@ -53,6 +53,13 @@ const LoansBody = () => {
     },
     {
       id: '4',
+      title: 'Sales Revenue',
+      date: 'Jan, 20 2025',
+      amount: '₹500,000',
+      status: 'Pending',
+    },
+    {
+      id: '5',
       title: 'Sales Revenue',
       date: 'Jan, 20 2025',
       amount: '₹500,000',

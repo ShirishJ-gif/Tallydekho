@@ -11,7 +11,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 
-const Payments = ({title}) => {
+const CashInHandPayments = ({title}) => {
   const [activeTab, setActiveTab] = useState('Cash Inflow');
 
   const navigation = useNavigation();
@@ -226,4 +226,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Payments;
+export default CashInHandPayments;

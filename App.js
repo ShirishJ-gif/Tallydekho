@@ -1,4 +1,3 @@
-
 import React, {useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {NavigationContainer} from '@react-navigation/native';
@@ -12,7 +11,6 @@ import OtpScreen from './src/pages/OtpScreen';
 import GetStarted from './src/pages/GetStartedScreen';
 import Dashboard from './src/pages/Dashboard';
 import Reports from './src/pages/Reports';
-import Settings from './src/pages/Settings';
 import BottomNav from './src/components/common/NavBar';
 import StockManagement from './src/pages/StocksManagement';
 import Ledger from './src/pages/Ledger';
@@ -31,12 +29,6 @@ import Voucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';
-import ReceivablesScreen from './src/pages/Recievables';
-import PaymentsScreen from './src/pages/Payments';
-import PayableScreen from './src/pages/Payable';
-import BankBalancesScreen from './src/pages/BankBalances';
-import CashinHand from './src/pages/CashinHand';
-import LoansScreen from './src/pages/Loans';
 import PurchaseHistory from './src/components/settings/PurchaseHistory';
 import SubscriptionScreen from './src/components/settings/Subscriptions';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
@@ -45,7 +37,6 @@ import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
 import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/Filter/FilterPerfect';
 import FilterScreenNew from './src/pages/Filter/Filternew';
-import AccountDetails from './src/components/ledger/AccountDetails';
 import EditProfile from './src/components/settings/EditProfile';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
@@ -58,15 +49,14 @@ import Parties from './src/pages/Parties';
 import CreateParty from './src/components/parties/CreateParty';
 import PartyDetails from './src/components/parties/PartyDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
-import AccountDetailsNew from './src/components/ledger/AccountDetailsNew';
 import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
 import Quotation from './src/pages/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
-import Receipts from './src/pages/Receipts';
-
+import CashDetailScreen from './src/pages/CashDetailScreen';
+import LedgerDetails from './src/components/ledger/LedgerDetails';
 
 // Custom Bottom Nav
 
@@ -83,7 +73,7 @@ function MainTabs() {
       <Tab.Screen name="dashboard" component={Dashboard} />
       <Tab.Screen name="report" component={Reports} />
       <Tab.Screen name="stocks" component={StockManagement} />
-      <Tab.Screen name="ledger" component={Ledger} />
+      <Tab.Screen name="ledger" component={Ledger}  />
       {/* <Tab.Screen name="sales" component={SalesScreen} />
       <Tab.Screen name="expenses" component={ExpenseScreen} />
       <Tab.Screen name="purchases" component={PurchasesScreen} /> */}
@@ -136,10 +126,6 @@ export default function App() {
           <Stack.Screen name="MainTabs" component={MainTabs} />
           <Stack.Screen name="settings" component={SettingsScreen} />
           <Stack.Screen name="notification" component={NotificationsScreen} />
-          {/* <Stack.Screen name="ledger" component={Ledger} />
-          <Stack.Screen name="stocks" component={StockManagement} /> */}
-          {/* <Stack.Screen name="notification" component={NotificationsScreen} /> */}
-          {/* <Stack.Screen name="report" component={Reports} /> */}
           <Stack.Screen name="sales" component={SalesScreen} />
           <Stack.Screen name="expenses" component={ExpenseScreen} />
           <Stack.Screen name="purchases" component={PurchasesScreen} />
@@ -158,13 +144,8 @@ export default function App() {
           <Stack.Screen name="parties" component={Parties} />
           <Stack.Screen name="createParty" component={CreateParty} />
           <Stack.Screen name="partyDetails" component={PartyDetails} />
-          <Stack.Screen name="receivable" component={ReceivablesScreen} />
-          <Stack.Screen name="payment" component={PaymentsScreen} />
-          <Stack.Screen name="payable" component={PayableScreen} />
-          <Stack.Screen name="receipt" component={Receipts} />
-          <Stack.Screen name="bankBalances" component={BankBalancesScreen} />
-          <Stack.Screen name="CashinHand" component={CashinHand} />
-          <Stack.Screen name="loans" component={LoansScreen} />
+          <Stack.Screen name="ledgerDetails" component={LedgerDetails} />
+          <Stack.Screen name="CashDetailScreen" component={CashDetailScreen} />
           <Stack.Screen
             name="receivablesDetail"
             component={ReceivablesDetail}
@@ -187,19 +168,6 @@ export default function App() {
           />
           <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
           <Stack.Screen name="barcodeScanner" component={CameraScreen} />
-          <Stack.Screen
-            name="accountdetailsNew"
-            component={AccountDetailsNew}
-          />
-          {/* <Stack.Screen name="payablesDetail" component={PayablesDetail} /> */}
-          {/* <Stack.Screen name="accountDetails" component={AccountDetails} /> */}
-          {/* <Stack.Screen
-            name="accountdetailsNew"
-            component={AccountDetailsNew}
-          /> */}
-          {/* <Stack.Screen name="dashboard" component={Dashboard} /> */}
-          {/* <Stack.Screen name="notification" component={NotificationsScreen} />
-          /> */}
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />
