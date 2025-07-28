@@ -7,21 +7,46 @@ import {getStatusStyle} from '../../utils/Constants';
 
 const DetailList = ({
   data = [],
+  filters = {},
   onItemPress,
   headerTitle = 'Invoices',
-  FilterModalComponent, // Pass a modal component if needed
+  FilterModalComponent,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [isFilterModalVisible, setFilterModalVisible] = useState(false);
 
-  // Sorting logic when "Overdue" is selected
-  const sortedPayments = [...data].sort((a, b) => {
-    if (selectedFilter === 'Overdue') {
-      const priority = {Unpaid: 1, Partial: 2, Paid: 3};
-      return (priority[a.status] || 4) - (priority[b.status] || 4);
-    }
-    return 0;
-  });
+ const filteredData = data.filter(item => {
+   // Status filter
+   const statusMatch = (() => {
+     if (!filters.status || filters.status === 'Any Other') return true;
+     return item.status.toLowerCase() === filters.status.toLowerCase(); // ✅ exact match
+   })();
+
+
+   // Amount filter
+   const amount = parseInt(item.amount.replace(/[₹,]/g, '')) || 0;
+   const amountMatch = (() => {
+     if (filters.amount === 'Less than ₹10,000') return amount < 10000;
+     if (filters.amount === '₹10,000 - ₹50,000')
+       return amount >= 10000 && amount <= 50000;
+     if (filters.amount === 'More than ₹50,000') return amount > 50000;
+     if (filters.amount === 'More than ₹100,000') return amount > 100000;
+     return true;
+   })();
+
+   return statusMatch && amountMatch;
+ });
+
+ // Sorting
+ const sortedPayments = [...filteredData].sort((a, b) => {
+   if (selectedFilter === 'Overdue') {
+     const priority = {Unpaid: 1, Partial: 2, Paid: 3}; // Make sure statuses match your data
+     return (priority[a.status] || 4) - (priority[b.status] || 4);
+   }
+   return 0;
+ });
+
+
 
   return (
     <View style={styles.container}>

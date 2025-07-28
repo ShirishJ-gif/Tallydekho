@@ -1,4 +1,4 @@
-import React from 'react';
+import React , {useState} from 'react';
 import {
   View,
   Text,
@@ -14,8 +14,11 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../utils/Colors';
 import TableNew from '../components/Invoice/TableWithApi';
+import CompleteInvoiceModal from '../components/Invoice/MarkasPaidModal';
 
 const InvoiceScreen = ({route, navigation}) => {
+
+  const [modalVisible, setModalVisible] = useState(false);
   const {status} = route.params;
   return (
     <>
@@ -28,18 +31,6 @@ const InvoiceScreen = ({route, navigation}) => {
       />
       <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <InvoiceComponent
-          fromName="John Doe"
-          fromAddress={[
-            '1234 Elm Street',
-            'Apt. 567',
-            'Springfield, IL 62704',
-            'United States',
-          ]}
-          fromCompany="Samsung Electronics"
-          salesOrderNumber="ORD-#0111"
-          invoiceDate="24/11/2024"
-          dueDate="28/11/2024"
-          billTo="Samsung Electronics Company Limited"
           status={status} // Can be 'paid', 'partially_paid', 'Unpaid' , 'Partial'
         />
         <Table />
@@ -48,7 +39,9 @@ const InvoiceScreen = ({route, navigation}) => {
         <Narration />
       </ScrollView>
       <View style={styles.bottomcontainer}>
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => setModalVisible(true)}>
           <FontAwesome name="check-circle" size={18} color="white" />
           <Text style={styles.buttonText}>Mark as paid</Text>
         </TouchableOpacity>
@@ -58,6 +51,11 @@ const InvoiceScreen = ({route, navigation}) => {
           <Text style={styles.shareText}>Share</Text>
         </TouchableOpacity>
       </View>
+
+      <CompleteInvoiceModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+      />
     </>
   );
 };

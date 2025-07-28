@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef , useCallback} from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
 } from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
@@ -82,21 +83,7 @@ const data = [
     id: '10',
     name: 'Everest Exports',
     type: 'Sundry Debtor',
-    amount: '₹ 17,600.00',
-    amountType: 'Dr',
-  },
-  {
-    id: '11',
-    name: 'Royal Foods',
-    type: 'Sundry Creditor',
-    amount: '₹ 6,400.00',
-    amountType: 'Cr',
-  },
-  {
-    id: '12',
-    name: 'Delta Chemicals',
-    type: 'Sundry Debtor',
-    amount: '₹ 13,900.00',
+    amount: '₹ 00.00',
     amountType: 'Dr',
   },
 ];
@@ -108,6 +95,18 @@ const LedgerBody = () => {
   const [openRowKey, setOpenRowKey] = useState(null);
   const rowRefs = useRef({});
   const navigation = useNavigation();
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        Object.values(rowRefs.current).forEach(ref => {
+          if (ref && typeof ref.closeRow === 'function') ref.closeRow();
+        });
+        setOpenRowKey(null);
+      };
+    }, []),
+  );
+
 
   const handleSortAlpha = () => {
     setSortType('alpha');
@@ -125,7 +124,7 @@ const LedgerBody = () => {
     const colors = ['#0EA371', '#007E7D', '#00394F', '#00263D'];
     return (
       <SwipeRow
-        rightOpenValue={-100}
+        rightOpenValue={-110}
         disableRightSwipe
         ref={ref => {
           if (ref) rowRefs.current[item.id] = ref;
@@ -145,13 +144,14 @@ const LedgerBody = () => {
         }}>
         {/* Hidden row (actions) */}
         <View style={styles.rowBack}>
-          {/* <TouchableOpacity style={styles.actionButton}>
-            <MaterialIcons name="phone" size={22} color="#fff" />
+          <TouchableOpacity
+            style={[styles.actionButton, {backgroundColor: '#fff'}]}>
+            <MaterialIcons name="phone" size={22} color="#6F7C97" />
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.actionButton, {backgroundColor: '#25D366'}]}>
-            <FontAwesome name="whatsapp" size={22} color="#fff" />
-          </TouchableOpacity> */}
+            style={[styles.actionButton, {backgroundColor: '#fff'}]}>
+            <FontAwesome name="whatsapp" size={22} color="#25D366" />
+          </TouchableOpacity>
         </View>
         {/* Visible row (card) */}
         <TouchableWithoutFeedback
@@ -176,13 +176,15 @@ const LedgerBody = () => {
             </View>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Text style={styles.amount}>{item.amount}</Text>
-              <Text
-                style={[
-                  styles.crdr,
-                  item.amountType === 'Cr' ? styles.cr : styles.dr,
-                ]}>
-                {item.amountType === 'Cr' ? ' Cr.' : ' Dr.'}
-              </Text>
+              {item.amount !== '₹ 00.00' && (
+                <Text
+                  style={[
+                    styles.crdr,
+                    item.amountType === 'Cr' ? styles.cr : styles.dr,
+                  ]}>
+                  {item.amountType === 'Cr' ? ' Cr.' : ' Dr.'}
+                </Text>
+              )}
             </View>
           </View>
         </TouchableWithoutFeedback>
@@ -191,6 +193,17 @@ const LedgerBody = () => {
   };
 
   const filteredData = data.filter(item => {
+    // Filter by selectedType (Credit/Debit) and remove zero-amount entries only if a type is selected
+    if (selectedType === 'Credit') {
+      const numericAmount = parseFloat(item.amount.replace(/[^\d.]/g, ''));
+      if (item.amountType !== 'Cr' || numericAmount === 0) return false;
+    } else if (selectedType === 'Debit') {
+      const numericAmount = parseFloat(item.amount.replace(/[^\d.]/g, ''));
+      if (item.amountType !== 'Dr' || numericAmount === 0) return false;
+    }
+    // When no type is selected, show all entries (including zero-amount)
+
+    // Filter by search text
     const search = searchText.trim().toLowerCase();
     if (!search) return true;
     return (
@@ -271,16 +284,16 @@ const LedgerBody = () => {
         <TouchableOpacity
           onPress={handleSortAlpha}
           style={{marginLeft: 'auto', marginRight: 12}}>
-          <MaterialIcons
-            name="sort"
-            size={22}
+          <FontAwesome
+            name="sort-alpha-asc"
+            size={20}
             color={sortType === 'alpha' ? Colors.primaryText : '#888'}
           />
         </TouchableOpacity>
-        <TouchableOpacity onPress={handleSortAmount}>
-          <MaterialIcons
-            name="filter-list"
-            size={22}
+        <TouchableOpacity onPress={handleSortAmount} style={{marginRight: 12}}>
+          <FontAwesome
+            name="sort-numeric-asc"
+            size={20}
             color={sortType === 'amount' ? Colors.primaryText : '#888'}
           />
         </TouchableOpacity>
@@ -395,7 +408,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#007E7D',
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 10,

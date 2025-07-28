@@ -13,6 +13,7 @@ import Colors from '../../utils/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitchTwo from '../common/CustomSwitchTwo';
+import CustomSwitch from '../common/CustomSwitch';
 
 const natureOptions = ['Assets', 'Liabilities', 'Income', 'Expense'];
 const partyOptions = ['Party 1', 'Party 2'];
@@ -142,7 +143,8 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 placeholderTextColor={Colors.secondaryText}
               />
               <Text style={[styles.drLabel, {marginRight: 10}]}>Dr</Text>
-              <CustomSwitchTwo isOn={true} />
+              <CustomSwitch/>
+              {/* <CustomSwitchTwo isOn={true} /> */}
               {/* <Switch
                 value={isCredit}
                 onValueChange={setIsCredit}

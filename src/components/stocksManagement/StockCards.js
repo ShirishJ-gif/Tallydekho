@@ -30,7 +30,7 @@ const StockCards = () => {
           icon="alert-circle-outline"
           title="Low Stock Items"
           value="130"
-          onPress={() => navigation.navigate('parties')}
+          onPress={(console.log('open'))}
         />
       </View>
     </>

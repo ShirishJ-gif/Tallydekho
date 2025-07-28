@@ -13,7 +13,7 @@ import {PieChart} from 'react-native-svg-charts';
 import Colors from '../../utils/Colors';
 import LedgerInformationModal from './LedgerInformationModal';
 import LedgerTilesList from './LedgerTilesList';
-import CustomCalendar from '../../pages/Calender';
+import CustomCalendar from '../common/Calender';
 
 const LedgerDetails = () => {
   const route = useRoute();
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 12,
     padding: 16,
-    marginBottom: 16,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: '#fff',

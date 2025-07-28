@@ -1,26 +1,24 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import {getStatusStyle} from '../../utils/Constants'; // Ensure this import is correct
+import {getStatusStyle} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
 
-const InvoiceComponent = ({
-  fromName,
-  fromAddress,
-  fromCompany,
-  salesOrderNumber,
-  invoiceDate,
-  dueDate,
-  billTo,
-  status,
-}) => {
-  // // Check if status is passed correctly
-  // console.log('Status:', status); // Make sure this matches one of the cases ('Paid', 'Unpaid', etc.)
+const InvoiceComponent = ({status}) => {
+  // Dummy Data
+  const fromName = 'John Doe';
+  const fromAddress = [
+    '1234 Elm Street',
+    'Apt. 567',
+    'Springfield, IL 62704',
+    'United States',
+  ];
+  const fromCompany = 'Samsung Electronics';
+  const salesOrderNumber = 'ORD-#0111';
+  const invoiceDate = '24/11/2024';
+  const dueDate = '28/11/2024';
+  const billTo = 'Samsung Electronics Company Limited';
 
-  // Get the style for the given status
   const statusStyle = getStatusStyle(status);
-
-  // // Check if statusStyle is being calculated correctly
-  // console.log('Status Style:', statusStyle);
 
   return (
     <View style={styles.container}>
@@ -40,9 +38,7 @@ const InvoiceComponent = ({
           <View style={styles.fromSection}>
             <Text style={styles.name}>{fromName}</Text>
             {fromAddress.map((address, index) => (
-              <Text key={index} style={styles.address}>
-                {address}
-              </Text>
+              <Text key={index} style={styles.address}>{address}</Text>
             ))}
           </View>
           <View style={styles.orderDetails}>
@@ -58,19 +54,16 @@ const InvoiceComponent = ({
             </Text>
           </View>
         </View>
+
         <View style={styles.billToContainer}>
           <Text style={{fontWeight: 'bold', fontSize: 14}}>Bill to</Text>
-          <Text style={[styles.name, {marginLeft: 10, marginTop: 3}]}>
-            {billTo}
-          </Text>
+          <Text style={[styles.name, {marginLeft: 10, marginTop: 3}]}>{billTo}</Text>
         </View>
 
         <View style={{marginLeft: 15}}>
           <View style={styles.fromSection}>
             {fromAddress.map((address, index) => (
-              <Text key={index} style={styles.address}>
-                {address}
-              </Text>
+              <Text key={index} style={styles.address}>{address}</Text>
             ))}
           </View>
         </View>
@@ -97,13 +90,14 @@ const InvoiceComponent = ({
           />
           <Text
             style={[styles.statusbadgeText, {color: statusStyle.textColor}]}>
-            {status} {/* Displaying the status text */}
+            {status}
           </Text>
         </View>
       </View>
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   container: {

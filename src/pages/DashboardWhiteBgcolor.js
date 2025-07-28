@@ -23,7 +23,7 @@ import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
 import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
-import CustomCalendar from './Calender';
+import CustomCalendar from '../components/common/Calender';
 import Colors from '../utils/Colors';
 
 const DashboardNew = ({navigation}) => {

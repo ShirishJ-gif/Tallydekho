@@ -611,9 +611,9 @@ import {
 } from 'react-native';
 import {Calendar} from 'react-native-calendars';
 import DropDownPicker from 'react-native-dropdown-picker';
-import {months} from '../utils/Constants';
+import {months} from '../../utils/Constants';
 import Icon from 'react-native-vector-icons/Feather';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 
 const CustomCalendar = ({
   label = 'Filter by date range',

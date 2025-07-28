@@ -305,24 +305,24 @@ const QuickActionsModal = ({visible, onClose}) => {
 
 const BottomNav = () => {
   const [modalVisible, setModalVisible] = useState(false);
-  // const [activeTab, setActiveTab] = useState('dashboard'); // ✅ Default active tab
   const navigation = useNavigation();
+
   const currentRoute = useNavigationState(state => {
-    const tabRoute = state.routes.find(r => r.name === 'MainTabs');
-    if (!tabRoute) return null;
-
-    const nestedState = tabRoute.state || {};
-    const index = nestedState.index || 0;
-    const nestedRoute = nestedState.routes?.[index];
-
-    return nestedRoute?.name;
+    try {
+      const tab = state.routes.find(r => r.name === 'MainTabs');
+      const nested = tab?.state?.routes?.[tab.state.index];
+      return nested?.name || '';
+    } catch {
+      return '';
+    }
   });
 
-  // useEffect(() => {
-  //   if (currentRoute) {
-  //     setActiveTab(currentRoute);
-  //   }
-  // }, [currentRoute]);
+  const tabs = [
+    {name: 'dashboard', label: 'Home', icon: 'home'},
+    {name: 'ledger', label: 'Ledger', icon: 'settings'},
+    {name: 'stocks', label: 'Stocks', icon: 'bar-chart-2'},
+    {name: 'report', label: 'Reports', icon: 'file'},
+  ];
 
   const getColor = tabName => (currentRoute === tabName ? '#000' : '#888');
 
@@ -334,30 +334,25 @@ const BottomNav = () => {
       />
 
       <View style={styles.navContainer}>
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            // setActiveTab('dashboard');
-            navigation.navigate('MainTabs', {screen: 'dashboard'});
-          }}>
-          <Icon name="home" size={24} color={getColor('dashboard')} />
-          <Text style={[styles.navText, {color: getColor('dashboard')}]}>
-            Home
-          </Text>
-        </TouchableOpacity>
+        {tabs.slice(0, 2).map(tab => (
+          <TouchableOpacity
+            key={tab.name}
+            style={styles.navItem}
+            onPress={() =>
+              navigation.navigate('MainTabs', {
+                screen: tab.name,
+                params: {},
+                merge: true,
+              })
+            }>
+            <Icon name={tab.icon} size={24} color={getColor(tab.name)} />
+            <Text style={[styles.navText, {color: getColor(tab.name)}]}>
+              {tab.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
 
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            // setActiveTab('ledger');
-            navigation.navigate('MainTabs', {screen: 'ledger'});
-          }}>
-          <Icon name="settings" size={24} color={getColor('ledger')} />
-          <Text style={[styles.navText, {color: getColor('ledger')}]}>
-            Ledger
-          </Text>
-        </TouchableOpacity>
-
+        {/* Center Plus Button */}
         <TouchableOpacity
           style={styles.plusButton}
           onPress={() => setModalVisible(true)}>
@@ -366,29 +361,23 @@ const BottomNav = () => {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            // setActiveTab('stocks');
-            navigation.navigate('MainTabs', {screen: 'stocks'});
-          }}>
-          <Icon name="bar-chart-2" size={24} color={getColor('stocks')} />
-          <Text style={[styles.navText, {color: getColor('stocks')}]}>
-            Stocks
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            // setActiveTab('report');
-            navigation.navigate('MainTabs', {screen: 'report'});
-          }}>
-          <Icon name="file" size={24} color={getColor('report')} />
-          <Text style={[styles.navText, {color: getColor('report')}]}>
-            Reports
-          </Text>
-        </TouchableOpacity>
+        {tabs.slice(2).map(tab => (
+          <TouchableOpacity
+            key={tab.name}
+            style={styles.navItem}
+            onPress={() =>
+              navigation.navigate('MainTabs', {
+                screen: tab.name,
+                params: {},
+                merge: true,
+              })
+            }>
+            <Icon name={tab.icon} size={24} color={getColor(tab.name)} />
+            <Text style={[styles.navText, {color: getColor(tab.name)}]}>
+              {tab.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
     </View>
   );

@@ -45,14 +45,11 @@ import PurchaseOrders from './src/pages/Order/PurchaseOrders';
 import StockMovement from './src/components/stocksManagement/StockMovement';
 import Warehouses from './src/pages/Warehouses';
 import WarehouseDetail from './src/components/stocksManagement/WarehouseDetails';
-import Parties from './src/pages/Parties';
-import CreateParty from './src/components/parties/CreateParty';
-import PartyDetails from './src/components/parties/PartyDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
 import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
-import Quotation from './src/pages/Quotation';
+import Quotation from './src/pages/Quotations/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
@@ -73,7 +70,7 @@ function MainTabs() {
       <Tab.Screen name="dashboard" component={Dashboard} />
       <Tab.Screen name="report" component={Reports} />
       <Tab.Screen name="stocks" component={StockManagement} />
-      <Tab.Screen name="ledger" component={Ledger}  />
+      <Tab.Screen name="ledger" component={Ledger} />
       {/* <Tab.Screen name="sales" component={SalesScreen} />
       <Tab.Screen name="expenses" component={ExpenseScreen} />
       <Tab.Screen name="purchases" component={PurchasesScreen} /> */}
@@ -141,9 +138,6 @@ export default function App() {
           <Stack.Screen name="stockMovement" component={StockMovement} />
           <Stack.Screen name="warehouse" component={Warehouses} />
           <Stack.Screen name="warehouseDetail" component={WarehouseDetail} />
-          <Stack.Screen name="parties" component={Parties} />
-          <Stack.Screen name="createParty" component={CreateParty} />
-          <Stack.Screen name="partyDetails" component={PartyDetails} />
           <Stack.Screen name="ledgerDetails" component={LedgerDetails} />
           <Stack.Screen name="CashDetailScreen" component={CashDetailScreen} />
           <Stack.Screen

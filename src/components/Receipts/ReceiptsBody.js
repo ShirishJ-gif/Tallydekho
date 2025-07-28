@@ -8,7 +8,7 @@ import PaymentCard from '../payments/PaymentsCard';
 import {getStatusStyle} from '../../utils/Constants';
 
 const ReceiptBody = () => {
-  const [selectedFilter, setSelectedFilter] = useState('7D');
+  const [selectedFilter, setSelectedFilter] = useState('6M');
   const navigation = useNavigation();
 
   const payments = [

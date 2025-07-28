@@ -82,7 +82,8 @@ const LedgerFilterModal = ({visible, onClose, onApply}) => {
               />
             </TouchableOpacity>
             <View style={styles.hideZeroRow}>
-              <CustomSwitchTwo isOn={hideZero} onToggle={setHideZero} />
+              <CustomSwitch />
+              {/* <CustomSwitchTwo isOn={hideZero} onToggle={setHideZero} /> */}
               <Text style={styles.switchLabel}>Hide Zero</Text>
             </View>
           </View>
@@ -101,7 +102,6 @@ const LedgerFilterModal = ({visible, onClose, onApply}) => {
               ))}
             </View>
           )}
-
           <Text style={styles.label}>Group</Text>
           {/* Group Search */}
           <View style={styles.groupRow}>
@@ -127,6 +127,7 @@ const LedgerFilterModal = ({visible, onClose, onApply}) => {
               <FlatList
                 data={filteredGroups}
                 keyExtractor={item => item}
+                removeClippedSubviews={false}
                 renderItem={({item}) => (
                   <TouchableOpacity
                     style={styles.groupDropdownItem}
@@ -197,6 +198,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 12,
     marginRight: 14,
+    justifyContent: 'space-between', // Added to push chevron to end
   },
   dropdownText: {
     fontSize: 16,
