@@ -24,7 +24,9 @@ const PurchasesScreen = () => {
         onLeftPress={() => navigation.goBack()}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.maincontainer}>
         <FlatList
           data={data}
           scrollEnabled={false}
@@ -34,11 +36,11 @@ const PurchasesScreen = () => {
           )}
           removeClippedSubviews={false}
         />
-        <RecentPurchases></RecentPurchases>
-        <View style={styles.containernew}>
+        <RecentPurchases />
+        <View style={styles.container}>
           {/* Heading with Icon */}
-          <View style={styles.headernew}>
-            <Text style={styles.headingnew}>Purchases Invoices</Text>
+          <View style={styles.header}>
+            <Text style={styles.heading}>Purchases Invoices</Text>
             <Feather name="more-horizontal" size={20} color="gray" />
           </View>
 
@@ -50,54 +52,41 @@ const PurchasesScreen = () => {
             amount="5,000"
             isPaid={true}
           />
+          <InvoiceCard
+            invoiceNumber="001234"
+            companyName="Larsen & Victor Company Limited"
+            date="24/01/2025"
+            amount="5,000"
+            isPaid={true}
+          />
         </View>
       </ScrollView>
-      <BottomNav></BottomNav>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  maincontainer: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
     marginTop: 10,
     marginBottom: 10,
   },
-  card: {
-    padding: 16,
-    marginVertical: 8,
-    borderRadius: 10,
-    backgroundColor: '#f9f9f9',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 5,
-  },
-  rowBetween: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  icon: {
-    marginRight: 10,
-  },
-  containernew: {
+  container: {
     backgroundColor: Colors.white,
-    padding: 16,
+    padding: 10,
     borderRadius: 10,
     shadowColor: Colors.black,
     marginTop: 10,
   },
-  headernew: {
+  header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 10,
   },
-  headingnew: {
+  heading: {
     fontSize: 16,
     fontWeight: 'bold',
   },

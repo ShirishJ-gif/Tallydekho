@@ -30,7 +30,7 @@ const FilterBar = () => {
       <ScrollView
         horizontal={true}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{padding: 10}}>
+        contentContainerStyle={{padding: 6}}>
         <DropdownButton title="Category" />
         <DropdownButton title="Warehouse Location" />
         <DropdownButton title="Low stock" />

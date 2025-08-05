@@ -1,6 +1,19 @@
-import React from 'react';
-import {View, Text, FlatList, Image, StyleSheet} from 'react-native';
+import React, {useState, useRef} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  Dimensions,
+} from 'react-native';
 import Colors from '../../utils/Colors';
+import {useNavigation} from '@react-navigation/native';
+
+const {width: screenWidth} = Dimensions.get('window');
+const CARD_WIDTH = 242;
+const CARD_MARGIN = 15;
 
 const data = [
   {
@@ -38,51 +51,112 @@ const data = [
   },
 ];
 
-const Card = ({item}) => (
-  <View style={[styles.card, {backgroundColor: item.color}]}>
-    <View style={styles.header}>
-      <Image source={{uri: item.image}} style={styles.profileImage} />
-      <View style={styles.textContainer}>
-        <Text style={styles.title}>{item.name}</Text>
-        <Text style={styles.cardNumber}>{item.maskedCard}</Text>
+const Card = ({item}) => {
+  const navigation = useNavigation();
+
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => navigation.navigate('bankStatements', {card: item})}>
+      <View style={[styles.card, {backgroundColor: item.color}]}>
+        <View style={styles.header}>
+          <Image source={{uri: item.image}} style={styles.profileImage} />
+          <View style={styles.textContainer}>
+            <Text style={styles.title}>{item.name}</Text>
+            <Text style={styles.cardNumber}>{item.maskedCard}</Text>
+          </View>
+        </View>
+        <Text style={styles.user}>
+          {item.user} • {item.date}
+        </Text>
+        <Text style={styles.balance}>{item.balance}</Text>
+        <Text style={styles.updatedText}>
+          Last updated at {item.lastUpdated}
+        </Text>
       </View>
+    </TouchableOpacity>
+  );
+};
+
+const PaginationDots = ({data, currentIndex}) => {
+  return (
+    <View style={styles.paginationContainer}>
+      {data.map((_, index) => (
+        <View
+          key={index}
+          style={[
+            styles.dot,
+            {
+              backgroundColor: index === currentIndex ? 'green' : 'lightgrey',
+              width: index === currentIndex ? 8 : 8,
+            },
+          ]}
+        />
+      ))}
     </View>
-    <Text style={styles.user}>
-      {item.user} • {item.date}
-    </Text>
-    <Text style={styles.balance}>{item.balance}</Text>
-    <Text style={styles.updatedText}>Last updated at {item.lastUpdated}</Text>
-  </View>
-);
+  );
+};
 
 const CardList = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const flatListRef = useRef(null);
+
+  const handleScroll = event => {
+    const contentOffsetX = event.nativeEvent.contentOffset.x;
+    const index = Math.round(contentOffsetX / (CARD_WIDTH + CARD_MARGIN));
+    setCurrentIndex(index);
+  };
+
+  const getItemLayout = (data, index) => ({
+    length: CARD_WIDTH + CARD_MARGIN,
+    offset: (CARD_WIDTH + CARD_MARGIN) * index,
+    index,
+  });
+
   return (
-    <FlatList
-      data={data}
-      removeClippedSubviews={false}
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      keyExtractor={item => item.id}
-      contentContainerStyle={styles.list}
-      renderItem={({item}) => <Card item={item} />}
-    />
+    <View style={styles.container}>
+      <FlatList
+        ref={flatListRef}
+        data={data}
+        removeClippedSubviews={false}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={item => item.id}
+        contentContainerStyle={styles.list}
+        renderItem={({item}) => <Card item={item} />}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        snapToInterval={CARD_WIDTH + CARD_MARGIN}
+        snapToAlignment="start"
+        decelerationRate="fast"
+        getItemLayout={getItemLayout}
+        pagingEnabled={false}
+      />
+      <PaginationDots data={data} currentIndex={currentIndex} />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop:6
+  },
   list: {
     paddingHorizontal: 10,
   },
   card: {
     marginTop: 10,
     width: 242,
+    height:160,
     borderRadius: 15,
-    padding: 15,
+    padding: 18, 
     marginRight: 15,
     shadowColor: Colors.black,
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
+    justifyContent: 'space-between', // Better spacing distribution
+    // shadowOpacity: 0.1,
+    // shadowRadius: 10,
+    // elevation: 5,
   },
   header: {
     flexDirection: 'row',
@@ -112,15 +186,28 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   balance: {
-    fontSize: 20,
+    fontSize: 24, // Increased font size
     fontWeight: 'bold',
     color: Colors.white,
     marginTop: 10,
   },
   updatedText: {
     fontSize: 12,
-    color: '#ddd',
+    color: '#FFFFFF',
     marginTop: 5,
+  },
+  paginationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+  },
+  dot: {
+    height: 8,
+    width:8,
+    borderRadius: 8,
+    marginHorizontal: 4,
   },
 });
 

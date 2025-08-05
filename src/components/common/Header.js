@@ -20,21 +20,34 @@ const Header = ({
   rightIconType = 'Feather',
   onLeftPress,
   onRightPress,
-  rightIconColor = '#8F939E', // Default color 
+  rightIconColor = '#8F939E',
   leftIconColor = '#8F939E',
   style,
+  hideBottomBorder = false, // New prop
+  rightIcon2,
+  rightIcon2Type = 'Feather',
+  onRightPress2,
+  rightIcon2Color = '#8F939E',
 }) => {
   const navigation = useNavigation();
 
   const LeftIconComponent = iconSets[leftIconType] || Feather;
   const RightIconComponent = iconSets[rightIconType] || Feather;
+  const RightIconComponent2 = iconSets[rightIcon2Type] || Feather;
 
   return (
-    <View style={[styles.header, style]}>
-      <TouchableOpacity
-        onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
-        <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
-      </TouchableOpacity>
+    <View
+      style={[
+        styles.header,
+        !hideBottomBorder && styles.headerBorder, // Conditionally apply border
+        style,
+      ]}>
+      <View style={styles.leftIconContainer}>
+        <TouchableOpacity
+          onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
+          <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
+        </TouchableOpacity>
+      </View>
 
       <TextSemibold
         style={styles.headerTitle}
@@ -46,11 +59,22 @@ const Header = ({
 
       <View style={styles.rightIconContainer}>
         {rightIcon && (
-          <TouchableOpacity onPress={onRightPress}>
+          <TouchableOpacity
+            onPress={onRightPress}
+            style={{marginLeft: rightIcon2 ? 1 : 0}}>
             <RightIconComponent
               name={rightIcon}
               size={24}
               color={rightIconColor}
+            />
+          </TouchableOpacity>
+        )}
+        {rightIcon2 && (
+          <TouchableOpacity onPress={onRightPress2}>
+            <RightIconComponent2
+              name={rightIcon2}
+              size={24}
+              color={rightIcon2Color}
             />
           </TouchableOpacity>
         )}
@@ -68,16 +92,25 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 15,
   },
+  headerBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
   headerTitle: {
-    // fontSize: 18,
-    // fontWeight: '600',
     textAlign: 'center',
-    // color: Colors.primaryTitle,
-    flex: 1, // Keeps the title centered
+    flex: 1,
   },
   rightIconContainer: {
-    width: 30, // Reserves space to prevent shifting
-    alignItems: 'flex-end',
+    flexDirection: 'row',
+    minWidth: 30,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 12,
+  },
+  leftIconContainer: {
+    minWidth: 54, // 2 icons * 24px + gap
+    alignItems: 'flex-start',
+    justifyContent: 'center',
   },
 });
 

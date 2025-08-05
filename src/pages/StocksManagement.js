@@ -2,8 +2,6 @@ import React from 'react';
 import {View, StyleSheet, ScrollView} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
-
-import BottomNav from '../components/common/NavBar';
 import StockCards from '../components/stocksManagement/StockCards';
 import ProductList from '../components/stocksManagement/ProductsList';
 import FilterBar from '../components/stocksManagement/Dropdown';
@@ -12,22 +10,22 @@ import {useNavigation} from '@react-navigation/native';
 import Colors from '../utils/Colors';
 
 const StockManagement = () => {
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        navigation.reset({
-          index: 0,
-          routes: [{name: 'dashboard'}],
-        });
-        return true; // Prevent default back action
-      };
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const onBackPress = () => {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{name: 'dashboard'}],
+  //       });
+  //       return true; // Prevent default back action
+  //     };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+  //     BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [navigation]),
-  );
+  //     return () =>
+  //       BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  //   }, [navigation]),
+  // );
 
   const navigation = useNavigation();
   return (
@@ -38,15 +36,14 @@ const StockManagement = () => {
         // leftIcon="chevron-left"
         rightIconType="Ionicons"
         rightIcon="filter"
-        // onLeftPress={() => navigation.navigate('dashboard')}
+        // onLeftPress={() => }
         // onRightPress={() => console.log('Open Settings')}
       />
       <ScrollView style={styles.container}>
-        <FilterBar></FilterBar>
-        <StockCards></StockCards>
-        <ProductList></ProductList>
+        <FilterBar />
+        <StockCards />
+        <ProductList />
       </ScrollView>
-      <BottomNav />
     </>
   );
 };
@@ -54,8 +51,8 @@ const StockManagement = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
-    backgroundColor:Colors.backgroundColorPrimary,
+    padding: 8,
+    backgroundColor: Colors.backgroundColorPrimary,
   },
 });
 

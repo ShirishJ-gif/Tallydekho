@@ -197,11 +197,11 @@ const PairTallywithPasskey = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={styles.iconContainer}
         onPress={() => navigation.goBack()}>
         <View style={styles.iconBackground}>{Icons.Left(24, '#07624c')}</View>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       <View style={styles.logoRow}>
         <Image source={require('../assets/logo.png')} style={styles.logo} />
         <Text style={styles.tallyDekhoText}>Tallydekho</Text>
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logoRow: {
-    marginTop: 17,
+    marginTop: 50,
     paddingTop: 20,
     flexDirection: 'row',
     marginBottom: 20,

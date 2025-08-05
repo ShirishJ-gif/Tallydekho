@@ -10,26 +10,13 @@ import Colors from '../../utils/Colors';
 const NetCashCard = () => {
   const navigation = useNavigation();
 
-  // Map labels to corresponding screen names
-  const screenMapping = {
-    Receivables: 'receivable',
-    'Payments/Receipts': 'payment',
-    Payables: 'payable',
-    'Bank Balances': 'bankBalances',
-    'Cash in Hand': 'CashinHand',
-    'Loans/ODs': 'loans',
-  };
-
   // Function to handle row click
   const handleRowPress = item => {
-    const screenName = screenMapping[item.label];
-    if (screenName) {
-      navigation.navigate(screenName, {
-        label: item.label,
-        amount: item.amount,
-        change: item.change,
-      });
-    }
+    navigation.navigate('CashDetailScreen', {
+      label: item.label,
+      amount: item.amount,
+      change: item.change,
+    });
   };
 
   return (
@@ -45,13 +32,13 @@ const NetCashCard = () => {
         <CashflowCard
           iconName="trending-up"
           title="Net Cash"
-          amount="606676677.21"
+          amount="60667667.21"
           color={'#54C392'}
         />
         <CashflowCard
           iconName="bar-chart"
           title="Gross Cash"
-          amount="123456897.50"
+          amount="12345687.50"
           color={'#F9DC68'}
         />
       </View>
@@ -64,10 +51,34 @@ const NetCashCard = () => {
         />
       </View>
 
-      <View style={styles.metricsContainer}>
+      {/* <View style={styles.metricsContainer}>
         {financialMetrics.map((item, index) => (
           <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
             <View style={styles.metricRow}>
+              <View style={styles.metricLabelContainer}>
+                <Text style={styles.metricLabel}>{item.label}</Text>
+              </View>
+              <View style={styles.metricAmountContainer}>
+                <Text style={styles.metricAmount}>{item.amount}</Text>
+              </View>
+              <View style={styles.metricChangeContainer}>
+                <Text style={[styles.metricChange, {color: item.changeColor}]}>
+                  {item.change}
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ))}
+      </View> */}
+
+      <View style={styles.metricsContainer}>
+        {financialMetrics.map((item, index) => (
+          <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
+            <View
+              style={[
+                styles.metricRow,
+                index === financialMetrics.length - 1 && {borderBottomWidth: 0}, // remove border for last item
+              ]}>
               <View style={styles.metricLabelContainer}>
                 <Text style={styles.metricLabel}>{item.label}</Text>
               </View>
@@ -130,8 +141,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 6,
-    borderBottomWidth: 0.5,
-    borderBottomColor: '#E0E0E0',
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   // metricRow: {
   //   flexDirection: 'row',

@@ -2,8 +2,9 @@ import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import PaymentDropdown from './PaymentStatus';
 
-const Summary = () => {
+const Summary = ({showPaymentDropdown = false}) => {
   const [expanded, setExpanded] = useState(true);
 
   return (
@@ -30,15 +31,18 @@ const Summary = () => {
           </TouchableOpacity>
         </View>
         <View style={styles.rightSection}>
-          <Feather name="refresh-ccw" size={16} color="#6B7280" />
+          {/* <Feather name="refresh-ccw" size={18} color="#6B7280" /> */}
           <Text style={styles.amountText}>₹125,000</Text>
         </View>
       </View>
-
       {/* Expanded Details */}
       {expanded && (
         <View style={styles.detailsContainer}>
           <View style={styles.innerContainer}>
+            <View style={styles.row}>
+              <Text style={styles.textGray}>Subtotal</Text>
+              <Text style={styles.amount}>₹5,000</Text>
+            </View>
             <View style={styles.row}>
               <Text style={styles.textGray}>Taxes</Text>
               <Text style={styles.amount}>₹5,000</Text>
@@ -54,16 +58,16 @@ const Summary = () => {
           </View>
         </View>
       )}
+      {showPaymentDropdown && <PaymentDropdown />}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderTopLeftRadius:8,
+    borderTopRightRadius:8,
     backgroundColor: Colors.white,
-    borderColor: Colors.border,
     marginTop: 10,
   },
   headerContainer: {
@@ -82,8 +86,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderTopWidth: 1,
     borderColor: Colors.border,
-    bottomborderWidth: 1,
-    borderColor: '#F0EFF4',
   },
   innerContainer: {
     backgroundColor: '#F7F9FC',
@@ -111,7 +113,7 @@ const styles = StyleSheet.create({
   amountText: {
     color: '#16C47F',
     fontWeight: 'bold',
-    fontSize: 14,
+    fontSize: 20,
     marginLeft: 5,
   },
   detailsContainer: {

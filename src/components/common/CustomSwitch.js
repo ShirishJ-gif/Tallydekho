@@ -1,32 +1,35 @@
-import React, {useState, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {View, TouchableOpacity, Animated, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 
 const CustomSwitch = () => {
-  const [isEnabled, setIsEnabled] = useState(false);
+  const [isOn, setIsOn] = useState(false);
   const animation = useRef(new Animated.Value(0)).current;
 
-  const toggleSwitch = () => {
+  useEffect(() => {
     Animated.timing(animation, {
-      toValue: isEnabled ? 0 : 1,
+      toValue: isOn ? 1 : 0,
       duration: 200,
       useNativeDriver: false,
     }).start();
-    setIsEnabled(!isEnabled);
-  };
+  }, [isOn]);
 
   const switchBackgroundColor = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: ['#ccc', '#4cd964'], // Gray when off, Green when on
+    outputRange: ['#ccc', '#16C47F'],
   });
 
   const translateX = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [2, 22], // Moves thumb from left to right
+    outputRange: [2, 22],
   });
 
+  const handleToggle = () => {
+    setIsOn(prev => !prev);
+  };
+
   return (
-    <TouchableOpacity activeOpacity={1} onPress={toggleSwitch}>
+    <TouchableOpacity activeOpacity={1} onPress={handleToggle}>
       <Animated.View
         style={[
           styles.switchContainer,
@@ -49,8 +52,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   switchThumb: {
-    width: 20,
-    height: 20,
+    width: 18,
+    height: 18,
     borderRadius: 20,
     backgroundColor: Colors.white,
   },

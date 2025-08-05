@@ -76,7 +76,6 @@
 
 // export default DateRangeSelector;
 
-
 import React, {useState} from 'react';
 import {View, Text, Pressable, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
@@ -133,7 +132,7 @@ const styles = StyleSheet.create({
   },
   button: {
     paddingVertical: 8,
-    paddingHorizontal: 30,
+    width: '25%',
     borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',

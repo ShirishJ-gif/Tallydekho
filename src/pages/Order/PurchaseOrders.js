@@ -1,78 +1,48 @@
 import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import PartyInformation from '../../components/orders/PartyInformation';
-import ProductandSevices from '../../components/orders/Products&Services';
-import Remarks from '../../components/orders/Remarks';
-import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
-import LogisticsCard from '../../components/orders/Logistics';
-import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import PurchaseOrderInfo from '../../components/orders/PurchaseOrderInfo';
+import AddOrderSection from '../../components/orders/AddOrders';
+import BottomArea from '../../components/common/BottomArea';
 
 const PurchaseOrders = ({navigation}) => {
-  const [vendorModalVisible, setVendorModalVisible] = useState(false);
-
-  const [customerList, setCustomerList] = useState([
-    'John Doeloe',
-    'John Doesmatik',
-  ]);
-
-  const handleAddVendor = vendor => {
-    if (vendor && vendor.businessName?.trim() !== '') {
-      setCustomerList(prev => [...prev, vendor.businessName.trim()]);
-    }
-    setVendorModalVisible(false);
-  };
-
   return (
     <>
       <Header
         title="Create Purchase Orders"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'user-plus'}
-        onRightPress={''}
+        // rightIcon={'user-plus'}
+        // onRightPress={''}
       />
-      <ScrollView style={styles.container}>
-        <PartyInformation
-          heading="Party Information"
-          subHeading="Vendor"
-          // customerList={['John Doeloe', 'John Doemastik']}
-          customerList={customerList}
-          onAddNewCustomer={() => setVendorModalVisible(true)}
-          entryLabel="Type"
-          entrySubLabel="Optional(Default)"
-          showPersonalinformation={true}
-          onCustomerSelect={name => console.log('Selected customer:', name)}
-          showEntryMode={true}
-          showAddNew={true}
-          // onAddNewCustomer={() => console.log('Add New pressed')}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
+        <PurchaseOrderInfo />
+        <AddOrderSection
+          stockHeading="Item/Services"
+          stockButtonText="Add Product ＋"
+          showBarcodeAbove={false}
+          showBarcodeBelow={false}
+          label1="Receiving Warehouse"
         />
-        <AddNewVendorBottomSheet
-          visible={vendorModalVisible}
-          onClose={() => setVendorModalVisible(false)}
-          onAddVendor={handleAddVendor}
+        <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Submit Invoice"
+          showSecondButton={false}
+          onPress={() => console.log('Submitted only')}
         />
-        <ProductandSevices
-          showInvoice={false}
-          title="Product/Services"
-          onProductSelect={product => console.log('Product selected:', product)}
-          showDispatch={false}
-          showDeliveryLocation={false}
-          showSwitch={false}
-        />
-        <TaxesAndDiscounts />
-        <LogisticsCard />
-        <Remarks />
       </ScrollView>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 10,
+  scrollContent: {
+    padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },
 });

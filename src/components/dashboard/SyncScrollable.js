@@ -207,6 +207,7 @@ const SyncScrollable = () => {
   );
 };
 
+
 const styles = {
   container: {alignItems: 'center'},
   syncBanner: {
@@ -216,7 +217,7 @@ const styles = {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    marginHorizontal: 2,
+    marginHorizontal: 0.1,
   },
   syncLogo: {width: 24, height: 24, marginRight: 10},
   syncTextContainer: {flex: 1},

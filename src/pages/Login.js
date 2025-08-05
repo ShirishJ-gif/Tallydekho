@@ -100,10 +100,9 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: '#07624c',
-    paddingVertical: 12,
-    paddingHorizontal: 120,
+    paddingVertical: 10,
     borderRadius: 32,
-    marginTop: 12,
+    marginTop: 16,
     justifyContent: 'center',
     alignItems: 'center',
   },

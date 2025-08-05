@@ -13,6 +13,7 @@ import Colors from '../../utils/Colors';
 const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
   const [checked, setChecked] = React.useState(false);
   const navigation = useNavigation();
+  
   const handlePress = () => {
     console.log('Checkbox clicked, checked:', !checked);
     setChecked(!checked);
@@ -40,7 +41,7 @@ const InvoiceCard = ({invoiceNumber, companyName, date, amount, isPaid}) => {
       </View>
 
       {/* Bottom Section */}
-      <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+      <TouchableOpacity onPress={() => navigation.navigate('invoice2')}>
         <View style={styles.bottomContainer}>
           <Text style={styles.companyName}>{companyName}</Text>
 

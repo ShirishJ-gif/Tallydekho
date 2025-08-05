@@ -1,200 +1,4 @@
-// import React, { useState, useEffect } from 'react';
-// import { View, Text, TouchableOpacity, StyleSheet, Modal, FlatList } from 'react-native';
-// import Icon from 'react-native-vector-icons/Feather';
-
-// const QuickActionsModal = ({ visible, onClose }) => {
-//     const [expandedItem, setExpandedItem] = useState(null);
-//     const [selectedAction, setSelectedAction] = useState(null);
-
-//     const quickActions = [
-//         { id: '1', name: 'Invoice', icon: 'file-text', iconBg: '#C8E6C9', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
-//         { id: '2', name: 'Quotations', icon: 'file', iconBg: '#FF9800', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
-//         { id: '3', name: 'Order', icon: 'shopping-cart', iconBg: '#2196F3', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
-//         { id: '4', name: 'Voucher', icon: 'credit-card', iconBg: '#FF9800', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
-//         { id: '5', name: 'Notes', icon: 'clipboard', iconBg: '#673AB7', subOptions: ['Sales Invoice', 'Purchase Invoice'] },
-//     ];
-
-//     useEffect(() => {
-//         if (!visible) {
-//             setExpandedItem(null);
-//             setSelectedAction(null);
-//         }
-//     }, [visible]);
-
-//     const toggleExpand = (id) => {
-//         setExpandedItem(expandedItem === id ? null : id);
-//         setSelectedAction(expandedItem === id ? null : id);
-//     };
-
-//     return (
-//         <Modal visible={visible} animationType="slide" transparent>
-//             <View style={styles.modalContainer}>
-//                 <View style={styles.modalContent}>
-//                     <Text style={styles.headerText}>Quick Actions</Text>
-//                     <FlatList
-//                         data={quickActions}
-//                         keyExtractor={(item) => item.id}
-//                         renderItem={({ item }) => (
-//                             <>
-//                                 {/* Parent Container */}
-//                                 <View
-//                                     style={[
-//                                         styles.actionContainer,
-//                                         selectedAction === item.id ? styles.selectedAction : null,
-//                                     ]}
-//                                 >
-//                                     <TouchableOpacity
-//                                         style={styles.actionItem}
-//                                         onPress={() => toggleExpand(item.id)}
-//                                     >
-//                                         <View style={[styles.iconContainer, { backgroundColor: item.iconBg }]}>
-//                                             <Icon name={item.icon} size={20} color="#fff" />
-//                                         </View>
-//                                         <Text style={styles.actionText}>{item.name}</Text>
-//                                         <Icon name={expandedItem === item.id ? 'chevron-up' : 'chevron-down'} size={20} color="#666" />
-//                                     </TouchableOpacity>
-//                                 </View>
-
-//                                 {/* Separate Child Container */}
-//                                 {expandedItem === item.id && (
-//                                     <View style={styles.subOptionsContainer}>
-//                                         {item.subOptions.map((sub, index) => (
-//                                             <TouchableOpacity key={index} style={styles.subOptionItem}>
-//                                                 <Text style={styles.subOptionText}>{sub}</Text>
-//                                             </TouchableOpacity>
-//                                         ))}
-//                                     </View>
-//                                 )}
-//                             </>
-//                         )}
-//                     />
-//                     <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-//                         <Icon name="x" size={24} color="#fff" />
-//                     </TouchableOpacity>
-//                 </View>
-//             </View>
-//         </Modal>
-//     );
-// };
-
-// const BottomNav = () => {
-//     const [modalVisible, setModalVisible] = useState(false);
-
-//     return (
-//         <View style={styles.container}>
-//             <QuickActionsModal visible={modalVisible} onClose={() => setModalVisible(false)} />
-
-//             <View style={styles.navContainer}>
-//                 <TouchableOpacity style={styles.navItem}>
-//                     <Icon name="home" size={24} color="#000" />
-//                     <Text style={styles.navText}>Home</Text>
-//                 </TouchableOpacity>
-//                 <TouchableOpacity style={styles.navItem}>
-//                     <Icon name="bar-chart-2" size={24} color="#000" />
-//                     <Text style={styles.navText}>Stocks</Text>
-//                 </TouchableOpacity>
-//                 <TouchableOpacity style={styles.plusButton} onPress={() => setModalVisible(true)}>
-//                     <View style={styles.plusIconContainer}>
-//                         <Icon name="plus" size={24} color="#fff" />
-//                     </View>
-//                 </TouchableOpacity>
-//                 <TouchableOpacity style={styles.navItem}>
-//                     <Icon name="settings" size={24} color="#000" />
-//                     <Text style={styles.navText}>Ledger</Text>
-//                 </TouchableOpacity>
-//                 <TouchableOpacity style={styles.navItem}>
-//                     <Icon name="settings" size={24} color="#000" />
-//                     <Text style={styles.navText}>Reports</Text>
-//                 </TouchableOpacity>
-//             </View>
-//         </View>
-//     );
-// };
-
-// const styles = StyleSheet.create({
-//     navContainer: {
-//         flexDirection: 'row',
-//         justifyContent: 'space-around',
-//         alignItems: 'center',
-//         backgroundColor: Colors.white,
-//         paddingVertical: 10,
-//         borderColor: '#ddd',
-//     },
-//     navItem: { alignItems: 'center' },
-//     navText: { fontSize: 12, color: Colors.black },
-//     plusButton: { justifyContent: 'center', alignItems: 'center' },
-//     plusIconContainer: {
-//         backgroundColor: '#009688',
-//         width: 50,
-//         height: 50,
-//         borderRadius: 25,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//     },
-//     modalContainer: {
-//         flex: 1,
-//         justifyContent: 'flex-end',
-//         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-//     },
-//     modalContent: {
-//         backgroundColor: '#f8f9fa',
-//         padding: 20,
-//         borderTopLeftRadius: 20,
-//         borderTopRightRadius: 20,
-//     },
-//     headerText: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
-//     actionContainer: {
-//         backgroundColor: Colors.white,
-//         borderRadius: 10,
-//         marginVertical: 5,
-//         overflow: 'hidden',
-//     },
-//     selectedAction: {
-//         backgroundColor: '#C8E6C9',
-//         borderWidth: 1,
-//         borderColor: 'green',
-//     },
-//     actionItem: {
-//         flexDirection: 'row',
-//         alignItems: 'center',
-//         padding: 15,
-//     },
-//     iconContainer: {
-//         width: 40,
-//         height: 40,
-//         borderRadius: 20,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//         marginRight: 10,
-//     },
-//     actionText: { fontSize: 16, color: Colors.black, flex: 1 },
-
-//     // Child Container (Sub-options)
-//     subOptionsContainer: {
-//         backgroundColor: Colors.white,
-//         marginBottom: 5,
-//         borderRadius: 10,
-//         overflow: 'hidden',
-//         paddingVertical: 5,
-//     },
-//     subOptionItem: {
-//         paddingVertical: 10,
-//         paddingLeft: 30,
-//     },
-//     subOptionText: { fontSize: 14, color: Colors.black },
-
-//     closeButton: {
-//         alignSelf: 'center',
-//         marginTop: 15,
-//         backgroundColor: '#009688',
-//         padding: 10,
-//         borderRadius: 50,
-//     },
-// });
-
-// export default BottomNav;
-
-import React, {useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -206,6 +10,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useNavigationState} from '@react-navigation/native';
+import {quickActions} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
 
 const QuickActionsModal = ({visible, onClose}) => {
@@ -213,63 +18,13 @@ const QuickActionsModal = ({visible, onClose}) => {
   const [expandedItem, setExpandedItem] = useState(null);
   const [selectedAction, setSelectedAction] = useState(null);
 
-  const quickActions = [
-    {
-      id: '1',
-      name: 'Quotations',
-      icon: 'file',
-      iconBg: '#F35613',
-      iconBorderColor: '#B93800',
-      subOptions: [],
-    },
-    {
-      id: '2',
-      name: 'Invoice',
-      icon: 'file-text',
-      iconBg: '#07624C',
-      iconBorderColor: '#00503D',
-      subOptions: ['Sales Invoice', 'Purchase Invoice'],
-    },
-    {
-      id: '3',
-      name: 'Order',
-      icon: 'shopping-cart',
-      iconBg: '#15439D',
-      iconBorderColor: '#001B52',
-      subOptions: ['Sales Orders', 'Purchase Orders'],
-    },
-    {
-      id: '4',
-      name: 'Voucher',
-      icon: 'credit-card',
-      iconBg: '#FF9900',
-      iconBorderColor: '#B05400',
-      subOptions: [
-        'Payment Voucher',
-        'Reciept Voucher',
-        'Contra Voucher',
-        'Journal Voucher',
-      ],
-    },
-    {
-      id: '5',
-      name: 'Notes',
-      icon: 'clipboard',
-      iconBg: '#7818C3',
-      iconBorderColor: '#3D006D',
-      subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
-    },
-  ];
-
   const navigationMap = {
+    // Quotation: 'quotation',
     'Sales Invoice': 'salesInvoice',
     'Purchase Invoice': 'purchaseInvoice',
     'Sales Orders': 'salesOrders',
     'Purchase Orders': 'purchaseOrders',
-    'Payment Voucher': 'paymentVoucher',
-    'Reciept Voucher': 'recieptVoucher',
-    'Contra Voucher': 'contraVoucher',
-    'Journal Voucher': 'journalVoucher',
+    Voucher: 'voucher',
     'Credit Note': 'creditNote',
     'Debit Note': 'debitNote',
     'Delivery Note': 'deliveryNote',
@@ -310,7 +65,23 @@ const QuickActionsModal = ({visible, onClose}) => {
                       ]}>
                       <TouchableOpacity
                         style={styles.actionItem}
-                        onPress={() => toggleExpand(item.id)}>
+                        onPress={() => {
+                          const itemName = item.name.trim();
+
+                          if (itemName === 'Quotations') {
+                            onClose();
+                            navigation.navigate('quotation'); // No delay
+                            return;
+                          }
+
+                          if (itemName === 'Voucher') {
+                            onClose();
+                            navigation.navigate('voucher'); // No delay
+                            return;
+                          }
+
+                          toggleExpand(item.id); // Expand others
+                        }}>
                         <View
                           style={[
                             styles.iconContainer,
@@ -334,26 +105,28 @@ const QuickActionsModal = ({visible, onClose}) => {
                       </TouchableOpacity>
                     </View>
 
-                    {expandedItem === item.id && (
-                      <View style={styles.subOptionsContainer}>
-                        {item.subOptions.map((sub, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={styles.subOptionItem}
-                            onPress={() => {
-                              onClose(); // Close the modal first
-                              const routeName = navigationMap[sub];
-                              if (routeName) {
-                                setTimeout(() => {
-                                  navigation.navigate(routeName);
-                                }, 300); // Delay to ensure modal closes
-                              }
-                            }}>
-                            <Text style={styles.subOptionText}>{sub}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    )}
+                    {expandedItem === item.id &&
+                      item.name !== 'Quotations' &&
+                      item.name !== 'Voucher' && (
+                        <View style={styles.subOptionsContainer}>
+                          {item.subOptions.map((sub, index) => (
+                            <TouchableOpacity
+                              key={index}
+                              style={styles.subOptionItem}
+                              onPress={() => {
+                                onClose();
+                                const routeName = navigationMap[sub];
+                                if (routeName) {
+                                  setTimeout(() => {
+                                    navigation.navigate(routeName);
+                                  }, 300);
+                                }
+                              }}>
+                              <Text style={styles.subOptionText}>{sub}</Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      )}
                   </>
                 )}
               />
@@ -368,12 +141,190 @@ const QuickActionsModal = ({visible, onClose}) => {
   );
 };
 
+// const BottomNav = () => {
+//   const [modalVisible, setModalVisible] = useState(false);
+//   const navigation = useNavigation();
+//   const currentRoute = useNavigationState(
+//     state => state.routes[state.index].name,
+//   );
+
+//   return (
+//     <View style={styles.container}>
+//       <QuickActionsModal
+//         visible={modalVisible}
+//         onClose={() => setModalVisible(false)}
+//       />
+
+//       <View style={styles.navContainer}>
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() =>
+//             navigation.navigate('MainTabs', {screen: 'dashboard'})
+//           }>
+//           <Icon name="home" size={24} color="#000" />
+//           <Text style={styles.navText}>Home</Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'stocks'})}>
+//           <Icon name="bar-chart-2" size={24} color="#000" />
+//           <Text style={styles.navText}>Stocks</Text>
+//         </TouchableOpacity>
+//         <TouchableOpacity
+//           style={styles.plusButton}
+//           onPress={() => setModalVisible(true)}>
+//           <View style={styles.plusIconContainer}>
+//             <Icon name="plus" size={24} color="#fff" />
+//           </View>
+//         </TouchableOpacity>
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'ledger'})}>
+//           <Icon name="settings" size={24} color="#000" />
+//           <Text style={styles.navText}>Ledger</Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'report'})}>
+//           <Icon name="file" size={24} color="#000" />
+//           <Text style={styles.navText}>Reports</Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// };
+
+// const BottomNav = () => {
+//   const [modalVisible, setModalVisible] = useState(false);
+//   const navigation = useNavigation();
+
+//   const currentRoute = useNavigationState(state => {
+//     const mainTabRoute = state.routes[state.index];
+//     const nestedState = mainTabRoute.state;
+//     if (nestedState) {
+//       return nestedState.routes[nestedState.index].name;
+//     }
+//     return mainTabRoute.name;
+//   });
+
+//   const isActive = routeName => currentRoute === routeName;
+//   const activeColor = '#000';
+//   const inactiveColor = '#888';
+
+//   return (
+//     <View style={styles.container}>
+//       <QuickActionsModal
+//         visible={modalVisible}
+//         onClose={() => setModalVisible(false)}
+//       />
+
+//       <View style={styles.navContainer}>
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() =>
+//             navigation.navigate('MainTabs', {screen: 'dashboard'})
+//           }>
+//           <Icon
+//             name="home"
+//             size={24}
+//             color={isActive('dashboard') ? activeColor : inactiveColor}
+//           />
+//           <Text
+//             style={[
+//               styles.navText,
+//               {color: isActive('dashboard') ? activeColor : inactiveColor},
+//             ]}>
+//             Home
+//           </Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'stocks'})}>
+//           <Icon
+//             name="bar-chart-2"
+//             size={24}
+//             color={isActive('stocks') ? activeColor : inactiveColor}
+//           />
+//           <Text
+//             style={[
+//               styles.navText,
+//               {color: isActive('stocks') ? activeColor : inactiveColor},
+//             ]}>
+//             Stocks
+//           </Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.plusButton}
+//           onPress={() => setModalVisible(true)}>
+//           <View style={styles.plusIconContainer}>
+//             <Icon name="plus" size={24} color="#fff" />
+//           </View>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'ledger'})}>
+//           <Icon
+//             name="settings"
+//             size={24}
+//             color={isActive('ledger') ? activeColor : inactiveColor}
+//           />
+//           <Text
+//             style={[
+//               styles.navText,
+//               {color: isActive('ledger') ? activeColor : inactiveColor},
+//             ]}>
+//             Ledger
+//           </Text>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity
+//           style={styles.navItem}
+//           onPress={() => navigation.navigate('MainTabs', {screen: 'report'})}>
+//           <Icon
+//             name="file"
+//             size={24}
+//             color={isActive('report') ? activeColor : inactiveColor}
+//           />
+//           <Text
+//             style={[
+//               styles.navText,
+//               {color: isActive('report') ? activeColor : inactiveColor},
+//             ]}>
+//             Reports
+//           </Text>
+//         </TouchableOpacity>
+//       </View>
+//     </View>
+//   );
+// };
+
 const BottomNav = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const navigation = useNavigation();
-  const currentRoute = useNavigationState(
-    state => state.routes[state.index].name,
-  );
+
+  const currentRoute = useNavigationState(state => {
+    try {
+      const tab = state.routes.find(r => r.name === 'MainTabs');
+      const nested = tab?.state?.routes?.[tab.state.index];
+      return nested?.name || '';
+    } catch {
+      return '';
+    }
+  });
+
+  const tabs = [
+    {name: 'dashboard', label: 'Home', icon: 'home'},
+    {name: 'ledger', label: 'Ledger', icon: 'settings'},
+    {name: 'stocks', label: 'Stocks', icon: 'bar-chart-2'},
+    {name: 'report', label: 'Reports', icon: 'file'},
+  ];
+
+  const getColor = tabName => (currentRoute === tabName ? '#000' : '#888');
 
   return (
     <View style={styles.container}>
@@ -383,26 +334,25 @@ const BottomNav = () => {
       />
 
       <View style={styles.navContainer}>
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => {
-            if (currentRoute !== 'dashboard') {
-              navigation.reset({
-                index: 0,
-                routes: [{name: 'dashboard'}],
-              });
-            }
-          }}>
-          <Icon name="home" size={24} color="#000" />
-          <Text style={styles.navText}>Home</Text>
-        </TouchableOpacity>
+        {tabs.slice(0, 2).map(tab => (
+          <TouchableOpacity
+            key={tab.name}
+            style={styles.navItem}
+            onPress={() =>
+              navigation.navigate('MainTabs', {
+                screen: tab.name,
+                params: {},
+                merge: true,
+              })
+            }>
+            <Icon name={tab.icon} size={24} color={getColor(tab.name)} />
+            <Text style={[styles.navText, {color: getColor(tab.name)}]}>
+              {tab.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
 
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => navigation.navigate('stocks')}>
-          <Icon name="bar-chart-2" size={24} color="#000" />
-          <Text style={styles.navText}>Stocks</Text>
-        </TouchableOpacity>
+        {/* Center Plus Button */}
         <TouchableOpacity
           style={styles.plusButton}
           onPress={() => setModalVisible(true)}>
@@ -410,18 +360,24 @@ const BottomNav = () => {
             <Icon name="plus" size={24} color="#fff" />
           </View>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => navigation.navigate('ledger')}>
-          <Icon name="settings" size={24} color="#000" />
-          <Text style={styles.navText}>Ledger</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => navigation.navigate('report')}>
-          <Icon name="file" size={24} color="#000" />
-          <Text style={styles.navText}>Reports</Text>
-        </TouchableOpacity>
+
+        {tabs.slice(2).map(tab => (
+          <TouchableOpacity
+            key={tab.name}
+            style={styles.navItem}
+            onPress={() =>
+              navigation.navigate('MainTabs', {
+                screen: tab.name,
+                params: {},
+                merge: true,
+              })
+            }>
+            <Icon name={tab.icon} size={24} color={getColor(tab.name)} />
+            <Text style={[styles.navText, {color: getColor(tab.name)}]}>
+              {tab.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
     </View>
   );
@@ -459,6 +415,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#FFF',
   },
   modalContainer: {
     flex: 1,

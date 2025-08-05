@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 50,
     height: 50,
-    borderRadius: 30,
+    borderRadius: 25,
     backgroundColor: '#F4F5FA',
     justifyContent: 'center',
     alignItems: 'center',

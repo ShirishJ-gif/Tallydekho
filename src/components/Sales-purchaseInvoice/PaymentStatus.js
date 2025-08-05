@@ -1,0 +1,181 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/Ionicons';
+import Colors from '../../utils/Colors';
+
+const paymentOptions = ['Payment Received', '15 Days', '30 Days', 'Custom'];
+
+const PaymentDropdown = () => {
+  const [selectedOption, setSelectedOption] = useState('Payment Received');
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [showCustomInput, setShowCustomInput] = useState(false);
+  const [customDays, setCustomDays] = useState('');
+
+  const onOptionPress = option => {
+    if (option === 'Custom') {
+      // open the custom input instead of just selecting
+      setShowCustomInput(true);
+      setDropdownVisible(false);
+    } else {
+      setSelectedOption(option);
+      setShowCustomInput(false);
+      setDropdownVisible(false);
+    }
+  };
+
+  const confirmCustom = () => {
+    const days = customDays.trim();
+    if (days && !isNaN(days)) {
+      setSelectedOption(`${days} Days`);
+      setCustomDays('');
+      setShowCustomInput(false);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.label}>Payment Status</Text>
+
+      {/* Header */}
+      <TouchableOpacity
+        style={styles.dropdownHeader}
+        onPress={() => {
+          setDropdownVisible(v => !v);
+          setShowCustomInput(false);
+        }}
+        activeOpacity={0.8}>
+        <Text style={styles.selectedText}>{selectedOption}</Text>
+        <Icon
+          name={dropdownVisible ? 'chevron-up-outline' : 'chevron-down-outline'}
+          size={20}
+          color="#999"
+        />
+      </TouchableOpacity>
+
+      {/* Options List */}
+      {dropdownVisible && (
+        <View style={styles.dropdownBody}>
+          {paymentOptions.map(option => (
+            <TouchableOpacity
+              key={option}
+              style={[
+                styles.option,
+                option === 'Custom' && styles.customOption,
+              ]}
+              onPress={() => onOptionPress(option)}>
+              <Text
+                style={[
+                  styles.optionText,
+                  option === 'Custom' && styles.customText,
+                ]}>
+                {option}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+
+      {/* Custom Days Input */}
+      {showCustomInput && (
+        <View style={styles.customInputContainer}>
+          <TextInput
+            style={styles.customInput}
+            value={customDays}
+            onChangeText={setCustomDays}
+            placeholder="Enter number of days"
+            placeholderTextColor="#999"
+            keyboardType="numeric"
+            returnKeyType="done"
+            onSubmitEditing={confirmCustom}
+          />
+          <TouchableOpacity
+            style={styles.confirmButton}
+            onPress={confirmCustom}>
+            <Text style={styles.confirmText}>OK</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    margin: 16,
+  },
+  label: {
+    color: '#8F939E',
+    marginBottom: 8,
+  },
+  dropdownHeader: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 10,
+    padding: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  selectedText: {
+    color: '#666',
+  },
+  dropdownBody: {
+    marginTop: 4,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+    overflow: 'hidden',
+  },
+  option: {
+    padding: 14,
+  },
+  optionText: {
+    color: '#000',
+  },
+  customOption: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+    backgroundColor: '#fafafa',
+  },
+  customText: {
+    color: '#555',
+  },
+  customInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  customInput: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 16,
+    color: '#333',
+  },
+  confirmButton: {
+    marginLeft: 8,
+    backgroundColor: '#f1f1f1',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  confirmText: {
+    color: '#555',
+    fontSize: 16,
+  },
+});
+
+export default PaymentDropdown;

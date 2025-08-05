@@ -13,7 +13,7 @@ const settingsData = [
       {
         id: '2',
         icon: 'layers',
-        name: 'Subscription And Plant Management',
+        name: 'Subscription And Plan Management',
         screen: 'subscriptions',
       },
       {
@@ -43,14 +43,14 @@ const settingsData = [
         id: '6',
         icon: 'settings',
         name: 'Integrations',
-        screen: 'integrations',
+        screen: 'scanner',
       },
     ],
   },
   {
     title: 'Security & Information',
     data: [
-      {id: '7', icon: 'lock', name: 'Access', screen: 'access'},
+      {id: '7', icon: 'lock', name: 'Access', screen: 'voice'},
       {id: '8', icon: 'help-circle', name: 'Help', screen: 'help'},
       {
         id: '9',
@@ -72,7 +72,7 @@ const SettingsScreen = () => {
   return (
     <>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.navigate('dashboard')}>
+        <TouchableOpacity onPress={() => navigation.navigate('MainTabs')}>
           <Icon name="chevron-left" size={24} color="#6F7C97" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Settings</Text>
@@ -84,6 +84,7 @@ const SettingsScreen = () => {
           data={settingsData}
           removeClippedSubviews={false}
           keyExtractor={item => item.title}
+          showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({item}) => (
             <View>
@@ -117,9 +118,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingTop: 4,
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   header: {
     flexDirection: 'row',
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    marginTop: 20,
+    marginTop: 14,
     marginBottom: 10,
     color: Colors.primaryTitle,
   },

@@ -13,18 +13,28 @@ const warehouseData = [
     value: 12000,
     products: [
       {
-        name: 'Black JBL portable Bluetooth Speaker',
+        name: 'Black JBL Portable Bluetooth Speaker',
         quantity: 24,
         lastMove: '5 mins ago',
       },
       {
-        name: 'Black JBL portable Bluetooth Speaker',
-        quantity: 24,
-        lastMove: '5 mins ago',
+        name: 'Sony Extra Bass Wireless Headphones',
+        quantity: 15,
+        lastMove: '10 mins ago',
       },
       {
-        name: 'Black JBL portable Bluetooth Speaker',
-        quantity: 24,
+        name: 'Apple AirPods Pro (2nd Gen)',
+        quantity: 30,
+        lastMove: '1 hour ago',
+      },
+      {
+        name: 'Boat Stone 1200 Wireless Speaker',
+        quantity: 18,
+        lastMove: '01/01/2025',
+      },
+      {
+        name: 'Samsung Soundbar HW-Q990C',
+        quantity: 9,
         lastMove: '01/01/2025',
       },
     ],
@@ -181,7 +191,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#fff',
     borderRadius: 14,
-    padding: 16,
+    padding: 12,
   },
   headerRow: {
     flexDirection: 'row',
@@ -204,7 +214,7 @@ const styles = StyleSheet.create({
   },
   iconWrapper: {
     backgroundColor: '#ECEFF7',
-    borderRadius: 20,
+    borderRadius: 25,
     padding: 10,
     marginRight: 10,
     borderWidth: 1,

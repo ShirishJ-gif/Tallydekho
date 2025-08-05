@@ -14,14 +14,14 @@ const SyncTally = ({navigation}) => {
   const skip = () => {
     navigation.reset({
       index: 0,
-      routes: [{name: 'dashboard'}],
+      routes: [{name: 'MainTabs'}],
       // routes: [{name: 'invoice'}],
     });
   };
 
   return (
     <BackgroundWrapper>
-      <Logolight></Logolight>
+      <Logolight/>
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Would you like to sync with Tally?
       </TextSemibold>

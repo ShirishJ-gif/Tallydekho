@@ -23,19 +23,19 @@ const expenses = [
     id: '1',
     name: 'Shopify',
     amount: '130.00',
-    icon: require('../assets/logo.png'), // Replace with actual path
+    icon: require('../assets/logo.png'),
   },
   {
     id: '2',
     name: 'Stripe',
     amount: '70.00',
-    icon: require('../assets/logo.png'), // Replace with actual path
+    icon: require('../assets/logo.png'),
   },
   {
     id: '3',
     name: 'Stripe',
     amount: '100.00',
-    icon: require('../assets/logo.png'), // Replace with actual path
+    icon: require('../assets/logo.png'),
   },
 ];
 
@@ -55,7 +55,7 @@ const ExpenseScreen = () => {
         onLeftPress={() => navigation.goBack()}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <View style={{}}>
           <FlatList
             data={data}
@@ -67,7 +67,7 @@ const ExpenseScreen = () => {
             removeClippedSubviews={false}
           />
         </View>
-        <RecentExpenses></RecentExpenses>
+        <RecentExpenses />
         {/* Tabs Section */}
         <View style={styles.expenseContainer}>
           <View style={styles.tabsContainer}>
@@ -125,7 +125,6 @@ const ExpenseScreen = () => {
           />
         </View>
       </ScrollView>
-      <BottomNav></BottomNav>
     </>
   );
 };
@@ -134,7 +133,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
     marginTop: 10,
     marginBottom: 10,
   },
@@ -155,7 +154,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 10,
     borderRadius: 10,
-    marginTop: 20,
+    marginTop: 10,
   },
   expenseItem: {
     flexDirection: 'row',
@@ -203,7 +202,7 @@ const styles = StyleSheet.create({
   },
   containernew: {
     backgroundColor: Colors.white,
-    padding: 16,
+    padding: 12,
     borderRadius: 10,
     shadowColor: Colors.black,
     marginTop: 10,

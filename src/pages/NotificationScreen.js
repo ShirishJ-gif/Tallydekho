@@ -298,6 +298,7 @@ const NotificationsScreen = () => {
       <Header
         title="Notifications"
         leftIcon="chevron-left"
+        hideBottomBorder
         onLeftPress={() => navigation.goBack()}
       />
       {/* Tabs Section */}
@@ -337,10 +338,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
   },
 
-  /* Tabs */
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   },
   tab: {
     paddingVertical: 8,
-    paddingHorizontal: 15,
+    paddingHorizontal: 14,
   },
   tabText: {
     fontSize: 14,
@@ -364,10 +364,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     backgroundColor: '#07624C',
     borderColor: '#E8EBE8',
-    paddingVertical: 5, // Reduce padding
-    paddingHorizontal: 10, // Reduce horizontal padding
-    borderRadius: 5, // Optional: Add rounded corners
-    alignSelf: 'flex-start', // Reduces width to fit content
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    borderRadius: 5,
+    alignSelf: 'flex-start',
   },
 
   buttonText: {

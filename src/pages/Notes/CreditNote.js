@@ -1,11 +1,10 @@
 import React, {useState} from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import ProductandSevices from '../../components/notes/ProductServices';
-import ReferenceRemarksForm from '../../components/notes/ReferenceRemarks';
-import AddNewVendorBottomSheet from '../../components/common/NewVendorModal';
 import Colors from '../../utils/Colors';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import CreditNoteInfo from '../../components/notes/CreditNoteInfo';
+import BottomArea from '../../components/common/BottomArea';
 
 const CreditNote = ({navigation}) => {
   const [vendorModalVisible, setVendorModalVisible] = useState(false);
@@ -28,27 +27,21 @@ const CreditNote = ({navigation}) => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView style={styles.container}>
-        <CustomerSelector
-          customerList={customerList}
-          onAddNewCustomer={() => setVendorModalVisible(true)}
-        />
-        <AddNewVendorBottomSheet
-          visible={vendorModalVisible}
-          onClose={() => setVendorModalVisible(false)}
-          onAddVendor={handleAddVendor} // 👈 pass the callback here
-        />
-        <ProductandSevices showSwitchWithtext={false} />
-        <ReferenceRemarksForm />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
+        <CreditNoteInfo />
+        <Summary showPaymentDropdown={false} />
+        <BottomArea />
       </ScrollView>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 10,
+  scrollContent: {
+    padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },
 });

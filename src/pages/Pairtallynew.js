@@ -8,6 +8,7 @@ import {
   Animated,
   AppState,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import LinearGradient from 'react-native-linear-gradient';
 import {UIActivityIndicator} from 'react-native-indicators';
 import {BackHandler} from 'react-native';
@@ -48,9 +49,13 @@ const PairTallynew = ({navigation}) => {
           if (prev >= 100) {
             clearInterval(intervalRef.current);
             setLoading(true);
-            setTimeout(() => navigation.replace('dashboard'), 2000);
+            setTimeout(async () => {
+              await AsyncStorage.setItem('onboardingDone', 'true');
+              navigation.replace('MainTabs');
+            }, 2000);
             return 100;
           }
+
           return prev + 10;
         });
       }, 500);
@@ -93,7 +98,7 @@ const PairTallynew = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight></Logolight>
+      <Logolight/>
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Pairing with Tally
       </TextSemibold>

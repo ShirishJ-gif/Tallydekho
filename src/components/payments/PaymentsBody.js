@@ -82,11 +82,14 @@ const PaymentBody = () => {
         renderItem={({item, index}) => {
           const statusStyle = getStatusStyle(item.status);
           return (
-            <TouchableOpacity onPress={() => navigation.navigate('invoice')}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('invoice', {status: item.status})
+              }>
               <View
                 style={[
                   styles.paymentItem,
-                  index === payments.length - 1 && {borderBottomWidth: 0}, // Remove border for last item
+                  index === payments.length - 1 && {borderBottomWidth: 0}, 
                 ]}>
                 <View style={styles.paymentDetails}>
                   <View style={styles.row}>
@@ -193,8 +196,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 50,
-    height: 50,
+    width: 40,
+    height: 40,
     borderRadius: 25,
     backgroundColor: '#F7F9FC',
     justifyContent: 'center',

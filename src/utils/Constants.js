@@ -148,6 +148,49 @@ export const categoryColors = {
   'Vendor Services': '#F56359',
 };
 
+export const quickActions = [
+  {
+    id: '1',
+    name: 'Quotations',
+    icon: 'file',
+    iconBg: '#F35613',
+    iconBorderColor: '#B93800',
+    subOptions: ['Quotation'],
+  },
+  {
+    id: '2',
+    name: 'Invoice',
+    icon: 'file-text',
+    iconBg: '#07624C',
+    iconBorderColor: '#00503D',
+    subOptions: ['Sales Invoice', 'Purchase Invoice'],
+  },
+  {
+    id: '3',
+    name: 'Order',
+    icon: 'shopping-cart',
+    iconBg: '#15439D',
+    iconBorderColor: '#001B52',
+    subOptions: ['Sales Orders', 'Purchase Orders'],
+  },
+  {
+    id: '4',
+    name: 'Voucher',
+    icon: 'credit-card',
+    iconBg: '#FF9900',
+    iconBorderColor: '#B05400',
+    subOptions: ['Voucher'],
+  },
+  {
+    id: '5',
+    name: 'Notes',
+    icon: 'clipboard',
+    iconBg: '#7818C3',
+    iconBorderColor: '#3D006D',
+    subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
+  },
+];
+
 export const getStatusStyle = status => {
   switch (status) {
     case 'Paid':
@@ -195,8 +238,14 @@ export const financialMetrics = [
     changeColor: '#11B996',
   },
   {
-    label: 'Payments/Receipts',
+    label: 'Payments',
     amount: '₹3,50,000',
+    change: '▲ +2% vs last month',
+    changeColor: '#11B996',
+  },
+  {
+    label: 'Receipts',
+    amount: '₹4,50,000',
     change: '▲ +2% vs last month',
     changeColor: '#11B996',
   },
@@ -224,6 +273,27 @@ export const financialMetrics = [
     change: '▼ -0.9% vs last month',
     changeColor: '#F56359',
   },
+];
+
+export const peopleList = [
+  'Amit Sharma',
+  'Ravi Kumar',
+  'Priya Soni',
+  'Neha Agarwal',
+  'Karan Mehta',
+  'Deepak Jain',
+  'Riya Singh',
+  'Arjun Verma',
+  'Swati Joshi',
+  'Nikhil Bansal',
+];
+
+export const referenceInvoice = [
+  'Purchase Invoice',
+  'Sales Invoice',
+  'Contra Invoice',
+  'Delivery Invoice',
+  'Regular Invoice',
 ];
 
 export const globalStyles = {

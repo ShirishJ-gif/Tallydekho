@@ -12,7 +12,6 @@ import {
 import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import BottomNav from '../components/common/NavBar';
 import OverviewCard from '../components/dashboard/OverviewCard';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {allItems, categoryColors} from '../utils/Constants';
@@ -21,7 +20,7 @@ import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
 import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
-import CustomCalendar from './Calender';
+import CustomCalendar from '../components/common/Calender';
 import Colors from '../utils/Colors';
 
 const Dashboard = ({navigation}) => {
@@ -33,7 +32,7 @@ const Dashboard = ({navigation}) => {
         if (navigation.canGoBack()) {
           navigation.goBack();
         } else {
-          navigation.navigate('dashboard');
+          navigation.navigate('MainTabs');
         }
         return false; // Allow default behavior if no navigation back is possible
       };
@@ -52,7 +51,7 @@ const Dashboard = ({navigation}) => {
       index: '0',
       title: 'Expenses',
       amount: '₹130.00',
-      percentage: 50,
+      // percentage: 50,
       color: '#FF5733',
       categories: ['Direct', 'Indirect'],
       icon: 'trending-down',
@@ -61,7 +60,7 @@ const Dashboard = ({navigation}) => {
       index: '1',
       title: 'Sales',
       amount: '₹130.00',
-      percentage: 75,
+      // percentage: 75,
       color: '#33B5E5',
       categories: [
         'Online Sales',
@@ -75,7 +74,7 @@ const Dashboard = ({navigation}) => {
       index: '2',
       title: 'Purchases',
       amount: '₹130.00',
-      percentage: 30,
+      // percentage: 30,
       color: '#8BC34A',
       categories: [
         'Raw Materials',
@@ -99,15 +98,16 @@ const Dashboard = ({navigation}) => {
 
   const SearchHeader = () => (
     <Header
+      hideBottomBorder
       title="Search"
       leftIcon="chevron-left"
-      style={{paddingVertical: 0}}
+      style={{paddingVertical: 4}}
       onLeftPress={() => {
         if (isSearching) {
           setIsSearching(false); // Exit search mode
           setSearchQuery(''); // Clear the search query
         } else {
-          navigation.navigate('dashboard');
+          navigation.navigate('MainTabs', {screen: 'dashboard'});
         }
       }}
     />
@@ -122,7 +122,7 @@ const Dashboard = ({navigation}) => {
         navigation.navigate('ledger');
         break;
       case 'narration':
-        navigation.navigate('invoice');
+        navigation.navigate('invoice2');
         break;
       default:
         console.warn(`No screen found for type: ${item.type}`);
@@ -156,34 +156,36 @@ const Dashboard = ({navigation}) => {
               setIsSearching(text.length > 2);
             }}
           />
-          <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} />
+          {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
         </View>
       </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View
+          style={isSearching ? styles.searchingcontainer : styles.container}>
+          {/* Conditional Rendering: Show Search Results or Dashboard */}
+          {isSearching ? (
+            <FlatList
+              data={filteredItems}
+              removeClippedSubviews={false}
+              scrollEnabled={false}
+              keyExtractor={item => item.id.toString()}
+              style={styles.dropdown}
+              renderItem={({item}) => (
+                <View style={styles.dropdownItem}>
+                  <Text style={styles.dropdownText}>{item.name}</Text>
+                  <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => onButtonPress(item)}>
+                    <Text style={styles.buttonText}>{item.type}</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            />
+          ) : (
+            <>
+              {/* Dashboard Content */}
 
-      <View style={isSearching ? styles.searchingcontainer : styles.container}>
-        {/* Conditional Rendering: Show Search Results or Dashboard */}
-        {isSearching ? (
-          <FlatList
-            data={filteredItems}
-            removeClippedSubviews={false}
-            keyExtractor={item => item.id.toString()}
-            style={styles.dropdown}
-            renderItem={({item}) => (
-              <View style={styles.dropdownItem}>
-                <Text style={styles.dropdownText}>{item.name}</Text>
-                <TouchableOpacity
-                  style={styles.button}
-                  onPress={() => onButtonPress(item)}>
-                  <Text style={styles.buttonText}>{item.type}</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          />
-        ) : (
-          <>
-            {/* Dashboard Content */}
-
-            {/* <ScrollView
+              {/* <ScrollView
               style={styles.scrollContainer}
               showsVerticalScrollIndicator={false}>
               <View style={styles.syncBanner}>
@@ -202,8 +204,7 @@ const Dashboard = ({navigation}) => {
                 <Icon name="chevron-right" size={24} color="#fff" />
               </View> */}
 
-            <ScrollView>
-              <SyncScrollable></SyncScrollable>
+              <SyncScrollable />
 
               <View
                 style={{
@@ -223,12 +224,13 @@ const Dashboard = ({navigation}) => {
               <FlatList
                 data={data}
                 removeClippedSubviews={false}
+                scrollEnabled={false}
                 keyExtractor={(item, index) => index.toString()}
                 renderItem={({item, index}) => (
                   <OverviewCard
                     title={item.title}
                     amount={item.amount}
-                    percentage={item.percentage}
+                    // percentage={item.percentage}
                     color={item.color}
                     categories={item.categories}
                     icon={item.icon}
@@ -246,16 +248,15 @@ const Dashboard = ({navigation}) => {
                     }}
                   />
                 )}
-                scrollEnabled={false}
               />
 
               <NetCashCard />
-            </ScrollView>
-          </>
-        )}
-      </View>
+            </>
+          )}
+        </View>
+      </ScrollView>
 
-      {!isSearching && <BottomNav />}
+      {!isSearching}
     </>
   );
 };
@@ -264,7 +265,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    padding: 16,
+    padding: 8,
   },
   searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 16},
   searchContainer: {
@@ -312,18 +313,20 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   modalTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
-  scrollContainer: {flex: 1, marginTop: 10},
-  syncBanner: {
-    backgroundColor: '#07624C',
-    padding: 10,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  syncLogo: {width: 24, height: 24, marginRight: 10},
-  syncTextContainer: {flex: 1},
-  syncText: {color: Colors.white, fontWeight: 'bold'},
-  syncSubText: {color: Colors.white},
+
+  // scrollContainer: {flex: 1, marginTop: 100},
+  // syncBanner: {
+  //   backgroundColor: '#07624C',
+  //   padding: 10,
+  //   borderRadius: 8,
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  // },
+  // syncLogo: {width: 24, height: 24, marginRight: 10},
+  // syncTextContainer: {flex: 1},
+  // syncText: {color: Colors.white, fontWeight: 'bold'},
+  // syncSubText: {color: Colors.white},
+
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -340,13 +343,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   dropdownItem: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderWidth: 1,
     borderColor: Colors.border,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between', // Ensures button is on the right
+    justifyContent: 'space-between',
   },
   dropdownText: {
     fontSize: 16,

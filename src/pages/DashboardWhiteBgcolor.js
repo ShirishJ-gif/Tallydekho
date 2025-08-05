@@ -23,7 +23,7 @@ import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
 import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
-import CustomCalendar from './Calender';
+import CustomCalendar from '../components/common/Calender';
 import Colors from '../utils/Colors';
 
 const DashboardNew = ({navigation}) => {
@@ -58,7 +58,7 @@ const DashboardNew = ({navigation}) => {
       index: '0',
       title: 'Expenses',
       amount: '₹130.00',
-      percentage: 50,
+      // percentage: 50,
       color: '#FF5733',
       categories: ['Direct', 'Indirect'],
       icon: 'trending-down',
@@ -67,7 +67,7 @@ const DashboardNew = ({navigation}) => {
       index: '1',
       title: 'Sales',
       amount: '₹130.00',
-      percentage: 75,
+      // percentage: 75,
       color: '#33B5E5',
       categories: [
         'Online Sales',
@@ -81,7 +81,7 @@ const DashboardNew = ({navigation}) => {
       index: '2',
       title: 'Purchases',
       amount: '₹130.00',
-      percentage: 30,
+      // percentage: 30,
       color: '#8BC34A',
       categories: [
         'Raw Materials',
@@ -220,7 +220,7 @@ const DashboardNew = ({navigation}) => {
                   <OverviewCard
                     title={item.title}
                     amount={item.amount}
-                    percentage={item.percentage}
+                    // percentage={item.percentage}
                     color={item.color}
                     categories={item.categories}
                     icon={item.icon}

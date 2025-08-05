@@ -14,7 +14,7 @@ const CashflowCard = ({iconName, title, amount, color}) => {
     <View style={styles.card}>
       {/* Icon Container */}
       <View style={styles.iconContainer}>
-        <MaterialIcons name={iconName} size={24} color={color} />
+        <MaterialIcons name={iconName} size={26} color={color} />
       </View>
 
       {/* Text Container */}

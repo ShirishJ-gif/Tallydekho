@@ -20,13 +20,12 @@ const SalesScreen = () => {
         onLeftPress={() => navigation.goBack()}
         onRightPress={() => console.log('Open Settings')}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}  style={styles.container}>
         <View style={styles.contentContainer}>
           <SalesSummary />
           <SalesBody />
         </View>
       </ScrollView>
-      <BottomNav />
     </>
   );
 };
@@ -35,11 +34,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
     marginTop: 10,
+    marginBottom:10
+    
   },
   contentContainer: {
-    paddingBottom: 10,
+    // paddingBottom: 10,
   },
 });
 

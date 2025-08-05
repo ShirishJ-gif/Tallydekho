@@ -1,59 +1,47 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
-import CustomerSelector from '../../components/notes/CustomerSelector';
-import ProductandSevices from '../../components/orders/Products&Services';
-import TaxesAndDiscounts from '../../components/orders/Taxes&Discounts';
-import LogisticsForm from '../../components/Sales-purchaseInvoice/Logistics';
-import Summary from '../../components/Sales-purchaseInvoice/Summary';
-import RemarksPaymentTerms from '../../components/Sales-purchaseInvoice/PaymentTerms';
-import ProductServices from '../../components/salesInvoice/ProductServices';
 import Colors from '../../utils/Colors';
+import AddSection from '../../components/Sales-purchaseInvoice/AddSection';
+import Summary from '../../components/Sales-purchaseInvoice/Summary';
+import SalesInvoiceInfo from '../../components/Sales-purchaseInvoice/SalesInvoiceInfo';
+import PaymentCollection from '../../components/Sales-purchaseInvoice/PaymentCollection';
+import BottomArea from '../../components/common/BottomArea';
 
 const SalesInvoiceScreen = ({navigation}) => {
   return (
     <>
       <Header
-        title="Create Sales Invoice"
+        title="Invoice Creation"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'user-plus'}
-        onRightPress={''}
+        // rightIcon={'user-plus'}
+        // onRightPress={() => navigation.navigate('createParty')}
       />
-      <ScrollView style={styles.container}>
-        <CustomerSelector
-          heading="Party Information"
-          subHeading="Vendor"
-          customerList={['John Doeloe', 'John Doemastik']}
-          entryLabel="Type"
-          entrySubLabel="Optional(Default)"
-          onCustomerSelect={name => console.log('Selected customer:', name)}
-          showEntryMode={true}
-          showAddNew={true}
-          onAddNewCustomer={() => console.log('Add New pressed')}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
+        <SalesInvoiceInfo />
+        <AddSection
+          stockHeading="Item/Services"
+          stockButtonText="Add Product ＋"
         />
-        <ProductandSevices
-          showInvoice={false}
-          title="Product/Services"
-          onProductSelect={product => console.log('Product selected:', product)}
-          showDispatch={false}
-          showDeliveryLocation={false}
-          showSwitch={false}
+        <PaymentCollection />
+        <Summary showPaymentDropdown={true} />
+        <BottomArea
+          buttonText="Submit Invoice"
+          showSecondButton={false}
+          onPress={() => console.log('Pressed')}
         />
-        <ProductServices></ProductServices>
-        <TaxesAndDiscounts />
-        <LogisticsForm />
-        <Summary />
-        <RemarksPaymentTerms />
       </ScrollView>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 10,
+  scrollContent: {
+    padding: 8,
+    paddingBottom: 10,
     backgroundColor: Colors.backgroundColorPrimary,
   },
 });
