@@ -10,7 +10,7 @@ import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
 import GetStarted from './src/pages/GetStartedScreen';
 import Dashboard from './src/pages/Dashboard';
-import Reports from './src/pages/Reports';
+import Reports from './src/pages/Reports/Reports';
 import BottomNav from './src/components/common/NavBar';
 import StockManagement from './src/pages/StocksManagement';
 import Ledger from './src/pages/Ledger';
@@ -54,6 +54,10 @@ import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
+import SplashScreen from './src/components/SplashSceen/SplashScreen';
+import FastSlowAnalysis from './src/pages/Reports/FastandSlowMoving';
+import ProductExpiryCards from './src/pages/Reports/ExpirySchedule';
+import ValuationSummary from './src/pages/Reports/ValuationSummary';
 
 // Custom Bottom Nav
 
@@ -97,9 +101,17 @@ export default function App() {
 
   useEffect(() => {
     const check = async () => {
+      const splashShown = await AsyncStorage.getItem('splashShownOnce');
       const onboarded = await AsyncStorage.getItem('onboardingDone');
-      setInitialRoute(onboarded === 'true' ? 'MainTabs' : 'login');
+      if (!splashShown) {
+        // First launch → show SplashScreen
+        setInitialRoute('Splash');
+      } else {
+        // Skip Splash next time
+        setInitialRoute(onboarded === 'true' ? 'MainTabs' : 'login');
+      }
     };
+
     check();
   }, []);
 
@@ -111,6 +123,7 @@ export default function App() {
         <Stack.Navigator
           initialRouteName={initialRoute}
           screenOptions={{headerShown: false}}>
+          <Stack.Screen name="Splash" component={SplashScreen} />
           <Stack.Screen name="login" component={LoginScreen} />
           <Stack.Screen name="otp" component={OtpScreen} />
           <Stack.Screen name="getStarted" component={Getstarted} />
@@ -162,9 +175,16 @@ export default function App() {
           />
           <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
           <Stack.Screen name="barcodeScanner" component={CameraScreen} />
+          {/* ///////// */}
+
+          <Stack.Screen name="valuationSummary" component={ValuationSummary} />
+          <Stack.Screen name="fastandSlowMoving" component={FastSlowAnalysis} />
+          <Stack.Screen name="expirySchedule" component={ProductExpiryCards} />
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />
     </>
   );
 }
+
+

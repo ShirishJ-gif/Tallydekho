@@ -2,27 +2,28 @@ import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import {BackHandler} from 'react-native';
-import Header from '../components/common/Header';
+import Header from '../../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
+import ReportBody from '../../components/reports/ReportsBody';
 
 const Reports = () => {
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        navigation.reset({
-          index: 0,
-          routes: [{name: 'dashboard'}],
-        });
-        return true; 
-      };
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const onBackPress = () => {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{name: 'dashboard'}],
+  //       });
+  //       return true;
+  //     };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+  //     BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [navigation]),
-  );
+  //     return () =>
+  //       BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  //   }, [navigation]),
+  // );
 
   const navigation = useNavigation();
   return (
@@ -36,6 +37,7 @@ const Reports = () => {
         // onLeftPress={() => navigation.navigate('dashboard')}
         // onRightPress={() => console.log('Open Settings')}
       />
+      <ReportBody />
     </>
   );
 };

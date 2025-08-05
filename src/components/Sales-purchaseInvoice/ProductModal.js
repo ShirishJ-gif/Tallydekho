@@ -220,9 +220,9 @@ const AddProductModal = ({
       <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.backdrop} />
       </TouchableWithoutFeedback>
-      <KeyboardAvoidingView
+      {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.backdrop}>
+        style={styles.backdrop}> */}
         <TouchableWithoutFeedback>
           <View style={styles.modal}>
             <ScrollView showsVerticalScrollIndicator={false}>
@@ -453,7 +453,7 @@ const AddProductModal = ({
           buttonColor="#07624C"
           textColor="#FFFFFF"
         />
-      </KeyboardAvoidingView>
+      {/* </KeyboardAvoidingView> */}
     </Modal>
   );
 };
@@ -471,7 +471,7 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    maxHeight: '100%',
+    maxHeight: '70%',
   },
   header: {
     fontSize: 18,

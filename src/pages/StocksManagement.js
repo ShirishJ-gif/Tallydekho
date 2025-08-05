@@ -10,22 +10,22 @@ import {useNavigation} from '@react-navigation/native';
 import Colors from '../utils/Colors';
 
 const StockManagement = () => {
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        navigation.reset({
-          index: 0,
-          routes: [{name: 'dashboard'}],
-        });
-        return true; // Prevent default back action
-      };
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const onBackPress = () => {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{name: 'dashboard'}],
+  //       });
+  //       return true; // Prevent default back action
+  //     };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+  //     BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-    }, [navigation]),
-  );
+  //     return () =>
+  //       BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  //   }, [navigation]),
+  // );
 
   const navigation = useNavigation();
   return (

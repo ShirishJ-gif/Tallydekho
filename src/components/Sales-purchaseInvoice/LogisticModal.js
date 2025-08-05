@@ -38,9 +38,9 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
       <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.backdrop} />
       </TouchableWithoutFeedback>
-      <KeyboardAvoidingView
+      {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.backdrop}>
+        style={styles.backdrop}> */}
         <TouchableWithoutFeedback>
           <View style={styles.modal}>
             <ScrollView showsVerticalScrollIndicator={false}>
@@ -189,7 +189,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
             onClose();
           }}
         />
-      </KeyboardAvoidingView>
+      {/* </KeyboardAvoidingView> */}
     </Modal>
   );
 };
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 10,
-    maxHeight: '100%',
+    maxHeight: '70%',
   },
   header: {
     fontSize: 18,
