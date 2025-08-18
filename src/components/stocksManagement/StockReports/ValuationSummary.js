@@ -3,9 +3,9 @@ import {View, Text, StyleSheet, FlatList, ScrollView} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {PieChart} from 'react-native-svg-charts';
 import {Circle, G, Text as SvgText} from 'react-native-svg';
-import Colors from '../../utils/Colors';
-import Header from '../../components/common/Header';
-import CustomBottomButton from '../../components/common/BottomButton';
+import Colors from '../../../utils/Colors';
+import Header from '../../common/Header';
+import CustomBottomButton from '../../common/BottomButton';
 
 const warehouses = [
   {

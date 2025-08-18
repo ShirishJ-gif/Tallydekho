@@ -8,9 +8,7 @@ import Toast from 'react-native-toast-message';
 // Screens
 import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
-import GetStarted from './src/pages/GetStartedScreen';
 import Dashboard from './src/pages/Dashboard';
-import Reports from './src/pages/Reports/Reports';
 import BottomNav from './src/components/common/NavBar';
 import StockManagement from './src/pages/StocksManagement';
 import Ledger from './src/pages/Ledger';
@@ -42,9 +40,6 @@ import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
-import StockMovement from './src/components/stocksManagement/StockMovement';
-import Warehouses from './src/pages/Warehouses';
-import WarehouseDetail from './src/components/stocksManagement/WarehouseDetails';
 import BankStatements from './src/components/bankBalance/BankStatements';
 import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
@@ -55,9 +50,27 @@ import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
 import SplashScreen from './src/components/SplashSceen/SplashScreen';
-import FastSlowAnalysis from './src/pages/Reports/FastandSlowMoving';
-import ProductExpiryCards from './src/pages/Reports/ExpirySchedule';
-import ValuationSummary from './src/pages/Reports/ValuationSummary';
+import StockReports from './src/components/stocksManagement/StockReports/StockReports';
+import StockSettings from './src/components/stocksManagement/StockSettings';
+import FastSlowAnalysis from './src/components/stocksManagement/StockReports/FastandSlowMoving';
+import ExpiryScheduleScreen from './src/components/stocksManagement/StockReports/ExpiryScheduleScreen';
+import ValuationSummary from './src/components/stocksManagement/StockReports/ValuationSummary';
+import TotalStockScreen from './src/components/stocksManagement/TotalStockScreen';
+import ItemDetailScreen from './src/components/stocksManagement/ItemDetailScreen';
+import AgingItemsScreen from './src/components/stocksManagement/AgingItemsScreen';
+import ReorderQueueScreen from './src/components/stocksManagement/ReorderQueueScreen';
+import WarehousesListScreen from './src/components/stocksManagement/WarehousesListScreen';
+import WarehouseDetailScreen from './src/components/stocksManagement/WarehouseDetailScreen';
+import MovementAnalyticsScreen from './src/components/stocksManagement/MovementAnalyticsScreen';
+import Reports from './src/pages/Reports';
+import StockBarcode from './src/components/stocksManagement/StockBarcode/StockBarcode';
+import PrintScreen from './src/components/stocksManagement/StockBarcode/PrintScreen';
+import TotalStock from './src/components/stocksManagement/TotalStock';
+import OnHandStock from './src/components/stocksManagement/OnHandStock';
+import OnHandStockItemDetail from './src/components/stocksManagement/OnHandStockItemDetail';
+import StockLedgerScreen from './src/components/stocksManagement/StockLedgerScreen';
+import NegativeStockExceptionsScreen from './src/components/stocksManagement/StockReports/NegativeStockExceptionsScreen';
+import StockSnapshotScreen from './src/components/stocksManagement/StockReports/StockSnapshotScreen';
 
 // Custom Bottom Nav
 
@@ -148,9 +161,6 @@ export default function App() {
           <Stack.Screen name="creditNote" component={CreditNote} />
           <Stack.Screen name="debitNote" component={DebitNote} />
           <Stack.Screen name="deliveryNote" component={DeliveryNote} />
-          <Stack.Screen name="stockMovement" component={StockMovement} />
-          <Stack.Screen name="warehouse" component={Warehouses} />
-          <Stack.Screen name="warehouseDetail" component={WarehouseDetail} />
           <Stack.Screen name="ledgerDetails" component={LedgerDetails} />
           <Stack.Screen name="CashDetailScreen" component={CashDetailScreen} />
           <Stack.Screen
@@ -179,12 +189,47 @@ export default function App() {
 
           <Stack.Screen name="valuationSummary" component={ValuationSummary} />
           <Stack.Screen name="fastandSlowMoving" component={FastSlowAnalysis} />
-          <Stack.Screen name="expirySchedule" component={ProductExpiryCards} />
+          <Stack.Screen
+            name="expirySchedule"
+            component={ExpiryScheduleScreen}
+          />
+          <Stack.Screen name="totalStock" component={TotalStockScreen} />
+          <Stack.Screen name="onHandStock" component={OnHandStock} />
+          <Stack.Screen name="itemDetail" component={ItemDetailScreen} />
+          <Stack.Screen name="agingItems" component={AgingItemsScreen} />
+          <Stack.Screen name="reorderQueue" component={ReorderQueueScreen} />
+          <Stack.Screen
+            name="warehousesList"
+            component={WarehousesListScreen}
+          />
+          <Stack.Screen
+            name="warehouseDetails"
+            component={WarehouseDetailScreen}
+          />
+          <Stack.Screen name="stockReports" component={StockReports} />
+          <Stack.Screen name="stockLedger" component={StockLedgerScreen} />
+          <Stack.Screen
+            name="negativeStockExceptions"
+            component={NegativeStockExceptionsScreen}
+          />
+          <Stack.Screen name="stockSnapshot" component={StockSnapshotScreen} />
+          <Stack.Screen name="stockSettings" component={StockSettings} />
+          <Stack.Screen name="stockBarcode" component={StockBarcode} />
+          <Stack.Screen name="warehouseTotalStock" component={TotalStock} />
+          <Stack.Screen name="warehouseOnHandStock" component={OnHandStock} />
+          <Stack.Screen
+            name="onHandStockItemDetail"
+            component={OnHandStockItemDetail}
+          />
+
+          <Stack.Screen name="print" component={PrintScreen} />
+          <Stack.Screen
+            name="movementAnalytics"
+            component={MovementAnalyticsScreen}
+          />
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />
     </>
   );
 }
-
-

@@ -1,48 +1,29 @@
 import React from 'react';
 import {View, StyleSheet, ScrollView} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native';
-import {BackHandler} from 'react-native';
-import StockCards from '../components/stocksManagement/StockCards';
-import ProductList from '../components/stocksManagement/ProductsList';
-import FilterBar from '../components/stocksManagement/Dropdown';
-import Header from '../components/common/Header';
 import {useNavigation} from '@react-navigation/native';
+import Header from '../components/common/Header';
+import StockOverview from '../components/stocksManagement/StockOverview';
+import StockActions from '../components/stocksManagement/StockActions';
 import Colors from '../utils/Colors';
 
-const StockManagement = () => {
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     const onBackPress = () => {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{name: 'dashboard'}],
-  //       });
-  //       return true; // Prevent default back action
-  //     };
-
-  //     BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-  //     return () =>
-  //       BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-  //   }, [navigation]),
-  // );
-
+const StocksManagement = () => {
   const navigation = useNavigation();
+
   return (
     <>
-      {/* <Header /> */}
       <Header
-        title="Stock Management"
-        // leftIcon="chevron-left"
-        rightIconType="Ionicons"
-        rightIcon="filter"
-        // onLeftPress={() => }
-        // onRightPress={() => console.log('Open Settings')}
+        title="Stock Dashboard"
+        leftIcon="chevron-left"
+        // rightIconType="Ionicons"
+        // rightIcon="filter"
+        onLeftPress={() => navigation.goBack()}
       />
-      <ScrollView style={styles.container}>
-        <FilterBar />
-        <StockCards />
-        <ProductList />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.container}
+        contentContainerStyle={styles.contentContainer}>
+        <StockActions />
+        <StockOverview />
       </ScrollView>
     </>
   );
@@ -51,9 +32,13 @@ const StockManagement = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 8,
     backgroundColor: Colors.backgroundColorPrimary,
+  },
+  contentContainer: {
+    paddingHorizontal: 8,
+    paddingTop: 16,
+    paddingBottom: 20,
   },
 });
 
-export default StockManagement;
+export default StocksManagement;

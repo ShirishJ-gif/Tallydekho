@@ -1,11 +1,9 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native';
-import {BackHandler} from 'react-native';
-import Header from '../../components/common/Header';
+
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../../utils/Colors';
-import ReportBody from '../../components/reports/ReportsBody';
+import Header from '../components/common/Header';
+import Colors from '../utils/Colors';
 
 const Reports = () => {
   // useFocusEffect(
@@ -37,7 +35,7 @@ const Reports = () => {
         // onLeftPress={() => navigation.navigate('dashboard')}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ReportBody />
+      {/* <ReportBody /> */}
     </>
   );
 };

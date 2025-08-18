@@ -9,8 +9,8 @@ import {
 } from 'react-native';
 import {BarChart, Grid, YAxis, XAxis} from 'react-native-svg-charts';
 import SegmentedControl from '@react-native-segmented-control/segmented-control';
-import Colors from '../../utils/Colors';
-import CustomBottomButton from '../../components/common/BottomButton';
+import Colors from '../../../utils/Colors';
+import CustomBottomButton from '../../common/BottomButton';
 
 const FastSlowAnalysis = () => {
   const [selectedSegment, setSelectedSegment] = useState('Fast');
@@ -334,9 +334,7 @@ const FastSlowAnalysis = () => {
           )}
         </View>
       </ScrollView>
-      <CustomBottomButton
-        buttonText='Share'
-      />
+      <CustomBottomButton buttonText="Share" />
     </>
   );
 };

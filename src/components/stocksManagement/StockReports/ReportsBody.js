@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import Colors from '../../utils/Colors';
+import Colors from '../../../utils/Colors';
 import {useNavigation} from '@react-navigation/native';
 
 const reports = [
@@ -10,7 +10,7 @@ const reports = [
     id: '1',
     label: 'Stock Ledger',
     icon: <Feather name="book" size={22} color="#6b7280" />,
-    screen: 'stockLedgerScreen',
+    screen: 'stockLedger',
   },
   {
     id: '2',
@@ -34,20 +34,15 @@ const reports = [
     ),
     screen: 'fastandSlowMoving',
   },
+
   {
     id: '5',
-    label: 'Transfer History',
-    icon: <Feather name="repeat" size={22} color="#6b7280" />,
-    screen: 'ValuationSummaryScreen',
+    label: 'Stock Snapshot (as-of date)',
+    icon: <MaterialCommunityIcons name="camera" size={22} color="#6b7280" />,
+    screen: 'stockSnapshot',
   },
   {
     id: '6',
-    label: 'Stock Snapshot (as-of date)',
-    icon: <MaterialCommunityIcons name="camera" size={22} color="#6b7280" />,
-    screen: 'ValuationSummaryScreen',
-  },
-  {
-    id: '7',
     label: 'Negative Stock Exceptions',
     icon: (
       <MaterialCommunityIcons
@@ -56,7 +51,7 @@ const reports = [
         color="#6b7280"
       />
     ),
-    screen: 'ValuationSummaryScreen',
+    screen: 'negativeStockExceptions',
   },
 ];
 

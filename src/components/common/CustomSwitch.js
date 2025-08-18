@@ -2,9 +2,13 @@ import React, {useEffect, useRef, useState} from 'react';
 import {View, TouchableOpacity, Animated, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 
-const CustomSwitch = () => {
-  const [isOn, setIsOn] = useState(false);
-  const animation = useRef(new Animated.Value(0)).current;
+const CustomSwitch = ({value, onValueChange}) => {
+  const [isOn, setIsOn] = useState(value || false);
+  const animation = useRef(new Animated.Value(value ? 1 : 0)).current;
+
+  useEffect(() => {
+    setIsOn(value || false);
+  }, [value]);
 
   useEffect(() => {
     Animated.timing(animation, {
@@ -25,7 +29,11 @@ const CustomSwitch = () => {
   });
 
   const handleToggle = () => {
-    setIsOn(prev => !prev);
+    const newValue = !isOn;
+    setIsOn(newValue);
+    if (onValueChange) {
+      onValueChange(newValue);
+    }
   };
 
   return (
