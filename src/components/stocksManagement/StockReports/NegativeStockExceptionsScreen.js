@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     flexDirection: 'column',
-    gap: 12,
+    gap: 1,
   },
   topSection: {
     flexDirection: 'row',
@@ -181,13 +181,13 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   productName: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#1A1A1A',
     marginBottom: 4,
   },
   productId: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
     marginBottom: 12,
   },
@@ -226,13 +226,15 @@ const styles = StyleSheet.create({
     height: 12,
   },
   shareButtonContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 14,
     backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   shareButton: {
     backgroundColor: '#07624C',
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderRadius: 8,
     alignItems: 'center',
   },

@@ -34,15 +34,22 @@ const reports = [
     ),
     screen: 'fastandSlowMoving',
   },
-
   {
     id: '5',
+    label: 'Transfer History',
+    icon: (
+      <MaterialCommunityIcons name="truck-delivery" size={22} color="#6b7280" />
+    ),
+    screen: 'TransferHistoryScreen',
+  },
+  {
+    id: '6',
     label: 'Stock Snapshot (as-of date)',
     icon: <MaterialCommunityIcons name="camera" size={22} color="#6b7280" />,
     screen: 'stockSnapshot',
   },
   {
-    id: '6',
+    id: '7',
     label: 'Negative Stock Exceptions',
     icon: (
       <MaterialCommunityIcons
@@ -88,12 +95,11 @@ const ReportBody = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 12,
-    backgroundColor: Colors.backgroundColorPrimary,
     borderRadius: 12,
   },
   header: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#8F939E',
     fontWeight: '600',
     marginBottom: 12,
   },

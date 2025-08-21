@@ -259,7 +259,7 @@ const AlertSettings = () => {
       <TouchableOpacity style={styles.header} onPress={toggleExpanded}>
         <View style={styles.headerLeft}>
           <View style={styles.iconContainer}>
-            <Feather name="alert-circle" size={20} color="#8797C3" />
+            <Feather name="alert-circle" size={20} color="#6F7C97" />
           </View>
           <Text style={styles.headerTitle}>Alert</Text>
         </View>

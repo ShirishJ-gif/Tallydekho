@@ -73,9 +73,9 @@
 
 // export default CustomBottomButton;
 
-
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 
 const CustomBottomButton = ({
@@ -86,6 +86,8 @@ const CustomBottomButton = ({
   textColor = '#FFFFFF',
   buttonStyle = {},
   textStyle = {},
+  disabled = false,
+  icon = null,
 
   // Secondary button
   showSecondButton = false,
@@ -103,9 +105,27 @@ const CustomBottomButton = ({
     <View style={[styles.bottomcontainer, containerStyle]}>
       {/* Primary Button */}
       <TouchableOpacity
-        style={[styles.button, {backgroundColor: buttonColor}, buttonStyle]}
-        onPress={onPress}>
-        <Text style={[styles.text, {color: textColor}, textStyle]}>
+        style={[
+          styles.button,
+          {backgroundColor: disabled ? '#D1D5DB' : buttonColor},
+          buttonStyle,
+        ]}
+        onPress={onPress}
+        disabled={disabled}>
+        {icon && (
+          <Icon
+            name={icon}
+            size={18}
+            color={disabled ? '#9CA3AF' : textColor}
+            style={styles.buttonIcon}
+          />
+        )}
+        <Text
+          style={[
+            styles.text,
+            {color: disabled ? '#9CA3AF' : textColor},
+            textStyle,
+          ]}>
           {buttonText}
         </Text>
       </TouchableOpacity>
@@ -119,7 +139,8 @@ const CustomBottomButton = ({
             secondButtonStyle,
           ]}
           onPress={onSecondPress}>
-          <Text style={[styles.text, {color: secondTextColor}, secondTextStyle]}>
+          <Text
+            style={[styles.text, {color: secondTextColor}, secondTextStyle]}>
             {secondButtonText}
           </Text>
         </TouchableOpacity>
@@ -130,7 +151,7 @@ const CustomBottomButton = ({
 
 const styles = StyleSheet.create({
   bottomcontainer: {
-    padding: 16,
+    padding: 12,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: Colors.border,
@@ -140,11 +161,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
+    paddingHorizontal: 16,
     borderRadius: 8,
     marginVertical: 6,
   },
   text: {
     fontSize: 16,
+  },
+  buttonIcon: {
+    marginRight: 8,
   },
 });
 

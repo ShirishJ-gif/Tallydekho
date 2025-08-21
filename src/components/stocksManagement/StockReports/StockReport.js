@@ -2,7 +2,6 @@ import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import Header from '../../common/Header';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../../../utils/Colors';
 import ReportBody from './ReportsBody';
 
 const StockReports = () => {
@@ -11,7 +10,7 @@ const StockReports = () => {
     <>
       {/* <Header /> */}
       <Header
-        title="Reports"
+        title="Report"
         leftIcon="chevron-left"
         onLeftPress={navigation.goBack}
         // rightIconType="Ionicons"
@@ -19,16 +18,17 @@ const StockReports = () => {
         // onLeftPress={() => navigation.navigate('dashboard')}
         // onRightPress={() => console.log('Open Settings')}
       />
-      <ReportBody />
+      <View style={styles.container}>
+        <ReportBody />
+      </View>
     </>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    padding: 10,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#F6F8FA',
+    flex:1
   },
 });
 

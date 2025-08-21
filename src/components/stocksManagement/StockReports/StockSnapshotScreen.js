@@ -196,24 +196,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   serialCell: {
-    flex: 1,
+    flex: 0.5,
     alignItems: 'flex-start',
   },
   warehouseCell: {
-    flex: 4,
+    flex: 5,
     alignItems: 'flex-start',
   },
   valueCell: {
-    flex: 2.5,
+    flex: 2,
     alignItems: 'flex-end',
   },
   percentageCell: {
-    flex: 2,
+    flex: 2.5,
     alignItems: 'center',
     borderRightWidth: 0,
   },
   headerText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '600',
     color: '#6B7280',
   },
@@ -229,23 +229,23 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   cellText: {
-    fontSize: 14,
-    color: '#111827',
+    fontSize: 12,
+    color: '#494D58',
   },
   valueText: {
-    fontWeight: '600',
+    fontWeight: '400',
   },
   percentageText: {
-    fontWeight: '600',
+    fontWeight: '400',
   },
   grandTotalRow: {
     flexDirection: 'row',
     backgroundColor: '#F7F9FC',
   },
   grandTotalText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#111827',
+    fontSize: 12,
+    fontWeight: '500',
+    color: '#111111',
   },
   shareButtonContainer: {
     paddingHorizontal: 16,

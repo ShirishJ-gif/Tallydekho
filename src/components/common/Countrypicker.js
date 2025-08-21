@@ -18,6 +18,9 @@ const CountryPickernew = ({
   setShowButton,
   setCountryCode,
   style,
+  isReadOnly = false,
+  onDigitPress,
+  focusedPosition = 0,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
@@ -35,6 +38,12 @@ const CountryPickernew = ({
     if (setCountryCode) setCountryCode(country.code);
   };
 
+  const handleDigitClick = position => {
+    if (onDigitPress) {
+      onDigitPress(position);
+    }
+  };
+
   return (
     <View style={[styles.inputRow, style]}>
       <TouchableOpacity
@@ -48,15 +57,20 @@ const CountryPickernew = ({
 
       <View style={styles.divider} />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Phone Number"
-        placeholderTextColor={Colors.secondaryText}
-        keyboardType="numeric"
-        value={phoneNumber}
-        onChangeText={setPhoneNumber}
-        maxLength={10}
-      />
+      <View style={styles.phoneInputContainer}>
+        {Array.from({length: 10}).map((_, index) => (
+          <TouchableOpacity
+            key={index}
+            style={[
+              styles.phoneDigitBox,
+              focusedPosition === index && styles.phoneDigitBoxFocused,
+            ]}
+            onPress={() => handleDigitClick(index)}
+            activeOpacity={0.7}>
+            <Text style={styles.phoneDigit}>{phoneNumber[index] || ''}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
 
       {showDropdown && (
         <View style={styles.dropdownContainer}>
@@ -120,6 +134,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 10,
   },
+  readOnlyInput: {
+    backgroundColor: '#fff',
+    color: '#6B7280',
+  },
   dropdownContainer: {
     position: 'absolute',
     top: 50,
@@ -138,6 +156,37 @@ const styles = StyleSheet.create({
     padding: 10,
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  phoneInput: {
+    flex: 1,
+    fontSize: 16,
+    color: Colors.primaryText,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+  },
+  phoneInputContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    gap: 2,
+  },
+  phoneDigitBox: {
+    borderWidth: 0,
+    borderColor: 'transparent',
+    borderRadius: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    position: 'relative',
+  },
+  phoneDigitBoxFocused: {
+    borderColor: 'transparent',
+    borderWidth: 0,
+  },
+  phoneDigit: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: Colors.primaryText,
   },
 });
 

@@ -227,10 +227,10 @@ const ExpiryScheduleScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#F6F8FA',
   },
   warehouseSection: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingVertical: 12,
   },
   sectionLabel: {
@@ -264,7 +264,6 @@ const styles = StyleSheet.create({
   },
   dayRangeSection: {
     paddingHorizontal: 12,
-    paddingBottom: 12,
   },
   filterContainer: {
     flexDirection: 'row',
@@ -286,7 +285,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   filterText: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#6B7280',
     fontWeight: '500',
   },
@@ -304,7 +303,7 @@ const styles = StyleSheet.create({
   // },
   listContainer: {
     paddingHorizontal: 12,
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   expiryCard: {
     backgroundColor: '#FFFFFF',
@@ -342,13 +341,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   productName: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '600',
     color: '#1A1A1A',
     marginBottom: 4,
   },
   productId: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
   },
   detailsSection: {
@@ -388,9 +387,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   shareButtonContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   shareButton: {
     backgroundColor: '#07624C',

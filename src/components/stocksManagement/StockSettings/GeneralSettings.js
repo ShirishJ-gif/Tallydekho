@@ -50,7 +50,7 @@ const GeneralSettings = () => {
       <TouchableOpacity style={styles.header} onPress={toggleExpanded}>
         <View style={styles.headerLeft}>
           <View style={styles.iconContainer}>
-            <Feather name="settings" size={20} color="#8797C3" />
+            <Feather name="settings" size={20} color="#6F7C97" />
           </View>
           <Text style={styles.headerTitle}>General</Text>
         </View>

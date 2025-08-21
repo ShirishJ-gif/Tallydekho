@@ -9,8 +9,8 @@ import {
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
-import Header from '../common/Header';
-import Colors from '../../utils/Colors';
+import Header from '../../common/Header';
+import Colors from '../../../utils/Colors';
 import StockLedgerFilterModal from './StockLedgerFilterModal';
 
 const StockLedgerScreen = () => {
@@ -63,7 +63,7 @@ const StockLedgerScreen = () => {
       item: 'White JBL',
       unitCost: 'SNR-9834713',
       postedBy: 'Rina Kusuma',
-      note: 'Stock received',
+      note: '',
       batchSerial: '#BS-2408',
       balance: '₹175.00',
     },
@@ -76,7 +76,7 @@ const StockLedgerScreen = () => {
       item: 'Red JBL',
       unitCost: 'SNR-9834714',
       postedBy: 'John Doe',
-      note: 'Sales order',
+      note: '',
       batchSerial: '#BS-2409',
       balance: '₹450.00',
     },
@@ -89,7 +89,7 @@ const StockLedgerScreen = () => {
       item: 'Blue JBL',
       unitCost: 'SNR-9834715',
       postedBy: 'Jane Smith',
-      note: 'Purchase return',
+      note: '',
       batchSerial: '#BS-2410',
       balance: '₹320.00',
     },
@@ -182,7 +182,7 @@ const StockLedgerScreen = () => {
       item: 'White JBL',
       unitCost: 'SNR-9834713',
       postedBy: 'John Doe',
-      note: 'Customer request',
+      note: '',
       batchSerial: '#BS-2408',
       balance: '₹175.00',
     },
@@ -197,7 +197,7 @@ const StockLedgerScreen = () => {
       item: 'Red JBL',
       unitCost: 'SNR-9834714',
       postedBy: 'Jane Smith',
-      note: 'Defective item',
+      note: '',
       batchSerial: '#BS-2409',
       balance: '₹450.00',
     },
@@ -268,7 +268,7 @@ const StockLedgerScreen = () => {
         <View style={styles.entryRow}>
           <View style={styles.leftSection}>
             <View style={styles.iconContainer}>
-              <Feather name="box" size={18} color="#07624C" />
+              <Feather name="box" size={18} color="#8F939E" />
             </View>
             <View style={styles.documentInfo}>
               <Text style={styles.documentNumber}>{item.documentNumber}</Text>
@@ -280,7 +280,7 @@ const StockLedgerScreen = () => {
             <Text
               style={[
                 styles.transactionValue,
-                {color: isPositive ? '#16C47F' : '#FF6B6B'},
+                {color: isPositive ? '#07B324' : '#F56359'},
               ]}>
               {item.value}
             </Text>
@@ -531,7 +531,7 @@ const StockLedgerScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#F6F8FA',
   },
   filterContainer: {
     flexDirection: 'row',
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 20,
     backgroundColor: '#F8F9FA',
@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   filterText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '500',
     color: '#8F939E',
   },
@@ -568,13 +568,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingBottom: 100,
   },
   ledgerCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -591,9 +591,9 @@ const styles = StyleSheet.create({
   },
   // Common icon container
   iconContainer: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: '#F0F2F9',
     borderWidth: 1,
     borderColor: Colors.border,
@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   documentNumber: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#1A1A1A',
     marginBottom: 2,
@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   productName: {
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: '600',
     color: '#1A1A1A',
     marginBottom: 2,
@@ -670,7 +670,7 @@ const styles = StyleSheet.create({
     color: '#8F939E',
   },
   amount: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '600',
     color: '#494D58',
     marginRight: 12,
@@ -680,7 +680,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   balance: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#1A1A1A',
     marginRight: 12,
@@ -691,7 +691,7 @@ const styles = StyleSheet.create({
   expandedDetails: {
     marginTop: 12,
     paddingTop: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
     paddingBottom: 6,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -701,10 +701,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 12,
+    gap: 12,
   },
   detailLeft: {
     flex: 1,
-    marginRight: 16,
   },
   detailRight: {
     flex: 1,
@@ -716,13 +716,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   detailLabel: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
     fontWeight: '400',
     flex: 1,
   },
   detailValue: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#494D58',
     fontWeight: '500',
     flex: 1,
@@ -734,15 +734,15 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     borderTopWidth: 1,
     borderTopColor: Colors.border,
   },
   shareButton: {
     backgroundColor: '#07624C',
     borderRadius: 12,
-    paddingVertical: 16,
+    paddingVertical: 14,
     alignItems: 'center',
   },
   shareButtonText: {

@@ -102,6 +102,7 @@ const ValuationSummary = () => {
         <FlatList
           data={warehouses}
           keyExtractor={item => item.id}
+          contentContainerStyle={{paddingBottom: 10}}
           scrollEnabled={false}
           removeClippedSubviews={false}
           renderItem={({item}) => (
@@ -136,10 +137,10 @@ const ValuationSummary = () => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 12,
-    backgroundColor: Colors.backgroundColorPrimary,
+   padding: 12, 
+    backgroundColor: '#F6F8FA',
     flex: 1,
-    marginBottom: 8,
+    
   },
   chartContainer: {
     backgroundColor: 'white',
@@ -177,7 +178,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: 'white',
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
   },
   headerRow: {

@@ -9,7 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../../utils/Colors';
+import Colors from '../../../utils/Colors';
 
 const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
   const [warehouses, setWarehouses] = useState([
@@ -178,7 +178,12 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
           </ScrollView>
 
           {/* Save Button */}
-          <View style={{backgroundColor:'white'}}>
+          <View
+            style={{
+              backgroundColor: 'white',
+              borderColor: Colors.border,
+              borderWidth: 1,
+            }}>
             <TouchableOpacity style={styles.saveButton} onPress={onSave}>
               <Text style={styles.saveButtonText}>Save</Text>
             </TouchableOpacity>
@@ -199,9 +204,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F5FA',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    paddingTop: 20,
+    paddingTop: 10,
     paddingBottom: 10,
-    maxHeight: '80%',
+    maxHeight: '86%',
   },
 
   modalHeader: {
@@ -211,7 +216,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   modalTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
     color: '#1A1A1A',
   },
@@ -223,10 +228,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   filterLabel: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#1A1A1A',
-    marginBottom: 12,
+    fontSize: 12,
+    fontWeight: '400',
+    color: '#8F939E',
+    marginBottom: 6,
   },
   dateRangeContainer: {
     flexDirection: 'row',
@@ -301,7 +306,7 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
   },
   dropdownContainer: {
-    gap: 12,
+    gap: 1,
   },
   dropdownInput: {
     flexDirection: 'row',
@@ -354,10 +359,10 @@ const styles = StyleSheet.create({
   },
   saveButton: {
     backgroundColor: '#07624C',
-    marginHorizontal: 20,
+    marginHorizontal: 12,
     marginTop: 20,
-    paddingVertical: 16,
-    borderRadius: 12,
+    paddingVertical: 14,
+    borderRadius: 10,
     alignItems: 'center',
   },
   saveButtonText: {

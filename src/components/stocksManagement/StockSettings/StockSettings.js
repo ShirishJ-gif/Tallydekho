@@ -76,7 +76,7 @@ const StockSettings = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   content: {
     flex: 1,

@@ -1,489 +1,492 @@
-// import React, {useState, useEffect} from 'react';
-// import {View, Text, StyleSheet} from 'react-native';
-// import {Avatar, Card, IconButton} from 'react-native-paper';
-// import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-// import Header from '../common/Header';
-// import DropDownPicker from 'react-native-dropdown-picker';
-// import Feather from 'react-native-vector-icons/Feather';
-// import Colors from '../../utils/Colors';
-
-// const Profile = ({route, navigation}) => {
-//   // State for Language Dropdown
-//   const [languageOpen, setLanguageOpen] = useState(false);
-//   const [language, setLanguage] = useState('English');
-//   const [languageItems, setLanguageItems] = useState([
-//     {label: 'English', value: 'English'},
-//     {label: 'Hindi', value: 'Hindi'},
-//     {label: 'French', value: 'French'},
-//     {label: 'Spanish', value: 'Spanish'},
-//   ]);
-
-//   // State for Currency Dropdown
-//   const [currencyOpen, setCurrencyOpen] = useState(false);
-//   const [currency, setCurrency] = useState('₹ Rupee');
-//   const [currencyItems, setCurrencyItems] = useState([
-//     {label: '₹ Rupee', value: '₹ Rupee'},
-//     {label: '$ Dollar (USD)', value: '$ Dollar (USD)'},
-//     {label: '€ Euro', value: '€ Euro'},
-//     {label: '£ Pound (GBP)', value: '£ Pound (GBP)'},
-//     {label: '¥ Yen (JPY)', value: '¥ Yen (JPY)'},
-//     {label: '₩ Won (KRW)', value: '₩ Won (KRW)'},
-//     {label: '₽ Ruble (RUB)', value: '₽ Ruble (RUB)'},
-//     {label: 'R$ Real (BRL)', value: 'R$ Real (BRL)'},
-//     {label: '₺ Lira (TRY)', value: '₺ Lira (TRY)'},
-//     {label: 'د.إ Dirham (AED)', value: 'د.إ Dirham (AED)'},
-//     {label: '₪ Shekel (ILS)', value: '₪ Shekel (ILS)'},
-//     {label: '₦ Naira (NGN)', value: '₦ Naira (NGN)'},
-//     {label: '₫ Dong (VND)', value: '₫ Dong (VND)'},
-//     {label: '฿ Baht (THB)', value: '฿ Baht (THB)'},
-//     {label: 'CHF Franc (CHF)', value: 'CHF Franc (CHF)'},
-//     {label: 'A$ Dollar (AUD)', value: 'A$ Dollar (AUD)'},
-//   ]);
-
-//   const [profileData, setProfileData] = useState({
-//     name: 'Adam Juan',
-//     phone: '+1 (9)3942894290',
-//     email: 'adam@gmail.com',
-//   });
-
-//   useEffect(() => {
-//     if (route.params?.updatedProfile) {
-//       const {name, email} = route.params.updatedProfile;
-//       setProfileData(prevData => ({
-//         ...prevData,
-//         name: name || prevData.name, // Update name only if provided
-//         email: email || prevData.email, // Update email only if provided
-//       }));
-//     }
-//   }, [route.params?.updatedProfile]);
-
-//   return (
-//     <>
-//       <Header
-//         title="Profile"
-//         leftIcon="chevron-left"
-//         rightIcon="log-out"
-//         onLeftPress={() => navigation.goBack()}
-//       />
-//       <View style={styles.container}>
-//         {/* Profile Card */}
-//         <Card style={styles.profileCard}>
-//           <View style={styles.profileContent}>
-//             <View style={styles.avatarWrapper}>
-//               <Avatar.Image
-//                 size={80}
-//                 source={{
-//                   uri: 'https://randomuser.me/api/portraits/women/3.jpg',
-//                 }}
-//               />
-//               <IconButton
-//                 icon="pencil"
-//                 size={16}
-//                 iconColor="#6F7C97"
-//                 containerColor="#F4F5FA"
-//                 style={styles.editIcon}
-//                 onPress={() => navigation.navigate('editProfile')}
-//               />
-//             </View>
-
-//             {/* Display profile data */}
-//             <Text style={styles.name}>{profileData.name}</Text>
-//             <Text style={styles.phone}>{profileData.phone}</Text>
-//             <Text style={styles.email}>{profileData.email}</Text>
-//           </View>
-//         </Card>
-
-//         <Card style={styles.quickActionsCard}>
-//           <View style={styles.quickActionsHeader}>
-//             <Text style={styles.quickActionsTitle}>Quick Actions</Text>
-//             <Feather name="more-horizontal" size={24} color="#6F7C97" />
-//           </View>
-
-//           <View style={styles.actionsContainer}>
-//             {/* Default Language Dropdown */}
-//             <View style={styles.actionItem}>
-//               <View style={styles.iconContainer}>
-//                 <Icon name="web" size={24} color="#6F7C97" />
-//               </View>
-//               <Text style={styles.dropdownLabel}>Default Language</Text>
-//               <DropDownPicker
-//                 open={languageOpen}
-//                 value={language}
-//                 items={languageItems}
-//                 setOpen={setLanguageOpen}
-//                 setValue={setLanguage}
-//                 setItems={setLanguageItems}
-//                 style={styles.dropdown}
-//                 dropDownContainerStyle={styles.dropdownBox}
-//                 ArrowDownIconComponent={({style}) => (
-//                   <Icon
-//                     name="chevron-down"
-//                     size={20}
-//                     color="#6F7C97"
-//                     style={style}
-//                   />
-//                 )}
-//               />
-//             </View>
-
-//             {/* Currency Dropdown */}
-//             <View style={styles.actionItem}>
-//               <View style={styles.iconContainer}>
-//                 <Icon name="currency-inr" size={24} color="#6F7C97" />
-//               </View>
-//               <Text style={styles.dropdownLabel}>Currency</Text>
-//               <DropDownPicker
-//                 open={currencyOpen}
-//                 value={currency}
-//                 items={currencyItems}
-//                 setOpen={setCurrencyOpen}
-//                 setValue={setCurrency}
-//                 setItems={setCurrencyItems}
-//                 style={styles.dropdown}
-//                 dropDownContainerStyle={styles.dropdownBox}
-//                 ArrowDownIconComponent={({style}) => (
-//                   <Icon
-//                     name="chevron-down"
-//                     size={20}
-//                     color="#6F7C97"
-//                     style={style}
-//                   />
-//                 )}
-//               />
-//             </View>
-//           </View>
-//         </Card>
-//       </View>
-//     </>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: '#F8F9FC',
-//     alignItems: 'center',
-//     paddingTop: 10,
-//   },
-//   profileCard: {
-//     width: '90%',
-//     backgroundColor: Colors.white,
-//     padding: 20,
-//     borderRadius: 12,
-//     alignItems: 'center',
-//     elevation: 3,
-//   },
-//   profileContent: {
-//     alignItems: 'center',
-//   },
-//   name: {
-//     fontSize: 18,
-//     fontWeight: 'bold',
-//     marginTop: 10,
-//   },
-//   phone: {
-//     fontSize: 14,
-//     color: '#6e6e6e',
-//     marginTop: 4,
-//   },
-//   email: {
-//     fontSize: 14,
-//     color: '#6e6e6e',
-//   },
-//   iconContainer: {
-//     width: 42,
-//     height: 42,
-//     borderRadius: 20,
-//     backgroundColor: Colors.backgroundColorPrimary,
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//     marginBottom: 10,
-//   },
-//   avatarWrapper: {
-//     position: 'relative',
-//     width: 80,
-//     height: 80,
-//   },
-//   editIcon: {
-//     position: 'absolute',
-//     right: -5,
-//     bottom: -5,
-//     zIndex: 10,
-//     elevation: 4,
-//     borderRadius: 20,
-//   },
-//   quickActionsCard: {
-//     width: '92%',
-//     backgroundColor: Colors.white,
-//     padding: 20,
-//     marginTop: 20,
-//     borderRadius: 12,
-//     elevation: 3,
-//     shadowColor: Colors.black,
-//     shadowOpacity: 0.1,
-//     shadowOffset: {width: 0, height: 2},
-//   },
-//   quickActionsTitle: {
-//     fontSize: 16,
-//     fontWeight: 'bold',
-//     marginBottom: 15,
-//     textAlign: 'center',
-//     color: Colors.primaryTitle,
-//   },
-//   quickActionsHeader: {
-//     flexDirection: 'row',
-//     justifyContent: 'space-between',
-//     alignItems: 'center',
-//     marginBottom: 15,
-//   },
-//   actionsContainer: {
-//     backgroundColor: Colors.white,
-//     flexDirection: 'row',
-//     justifyContent: 'space-between',
-//   },
-//   actionItem: {
-//     flex: 1,
-//     alignItems: 'center',
-//     padding: 15,
-//     borderRadius: 20,
-//     marginHorizontal: 5,
-//     borderWidth: 1,
-//     borderColor: Colors.border,
-//   },
-//   dropdownLabel: {
-//     fontSize: 14,
-//     fontWeight: 'bold',
-//     color: Colors.primaryTitle,
-//     marginBottom: 15,
-//     textAlign: 'center',
-//   },
-//   dropdown: {
-//     backgroundColor: '#F4F5FA',
-//     borderColor: Colors.border,
-//   },
-//   dropdownBox: {
-//     backgroundColor: '#F4F5FA',
-//     borderColor: Colors.border,
-//   },
-// });
-
-// export default Profile;
-
 import React, {useState, useEffect} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
-import {Avatar, Card, IconButton} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import Header from '../common/Header';
-import DropDownPicker from 'react-native-dropdown-picker';
-import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../../utils/Colors';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+  Switch,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/Feather';
+import {useNavigation} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Header from '../common/Header';
+import OTPModal from './OTPModal';
+import EditEmailModal from './EditEmailModal';
+import EditPhoneModal from './EditPhoneModal';
+import Colors from '../../utils/Colors';
+import CustomBottomButton from '../common/BottomButton';
+import CustomSwitch from '../common/CustomSwitch';
 
-const Profile = ({route, navigation}) => {
-  // State for Language Dropdown
-  const [languageOpen, setLanguageOpen] = useState(false);
-  const [language, setLanguage] = useState('English');
-  const [languageItems, setLanguageItems] = useState([
-    {label: 'English', value: 'English'},
-    {label: 'Hindi', value: 'Hindi'},
-    {label: 'French', value: 'French'},
-    {label: 'Spanish', value: 'Spanish'},
-    {label: 'German', value: 'German'},
-    {label: 'Italian', value: 'Italian'},
-    {label: 'Portuguese', value: 'Portuguese'},
-    {label: 'Chinese', value: 'Chinese'},
-    {label: 'Arabic', value: 'Arabic'},
-    {label: 'Japanese', value: 'Japanese'},
-    {label: 'Russian', value: 'Russian'},
-    {label: 'Korean', value: 'Korean'},
-    {label: 'Turkish', value: 'Turkish'},
-    {label: 'Dutch', value: 'Dutch'},
-    {label: 'Swedish', value: 'Swedish'},
-    {label: 'Greek', value: 'Greek'},
-  ]);
+const Profile = () => {
+  const navigation = useNavigation();
+  const [fullName, setFullName] = useState('Rajesh Sharma');
+  const [phoneNumber, setPhoneNumber] = useState('+919355699338');
+  const [displayPhone, setDisplayPhone] = useState('+91 ******** 210');
+  const [email, setEmail] = useState('accounts@maarujitech.in');
+  const [displayEmail, setDisplayEmail] = useState('***********tech.in');
+  const [biometricEnabled, setBiometricEnabled] = useState(true);
+  const [passkeyEnabled, setPasskeyEnabled] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showPasskeyModal, setShowPasskeyModal] = useState(false);
+  const [showEditEmailModal, setShowEditEmailModal] = useState(false);
+  const [showEditPhoneModal, setShowEditPhoneModal] = useState(false);
+  const [deleteModalTimer, setDeleteModalTimer] = useState(0);
+  const [passkeyModalTimer, setPasskeyModalTimer] = useState(0);
+  const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
-  // State for Currency Dropdown
-  const [profileImage, setProfileImage] = useState(
-    'https://randomuser.me/api/portraits/women/3.jpg',
-  );
-
-  const [currencyOpen, setCurrencyOpen] = useState(false);
-  const [currency, setCurrency] = useState('₹ Rupee');
-  const [currencyItems, setCurrencyItems] = useState([
-    {label: '₹ Rupee', value: '₹ Rupee'},
-    {label: '$ Dollar ', value: '$ Dollar'},
-    {label: '€ Euro', value: '€ Euro'},
-    {label: '£ Pound ', value: '£ Pound (GBP)'},
-    {label: '¥ Yen ', value: '¥ Yen (JPY)'},
-    {label: '₩ Won ', value: '₩ Won (KRW)'},
-    {label: '₽ Ruble ', value: '₽ Ruble (RUB)'},
-    {label: 'R$ Real ', value: 'R$ Real (BRL)'},
-    {label: '₺ Lira ', value: '₺ Lira (TRY)'},
-    {label: 'د.إ Dirham ', value: 'د.إ Dirham (AED)'},
-    {label: '₪ Shekel ', value: '₪ Shekel (ILS)'},
-    {label: '₦ Naira ', value: '₦ Naira (NGN)'},
-    {label: '₫ Dong ', value: '₫ Dong (VND)'},
-    {label: '฿ Baht ', value: '฿ Baht (THB)'},
-    {label: 'CHF Franc ', value: 'CHF Franc (CHF)'},
-    {label: 'A$ Dollar ', value: 'A$ Dollar (AUD)'},
-  ]);
-
-  // State for profile data
-  const [profileData, setProfileData] = useState({
-    name: 'Adam Juan',
-    phone: '+1 (9)3942894290', // This stays the same
-    email: 'adam@gmail.com',
-    image: null,
-  });
-
-  // Load profile data from AsyncStorage on component mount
+  // Load profile data from AsyncStorage when component mounts
   useEffect(() => {
-    const loadProfile = async () => {
-      try {
-        const storedProfile = await AsyncStorage.getItem('profileData');
-        if (storedProfile) {
-          const parsed = JSON.parse(storedProfile);
-          setProfileData({
-            name: parsed.name,
-            email: parsed.email,
-            phone: parsed.phone || '+1 (9)3942894290',
-          });
-          if (parsed.image) {
-            setProfileImage(parsed.image);
-          }
-        }
-      } catch (error) {
-        console.error('Error loading profile data:', error);
-      }
-    };
+    loadProfileData();
+  }, []);
 
-    loadProfile();
-
-    if (route.params?.updatedProfile) {
-      const {name, email, image} = route.params.updatedProfile;
-
-      setProfileData(prevData => ({
-        ...prevData,
-        name: name || prevData.name,
-        email: email || prevData.email,
-      }));
-
-      if (image) {
-        setProfileImage(image);
-        AsyncStorage.setItem('profileImage', image);
-      }
-
-      saveProfile(name, email, profileData.phone);
-
-      navigation.setParams({updatedProfile: null}); // reset after applying
-    }
-  }, [route.params?.updatedProfile]);
-
-  // Save profile details to AsyncStorage
-  const saveProfile = async (name, email, phone) => {
+  const loadProfileData = async () => {
     try {
-      await AsyncStorage.setItem('name', name);
-      await AsyncStorage.setItem('email', email);
-      await AsyncStorage.setItem('phone', phone);
+      const savedFullName = await AsyncStorage.getItem('profile_fullName');
+      const savedPhoneNumber = await AsyncStorage.getItem(
+        'profile_phoneNumber',
+      );
+      const savedEmail = await AsyncStorage.getItem('profile_email');
+      const savedBiometricEnabled = await AsyncStorage.getItem(
+        'profile_biometricEnabled',
+      );
+      const savedPasskeyEnabled = await AsyncStorage.getItem(
+        'profile_passkeyEnabled',
+      );
+
+      if (savedFullName) setFullName(savedFullName);
+      if (savedPhoneNumber) {
+        setPhoneNumber(savedPhoneNumber);
+        // Update display phone with saved data
+        const countryCode = savedPhoneNumber.substring(0, 3);
+        const lastThreeDigits = savedPhoneNumber.substring(
+          savedPhoneNumber.length - 3,
+        );
+        const maskedDisplay = `${countryCode} ******** ${lastThreeDigits}`;
+        setDisplayPhone(maskedDisplay);
+      }
+      if (savedEmail) {
+        setEmail(savedEmail);
+        // Update display email with saved data
+        const atIndex = savedEmail.indexOf('@');
+        if (atIndex > 0) {
+          const domain = savedEmail.substring(atIndex);
+          const maskedDisplay = `********${domain}`;
+          setDisplayEmail(maskedDisplay);
+        }
+      }
+      if (savedBiometricEnabled !== null)
+        setBiometricEnabled(savedBiometricEnabled === 'true');
+      if (savedPasskeyEnabled !== null)
+        setPasskeyEnabled(savedPasskeyEnabled === 'true');
+
+      // Reset save state when component mounts
+      setSaveState('save');
     } catch (error) {
-      console.error('Error saving profile data:', error);
+      console.log('Error loading profile data:', error);
     }
+  };
+
+  const saveProfileData = async () => {
+    try {
+      await AsyncStorage.setItem('profile_fullName', fullName);
+      await AsyncStorage.setItem('profile_phoneNumber', phoneNumber);
+      await AsyncStorage.setItem('profile_email', email);
+      await AsyncStorage.setItem(
+        'profile_biometricEnabled',
+        biometricEnabled.toString(),
+      );
+      await AsyncStorage.setItem(
+        'profile_passkeyEnabled',
+        passkeyEnabled.toString(),
+      );
+    } catch (error) {
+      console.log('Error saving profile data:', error);
+    }
+  };
+
+  const getSaveButtonProps = () => {
+    switch (saveState) {
+      case 'saving':
+        return {
+          text: 'Saving...',
+          icon: 'refresh-cw',
+          color: '#D1D5DB',
+          textColor: '#9CA3AF',
+          disabled: true,
+        };
+      case 'saved':
+        return {
+          text: 'Saved',
+          icon: 'check',
+          // color: '#10B981',
+          color: '#07624C',
+          textColor: '#FFFFFF',
+          disabled: false,
+        };
+      default:
+        return {
+          text: 'Save',
+          icon: null,
+          color: '#07624C',
+          textColor: '#FFFFFF',
+          disabled: false,
+        };
+    }
+  };
+
+  const handleSave = () => {
+    console.log('Saving profile details...');
+    console.log('Full Name:', fullName);
+    console.log('Phone Number:', phoneNumber);
+    console.log('Email:', email);
+
+    // Here you would typically send the data to your backend API
+    // For now, we'll simulate a successful save
+
+    // Validate required fields
+    if (!fullName.trim()) {
+      alert('Please enter your full name');
+      return;
+    }
+
+    if (!phoneNumber.trim()) {
+      alert('Please enter your phone number');
+      return;
+    }
+
+    if (!email.trim()) {
+      alert('Please enter your email address');
+      return;
+    }
+
+    // Set saving state
+    setSaveState('saving');
+
+    // Save to AsyncStorage
+    saveProfileData()
+      .then(() => {
+        console.log('Profile saved successfully to AsyncStorage');
+
+        // Show saved state
+        setSaveState('saved');
+
+        // Show success message
+        setShowSuccessMessage(true);
+
+        // Hide success message after 3 seconds
+        setTimeout(() => {
+          setShowSuccessMessage(false);
+        }, 3000);
+
+        // You can add additional logic here like:
+        // - Navigate back
+        // - Update global state
+        // - Sync with backend
+      })
+      .catch(error => {
+        console.log('Error saving profile:', error);
+        alert('Failed to save profile. Please try again.');
+        setSaveState('save');
+      });
+  };
+
+  const handleDeleteAccount = () => {
+    setShowDeleteModal(true);
+  };
+
+  const handlePasskeyToggle = value => {
+    if (value && !passkeyEnabled) {
+      setShowPasskeyModal(true);
+    } else {
+      setPasskeyEnabled(value);
+    }
+  };
+
+  const handleResendDeleteOTP = () => {
+    setDeleteModalTimer(30);
+    console.log('Resend delete OTP');
+  };
+
+  const handleResendPasskeyOTP = () => {
+    setPasskeyModalTimer(30);
+    console.log('Resend passkey OTP');
+  };
+
+  const handleResetPasscode = () => {
+    // Reset passcode logic here
+    console.log('Reset passcode');
+    setShowPasskeyModal(false);
+  };
+
+  // Timer countdown for delete modal
+  useEffect(() => {
+    let interval = null;
+    if (showDeleteModal && deleteModalTimer > 0) {
+      interval = setInterval(() => {
+        setDeleteModalTimer(prev => prev - 1);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [showDeleteModal, deleteModalTimer]);
+
+  // Timer countdown for passkey modal
+  useEffect(() => {
+    let interval = null;
+    if (showPasskeyModal && passkeyModalTimer > 0) {
+      interval = setInterval(() => {
+        setPasskeyModalTimer(prev => prev - 1);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [showPasskeyModal, passkeyModalTimer]);
+
+  // Reset timers when modals close
+  useEffect(() => {
+    if (!showDeleteModal) {
+      setDeleteModalTimer(0);
+    }
+  }, [showDeleteModal]);
+
+  useEffect(() => {
+    if (!showPasskeyModal) {
+      setPasskeyModalTimer(0);
+    }
+  }, [showPasskeyModal]);
+
+  const handleEditPhone = () => {
+    setShowEditPhoneModal(true);
+  };
+
+  const handlePhoneUpdate = newPhoneNumber => {
+    // Update the real phone number
+    setPhoneNumber(newPhoneNumber);
+
+    // Create masked version for display
+    const countryCode = newPhoneNumber.substring(0, 3); // +91
+    const lastThreeDigits = newPhoneNumber.substring(newPhoneNumber.length - 3);
+    const maskedDisplay = `${countryCode} ******** ${lastThreeDigits}`;
+
+    setDisplayPhone(maskedDisplay);
+
+    // Save phone number immediately
+    AsyncStorage.setItem('profile_phoneNumber', newPhoneNumber).catch(error => {
+      console.log('Error saving phone number:', error);
+    });
+  };
+
+  const handleEmailUpdate = newEmail => {
+    // Update the real email
+    setEmail(newEmail);
+
+    // Create masked version for display
+    const atIndex = newEmail.indexOf('@');
+    if (atIndex > 0) {
+      const domain = newEmail.substring(atIndex);
+      const maskedDisplay = `********${domain}`;
+      setDisplayEmail(maskedDisplay);
+    }
+
+    // Save email immediately
+    AsyncStorage.setItem('profile_email', newEmail).catch(error => {
+      console.log('Error saving email:', error);
+    });
+  };
+
+  const handleEditEmail = () => {
+    setShowEditEmailModal(true);
   };
 
   return (
     <>
-      <Header
-        title="Profile"
-        leftIcon="chevron-left"
-        rightIcon="log-out"
-        rightIconColor="#F56359"
-        onLeftPress={() => navigation.navigate('settings')}
-      />
       <View style={styles.container}>
-        {/* Profile Section */}
-        <View style={styles.profileCard}>
-          <View style={styles.profileContent}>
-            <View style={styles.avatarWrapper}>
-              <Avatar.Image size={80} source={{uri: profileImage}} />
-              <IconButton
-                icon="pencil"
-                size={16}
-                iconColor="#6F7C97"
-                containerColor="#F4F5FA"
-                style={styles.editIcon}
-                onPress={() => navigation.navigate('editProfile')}
+        <Header title="Profile" leftIcon="chevron-left" />
+
+        <View style={styles.content}>
+          {/* User Information Section */}
+          <View style={styles.section}>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Full Name</Text>
+              <TextInput
+                style={styles.textInput}
+                value={fullName}
+                onChangeText={text => {
+                  setFullName(text);
+                  // Save full name immediately
+                  AsyncStorage.setItem('profile_fullName', text).catch(
+                    error => {
+                      console.log('Error saving full name:', error);
+                    },
+                  );
+                }}
+                placeholder="Enter full name"
               />
             </View>
 
-            {/* Display profile data */}
-            <Text style={styles.name}>{profileData.name}</Text>
-            <Text style={styles.phone}>{profileData.phone}</Text>
-            <Text style={styles.email}>{profileData.email}</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Phone Number</Text>
+              <View style={styles.phoneContainer}>
+                <View style={styles.phoneInputRow}>
+                  <TextInput
+                    style={[styles.textInput, styles.phoneInput]}
+                    value={displayPhone}
+                    onChangeText={setDisplayPhone}
+                    placeholder="Enter phone number"
+                    editable={false}
+                  />
+                  <Icon
+                    name="check-circle"
+                    size={16}
+                    color="#10B981"
+                    style={styles.checkIcon}
+                  />
+                  <TouchableOpacity
+                    onPress={handleEditPhone}
+                    style={styles.editButton}>
+                    <Text style={styles.editText}>Edit</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Email</Text>
+              <View style={styles.phoneContainer}>
+                <View style={styles.phoneInputRow}>
+                  <TextInput
+                    style={[styles.textInput, styles.phoneInput]}
+                    value={displayEmail}
+                    onChangeText={setDisplayEmail}
+                    placeholder="Enter email"
+                    editable={false}
+                  />
+                  <Icon
+                    name="check-circle"
+                    size={16}
+                    color="#10B981"
+                    style={styles.checkIcon}
+                  />
+                  <TouchableOpacity
+                    onPress={handleEditEmail}
+                    style={styles.editButton}>
+                    <Text style={styles.editText}>Edit</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+            <View style={styles.settingRow}>
+              <Text style={styles.settingLabel}>Biometric & screen lock</Text>
+              <CustomSwitch
+                value={biometricEnabled}
+                onValueChange={value => {
+                  setBiometricEnabled(value);
+                  // Save biometric setting immediately
+                  AsyncStorage.setItem(
+                    'profile_biometricEnabled',
+                    value.toString(),
+                  ).catch(error => {
+                    console.log('Error saving biometric setting:', error);
+                  });
+                }}
+              />
+            </View>
+
+            <View style={styles.settingRow}>
+              <Text style={styles.settingLabel}>PassKey (2FA)</Text>
+              <CustomSwitch
+                value={passkeyEnabled}
+                onValueChange={value => {
+                  handlePasskeyToggle(value);
+                  // Save passkey setting immediately
+                  AsyncStorage.setItem(
+                    'profile_passkeyEnabled',
+                    value.toString(),
+                  ).catch(error => {
+                    console.log('Error saving passkey setting:', error);
+                  });
+                }}
+              />
+            </View>
           </View>
         </View>
 
-        {/* Quick Actions Section */}
-        <View style={styles.quickActionsCard}>
-          <View style={styles.quickActionsHeader}>
-            <Text style={styles.quickActionsTitle}>Quick Actions</Text>
-            <Feather name="more-horizontal" size={24} color="#6F7C97" />
-          </View>
+        {/* Modals */}
+        <OTPModal
+          visible={showDeleteModal}
+          onClose={() => setShowDeleteModal(false)}
+          title="Delete Account Confirmation"
+          instructionText="Code has been sent to"
+          emailText={phoneNumber}
+          primaryButtonText="Delete Account"
+          primaryButtonColor="#EF4444"
+          onPrimaryPress={otp => {
+            console.log('Delete account with OTP:', otp);
+            setShowDeleteModal(false);
+          }}
+          secondaryButtonText="Resend OTP"
+          showResendTimer={deleteModalTimer > 0}
+          resendTimer={deleteModalTimer}
+          onSecondaryPress={handleResendDeleteOTP}
+          isResendDisabled={deleteModalTimer > 0}
+        />
 
-          <View style={styles.actionsContainer}>
-            {/* Default Language Dropdown */}
-            <View style={styles.actionItem}>
-              <View style={styles.iconContainer}>
-                <Icon name="web" size={24} color="#6F7C97" />
-              </View>
-              <Text style={styles.dropdownLabel}>Default Language</Text>
-              <DropDownPicker
-                open={languageOpen}
-                value={language}
-                items={languageItems}
-                setOpen={setLanguageOpen}
-                setValue={setLanguage}
-                setItems={setLanguageItems}
-                style={styles.dropdown}
-                dropDownContainerStyle={styles.dropdownBox}
-                ArrowDownIconComponent={({style}) => (
-                  <Icon
-                    name="chevron-down"
-                    size={20}
-                    color="#6F7C97"
-                    style={style}
-                  />
-                )}
-              />
-            </View>
+        <OTPModal
+          visible={showPasskeyModal}
+          onClose={() => setShowPasskeyModal(false)}
+          title="Create A Passkey"
+          subtitle="Enter A 4-Character Passkey"
+          primaryButtonText="Confirm"
+          onPrimaryPress={otp => {
+            setPasskeyEnabled(true);
+            setShowPasskeyModal(false);
+          }}
+          secondaryButtonText="Reset passcode"
+          onSecondaryPress={handleResetPasscode}
+          showResendTimer={passkeyModalTimer > 0}
+          resendTimer={passkeyModalTimer}
+          isResendDisabled={passkeyModalTimer > 0}
+        />
 
-            {/* Currency Dropdown */}
-            <View style={styles.actionItem}>
-              <View style={styles.iconContainer}>
-                <Icon name="currency-inr" size={24} color="#6F7C97" />
-              </View>
-              <Text style={styles.dropdownLabel}>Currency</Text>
-              <DropDownPicker
-                open={currencyOpen}
-                value={currency}
-                items={currencyItems}
-                setOpen={setCurrencyOpen}
-                setValue={setCurrency}
-                setItems={setCurrencyItems}
-                style={styles.dropdown}
-                dropDownContainerStyle={styles.dropdownBox}
-                ArrowDownIconComponent={({style}) => (
-                  <Icon
-                    name="chevron-down"
-                    size={20}
-                    color="#6F7C97"
-                    style={style}
-                  />
-                )}
-              />
-            </View>
-          </View>
-        </View>
+        <EditEmailModal
+          visible={showEditEmailModal}
+          onClose={() => setShowEditEmailModal(false)}
+          currentEmail={email}
+          onEmailUpdate={handleEmailUpdate}
+        />
+
+        <EditPhoneModal
+          visible={showEditPhoneModal}
+          onClose={() => setShowEditPhoneModal(false)}
+          currentPhone={phoneNumber}
+          onPhoneUpdate={handlePhoneUpdate}
+        />
       </View>
+
+      {/* Success Message */}
+      {showSuccessMessage && (
+        <View style={styles.successMessage}>
+          <Icon name="check-circle" size={20} color="#10B981" />
+          <Text style={styles.successText}>Profile saved successfully!</Text>
+        </View>
+      )}
+
+      <CustomBottomButton
+        buttonText={getSaveButtonProps().text}
+        onPress={handleSave}
+        disabled={getSaveButtonProps().disabled}
+        buttonColor={getSaveButtonProps().color}
+        textColor={getSaveButtonProps().textColor}
+        icon={getSaveButtonProps().icon}
+        secondButtonText="Delete Account"
+        secondTextColor="red"
+        onSecondPress={handleDeleteAccount}
+        showSecondButton
+      />
     </>
   );
 };
@@ -491,108 +494,100 @@ const Profile = ({route, navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FC',
-    alignItems: 'center',
-    paddingTop: 10,
+    backgroundColor: '#F5F5F5',
   },
-  profileCard: {
-    width: '90%',
-    backgroundColor: Colors.white,
-    padding: 20,
+  content: {
+    flex: 1,
+    padding: 10,
+  },
+  section: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    alignItems: 'center',
+    padding: 12,
+    marginBottom: 10,
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  profileContent: {
+  inputContainer: {
+    marginBottom: 12,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#8F939E',
+    marginBottom: 8,
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: '#374151',
+    backgroundColor: '#FFFFFF',
+  },
+  phoneContainer: {
+    flexDirection: 'row',
     alignItems: 'center',
   },
-  name: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginTop: 10,
+  phoneInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: '#FFFFFF',
   },
-  phone: {
+  phoneInput: {
+    flex: 0,
+    borderWidth: 0,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    backgroundColor: 'transparent',
+  },
+  checkIcon: {
+    marginLeft: 8,
+  },
+  editButton: {
+    marginLeft: 'auto',
+  },
+  editText: {
     fontSize: 14,
-    color: '#6e6e6e',
-    marginTop: 4,
+    color: '#8F939E',
+    fontWeight: '500',
   },
-  email: {
+  settingRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+  },
+  settingLabel: {
     fontSize: 14,
-    color: '#6e6e6e',
+    color: '#8F939E',
+    fontWeight: '400',
   },
-  iconContainer: {
-    width: 42,
-    height: 42,
-    borderRadius: 20,
-    backgroundColor: Colors.backgroundColorPrimary,
+  successMessage: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
-  },
-  avatarWrapper: {
-    position: 'relative',
-    width: 80,
-    height: 80,
-  },
-  editIcon: {
-    position: 'absolute',
-    right: -5,
-    bottom: -5,
-    zIndex: 10,
-    elevation: 4,
-    borderRadius: 20,
-  },
-  quickActionsCard: {
-    width: '90%',
-    backgroundColor: Colors.white,
-    padding: 20,
-    marginTop: 20,
-    borderRadius: 12,
+    backgroundColor: '#F0FDF4',
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: '#10B981',
+    borderRadius: 8,
+    padding: 12,
+    margin: 16,
+    marginBottom: 8,
   },
-  quickActionsTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginBottom: 15,
-    textAlign: 'center',
-    color: Colors.primaryTitle,
-  },
-  quickActionsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  actionsContainer: {
-    backgroundColor: Colors.white,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  actionItem: {
-    flex: 1,
-    alignItems: 'center',
-    padding: 10,
-    borderRadius: 20,
-    marginHorizontal: 5,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  dropdownLabel: {
+  successText: {
     fontSize: 14,
-    fontWeight: 'bold',
-    color: Colors.primaryTitle,
-    marginBottom: 15,
-    textAlign: 'center',
-  },
-  dropdown: {
-    backgroundColor: '#F4F5FA',
-    borderColor: Colors.border,
-  },
-  dropdownBox: {
-    backgroundColor: '#F4F5FA',
-    borderColor: Colors.border,
+    color: '#10B981',
+    fontWeight: '500',
+    marginLeft: 8,
   },
 });
 

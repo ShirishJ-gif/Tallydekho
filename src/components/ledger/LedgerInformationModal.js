@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     maxHeight: '90%',
-    padding: 16,
+    padding: 12,
   },
   headerRow: {
     flexDirection: 'row',
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   infoCard: {
     backgroundColor: Colors.white,
     borderRadius: 10,
-    padding: 12,
+    padding: 10,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,

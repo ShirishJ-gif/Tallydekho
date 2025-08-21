@@ -1,50 +1,66 @@
 import React from 'react';
-import {View, StyleSheet} from 'react-native';
-
+import {View, ScrollView, StyleSheet, Text} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
+import {
+  FinancialCard,
+  ComplianceCard,
+  AuditTrailCard,
+  AIInsightsCard,
+} from '../components/reports';
+
 import Colors from '../utils/Colors';
 
 const Reports = () => {
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     const onBackPress = () => {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{name: 'dashboard'}],
-  //       });
-  //       return true;
-  //     };
-
-  //     BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-  //     return () =>
-  //       BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-  //   }, [navigation]),
-  // );
-
   const navigation = useNavigation();
+
+  const handleFinancialPress = () => {
+    console.log('Financial reports pressed');
+    // Navigate to detailed financial reports
+  };
+
+  const handleCompliancePress = () => {
+    navigation.navigate('Compliance');
+  };
+
+  const handleAuditPress = () => {
+    console.log('Audit reports pressed');
+    // Navigate to audit trail details
+  };
+
+  const handleAIInsightsPress = () => {
+    console.log('AI Insights pressed');
+    // Navigate to AI insights details
+  };
+
   return (
-    <>
-      {/* <Header /> */}
-      <Header
-        title="Reports"
-        // leftIcon="chevron-left"
-        rightIconType="Ionicons"
-        rightIcon="filter"
-        // onLeftPress={() => navigation.navigate('dashboard')}
-        // onRightPress={() => console.log('Open Settings')}
-      />
-      {/* <ReportBody /> */}
-    </>
+    <View style={styles.container}>
+      <Header title="Reports Dashboard" />
+
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}>
+        <View style={styles.cardsContainer}>
+          <FinancialCard onPress={handleFinancialPress} />
+          <ComplianceCard onPress={handleCompliancePress} />
+          <AuditTrailCard onPress={handleAuditPress} />
+          <AIInsightsCard onPress={handleAIInsightsPress} />
+        </View>
+      </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 10,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#F4F5FA',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  cardsContainer: {
+    padding: 12,
   },
 });
 

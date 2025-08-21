@@ -27,15 +27,11 @@ import Voucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';
-import PurchaseHistory from './src/components/settings/PurchaseHistory';
-import SubscriptionScreen from './src/components/settings/Subscriptions';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 import Profile from './src/components/settings/Profile';
-import InvoiceQuotations from './src/components/settings/Invoice&Quotations';
 import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/Filter/FilterPerfect';
 import FilterScreenNew from './src/pages/Filter/Filternew';
-import EditProfile from './src/components/settings/EditProfile';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
@@ -50,7 +46,7 @@ import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
 import SplashScreen from './src/components/SplashSceen/SplashScreen';
-import StockReports from './src/components/stocksManagement/StockReports/StockReports';
+import StockReports from './src/components/stocksManagement/StockReports/StockReport';
 import StockSettings from './src/components/stocksManagement/StockSettings';
 import FastSlowAnalysis from './src/components/stocksManagement/StockReports/FastandSlowMoving';
 import ExpiryScheduleScreen from './src/components/stocksManagement/StockReports/ExpiryScheduleScreen';
@@ -68,9 +64,19 @@ import PrintScreen from './src/components/stocksManagement/StockBarcode/PrintScr
 import TotalStock from './src/components/stocksManagement/TotalStock';
 import OnHandStock from './src/components/stocksManagement/OnHandStock';
 import OnHandStockItemDetail from './src/components/stocksManagement/OnHandStockItemDetail';
-import StockLedgerScreen from './src/components/stocksManagement/StockLedgerScreen';
+import StockLedgerScreen from './src/components/stocksManagement/StockReports/StockLedgerScreen';
 import NegativeStockExceptionsScreen from './src/components/stocksManagement/StockReports/NegativeStockExceptionsScreen';
 import StockSnapshotScreen from './src/components/stocksManagement/StockReports/StockSnapshotScreen';
+import TransferHistoryScreen from './src/components/stocksManagement/StockReports/TransferHistoryScreen';
+import Compliance from './src/components/compliance/Compliance';
+import LicenseScreen from './src/components/settings/License';
+import CompanyInformation from './src/components/settings/CompanyInformation';
+import LanguageRegion from './src/components/settings/LanguageRegion';
+import CurrencyNumberFormat from './src/components/settings/CurrencyNumberFormat';
+import OtherTaxes from './src/components/reports/OtherTaxes';
+import GST from './src/components/reports/GST';
+import Financial from './src/components/reports/Financial';
+import HelpCenter from './src/components/settings/HelpCenter';
 
 // Custom Bottom Nav
 
@@ -172,17 +178,20 @@ export default function App() {
           <Stack.Screen name="filter2" component={FilterScreenNew} />
           <Stack.Screen name="filter3" component={FilterScreen3} />
           <Stack.Screen name="bankStatements" component={BankStatements} />
-          <Stack.Screen name="purchaseHistory" component={PurchaseHistory} />
-          <Stack.Screen name="subscriptions" component={SubscriptionScreen} />
           <Stack.Screen name="profile" component={Profile} />
-          <Stack.Screen name="editProfile" component={EditProfile} />
+          <Stack.Screen name="license" component={LicenseScreen} />
+          <Stack.Screen
+            name="companyInformation"
+            component={CompanyInformation}
+          />
+          <Stack.Screen name="languageRegion" component={LanguageRegion} />
+          <Stack.Screen
+            name="currencyNumberFormat"
+            component={CurrencyNumberFormat}
+          />
           <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen name="invoice" component={InvoiceScreen} />
           <Stack.Screen name="invoice2" component={InvoiceScreen2} />
-          <Stack.Screen
-            name="Invoice&Quotation"
-            component={InvoiceQuotations}
-          />
           <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
           <Stack.Screen name="barcodeScanner" component={CameraScreen} />
           {/* ///////// */}
@@ -213,6 +222,10 @@ export default function App() {
             component={NegativeStockExceptionsScreen}
           />
           <Stack.Screen name="stockSnapshot" component={StockSnapshotScreen} />
+          <Stack.Screen
+            name="TransferHistoryScreen"
+            component={TransferHistoryScreen}
+          />
           <Stack.Screen name="stockSettings" component={StockSettings} />
           <Stack.Screen name="stockBarcode" component={StockBarcode} />
           <Stack.Screen name="warehouseTotalStock" component={TotalStock} />
@@ -227,6 +240,11 @@ export default function App() {
             name="movementAnalytics"
             component={MovementAnalyticsScreen}
           />
+          <Stack.Screen name="Compliance" component={Compliance} />
+          <Stack.Screen name="otherTaxes" component={OtherTaxes} />
+          <Stack.Screen name="gst" component={GST} />
+          <Stack.Screen name="financial" component={Financial} />
+          <Stack.Screen name="Support" component={HelpCenter} />
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />

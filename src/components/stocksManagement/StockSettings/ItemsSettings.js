@@ -26,7 +26,7 @@ const ItemsSettings = () => {
       <TouchableOpacity style={styles.header} onPress={toggleExpanded}>
         <View style={styles.headerLeft}>
           <View style={styles.iconContainer}>
-            <Feather name="package" size={20} color="#8797C3" />
+            <Feather name="package" size={20} color="#6F7C97" />
           </View>
           <Text style={styles.headerTitle}>Items</Text>
         </View>

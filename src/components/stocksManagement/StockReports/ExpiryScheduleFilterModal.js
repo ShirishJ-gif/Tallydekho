@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Modal,
   ScrollView,
+  TextInput,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
@@ -19,9 +20,10 @@ const ExpiryScheduleFilterModal = ({
   onItemGroupChange,
   onSave,
 }) => {
-  const [localWarehouses, setLocalWarehouses] = useState(warehouses);
+  const [localWarehouses, setLocalWarehouses] = useState([]);
   const [localItemGroup, setLocalItemGroup] = useState(selectedItemGroup);
   const [isItemGroupDropdownOpen, setIsItemGroupDropdownOpen] = useState(false);
+  const [warehouseSearchText, setWarehouseSearchText] = useState('');
 
   const availableWarehouses = [
     'Echo Depot',
@@ -36,6 +38,11 @@ const ExpiryScheduleFilterModal = ({
     'Home & Garden',
     'Automotive',
   ];
+
+  // Filter warehouses based on search text
+  const filteredWarehouses = availableWarehouses.filter(warehouse =>
+    warehouse.toLowerCase().includes(warehouseSearchText.toLowerCase()),
+  );
 
   const toggleWarehouse = warehouse => {
     if (localWarehouses.includes(warehouse)) {
@@ -67,42 +74,64 @@ const ExpiryScheduleFilterModal = ({
     onClose();
   };
 
-  const renderWarehouseChips = () => (
-    <View style={styles.chipBox}>
-      <View style={styles.chipContainer}>
-        {localWarehouses.map((warehouse, index) => (
-          <View key={index} style={styles.chip}>
-            <Text style={styles.chipText}>{warehouse}</Text>
-            <TouchableOpacity
-              style={styles.chipRemove}
-              onPress={() => removeWarehouse(warehouse)}>
-              <Feather name="x" size={12} color="#1A1A1A" />
-            </TouchableOpacity>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
+  const renderWarehouseChips = () => {
+    if (localWarehouses.length === 0) {
+      return null; // don't render anything if nothing is selected
+    }
 
-  const renderWarehouseOptions = () => (
-    <View style={styles.optionsBox}>
-      <View style={styles.optionsContainer}>
-        {availableWarehouses.map((warehouse, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.optionRow}
-            onPress={() => toggleWarehouse(warehouse)}>
-            <View style={styles.checkbox}>
-              {localWarehouses.includes(warehouse) && (
-                <Feather name="check" size={14} color="#FFFFFF" />
-              )}
+    return (
+      <View style={styles.chipBox}>
+        <View style={styles.chipContainer}>
+          {localWarehouses.map((warehouse, index) => (
+            <View key={index} style={styles.chip}>
+              <Text style={styles.chipText}>{warehouse}</Text>
+              <TouchableOpacity
+                style={styles.chipRemove}
+                onPress={() => removeWarehouse(warehouse)}>
+                <Feather name="x" size={12} color="#1A1A1A" />
+              </TouchableOpacity>
             </View>
-            <Text style={styles.optionText}>{warehouse}</Text>
-          </TouchableOpacity>
-        ))}
+          ))}
+        </View>
       </View>
-    </View>
-  );
+    );
+  };
+
+  const renderWarehouseOptions = () => {
+    // Only show options if there's search text and filtered results
+    if (!warehouseSearchText.trim() || filteredWarehouses.length === 0) {
+      return null;
+    }
+
+    return (
+      <View style={styles.optionsBox}>
+        <View style={styles.optionsContainer}>
+          {filteredWarehouses.map((warehouse, index) => {
+            const isSelected = localWarehouses.includes(warehouse);
+            return (
+              <TouchableOpacity
+                key={index}
+                style={styles.optionRow}
+                onPress={() => toggleWarehouse(warehouse)}>
+                <View
+                  style={[
+                    styles.checkbox,
+                    isSelected
+                      ? {backgroundColor: '#10B981', borderColor: '#10B981'} // green if selected
+                      : {backgroundColor: '#fff', borderColor: Colors.border}, // white if not selected
+                  ]}>
+                  {isSelected && (
+                    <Feather name="check" size={14} color="#FFFFFF" />
+                  )}
+                </View>
+                <Text style={styles.optionText}>{warehouse}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
+    );
+  };
 
   return (
     <Modal
@@ -133,6 +162,41 @@ const ExpiryScheduleFilterModal = ({
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Warehouse</Text>
               {renderWarehouseChips()}
+
+              {/* Search Input */}
+              <View style={styles.searchInputContainer}>
+                <Feather
+                  name="search"
+                  size={16}
+                  color="#8F939E"
+                  style={styles.searchIcon}
+                />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search warehouse..."
+                  placeholderTextColor="#8F939E"
+                  value={warehouseSearchText}
+                  onChangeText={setWarehouseSearchText}
+                />
+                {warehouseSearchText.length > 0 && (
+                  <TouchableOpacity
+                    onPress={() => setWarehouseSearchText('')}
+                    style={styles.clearButton}>
+                    <Feather name="x" size={14} color="#8F939E" />
+                  </TouchableOpacity>
+                )}
+              </View>
+
+              {/* Show message when search text exists but no results */}
+              {warehouseSearchText.trim() &&
+                filteredWarehouses.length === 0 && (
+                  <View style={styles.noResultsContainer}>
+                    <Text style={styles.noResultsText}>
+                      No warehouses found
+                    </Text>
+                  </View>
+                )}
+
               {renderWarehouseOptions()}
             </View>
 
@@ -193,7 +257,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     width: '100%',
-    maxHeight: '85%',
+    maxHeight: '88%',
     overflow: 'hidden',
   },
   header: {
@@ -254,6 +318,42 @@ const styles = StyleSheet.create({
   chipRemove: {
     padding: 2,
   },
+  searchInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    marginBottom: 8,
+  },
+  searchIcon: {
+    marginRight: 8,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+    color: '#1A1A1A',
+    padding: 0,
+  },
+  clearButton: {
+    padding: 4,
+    marginLeft: 4,
+  },
+  noResultsContainer: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    padding: 16,
+    alignItems: 'center',
+  },
+  noResultsText: {
+    fontSize: 14,
+    color: '#8F939E',
+  },
   optionsBox: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
@@ -273,7 +373,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 4,
-    backgroundColor: '#10B981',
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -285,7 +385,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 8,
@@ -311,8 +411,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
   },
   dropdownOptionText: {
     fontSize: 14,
@@ -321,6 +419,9 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: 12,
     paddingVertical: 12,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   saveButton: {
     backgroundColor: '#07624C',
