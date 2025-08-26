@@ -10,7 +10,7 @@ import LoginScreen from './src/pages/Login';
 import OtpScreen from './src/pages/OtpScreen';
 import Dashboard from './src/pages/Dashboard';
 import BottomNav from './src/components/common/NavBar';
-import StockManagement from './src/pages/StocksManagement';
+import StockManagement from '././src/pages/StocksDashboard';
 import Ledger from './src/pages/Ledger';
 import Getstarted from './src/pages/GetStartedScreen';
 import SyncTally from './src/pages/SyncTally';
@@ -28,7 +28,7 @@ import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';
 import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
-import Profile from './src/components/settings/Profile';
+import Profile from './src/components/settings/AccountAndOrganizations/Profile';
 import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/Filter/FilterPerfect';
 import FilterScreenNew from './src/pages/Filter/Filternew';
@@ -46,37 +46,47 @@ import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
 import SplashScreen from './src/components/SplashSceen/SplashScreen';
-import StockReports from './src/components/stocksManagement/StockReports/StockReport';
-import StockSettings from './src/components/stocksManagement/StockSettings';
-import FastSlowAnalysis from './src/components/stocksManagement/StockReports/FastandSlowMoving';
-import ExpiryScheduleScreen from './src/components/stocksManagement/StockReports/ExpiryScheduleScreen';
-import ValuationSummary from './src/components/stocksManagement/StockReports/ValuationSummary';
-import TotalStockScreen from './src/components/stocksManagement/TotalStockScreen';
-import ItemDetailScreen from './src/components/stocksManagement/ItemDetailScreen';
-import AgingItemsScreen from './src/components/stocksManagement/AgingItemsScreen';
-import ReorderQueueScreen from './src/components/stocksManagement/ReorderQueueScreen';
-import WarehousesListScreen from './src/components/stocksManagement/WarehousesListScreen';
-import WarehouseDetailScreen from './src/components/stocksManagement/WarehouseDetailScreen';
-import MovementAnalyticsScreen from './src/components/stocksManagement/MovementAnalyticsScreen';
 import Reports from './src/pages/Reports';
-import StockBarcode from './src/components/stocksManagement/StockBarcode/StockBarcode';
-import PrintScreen from './src/components/stocksManagement/StockBarcode/PrintScreen';
-import TotalStock from './src/components/stocksManagement/TotalStock';
-import OnHandStock from './src/components/stocksManagement/OnHandStock';
-import OnHandStockItemDetail from './src/components/stocksManagement/OnHandStockItemDetail';
-import StockLedgerScreen from './src/components/stocksManagement/StockReports/StockLedgerScreen';
-import NegativeStockExceptionsScreen from './src/components/stocksManagement/StockReports/NegativeStockExceptionsScreen';
-import StockSnapshotScreen from './src/components/stocksManagement/StockReports/StockSnapshotScreen';
-import TransferHistoryScreen from './src/components/stocksManagement/StockReports/TransferHistoryScreen';
 import Compliance from './src/components/compliance/Compliance';
-import LicenseScreen from './src/components/settings/License';
-import CompanyInformation from './src/components/settings/CompanyInformation';
-import LanguageRegion from './src/components/settings/LanguageRegion';
-import CurrencyNumberFormat from './src/components/settings/CurrencyNumberFormat';
+import LicenseScreen from './src/components/settings/AccountAndOrganizations/License';
+import CompanyInformation from './src/components/settings/AccountAndOrganizations/CompanyInformation';
+import LanguageRegion from './src/components/settings/Preferences/LanguageRegion';
+import CurrencyNumberFormat from './src/components/settings/Preferences/CurrencyNumberFormat';
 import OtherTaxes from './src/components/reports/OtherTaxes';
 import GST from './src/components/reports/GST';
 import Financial from './src/components/reports/Financial';
-import HelpCenter from './src/components/settings/HelpCenter';
+import HelpCenter from './src/components/settings/ContactAndInformations/HelpCenter';
+import ChannelsQuietHours from './src/components/settings/Notifications/ChannelsQuietHours';
+import LowStockExpiryAlerts from './src/components/settings/Notifications/LowStockExpiryAlerts';
+import ComplianceReminders from './src/components/settings/Notifications/ComplianceReminders';
+import PaymentReminder from './src/components/settings/Notifications/PaymentReminder';
+import TallyERPSync from './src/components/settings/Integrations/TallyERPSync';
+import BankFeeds from './src/components/settings/Integrations/BankFeeds';
+import EWayBill from './src/components/settings/Integrations/EWayBill';
+import EInvoice from './src/components/settings/Integrations/EInvoice';
+import AboutVersions from './src/components/settings/ContactAndInformations/AboutVersions';
+import DataSecurity from './src/components/settings/ContactAndInformations/DataSecurity';
+import VoucherConfiguration from './src/components/settings/Preferences/VoucherConfiguration';
+import ValuationSummary from './src/components/stocksManagement/StockActions/StockReports/ValuationSummary';
+import TotalStockScreen from './src/components/stocksManagement/StockOverview/TotalStock/TotalStockScreen';
+import OnHandStock from './src/components/stocksManagement/StockOverview/Warehouses/OnHandStock';
+import ItemDetailScreen from './src/components/stocksManagement/StockOverview/TotalStock/ItemDetailScreen';
+import AgingItemsScreen from './src/components/stocksManagement/StockOverview/AgedInventory/AgingItemsScreen';
+import ReorderQueueScreen from './src/components/stocksManagement/StockOverview/LowStockItems/ReorderQueueScreen';
+import WarehousesListScreen from './src/components/stocksManagement/StockOverview/Warehouses/WarehousesListScreen';
+import WarehouseDetailScreen from './src/components/stocksManagement/StockOverview/Warehouses/WarehouseDetailScreen';
+import ExpiryScheduleScreen from './src/components/stocksManagement/StockActions/StockReports/ExpiryScheduleScreen';
+import MovementAnalyticsScreen from './src/components/stocksManagement/StockOverview/FastMovingItems/MovementAnalyticsScreen';
+import PrintScreen from './src/components/stocksManagement/StockActions/StockBarcode/PrintScreen';
+import OnHandStockItemDetail from './src/components/stocksManagement/StockOverview/Warehouses/OnHandStockItemDetail';
+import StockBarcode from './src/components/stocksManagement/StockActions/StockBarcode/StockBarcode';
+import StockSettings from './src/components/stocksManagement/StockActions/StockSettings';
+import NegativeStockExceptionsScreen from './src/components/stocksManagement/StockActions/StockReports/NegativeStockExceptionsScreen';
+import StockSnapshotScreen from './src/components/stocksManagement/StockActions/StockReports/StockSnapshotScreen';
+import TransferHistoryScreen from './src/components/stocksManagement/StockActions/StockReports/TransferHistoryScreen';
+import StockLedgerScreen from './src/components/stocksManagement/StockActions/StockReports/StockLedgerScreen';
+import TotalStock from './src/components/stocksManagement/StockOverview/Warehouses/TotalStock';
+import StockReports from './src/components/stocksManagement/StockActions/StockReports/StockReport';
 
 // Custom Bottom Nav
 
@@ -197,7 +207,7 @@ export default function App() {
           {/* ///////// */}
 
           <Stack.Screen name="valuationSummary" component={ValuationSummary} />
-          <Stack.Screen name="fastandSlowMoving" component={FastSlowAnalysis} />
+          {/* <Stack.Screen name="fastandSlowMoving" component={FastSlowAnalysis} /> */}
           <Stack.Screen
             name="expirySchedule"
             component={ExpiryScheduleScreen}
@@ -245,6 +255,23 @@ export default function App() {
           <Stack.Screen name="gst" component={GST} />
           <Stack.Screen name="financial" component={Financial} />
           <Stack.Screen name="Support" component={HelpCenter} />
+          <Stack.Screen
+            name="NotificationChannels"
+            component={ChannelsQuietHours}
+          />
+          <Stack.Screen name="StockAlerts" component={LowStockExpiryAlerts} />
+          <Stack.Screen
+            name="ComplianceReminders"
+            component={ComplianceReminders}
+          />
+          <Stack.Screen name="PaymentReminders" component={PaymentReminder} />
+          <Stack.Screen name="tallyerp" component={TallyERPSync} />
+          <Stack.Screen name="BankFeeds" component={BankFeeds} />
+          <Stack.Screen name="eWayBill" component={EWayBill} />
+          <Stack.Screen name="EInvoice" component={EInvoice} />
+          <Stack.Screen name="AboutVersions" component={AboutVersions} />
+          <Stack.Screen name="DataSecurity" component={DataSecurity} />
+          <Stack.Screen name="VoucherConfig" component={VoucherConfiguration} />
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />

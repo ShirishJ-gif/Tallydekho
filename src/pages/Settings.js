@@ -11,7 +11,6 @@ import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
-import Flag from '../assets/Flag.svg';
 
 const SettingsScreen = () => {
   const navigation = useNavigation();
@@ -103,7 +102,7 @@ const SettingsScreen = () => {
           id: '13',
           name: 'Tally ERP Sync',
           icon: 'refresh-cw',
-          screen: 'TallyERPSync',
+          screen: 'tallyerp',
         },
         {
           id: '14',
@@ -115,13 +114,13 @@ const SettingsScreen = () => {
           id: '15',
           name: 'E-way Bill',
           icon: 'truck',
-          screen: 'EWayBill',
+          screen: 'eWayBill',
         },
         {
           id: '16',
           name: 'E-invoicing',
           icon: 'file-text',
-          screen: 'EInvoicing',
+          screen: 'EInvoice',
         },
       ],
     },
@@ -132,9 +131,9 @@ const SettingsScreen = () => {
       subOptions: [
         {
           id: '17',
-          name: 'Amount & Versions',
+          name: 'About & Versions',
           icon: 'info',
-          screen: 'AppInfo',
+          screen: 'AboutVersions',
         },
         {
           id: '18',
@@ -181,16 +180,16 @@ const SettingsScreen = () => {
       navigation.navigate('ComplianceReminders');
     } else if (screenName === 'PaymentReminders') {
       navigation.navigate('PaymentReminders');
-    } else if (screenName === 'TallyERPSync') {
-      navigation.navigate('TallyERPSync');
+    } else if (screenName === 'tallyerp') {
+      navigation.navigate('tallyerp');
     } else if (screenName === 'BankFeeds') {
       navigation.navigate('BankFeeds');
-    } else if (screenName === 'EWayBill') {
-      navigation.navigate('EWayBill');
-    } else if (screenName === 'EInvoicing') {
-      navigation.navigate('EInvoicing');
-    } else if (screenName === 'AppInfo') {
-      navigation.navigate('AppInfo');
+    } else if (screenName === 'eWayBill') {
+      navigation.navigate('eWayBill');
+    } else if (screenName === 'EInvoice') {
+      navigation.navigate('EInvoice');
+    } else if (screenName === 'AboutVersions') {
+      navigation.navigate('AboutVersions');
     } else if (screenName === 'DataSecurity') {
       navigation.navigate('DataSecurity');
     } else if (screenName === 'Support') {
