@@ -27,16 +27,13 @@ import Voucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import FilterScreen from './src/pages/Filter/Filter';
-import ReceivablesDetail from './src/components/recievables/ReceivablesDetail';
 import Profile from './src/components/settings/AccountAndOrganizations/Profile';
-import PayablesDetail from './src/components/payables/PayablesDetail';
 import FilterScreen3 from './src/pages/Filter/FilterPerfect';
 import FilterScreenNew from './src/pages/Filter/Filternew';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
-import BankStatements from './src/components/bankBalance/BankStatements';
 import ScannerScreen from './src/pages/Scanner';
 import BarcodeScannerScreen from './src/pages/Camera';
 import CameraScreen from './src/pages/Camera';
@@ -44,6 +41,13 @@ import Quotation from './src/pages/Quotations/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
+import Receivables from './src/pages/Receivables';
+import Payables from './src/pages/Payables';
+import Payments from './src/pages/Payments';
+import Receipts from './src/pages/Receipts';
+import LoansODs from './src/pages/LoansODs';
+import CashInHand from './src/pages/CashInHand';
+import CashRegister from './src/pages/CashRegister';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
 import SplashScreen from './src/components/SplashSceen/SplashScreen';
 import Reports from './src/pages/Reports';
@@ -87,6 +91,7 @@ import TransferHistoryScreen from './src/components/stocksManagement/StockAction
 import StockLedgerScreen from './src/components/stocksManagement/StockActions/StockReports/StockLedgerScreen';
 import TotalStock from './src/components/stocksManagement/StockOverview/Warehouses/TotalStock';
 import StockReports from './src/components/stocksManagement/StockActions/StockReports/StockReport';
+import FastVsSlowMovingScreen from './src/components/stocksManagement/StockActions/StockReports/FastandSlowMoving';
 
 // Custom Bottom Nav
 
@@ -179,15 +184,17 @@ export default function App() {
           <Stack.Screen name="deliveryNote" component={DeliveryNote} />
           <Stack.Screen name="ledgerDetails" component={LedgerDetails} />
           <Stack.Screen name="CashDetailScreen" component={CashDetailScreen} />
-          <Stack.Screen
-            name="receivablesDetail"
-            component={ReceivablesDetail}
-          />
-          <Stack.Screen name="payablesDetail" component={PayablesDetail} />
+          <Stack.Screen name="receivables" component={Receivables} />
+          <Stack.Screen name="payables" component={Payables} />
+          <Stack.Screen name="payments" component={Payments} />
+          <Stack.Screen name="receipts" component={Receipts} />
+          <Stack.Screen name="loansODs" component={LoansODs} />
+          <Stack.Screen name="cashinHand" component={CashInHand} />
+          <Stack.Screen name="cashRegister" component={CashRegister} />
           <Stack.Screen name="filter" component={FilterScreen} />
           <Stack.Screen name="filter2" component={FilterScreenNew} />
           <Stack.Screen name="filter3" component={FilterScreen3} />
-          <Stack.Screen name="bankStatements" component={BankStatements} />
+          {/* <Stack.Screen name="bankStatements" component={BankStatements} /> */}
           <Stack.Screen name="profile" component={Profile} />
           <Stack.Screen name="license" component={LicenseScreen} />
           <Stack.Screen
@@ -207,7 +214,10 @@ export default function App() {
           {/* ///////// */}
 
           <Stack.Screen name="valuationSummary" component={ValuationSummary} />
-          {/* <Stack.Screen name="fastandSlowMoving" component={FastSlowAnalysis} /> */}
+          <Stack.Screen
+            name="fastandSlowMoving"
+            component={FastVsSlowMovingScreen}
+          />
           <Stack.Screen
             name="expirySchedule"
             component={ExpiryScheduleScreen}

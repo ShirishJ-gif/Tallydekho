@@ -8,10 +8,9 @@ import {
   Dimensions,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../../../utils/Colors';
 import {Svg, Rect, Line, Circle} from 'react-native-svg';
 import {useNavigation} from '@react-navigation/native';
-import Header from '../../common/Header';
+import Header from '../../../common/Header';
 
 const {width} = Dimensions.get('window');
 

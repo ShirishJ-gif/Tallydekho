@@ -175,14 +175,6 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingBottom: 10,
   },
-  dragIndicator: {
-    width: 40,
-    height: 4,
-    backgroundColor: '#E0E0E0',
-    borderRadius: 2,
-    alignSelf: 'center',
-    marginBottom: 16,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -196,12 +188,6 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     padding: 4,
-  },
-  productName: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 20,
-    textAlign: 'center',
   },
   listContainer: {
     paddingBottom: 10,

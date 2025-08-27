@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
   stockCard: {
     backgroundColor: '#FFF',
     borderRadius: 8,
-    padding: 16,
+    padding: 12,
     marginBottom: 8,
   },
   statusLabel: {
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
     paddingVertical: 12,
     backgroundColor: '#FFF',
   },

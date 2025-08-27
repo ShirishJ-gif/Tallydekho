@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F5FA',
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    maxHeight: '81%', // Reduced by 10% from 90%
+    maxHeight: '85%', // Reduced by 10% from 90%
   },
   header: {
     flexDirection: 'row',
@@ -371,13 +371,13 @@ const styles = StyleSheet.create({
     paddingTop: 10,
   },
   scrollContent: {
-    paddingBottom: 20, // Add padding at the bottom for the button
+    paddingBottom: 10, // Add padding at the bottom for the button
   },
   itemCard: {
     backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 12,
-    marginBottom: 20,
+    marginBottom: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -426,19 +426,13 @@ const styles = StyleSheet.create({
   section: {
     borderRadius: 12,
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 16,
-  },
   inputGroup: {
     marginBottom: 12,
   },
   rowGroup: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   halfInputGroup: {
     flex: 0.48,
@@ -505,7 +499,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     paddingHorizontal: 10,
-    paddingVertical: 16,
+    paddingVertical: 14,
     backgroundColor: '#FFF',
     borderTopWidth: 1,
     borderTopColor: Colors.border,

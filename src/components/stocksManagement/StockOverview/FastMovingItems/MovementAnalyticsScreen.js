@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useMemo, useCallback} from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   Dimensions,
   PanResponder,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import Svg, {Path, Line, Circle, Text as SvgText, Rect} from 'react-native-svg';
 import * as d3 from 'd3-shape';
@@ -21,6 +22,8 @@ const {width} = Dimensions.get('window');
 const MovementAnalyticsScreen = () => {
   const navigation = useNavigation();
   const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState('name'); // name, tr, dsi, price
+  const [sortOrder, setSortOrder] = useState('asc'); // asc, desc
 
   const dataList = [
     {
@@ -95,189 +98,383 @@ const MovementAnalyticsScreen = () => {
         '4 Jul',
       ],
     },
-    // {
-    //   id: '4',
-    //   name: 'Blue JBL',
-    //   code: 'PRD-1005-GHI',
-    //   tr: 0.85,
-    //   dsi: 21,
-    //   price: 1300,
-    //   date: '25 Jun',
-    //   chartData: [0, 1100, 1300, 1000, 12000, 90000],
-    //   dates: ['23 Jun', '24 Jun', '25 Jun', '26 Jun', '27 Jun', '28 Jun'],
-    // },
-    // {
-    //   id: '5',
-    //   name: 'Green JBL',
-    //   code: 'PRD-1006-JKL',
-    //   tr: 0.73,
-    //   dsi: 26,
-    //   price: 1200,
-    //   date: '26 Jun',
-    //   chartData: [0, 800, 1000, 1200, 9000, 60000],
-    //   dates: ['23 Jun', '24 Jun', '25 Jun', '26 Jun', '27 Jun', '28 Jun'],
-    // },
   ];
 
-  const Chart = ({data, dates}) => {
+  // Enhanced filtering and sorting
+  const filteredAndSortedData = useMemo(() => {
+    let filtered = dataList;
+
+    // Filter by search
+    if (search.trim()) {
+      filtered = dataList.filter(
+        item =>
+          item.name.toLowerCase().includes(search.toLowerCase()) ||
+          item.code.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
+    // Sort data
+    const sorted = [...filtered].sort((a, b) => {
+      let aValue, bValue;
+
+      switch (sortBy) {
+        case 'tr':
+          aValue = a.tr;
+          bValue = b.tr;
+          break;
+        case 'dsi':
+          aValue = a.dsi;
+          bValue = b.dsi;
+          break;
+        case 'price':
+          aValue = a.price;
+          bValue = b.price;
+          break;
+        default: // name
+          aValue = a.name.toLowerCase();
+          bValue = b.name.toLowerCase();
+      }
+
+      if (sortOrder === 'asc') {
+        return aValue > bValue ? 1 : -1;
+      } else {
+        return aValue < bValue ? 1 : -1;
+      }
+    });
+
+    return sorted;
+  }, [search, sortBy, sortOrder]);
+
+  // Enhanced Chart Component with better performance and features
+  const Chart = React.memo(({data, dates}) => {
     const chartHeight = 120;
-    const chartWidth = width - 120; // Reduced width to give more space for Y-axis
+    const chartWidth = width - 120;
     const maxY = Math.max(...data);
+    const minY = Math.min(...data);
 
-    // Use logarithmic scale for better visualization
-    const logMax = Math.log10(maxY + 1);
-    const logMin = Math.log10(Math.min(...data) + 1);
-    const logRange = logMax - logMin;
+    // Better scaling - handle edge cases
+    const padding = 10;
+    const adjustedMax = maxY + (maxY - minY) * 0.1 || maxY + padding;
+    const adjustedMin = Math.max(0, minY - (maxY - minY) * 0.1);
+    const range = adjustedMax - adjustedMin || 1;
 
-    const yScale = value =>
-      chartHeight - ((Math.log10(value + 1) - logMin) / logRange) * chartHeight;
-    const xScale = index => (index / (data.length - 1)) * chartWidth;
+    const yScale = useCallback(
+      value => chartHeight - ((value - adjustedMin) / range) * chartHeight,
+      [adjustedMin, range],
+    );
 
-    const [selectedIndex, setSelectedIndex] = useState(2);
+    const xScale = useCallback(
+      index => (index / Math.max(data.length - 1, 1)) * chartWidth,
+      [data.length],
+    );
 
-    // Path for line chart - using linear interpolation for jagged/zigzag lines
-    const path = d3
-      .line()
-      .x((d, i) => xScale(i))
-      .y(d => yScale(d))
-      .curve(d3.curveLinear)(data);
+    const [selectedIndex, setSelectedIndex] = useState(data.length - 1);
+    const [isInteracting, setIsInteracting] = useState(false);
 
-    // Pan responder for drag
+    // Improved line path with better curve
+    const path = useMemo(() => {
+      if (data.length < 2) return '';
+
+      return d3
+        .line()
+        .x((d, i) => xScale(i))
+        .y(d => yScale(d))
+        .curve(d3.curveCatmullRom.alpha(0.5))(data);
+    }, [data, xScale, yScale]);
+
+    // Enhanced pan responder with better touch handling
     const panResponder = useRef(
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
-        onPanResponderMove: (evt, gestureState) => {
-          const touchX = Math.min(
-            Math.max(gestureState.x0 + gestureState.dx - 30, 0),
-            chartWidth,
+        onMoveShouldSetPanResponder: () => true,
+        onPanResponderGrant: evt => {
+          setIsInteracting(true);
+          const touchX = Math.max(
+            0,
+            Math.min(evt.nativeEvent.locationX - 40, chartWidth),
           );
           const index = Math.round((touchX / chartWidth) * (data.length - 1));
-          setSelectedIndex(index);
+          setSelectedIndex(Math.max(0, Math.min(index, data.length - 1)));
+        },
+        onPanResponderMove: evt => {
+          const touchX = Math.max(
+            0,
+            Math.min(evt.nativeEvent.locationX - 40, chartWidth),
+          );
+          const index = Math.round((touchX / chartWidth) * (data.length - 1));
+          setSelectedIndex(Math.max(0, Math.min(index, data.length - 1)));
+        },
+        onPanResponderRelease: () => {
+          setIsInteracting(false);
         },
       }),
     ).current;
 
+    // Calculate price change
+    const currentPrice = data[selectedIndex] || data[data.length - 1];
+    const previousPrice = selectedIndex > 0 ? data[selectedIndex - 1] : data[0];
+    const priceChange = currentPrice - previousPrice;
+    const priceChangePercent =
+      previousPrice !== 0
+        ? ((priceChange / previousPrice) * 100).toFixed(1)
+        : 0;
+
+    // Y-axis labels with better distribution
+    const yAxisLabels = useMemo(() => {
+      const steps = 5;
+      return Array.from({length: steps}, (_, i) => {
+        const value =
+          adjustedMax - (i / (steps - 1)) * (adjustedMax - adjustedMin);
+        return Math.round(value);
+      });
+    }, [adjustedMax, adjustedMin]);
+
+    // X-axis labels - show fewer for cleaner look
+    const xAxisLabels = useMemo(() => {
+      const maxLabels = 4;
+      const step = Math.ceil(dates.length / maxLabels);
+      return dates.filter(
+        (_, index) => index % step === 0 || index === dates.length - 1,
+      );
+    }, [dates]);
+
     return (
-      <View style={{marginTop: 10}} {...panResponder.panHandlers}>
-        <Svg height={chartHeight + 40} width={chartWidth + 100}>
+      <View style={{marginTop: 0}} {...panResponder.panHandlers}>
+        {/* Price info header */}
+        <View style={styles.chartHeader}>
+          <View style={styles.priceInfo}>
+            <Text style={styles.currentPrice}>₹{currentPrice}</Text>
+            {/* <Text
+              style={[
+                styles.priceChange,
+                {color: priceChange >= 0 ? '#16C47F' : '#FF4444'},
+              ]}>
+              {priceChange >= 0 ? '+' : ''}₹{Math.abs(priceChange).toFixed(0)} (
+              {priceChangePercent}%)
+            </Text> */}
+          </View>
+          <Text style={styles.selectedDate}>{dates[selectedIndex]}</Text>
+        </View>
+
+        <Svg height={chartHeight + 60} width={chartWidth + 100}>
+          {/* Grid lines for better readability */}
+          {yAxisLabels.map((value, idx) => (
+            <Line
+              key={`grid-${idx}`}
+              x1={40}
+              y1={(idx / (yAxisLabels.length - 1)) * chartHeight + 15}
+              x2={chartWidth + 40}
+              y2={(idx / (yAxisLabels.length - 1)) * chartHeight + 15}
+              stroke="#F0F0F0"
+              strokeWidth={0.5}
+            />
+          ))}
+
           {/* Y-axis labels */}
-          {['₹150', '₹120', '₹90', '₹60', '₹30'].map((label, idx) => (
+          {yAxisLabels.map((value, idx) => (
             <SvgText
-              key={idx}
-              x={12}
-              y={(idx / 4) * chartHeight + 5}
+              key={`y-${idx}`}
+              x={35}
+              y={(idx / (yAxisLabels.length - 1)) * chartHeight + 20}
               fontSize="11"
-              fill="#8F939E">
-              {label}
+              fill="#8F939E"
+              textAnchor="end">
+              {value}
             </SvgText>
           ))}
 
-          {/* Chart line - positioned with left margin */}
+          {/* Chart line */}
           <Path
             d={path}
             fill="none"
             stroke="#f4c430"
-            strokeWidth={2}
-            transform={`translate(40, 0)`}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            transform={`translate(40, 15)`}
           />
 
-          {/* Vertical dashed line */}
-          <Line
-            x1={xScale(selectedIndex) + 40}
-            y1={0}
-            x2={xScale(selectedIndex) + 40}
-            y2={chartHeight}
-            stroke="#ccc"
-            strokeDasharray={[4, 4]}
-          />
+          {/* Data points */}
+          {data.map((value, index) => (
+            <Circle
+              key={`point-${index}`}
+              cx={xScale(index) + 40}
+              cy={yScale(value) + 15}
+              r={index === selectedIndex ? 4 : 2}
+              fill={index === selectedIndex ? '#333' : '#f4c430'}
+              opacity={index === selectedIndex ? 1 : 0.6}
+            />
+          ))}
 
-          {/* Black marker dot */}
-          <Circle
-            cx={xScale(selectedIndex) + 40}
-            cy={yScale(data[selectedIndex])}
-            r={4}
-            fill="black"
-          />
+          {/* Interactive elements */}
+          {isInteracting && (
+            <>
+              {/* Vertical indicator line */}
+              <Line
+                x1={xScale(selectedIndex) + 40}
+                y1={15}
+                x2={xScale(selectedIndex) + 40}
+                y2={chartHeight + 15}
+                stroke="#ccc"
+                strokeDasharray={[4, 4]}
+              />
 
-          {/* Price/date badge */}
-          <Rect
-            x={xScale(selectedIndex) + 20}
-            y={yScale(data[selectedIndex]) - 25}
-            width={45}
-            height={15}
-            rx={6}
-            fill="#fff"
-            stroke="#ccc"
-          />
-          <SvgText
-            x={xScale(selectedIndex) + 25}
-            y={yScale(data[selectedIndex]) - 13}
-            fontSize="10"
-            fill="#000">
-            ₹{data[selectedIndex]}
-          </SvgText>
+              {/* Highlighted point */}
+              <Circle
+                cx={xScale(selectedIndex) + 40}
+                cy={yScale(data[selectedIndex]) + 15}
+                r={6}
+                fill="white"
+                stroke="#f4c430"
+                strokeWidth={3}
+              />
+
+              {/* Tooltip */}
+              <Rect
+                x={xScale(selectedIndex) + 15}
+                y={yScale(data[selectedIndex]) - 10}
+                width={50}
+                height={20}
+                rx={8}
+                fill="#333"
+                opacity={0.9}
+              />
+              <SvgText
+                x={xScale(selectedIndex) + 40}
+                y={yScale(data[selectedIndex]) + 5}
+                fontSize="12"
+                fill="white"
+                textAnchor="middle"
+                fontWeight="600">
+                {data[selectedIndex]}
+              </SvgText>
+            </>
+          )}
         </Svg>
 
         {/* X-axis labels */}
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            marginLeft: 45,
-            marginRight: 20,
-          }}>
-          {dates.map((label, idx) => (
-            <Text key={idx} style={{fontSize: 10, color: '#777'}}>
+        <View style={styles.xAxisContainer}>
+          {xAxisLabels.map((label, idx) => (
+            <Text key={idx} style={styles.xAxisLabel}>
               {label}
             </Text>
           ))}
         </View>
       </View>
     );
-  };
+  });
 
-  const renderCard = ({item}) => (
-    <View style={styles.card}>
-      {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.icon}>
-          <Feather name="box" size={20} color="#16C47F" />
-        </View>
-        <View style={styles.productInfo}>
-          <Text style={styles.name}>{item.name}</Text>
-          <Text style={styles.code}>{item.code}</Text>
-        </View>
-      </View>
+  // Sort handler
+  // const handleSort = field => {
+  //   if (sortBy === field) {
+  //     setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+  //   } else {
+  //     setSortBy(field);
+  //     setSortOrder('asc');
+  //   }
+  // };
 
-      {/* Metrics */}
-      <View style={styles.metrics}>
-        <View style={styles.metricItem}>
-          <Text style={styles.metricLabel}>TR (Turnover Ratio)</Text>
-          <Text style={styles.metricValue}>{item.tr}</Text>
+  // Enhanced card render with better performance
+  const renderCard = useCallback(
+    ({item}) => (
+      <View style={styles.card}>
+        {/* Header */}
+        <View style={styles.header}>
+          <View style={styles.icon}>
+            <Feather name="box" size={20} color="#16C47F" />
+          </View>
+          <View style={styles.productInfo}>
+            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.code}>{item.code}</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.favoriteButton}
+            onPress={() =>
+              Alert.alert('Favorite', `Added ${item.name} to favorites`)
+            }>
+            {/* <Feather name="heart" size={18} color="#8F939E" /> */}
+          </TouchableOpacity>
         </View>
-        <View style={styles.metricItem}>
-          <Text style={styles.metricLabel}>DSI (Days Sales of...)</Text>
-          <Text style={styles.metricValue}>{item.dsi}</Text>
-        </View>
-      </View>
 
-      {/* Chart */}
-      <View style={{minHeight: 200, overflow: 'visible'}}>
+        {/* Enhanced Metrics with better visualization */}
+        <View style={styles.metrics}>
+          <View style={styles.metricItem}>
+            <Text style={styles.metricLabel}>TR (Turnover Ratio)</Text>
+            <View style={styles.metricValueContainer}>
+              <Text style={styles.metricValue}>{item.tr}</Text>
+              {/* <View
+                style={[
+                  styles.metricIndicator,
+                  {
+                    backgroundColor:
+                      item.tr >= 0.8
+                        ? '#16C47F'
+                        : item.tr >= 0.5
+                        ? '#FFA500'
+                        : '#FF4444',
+                  },
+                ]}
+              /> */}
+            </View>
+          </View>
+          <View style={styles.metricItem}>
+            <Text style={styles.metricLabel}>DSI (Days Sales of...)</Text>
+            <View style={styles.metricValueContainer}>
+              <Text style={styles.metricValue}>{item.dsi}</Text>
+              {/* <View
+                style={[
+                  styles.metricIndicator,
+                  {
+                    backgroundColor:
+                      item.dsi <= 30
+                        ? '#16C47F'
+                        : item.dsi <= 45
+                        ? '#FFA500'
+                        : '#FF4444',
+                  },
+                ]}
+              /> */}
+            </View>
+          </View>
+        </View>
+
+        {/* Chart */}
         <Chart data={item.chartData} dates={item.dates} />
+
+        {/* Additional actions */}
+        {/* <View style={styles.cardActions}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() =>
+              Alert.alert('Export', `Exporting data for ${item.name}`)
+            }>
+            <Feather name="download" size={16} color="#666" />
+            <Text style={styles.actionButtonText}>Export</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() =>
+              Alert.alert('Details', `Showing details for ${item.name}`)
+            }>
+            <Feather name="eye" size={16} color="#666" />
+            <Text style={styles.actionButtonText}>Details</Text>
+          </TouchableOpacity>
+        </View> */}
       </View>
-    </View>
+    ),
+    [],
   );
 
   return (
     <View style={styles.container}>
-      {/* Custom Header */}
+      {/* Header */}
       <Header
         title="Movement Analytics"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
 
-      {/* Search */}
+      {/* Enhanced Search with filters */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Feather
@@ -288,7 +485,7 @@ const MovementAnalyticsScreen = () => {
           />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search"
+            placeholder="Search products or codes..."
             placeholderTextColor="#999"
             value={search}
             onChangeText={setSearch}
@@ -301,16 +498,87 @@ const MovementAnalyticsScreen = () => {
             </TouchableOpacity>
           )}
         </View>
+
+        {/* Sort options */}
+        {/* <View style={styles.sortContainer}>
+          <Text style={styles.sortLabel}>Sort by:</Text>
+          <TouchableOpacity
+            style={[
+              styles.sortButton,
+              sortBy === 'name' && styles.sortButtonActive,
+            ]}
+            onPress={() => handleSort('name')}>
+            <Text
+              style={[
+                styles.sortButtonText,
+                sortBy === 'name' && styles.sortButtonTextActive,
+              ]}>
+              Name {sortBy === 'name' && (sortOrder === 'asc' ? '↑' : '↓')}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.sortButton,
+              sortBy === 'tr' && styles.sortButtonActive,
+            ]}
+            onPress={() => handleSort('tr')}>
+            <Text
+              style={[
+                styles.sortButtonText,
+                sortBy === 'tr' && styles.sortButtonTextActive,
+              ]}>
+              TR {sortBy === 'tr' && (sortOrder === 'asc' ? '↑' : '↓')}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.sortButton,
+              sortBy === 'dsi' && styles.sortButtonActive,
+            ]}
+            onPress={() => handleSort('dsi')}>
+            <Text
+              style={[
+                styles.sortButtonText,
+                sortBy === 'dsi' && styles.sortButtonTextActive,
+              ]}>
+              DSI {sortBy === 'dsi' && (sortOrder === 'asc' ? '↑' : '↓')}
+            </Text>
+          </TouchableOpacity>
+        </View> */}
       </View>
 
-      {/* List */}
+      {/* Results summary */}
+      {/* <View style={styles.summaryContainer}>
+        <Text style={styles.summaryText}>
+          Showing {filteredAndSortedData.length} of {dataList.length} products
+        </Text>
+      </View> */}
+
+      {/* Enhanced List with better performance */}
       <FlatList
-        data={dataList}
+        data={filteredAndSortedData}
         keyExtractor={item => item.id}
         renderItem={renderCard}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContainer}
         removeClippedSubviews={false}
+        initialNumToRender={2}
+        maxToRenderPerBatch={1}
+        windowSize={5}
+        getItemLayout={(data, index) => ({
+          length: 400,
+          offset: 400 * index,
+          index,
+        })}
+        ListEmptyComponent={() => (
+          <View style={styles.emptyContainer}>
+            <Feather name="search" size={48} color="#ccc" />
+            <Text style={styles.emptyText}>No products found</Text>
+            <Text style={styles.emptySubtext}>
+              Try adjusting your search terms
+            </Text>
+          </View>
+        )}
       />
     </View>
   );
@@ -322,8 +590,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundColorPrimary,
   },
   searchContainer: {
-    paddingHorizontal: 16,
-    marginTop: 16,
+    paddingHorizontal: 12,
+    marginTop: 10,
     marginBottom: 8,
   },
   searchBar: {
@@ -333,6 +601,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
+    marginBottom: 12,
   },
   searchIcon: {
     marginRight: 8,
@@ -345,18 +614,56 @@ const styles = StyleSheet.create({
   clearButton: {
     padding: 4,
   },
+  sortContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+  },
+  sortLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginRight: 8,
+    fontWeight: '500',
+  },
+  sortButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 6,
+    backgroundColor: '#f0f0f0',
+    marginRight: 8,
+    marginBottom: 4,
+  },
+  sortButtonActive: {
+    backgroundColor: '#16C47F',
+  },
+  sortButtonText: {
+    fontSize: 12,
+    color: '#666',
+    fontWeight: '500',
+  },
+  sortButtonTextActive: {
+    color: '#fff',
+  },
+  summaryContainer: {
+    paddingHorizontal: 12,
+    marginBottom: 8,
+  },
+  summaryText: {
+    fontSize: 12,
+    color: '#8F939E',
+    fontWeight: '500',
+  },
   listContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 20,
+    paddingHorizontal: 12,
+    paddingBottom: 12,
   },
   card: {
     backgroundColor: '#FFF',
     borderRadius: 16,
-    padding: 16,
-    marginBottom: 20,
+    padding: 12,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,
-    overflow: 'visible',
   },
   header: {
     flexDirection: 'row',
@@ -388,32 +695,113 @@ const styles = StyleSheet.create({
     color: '#8F939E',
     fontWeight: '500',
   },
+  favoriteButton: {
+    padding: 8,
+    borderRadius: 8,
+    backgroundColor: '#f8f8f8',
+  },
   metrics: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 24,
-    paddingHorizontal: 4,
+    marginBottom: 10,
   },
   metricItem: {
-    flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    marginHorizontal: 8,
+    gap: 12,
   },
   metricLabel: {
     fontSize: 12,
     fontWeight: '500',
     color: '#8F939E',
-    marginRight: 8,
-    textAlign: 'left',
     letterSpacing: 0.3,
   },
+  metricValueContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   metricValue: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '700',
     color: '#1A1A1A',
-    textAlign: 'left',
+  },
+  metricIndicator: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  chartHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  priceInfo: {
+    flex: 1,
+  },
+  currentPrice: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1A1A1A',
+  },
+  priceChange: {
+    fontSize: 12,
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  selectedDate: {
+    fontSize: 12,
+    color: '#8F939E',
+    fontWeight: '500',
+  },
+  xAxisContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 40,
+  },
+  xAxisLabel: {
+    fontSize: 10,
+    color: '#777',
+    textAlign: 'center',
+  },
+  cardActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 16,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+  },
+  actionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+    backgroundColor: '#f8f8f8',
+  },
+  actionButtonText: {
+    fontSize: 12,
+    color: '#666',
+    marginLeft: 6,
+    fontWeight: '500',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 60,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#666',
+    fontWeight: '600',
+    marginTop: 12,
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: '#999',
+    marginTop: 4,
   },
 });
 

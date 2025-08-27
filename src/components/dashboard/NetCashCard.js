@@ -1,23 +1,12 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import BalanceIndicator from './CircularProgress';
-import CashflowCard from './CashFlowCard';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
-import {financialMetrics} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
 
 const NetCashCard = () => {
   const navigation = useNavigation();
-
-  // Function to handle row click
-  const handleRowPress = item => {
-    navigation.navigate('CashDetailScreen', {
-      label: item.label,
-      amount: item.amount,
-      change: item.change,
-    });
-  };
 
   return (
     <View style={styles.container}>
@@ -28,21 +17,6 @@ const NetCashCard = () => {
         <Text style={styles.headerText}>Cashflow</Text>
       </View>
 
-      <View style={styles.rowContainer}>
-        <CashflowCard
-          iconName="trending-up"
-          title="Net Cash"
-          amount="60667667.21"
-          color={'#54C392'}
-        />
-        <CashflowCard
-          iconName="bar-chart"
-          title="Gross Cash"
-          amount="12345687.50"
-          color={'#F9DC68'}
-        />
-      </View>
-
       <View style={styles.balanceContainer}>
         <BalanceIndicator
           progress={77}
@@ -51,48 +25,31 @@ const NetCashCard = () => {
         />
       </View>
 
-      {/* <View style={styles.metricsContainer}>
-        {financialMetrics.map((item, index) => (
-          <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
-            <View style={styles.metricRow}>
-              <View style={styles.metricLabelContainer}>
-                <Text style={styles.metricLabel}>{item.label}</Text>
-              </View>
-              <View style={styles.metricAmountContainer}>
-                <Text style={styles.metricAmount}>{item.amount}</Text>
-              </View>
-              <View style={styles.metricChangeContainer}>
-                <Text style={[styles.metricChange, {color: item.changeColor}]}>
-                  {item.change}
-                </Text>
-              </View>
-            </View>
-          </TouchableOpacity>
-        ))}
-      </View> */}
+      {/* Balance Indicator Grid */}
+      <View style={styles.balanceGrid}>
+        {/* Top Row */}
+        <View style={styles.gridRow}>
+          <View style={styles.metricCard}>
+            <Text style={styles.metricLabel}>Gross Cash</Text>
+            <Text style={styles.metricValue}>₹606.21</Text>
+          </View>
+          <View style={styles.metricCard}>
+            <Text style={styles.metricLabel}>Net Realisable Balance</Text>
+            <Text style={styles.metricValue}>₹20.021</Text>
+          </View>
+        </View>
 
-      <View style={styles.metricsContainer}>
-        {financialMetrics.map((item, index) => (
-          <TouchableOpacity key={index} onPress={() => handleRowPress(item)}>
-            <View
-              style={[
-                styles.metricRow,
-                index === financialMetrics.length - 1 && {borderBottomWidth: 0}, // remove border for last item
-              ]}>
-              <View style={styles.metricLabelContainer}>
-                <Text style={styles.metricLabel}>{item.label}</Text>
-              </View>
-              <View style={styles.metricAmountContainer}>
-                <Text style={styles.metricAmount}>{item.amount}</Text>
-              </View>
-              <View style={styles.metricChangeContainer}>
-                <Text style={[styles.metricChange, {color: item.changeColor}]}>
-                  {item.change}
-                </Text>
-              </View>
-            </View>
-          </TouchableOpacity>
-        ))}
+        {/* Bottom Row */}
+        <View style={styles.gridRow}>
+          <View style={styles.metricCard}>
+            <Text style={styles.metricLabel}>Gross Profit</Text>
+            <Text style={styles.metricValue}>₹470.999</Text>
+          </View>
+          <View style={styles.metricCard}>
+            <Text style={styles.metricLabel}>Net Profit</Text>
+            <Text style={styles.metricValue}>₹130.999</Text>
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -103,6 +60,7 @@ const styles = StyleSheet.create({
     padding: 8,
     backgroundColor: Colors.white,
     borderRadius: 12,
+    marginTop: 10,
   },
   header: {
     flexDirection: 'row',
@@ -134,58 +92,37 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 10,
   },
-  metricsContainer: {
-    marginTop: 10,
+  // New styles for balance indicator grid
+  balanceGrid: {
+    marginTop: 16,
   },
-  metricRow: {
+  gridRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  metricCard: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 12,
+    marginHorizontal: 4,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
     alignItems: 'center',
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  // metricRow: {
-  //   flexDirection: 'row',
-  //   alignItems: 'center',
-  //   paddingVertical: 10,
-  //   paddingHorizontal: 12,
-  //   backgroundColor: Colors.white,
-  //   marginBottom: 10,
-  //   borderRadius: 8,
-  //   shadowColor: Colors.black,
-  //   shadowOffset: {width: 0, height: 4},
-  //   shadowOpacity: 0.04,
-  //   shadowRadius: 16,
-  //   elevation: 1,
-  // },
-  metricLabelContainer: {
-    flex: 2,
-    justifyContent: 'center',
-  },
-  metricAmountContainer: {
-    width: 100,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  metricChangeContainer: {
-    width: 150,
-    alignItems: 'flex-end',
-    justifyContent: 'center',
   },
   metricLabel: {
     fontSize: 12,
-    color: '#6c757d',
-    textAlign: 'left',
-  },
-  metricAmount: {
-    fontSize: 14,
     fontWeight: '400',
-    color: '#343a40',
+    color: '#6B7280',
     textAlign: 'center',
+    marginBottom: 4,
   },
-  metricChange: {
-    fontSize: 12,
-    textAlign: 'right',
+  metricValue: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#111827',
+    textAlign: 'center',
   },
 });
 

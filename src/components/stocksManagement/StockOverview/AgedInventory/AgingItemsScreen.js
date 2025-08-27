@@ -116,11 +116,7 @@ const AgingItemsScreen = () => {
   return (
     <View style={styles.container}>
       {/* Custom Header */}
-      <Header
-        title="Aging Items"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
-      />
+      <Header title="Aging Items" leftIcon="chevron-left" />
 
       {/* Aging Period Filter Tabs */}
       <View style={styles.filterContainer}>
@@ -176,7 +172,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8F9FA',
     marginHorizontal: 12,
     marginTop: 10,
-    borderRadius: 16,
+    borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 8,
     borderWidth: 1,
@@ -189,12 +185,11 @@ const styles = StyleSheet.create({
   },
   filterButton: {
     flex: 1,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 2,
   },
   activeFilterButton: {
     backgroundColor: '#FFFFFF',
@@ -218,8 +213,8 @@ const styles = StyleSheet.create({
     borderRadius: 0.5,
   },
   listHeader: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
   },
   listHeaderText: {
     fontSize: 16,
@@ -228,13 +223,13 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     paddingHorizontal: 12,
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   itemCard: {
     backgroundColor: '#FFF',
     borderRadius: 16,
-    padding: 16,
-    marginBottom: 16,
+    padding: 12,
+    marginBottom: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

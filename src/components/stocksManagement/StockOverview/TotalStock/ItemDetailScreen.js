@@ -11,7 +11,8 @@ import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
-import WarehouseAvailabilityModal from '../Warehouses/WarehouseAvailabilityModal';
+import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
+// import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
 
 const ItemDetailScreen = () => {
   const navigation = useNavigation();
@@ -19,6 +20,9 @@ const ItemDetailScreen = () => {
   const {item} = route.params || {};
   const [activeTab, setActiveTab] = useState('All');
   const [warehouseModalVisible, setWarehouseModalVisible] = useState(false);
+
+  // Debug modal state
+  console.log('Warehouse modal visible:', warehouseModalVisible);
 
   // Dummy transaction data
   const transactions = [
@@ -129,7 +133,11 @@ const ItemDetailScreen = () => {
 
             <TouchableOpacity
               style={styles.warehouseButton}
-              onPress={() => setWarehouseModalVisible(true)}>
+              onPress={() => {
+                console.log('Warehouse button pressed!');
+                setWarehouseModalVisible(true);
+              }}
+              activeOpacity={0.7}>
               <Text style={styles.warehouseButtonText}>
                 Warehouse Availability
               </Text>
@@ -284,36 +292,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F5F5',
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#FFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
-  },
-  backButton: {
-    padding: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  headerSpacer: {
-    width: 40,
-  },
   content: {
     flex: 1,
-    padding: 16,
+    padding: 12,
   },
   card: {
     backgroundColor: '#FFF',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: 12,
+    marginBottom: 12,
   },
   itemHeader: {
     alignItems: 'center',
@@ -332,7 +319,7 @@ const styles = StyleSheet.create({
   },
   itemInfo: {
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   itemName: {
     fontSize: 18,
@@ -345,12 +332,12 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   barcodeContainer: {
-    marginBottom: 16,
+    marginBottom: 12,
   },
   barcode: {
     backgroundColor: '#F8F8F8',
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -363,7 +350,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#07624C',
     borderRadius: 8,
     paddingVertical: 12,
+    paddingHorizontal: 20,
     alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 8,
   },
   warehouseButtonText: {
     color: '#FFF',
@@ -409,7 +399,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#333',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   tabContainer: {
     flexDirection: 'row',
@@ -421,7 +411,7 @@ const styles = StyleSheet.create({
   tab: {
     flex: 1,
     paddingVertical: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderRadius: 6,
     alignItems: 'center',
   },
