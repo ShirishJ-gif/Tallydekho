@@ -48,47 +48,6 @@ const Dashboard = ({navigation}) => {
     }, [navigation]),
   );
 
-  const data = [
-    {
-      index: '0',
-      title: 'Expenses',
-      amount: '₹130.00',
-      // percentage: 50,
-      color: '#FF5733',
-      categories: ['Direct', 'Indirect'],
-      icon: 'trending-down',
-    },
-    {
-      index: '1',
-      title: 'Sales',
-      amount: '₹130.00',
-      // percentage: 75,
-      color: '#33B5E5',
-      categories: [
-        'Online Sales',
-        'In-Store Sales',
-        'B2B Orders',
-        'Seasonal Promotions',
-      ],
-      icon: 'shopping-cart',
-    },
-    {
-      index: '2',
-      title: 'Purchases',
-      amount: '₹130.00',
-      // percentage: 30,
-      color: '#8BC34A',
-      categories: [
-        'Raw Materials',
-        'Packaging Supplies',
-        'Others',
-        'Inventory Restocking',
-        'Vendor Services',
-      ],
-      icon: 'shopping-bag',
-    },
-  ];
-
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
 
@@ -185,9 +144,7 @@ const Dashboard = ({navigation}) => {
             />
           ) : (
             <>
-
               <SyncScrollable />
-
               <View style={styles.swipeableCardsContainer}>
                 <SwipeableCards
                   showPercentage={false}
@@ -242,7 +199,6 @@ const styles = StyleSheet.create({
   searchIcon: {marginRight: 8},
   searchInput: {flex: 1, color: Colors.black},
   micIcon: {marginLeft: 16},
-
   dropdown: {
     position: 'absolute',
     top: 1,

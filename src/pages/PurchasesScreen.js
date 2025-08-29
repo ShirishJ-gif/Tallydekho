@@ -1,17 +1,23 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
 import {
   View,
-  Text,
-  FlatList,
   StyleSheet,
-  ScrollView,
+  BackHandler,
+  Text,
   TouchableOpacity,
+  ScrollView,
 } from 'react-native';
 import Header from '../components/common/Header';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import {
+  useNavigation,
+  useRoute,
+  useFocusEffect,
+} from '@react-navigation/native';
 import Colors from '../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
-import {FinancialMetricsSection} from '../components/financial';
+import ErrorBoundary from '../components/common/ErrorBoundary';
+import TopSection from '../components/dashboard/common/TopSection';
+import MainContent from '../components/dashboard/common/MainContent';
 // import FinancialMetricsSection from '../components/financial/FinancialMetricsSection';
 
 const PurchasesScreen = () => {
@@ -22,9 +28,38 @@ const PurchasesScreen = () => {
   const [selectedStatus, setSelectedStatus] = useState('Status');
   const [activeTab, setActiveTab] = useState('recent');
 
+  // Handle back button press safely
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        if (navigation.canGoBack()) {
+          navigation.goBack();
+        } else {
+          navigation.navigate('MainTabs', {screen: 'dashboard'});
+        }
+        return true; // Prevent default behavior
+      };
+
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+
+      return () => backHandler.remove();
+    }, [navigation]),
+  );
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      // Cleanup any subscriptions or timers here if needed
+    };
+  }, []);
+
   // Purchases-specific data for swipable cards
   const purchasesCards = [
     {
+      id: 'purchase-today',
       title: 'Today',
       value: '₹92.000',
       iconColor: '#10B981',
@@ -33,6 +68,7 @@ const PurchasesScreen = () => {
       icon: 'calendar',
     },
     {
+      id: 'purchase-week',
       title: 'This Week',
       value: '₹245.500',
       iconColor: '#3B82F6',
@@ -41,6 +77,7 @@ const PurchasesScreen = () => {
       icon: 'calendar',
     },
     {
+      id: 'purchase-month',
       title: 'This Month',
       value: '₹892.750',
       iconColor: '#8B5CF6',
@@ -49,6 +86,7 @@ const PurchasesScreen = () => {
       icon: 'calendar',
     },
     {
+      id: 'purchase-pending',
       title: 'Pending',
       value: '₹45.200',
       iconColor: '#F59E0B',
@@ -57,6 +95,7 @@ const PurchasesScreen = () => {
       icon: 'clock',
     },
     {
+      id: 'purchase-overdue',
       title: 'Overdue',
       value: '₹18.500',
       iconColor: '#EF4444',
@@ -65,6 +104,7 @@ const PurchasesScreen = () => {
       icon: 'alert-circle',
     },
     {
+      id: 'purchase-total',
       title: 'Total',
       value: '₹1,201.950',
       iconColor: '#059669',
@@ -73,6 +113,7 @@ const PurchasesScreen = () => {
       icon: 'trending-up',
     },
     {
+      id: 'purchase-average',
       title: 'Average',
       value: '₹85.850',
       iconColor: '#06B6D4',
@@ -111,6 +152,24 @@ const PurchasesScreen = () => {
       amount: '₹42,500',
       isPaid: true,
     },
+    {
+      id: 4,
+      status: 'Paid',
+      reference: 'INV-30974',
+      vendor: 'PQR Exports',
+      date: '11/01/25 | 09:00 AM',
+      amount: '₹42,500',
+      isPaid: true,
+    },
+    {
+      id: 5,
+      status: 'Paid',
+      reference: 'CN-00712',
+      vendor: 'XYZ Retail',
+      date: '11/01/25 | 09:00 AM',
+      amount: '₹42,500',
+      isPaid: true,
+    },
   ];
 
   const topVendors = [
@@ -119,18 +178,35 @@ const PurchasesScreen = () => {
       vendor: 'ABC Traders',
       totalAmount: '₹125,000',
       transactionCount: 15,
+      color: '#3B82F6',
     },
     {
       id: 2,
       vendor: 'PQR Exports',
       totalAmount: '₹89,500',
       transactionCount: 8,
+      color: '#F59E0B',
     },
     {
       id: 3,
       vendor: 'XYZ Retail',
       totalAmount: '₹67,200',
       transactionCount: 12,
+      color: '#10B981',
+    },
+    {
+      id: 4,
+      vendor: 'PQR Exports',
+      totalAmount: '₹89,500',
+      transactionCount: 8,
+      color: '#F59E0B',
+    },
+    {
+      id: 5,
+      vendor: 'XYZ Retail',
+      totalAmount: '₹67,200',
+      transactionCount: 12,
+      color: '#10B981',
     },
   ];
 
@@ -156,14 +232,15 @@ const PurchasesScreen = () => {
             ]}>
             {item.status}
           </Text>
+          <View style={styles.dotSeparator} />
           <Text style={styles.referenceText}>{item.reference}</Text>
         </View>
       </View>
 
       <View style={styles.transactionContent}>
         <View style={styles.transactionLeft}>
-          <View style={styles.vendorIcon}>
-            <Feather name="check-circle" size={20} color="#10B981" />
+          <View style={styles.transactionIcon}>
+            <Feather name="arrow-down-left" size={16} color="#10B981" />
           </View>
           <View style={styles.vendorInfo}>
             <Text style={styles.vendorName}>{item.vendor}</Text>
@@ -179,174 +256,83 @@ const PurchasesScreen = () => {
 
   const renderVendorItem = item => (
     <View style={styles.vendorCard}>
-      <View style={styles.vendorInfo}>
-        <Text style={styles.vendorName}>{item.vendor}</Text>
-        <Text style={styles.vendorStats}>
-          {item.transactionCount} transactions
-        </Text>
+      <View style={styles.vendorLeft}>
+        <View style={[styles.vendorIcon, {backgroundColor: item.color}]}>
+          <Text style={styles.vendorInitial}>{item.vendor.charAt(0)}</Text>
+        </View>
+        <View style={styles.vendorInfo}>
+          <Text style={styles.vendorName}>{item.vendor}</Text>
+          <Text style={styles.vendorStats}>
+            {item.transactionCount} transactions
+          </Text>
+        </View>
       </View>
       <Text style={styles.vendorAmount}>{item.totalAmount}</Text>
     </View>
   );
 
   return (
-    <>
+    <ErrorBoundary>
       <Header
-        title="Purchases"
+        title="Purchase"
         leftIcon="chevron-left"
         rightIconType="Ionicons"
+        onLeftPress={() => {
+          if (navigation.canGoBack()) {
+            navigation.goBack();
+          } else {
+            navigation.navigate('MainTabs', {screen: 'dashboard'});
+          }
+        }}
       />
 
       {/* Top white section with filters and metrics */}
-      <View style={styles.topSection}>
-        <View style={styles.filterSection}>
-          <TouchableOpacity
-            style={styles.filterButton}
-            onPress={() => setSelectedPeriod('June 25')}>
-            <Text style={styles.filterText}>{selectedPeriod}</Text>
-            <Feather name="chevron-down" size={16} color="#6B7280" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.filterButton}
-            onPress={() => setSelectedStatus('Status')}>
-            <Text style={styles.filterText}>{selectedStatus}</Text>
-            <Feather name="chevron-down" size={16} color="#6B7280" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Financial Metrics Section with Swipable Cards */}
-        <FinancialMetricsSection
-          cards={purchasesCards}
-          onCardPress={handleCardPress}
-        />
-      </View>
+      <TopSection
+        selectedPeriod={selectedPeriod}
+        setSelectedPeriod={setSelectedPeriod}
+        selectedStatus={selectedStatus}
+        setSelectedStatus={setSelectedStatus}
+        purchasesCards={purchasesCards}
+        handleCardPress={handleCardPress}
+      />
 
       {/* Main content section with white background */}
-      <View style={styles.mainContentSection}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={styles.scrollContainer}>
-          {/* Tab Navigation */}
-          <View style={styles.tabContainer}>
-            <TouchableOpacity
-              style={[styles.tab, activeTab === 'recent' && styles.activeTab]}
-              onPress={() => setActiveTab('recent')}>
-              <Text
-                style={[
-                  styles.tabText,
-                  activeTab === 'recent' && styles.activeTabText,
-                ]}>
-                Recent
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.tab, activeTab === 'vendors' && styles.activeTab]}
-              onPress={() => setActiveTab('vendors')}>
-              <Text
-                style={[
-                  styles.tabText,
-                  activeTab === 'vendors' && styles.activeTabText,
-                ]}>
-                Top vendors
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Content based on active tab */}
-          {activeTab === 'recent' ? (
-            <View style={styles.transactionsList}>
-              {recentPurchases.map(renderTransactionItem)}
-            </View>
-          ) : (
-            <View style={styles.vendorsList}>
-              {topVendors.map(renderVendorItem)}
-            </View>
-          )}
-
-          {/* View All Button */}
-          <TouchableOpacity style={styles.viewAllButton}>
-            <Text style={styles.viewAllText}>View All</Text>
-            <Feather name="chevron-right" size={20} color="#6B7280" />
-          </TouchableOpacity>
-        </ScrollView>
-      </View>
-    </>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
+        <MainContent
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          recentData={recentPurchases}
+          topData={topVendors}
+          renderTransactionItem={renderTransactionItem}
+          renderTopItem={renderVendorItem}
+          tab1Name="Recent Purchases"
+          tab2Name="Top Vendors"
+          tab2Value="vendors"
+          // onViewAllRecent={() => navigation.navigate('dummyscreen')}
+          onViewAllRecent={() => navigation.navigate('purchaseRegister')}
+          onViewAllTop={() =>
+            navigation.navigate('MainTabs', {screen: 'ledger'})
+          }
+        />
+      </ScrollView>
+    </ErrorBoundary>
   );
 };
 
 const styles = StyleSheet.create({
-  topSection: {
-    backgroundColor: '#fff',
-    padding: 12,
-    marginBottom: 10,
-  },
-  filterSection: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 12,
-    paddingLeft: 0,
-  },
-  filterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  filterText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#6B7280',
-  },
-  mainContentSection: {
-    backgroundColor: '#fff',
-    marginHorizontal: 8,
-    borderRadius: 20,
-    paddingTop: 12,
-    paddingHorizontal: 12,
-    paddingBottom: 12,
-  },
-  scrollContainer: {
-    paddingBottom: 10,
-  },
-  tabContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#F3F4F6',
-    borderRadius: 12,
-    padding: 4,
-    marginBottom: 12,
-  },
-  tab: {
+  scrollView: {
     flex: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    alignItems: 'center',
   },
-  activeTab: {
-    backgroundColor: '#fff',
-  },
-  tabText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#6B7280',
-  },
-  activeTabText: {
-    color: '#111827',
-  },
-  transactionsList: {
-    gap: 12,
-    marginBottom: 12,
+  scrollContent: {
+    paddingBottom: 20,
   },
   transactionCard: {
     borderRadius: 12,
-    padding: 12,
+    padding: 10,
+    marginBottom: 8,
     borderWidth: 1,
     borderColor: Colors.border,
   },
@@ -385,7 +371,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
   },
-  vendorIcon: {
+  transactionIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#F0F2F9',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 12,
   },
   vendorInfo: {
@@ -393,9 +385,16 @@ const styles = StyleSheet.create({
   },
   vendorName: {
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: '600',
     color: '#111827',
     marginBottom: 4,
+  },
+  dotSeparator: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#9CA3AF',
+    marginHorizontal: 8,
   },
   transactionDate: {
     fontSize: 12,
@@ -409,10 +408,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#111827',
   },
-  vendorsList: {
-    gap: 12,
-    marginBottom: 12,
-  },
+
   vendorCard: {
     borderRadius: 12,
     padding: 12,
@@ -422,6 +418,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  vendorLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  vendorIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  vendorInitial: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   vendorStats: {
     fontSize: 12,
     color: '#6B7280',
@@ -430,22 +444,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#1F1F1F',
-  },
-  viewAllButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  viewAllText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#6B7280',
   },
 });
 

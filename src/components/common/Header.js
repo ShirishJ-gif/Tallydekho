@@ -44,7 +44,22 @@ const Header = ({
       ]}>
       <View style={styles.leftIconContainer}>
         <TouchableOpacity
-          onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
+          onPress={
+            onLeftPress
+              ? onLeftPress
+              : () => {
+                  if (navigation.canGoBack()) {
+                    navigation.goBack();
+                  } else {
+                    // Fallback to main dashboard if can't go back
+                    try {
+                      navigation.navigate('MainTabs', {screen: 'dashboard'});
+                    } catch (error) {
+                      console.warn('Navigation fallback failed:', error);
+                    }
+                  }
+                }
+          }>
           <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
         </TouchableOpacity>
       </View>

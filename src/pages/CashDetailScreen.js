@@ -3,13 +3,13 @@ import {View, Text, ScrollView, StyleSheet} from 'react-native';
 import {useRoute, useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
-import Receivables from './Receivables';
-import Payables from './Payables';
-import Payments from './Payments';
-import Receipts from './Receipts';
-import BankBalance from './BankBalance';
-import LoansODs from './LoansODs';
-import CashInHand from './CashInHand';
+import Receivables from './SwipableCardsScreens/Receivables';
+import Payables from './SwipableCardsScreens/Payables';
+import Payments from './SwipableCardsScreens/Payments';
+import Receipts from './SwipableCardsScreens/Receipts';
+import BankBalance from './SwipableCardsScreens/BankBalance';
+import LoansODs from './SwipableCardsScreens/LoansODs';
+import CashInHand from './SwipableCardsScreens/CashInHand';
 
 const CashDetailScreen = () => {
   const route = useRoute();

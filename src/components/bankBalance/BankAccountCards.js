@@ -5,7 +5,7 @@ const {width} = Dimensions.get('window');
 const CARD_WIDTH = width * 0.85;
 const CARD_SPACING = 16;
 
-const BankAccountCards = ({bankAccounts = []}) => {
+const BankAccountCards = ({bankAccounts = [], onBankChange}) => {
   const [activeBankIndex, setActiveBankIndex] = useState(0);
 
   const renderBankAccountCard = (bankAccount, index) => (
@@ -39,7 +39,13 @@ const BankAccountCards = ({bankAccounts = []}) => {
   const handleScroll = event => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
     const index = Math.round(scrollPosition / (CARD_WIDTH + CARD_SPACING));
-    setActiveBankIndex(Math.max(0, Math.min(index, bankAccounts.length - 1)));
+    const newIndex = Math.max(0, Math.min(index, bankAccounts.length - 1));
+    setActiveBankIndex(newIndex);
+
+    // Notify parent component about bank change
+    if (onBankChange && newIndex !== activeBankIndex) {
+      onBankChange(newIndex, bankAccounts[newIndex]);
+    }
   };
 
   if (!bankAccounts || bankAccounts.length === 0) {

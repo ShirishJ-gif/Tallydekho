@@ -41,13 +41,13 @@ import Quotation from './src/pages/Quotations/Quotation';
 import SimpleVoiceSearchScreen from './src/components/common/VoiceSearch';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
-import Receivables from './src/pages/Receivables';
-import Payables from './src/pages/Payables';
-import Payments from './src/pages/Payments';
-import Receipts from './src/pages/Receipts';
-import LoansODs from './src/pages/LoansODs';
-import CashInHand from './src/pages/CashInHand';
-import CashRegister from './src/pages/CashRegister';
+import Receivables from './src/pages/SwipableCardsScreens/Receivables';
+import Payables from './src/pages/SwipableCardsScreens/Payables';
+import Payments from './src/pages/SwipableCardsScreens/Payments';
+import Receipts from './src/pages/SwipableCardsScreens/Receipts';
+import LoansODs from './src/pages/SwipableCardsScreens/LoansODs';
+import CashInHand from './src/pages/SwipableCardsScreens/CashInHand';
+import CashRegister from './src/pages/Register/CashRegister';
 import LedgerDetails from './src/components/ledger/LedgerDetails';
 import SplashScreen from './src/components/SplashSceen/SplashScreen';
 import Reports from './src/pages/Reports';
@@ -92,6 +92,16 @@ import StockLedgerScreen from './src/components/stocksManagement/StockActions/St
 import TotalStock from './src/components/stocksManagement/StockOverview/Warehouses/TotalStock';
 import StockReports from './src/components/stocksManagement/StockActions/StockReports/StockReport';
 import FastVsSlowMovingScreen from './src/components/stocksManagement/StockActions/StockReports/FastandSlowMoving';
+import SalesRegister from './src/pages/Register/SalesRegister';
+import ExpenseRegister from './src/pages/Register/ExpenseRegister';
+import PurchaseRegister from './src/pages/Register/PurchaseRegister';
+import DummyVoucherScreen from './src/pages/Vouchers-notes-orders-display/Dummy';
+import Invoices from './src/pages/Vouchers-notes-orders-display/Invoices';
+import DummyTestScreen from './src/pages/Vouchers-notes-orders-display/Dummy';
+import Vouchers from './src/pages/Vouchers-notes-orders-display/Vouchers';
+import Notes from './src/pages/Vouchers-notes-orders-display/Notes';
+import Orders from './src/pages/Vouchers-notes-orders-display/Orders';
+import Quotations from './src/pages/Vouchers-notes-orders-display/Quotations';
 
 // Custom Bottom Nav
 
@@ -173,6 +183,10 @@ export default function App() {
           <Stack.Screen name="sales" component={SalesScreen} />
           <Stack.Screen name="expenses" component={ExpenseScreen} />
           <Stack.Screen name="purchases" component={PurchasesScreen} />
+          <Stack.Screen name="salesRegister" component={SalesRegister} />
+          <Stack.Screen name="expenseRegister" component={ExpenseRegister} />
+          <Stack.Screen name="purchaseRegister" component={PurchaseRegister} />
+          {/* <Stack.Screen name="AllTopParties" component={AllTopPartiesScreen} /> */}
           <Stack.Screen name="salesInvoice" component={CreateSalesInvoice} />
           <Stack.Screen name="purchaseInvoice" component={PurchaseInvoice} />
           <Stack.Screen name="salesOrders" component={SaleOrders} />
@@ -282,6 +296,12 @@ export default function App() {
           <Stack.Screen name="AboutVersions" component={AboutVersions} />
           <Stack.Screen name="DataSecurity" component={DataSecurity} />
           <Stack.Screen name="VoucherConfig" component={VoucherConfiguration} />
+          <Stack.Screen name="dummyscreen" component={DummyTestScreen} />
+          <Stack.Screen name="invoices" component={Invoices} />
+          <Stack.Screen name="vouchers" component={Vouchers} />
+          <Stack.Screen name="notes" component={Notes} />
+          <Stack.Screen name="orders" component={Orders} />
+          <Stack.Screen name="quotations" component={Quotations} />
         </Stack.Navigator>
       </NavigationContainer>
       <Toast />

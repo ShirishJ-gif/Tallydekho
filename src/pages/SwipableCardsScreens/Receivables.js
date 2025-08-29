@@ -1,154 +1,154 @@
 import React, {useState} from 'react';
 import {View, ScrollView, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 import {
   FilterBar,
   FinancialMetricsSection,
   TransactionList,
-} from '../components/financial';
+} from '../../components/financial';
 
-const Payables = () => {
+const Receivables = () => {
   const navigation = useNavigation();
   const [activeTab, setActiveTab] = useState('recent');
   const [selectedPeriod, setSelectedPeriod] = useState('June 25');
   const [selectedFilter, setSelectedFilter] = useState('Period');
 
-  // Custom payables cards data
-  const payablesCards = [
+  // Custom receivables cards data
+  const receivablesCards = [
     {
       id: 1,
       title: 'Total Due',
-      value: '₹1,25,000',
+      value: '₹75,000',
       icon: 'file-text',
       iconColor: '#3B82F6',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹1,25,000',
-      change: '+18%',
+      label: 'Receivables',
+      amount: '₹75,000',
+      change: '+12%',
     },
     {
       id: 2,
       title: 'Overdue',
-      value: '₹45,000',
+      value: '₹25,000',
       icon: 'alert-circle',
       iconColor: '#EF4444',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹45,000',
-      change: '+12%',
+      label: 'Receivables',
+      amount: '₹25,000',
+      change: '+8%',
     },
     {
       id: 3,
       title: 'This Month',
-      value: '₹65,000',
+      value: '₹35,000',
       icon: 'calendar',
       iconColor: '#10B981',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹65,000',
-      change: '+25%',
+      label: 'Receivables',
+      amount: '₹35,000',
+      change: '+15%',
     },
     {
       id: 4,
       title: 'Last Month',
-      value: '₹55,000',
+      value: '₹45,000',
       icon: 'clock',
       iconColor: '#F59E0B',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹55,000',
-      change: '-8%',
+      label: 'Receivables',
+      amount: '₹45,000',
+      change: '-5%',
     },
     {
       id: 5,
       title: 'This Quarter',
-      value: '₹1,85,000',
+      value: '₹95,000',
       icon: 'trending-up',
       iconColor: '#8B5CF6',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹1,85,000',
-      change: '+28%',
+      label: 'Receivables',
+      amount: '₹95,000',
+      change: '+22%',
     },
     {
       id: 6,
       title: 'Last Quarter',
-      value: '₹1,48,000',
+      value: '₹78,000',
       icon: 'bar-chart-2',
       iconColor: '#06B6D4',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹1,48,000',
-      change: '+15%',
+      label: 'Receivables',
+      amount: '₹78,000',
+      change: '+18%',
     },
     {
       id: 7,
       title: 'This Year',
-      value: '₹4,25,000',
+      value: '₹2,45,000',
       icon: 'target',
       iconColor: '#EC4899',
       screen: 'CashDetailScreen',
-      label: 'Payables',
-      amount: '₹4,25,000',
-      change: '+35%',
+      label: 'Receivables',
+      amount: '₹2,45,000',
+      change: '+32%',
     },
   ];
 
-  // Mock data for recent payables
-  const recentPayables = [
+  // Mock data for recent outstandings
+  const recentOutstandings = [
     {
       id: 1,
-      name: 'Tech Solutions Ltd',
-      reference: 'PC-2578',
-      date: '8 Jul',
-      amount: '₹85,000',
+      name: 'ABC Traders',
+      reference: 'RC-1578',
+      date: '10 Jul',
+      amount: '₹54,000',
     },
     {
       id: 2,
-      name: 'Global Suppliers',
-      reference: 'PC-2579',
-      date: '10 Jul',
-      amount: '₹65,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1579',
+      date: '12 Jul',
+      amount: '₹54,000',
     },
     {
       id: 3,
-      name: 'Innovation Corp',
-      reference: 'PC-2580',
-      date: '12 Jul',
-      amount: '₹95,000',
+      name: 'ABC Traders',
+      reference: 'RC-1580',
+      date: '15 Jul',
+      amount: '₹54,000',
     },
     {
       id: 4,
-      name: 'Quality Imports',
-      reference: 'PC-2581',
-      date: '15 Jul',
-      amount: '₹75,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1581',
+      date: '18 Jul',
+      amount: '₹54,000',
     },
     {
       id: 5,
-      name: 'Smart Systems',
-      reference: 'PC-2582',
-      date: '18 Jul',
-      amount: '₹55,000',
+      name: 'ABC Traders',
+      reference: 'RC-1582',
+      date: '20 Jul',
+      amount: '₹54,000',
     },
     {
       id: 6,
-      name: 'Elite Trading',
-      reference: 'PC-2583',
-      date: '20 Jul',
-      amount: '₹45,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1583',
+      date: '22 Jul',
+      amount: '₹54,000',
     },
   ];
 
-  // Mock data for overdue payables
-  const overduePayables = [
-    {id: 1, name: 'Tech Solutions Ltd', daysOverdue: '28d', amount: '₹125 K'},
-    {id: 2, name: 'Global Suppliers', daysOverdue: '35d', amount: '₹95 K'},
-    {id: 3, name: 'Innovation Corp', daysOverdue: '42d', amount: '₹185 K'},
-    {id: 4, name: 'Quality Imports', daysOverdue: '31d', amount: '₹75 K'},
-    {id: 5, name: 'Smart Systems', daysOverdue: '38d', amount: '₹65 K'},
-    {id: 6, name: 'Elite Trading', daysOverdue: '45d', amount: '₹55 K'},
+  // Mock data for overdue parties
+  const overdueParties = [
+    {id: 1, name: 'ABC Traders', daysOverdue: '35d', amount: '₹375 K'},
+    {id: 2, name: 'PQR Exports', daysOverdue: '42d', amount: '₹375 K'},
+    {id: 3, name: 'XYZ Warehousing', daysOverdue: '28d', amount: '₹375 K'},
+    {id: 4, name: 'LMN Distributors', daysOverdue: '55d', amount: '₹375 K'},
+    {id: 5, name: 'RST Logistics', daysOverdue: '38d', amount: '₹375 K'},
+    {id: 6, name: 'ABC Traders', daysOverdue: '45d', amount: '₹375 K'},
   ];
 
   const handleCardPress = card => {
@@ -169,7 +169,7 @@ const Payables = () => {
           selectedPeriod={selectedPeriod}
         />
         <FinancialMetricsSection
-          cards={payablesCards}
+          cards={receivablesCards}
           onCardPress={handleCardPress}
         />
       </View>
@@ -179,10 +179,8 @@ const Payables = () => {
             <TransactionList
               activeTab={activeTab}
               setActiveTab={setActiveTab}
-              recentOutstandings={recentPayables}
-              overdueParties={overduePayables}
-              recentTabLabel="Recent Payables"
-              overdueTabLabel="Overdue Parties"
+              recentOutstandings={recentOutstandings}
+              overdueParties={overdueParties}
             />
           </View>
         </View>
@@ -198,4 +196,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Payables;
+export default Receivables;

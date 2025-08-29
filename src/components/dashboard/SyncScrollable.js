@@ -1,163 +1,172 @@
-// import React from 'react';
-// import {View, Text, Image, ScrollView} from 'react-native';
-// import Icon from 'react-native-vector-icons/MaterialIcons';
-
-// const SyncScrollable = () => {
-//   return (
-//     <ScrollView
-//       style={styles.scrollContainer}
-//       showsVerticalScrollIndicator={false}>
-//       {/* Sync Notification with Horizontal Scrolling */}
-//       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-//         {[1, 2, 3, 4].map((item, index) => (
-//           <View key={index} style={styles.syncBanner}>
-//             <Image
-//               source={require('../../assets/logo.png')}
-//               style={styles.syncLogo}
-//             />
-//             <View style={styles.syncTextContainer}>
-//               <Text style={styles.syncText}>Sync your account with Tally!</Text>
-//               <Text style={styles.syncSubText}>
-//                 Sync for seamless management
-//               </Text>
-//             </View>
-//             <Icon name="chevron-right" size={24} color="#fff" />
-//           </View>
-//         ))}
-//       </ScrollView>
-//     </ScrollView>
-//   );
-// };
-
-// const styles = {
-//   scrollContainer: {flex: 1, marginTop: 10},
-//   syncBanner: {
-//     backgroundColor: '#009688',
-//     padding: 12,
-//     borderRadius: 8,
-//     marginVertical: 10,
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     marginHorizontal: 10, // Added margin for spacing in horizontal scroll
-//     width: 350, // Ensures proper horizontal scrolling
-//   },
-//   syncLogo: {width: 24, height: 24, marginRight: 10},
-//   syncTextContainer: {flex: 1},
-//   syncText: {color: Colors.white, fontWeight: 'bold'},
-//   syncSubText: {color: Colors.white},
-// };
-
-// export default SyncScrollable;
-
-// import React, {useRef, useEffect} from 'react';
-// import {View, Text, Image, ScrollView, Animated} from 'react-native';
-// import Icon from 'react-native-vector-icons/MaterialIcons';
-
-// const SyncScrollable = () => {
-//   const scrollViewRef = useRef(null);
-//   const scrollX = useRef(new Animated.Value(0)).current;
-
-//   useEffect(() => {
-//     let scrollValue = 0;
-//     const interval = setInterval(() => {
-//       scrollValue += 350; // Scroll by one banner width
-//       if (scrollValue > 350 * 3) {
-//         scrollValue = 0; // Reset to the start
-//       }
-//       scrollViewRef.current?.scrollTo({x: scrollValue, animated: true});
-//     }, 2000); // Adjust scrolling speed
-
-//     return () => clearInterval(interval); // Cleanup on unmount
-//   }, []);
-
-//   return (
-//     <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-//       {/* Sync Notification with Auto-Scrolling */}
-//       <ScrollView
-//         ref={scrollViewRef}
-//         horizontal
-//         showsHorizontalScrollIndicator={false}
-//         scrollEventThrottle={16}
-//         pagingEnabled>
-//         {[1, 2, 3, 4].map((item, index) => (
-//           <View key={index} style={styles.syncBanner}>
-//             <Image source={require('../../assets/logo.png')} style={styles.syncLogo} />
-//             <View style={styles.syncTextContainer}>
-//               <Text style={styles.syncText}>Sync your account with Tally!</Text>
-//               <Text style={styles.syncSubText}>Sync for seamless management</Text>
-//             </View>
-//             <Icon name="chevron-right" size={24} color="#fff" />
-//           </View>
-//         ))}
-//       </ScrollView>
-//     </ScrollView>
-//   );
-// };
-
-// const styles = {
-//   scrollContainer: {flex: 1, marginTop: 10},
-//   syncBanner: {
-//     backgroundColor: '#009688',
-//     padding: 12,
-//     borderRadius: 8,
-//     marginVertical: 10,
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     marginHorizontal: 10, // Spacing in horizontal scroll
-//     width: 350, // Ensures proper horizontal scrolling
-//   },
-//   syncLogo: {width: 24, height: 24, marginRight: 10},
-//   syncTextContainer: {flex: 1},
-//   syncText: {color: Colors.white, fontWeight: 'bold'},
-//   syncSubText: {color: Colors.white},
-// };
-
-// export default SyncScrollable;
-
-import React, {useRef, useEffect, useState} from 'react';
+import React, {useRef, useEffect, useState, useMemo, useCallback} from 'react';
 import {View, Text, Image, FlatList, Dimensions, Animated} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 
 const SyncScrollable = () => {
-  const {width} = Dimensions.get('window'); // Get full screen width
-  const banners = [1, 2, 3, 4]; // Banner items
+  const {width} = Dimensions.get('window');
+  const originalBanners = [1, 2, 3, 4]; // Original banner items
 
   const flatListRef = useRef(null);
   const scrollX = useRef(new Animated.Value(0)).current;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
+  const [isUserScrolling, setIsUserScrolling] = useState(false);
+  const autoScrollRef = useRef(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      let nextIndex = activeIndex + 1;
+  // Create infinite scroll data by adding duplicates
+  const displayBanners = useMemo(() => {
+    if (originalBanners.length <= 1) return originalBanners;
 
-      // if (nextIndex >= banners.length) {
-      //   // Smooth looping to first item
-      //   flatListRef.current?.scrollToIndex({index: 0, animated: false});
-      //   nextIndex = 0;
-      // } else {
-      // }
+    // Add last item at beginning and first item at end for seamless looping
+    const lastItem = originalBanners[originalBanners.length - 1];
+    const firstItem = originalBanners[0];
+
+    return [lastItem, ...originalBanners, firstItem];
+  }, [originalBanners]);
+
+  // Get the real active index (excluding cloned items)
+  const getRealActiveIndex = index => {
+    if (originalBanners.length <= 1) return index;
+
+    if (index === 0) return originalBanners.length - 1; // Last item clone
+    if (index === displayBanners.length - 1) return 0; // First item clone
+    return index - 1; // Adjust for the clone at the beginning
+  };
+
+  const realActiveIndex = getRealActiveIndex(activeIndex);
+
+  // Scroll to specific index
+  const scrollToIndex = useCallback(
+    (index, animated = true) => {
       flatListRef.current?.scrollToOffset({
-        offset: (nextIndex % banners.length) * width,
-        animated: nextIndex < banners.length,
+        offset: index * width,
+        animated,
       });
-      if (nextIndex >= banners.length) {
-        nextIndex = 0;
+    },
+    [width],
+  );
+
+  // Auto-scroll functionality
+  const startAutoScroll = useCallback(() => {
+    if (originalBanners.length <= 1 || isUserScrolling) return;
+
+    // Clear any existing interval
+    if (autoScrollRef.current) {
+      clearInterval(autoScrollRef.current);
+    }
+
+    autoScrollRef.current = setInterval(() => {
+      if (!isUserScrolling) {
+        setActiveIndex(prevIndex => {
+          const nextIndex = prevIndex + 1;
+          scrollToIndex(nextIndex, true);
+          return nextIndex;
+        });
+      }
+    }, 4000); // Increased interval from 3000 to 4000ms (4 seconds)
+  }, [originalBanners.length, isUserScrolling, scrollToIndex]);
+
+  const stopAutoScroll = useCallback(() => {
+    if (autoScrollRef.current) {
+      clearInterval(autoScrollRef.current);
+      autoScrollRef.current = null;
+    }
+  }, []);
+
+  // Handle scroll boundaries for infinite effect
+  const handleMomentumScrollEnd = useCallback(
+    event => {
+      const scrollPosition = event.nativeEvent.contentOffset.x;
+      const index = Math.round(scrollPosition / width);
+      const clampedIndex = Math.max(
+        0,
+        Math.min(index, displayBanners.length - 1),
+      );
+
+      if (originalBanners.length > 1) {
+        // Handle infinite scroll boundaries
+        if (clampedIndex === 0) {
+          // At first clone (last item), jump to real last item
+          const realLastIndex = originalBanners.length;
+          setTimeout(() => {
+            scrollToIndex(realLastIndex, false); // No animation for seamless transition
+            setActiveIndex(realLastIndex);
+          }, 50);
+          return;
+        } else if (clampedIndex === displayBanners.length - 1) {
+          // At last clone (first item), jump to real first item
+          setTimeout(() => {
+            scrollToIndex(1, false); // No animation for seamless transition
+            setActiveIndex(1);
+          }, 50);
+          return;
+        }
       }
 
-      setActiveIndex(nextIndex);
-    }, 3000); // Change every 3 seconds
+      setActiveIndex(clampedIndex);
+    },
+    [displayBanners.length, originalBanners.length, scrollToIndex, width],
+  );
 
-    return () => clearInterval(interval);
-  }, [activeIndex]);
+  // Handle user scroll start
+  const handleScrollBeginDrag = useCallback(() => {
+    setIsUserScrolling(true);
+    stopAutoScroll();
+  }, [stopAutoScroll]);
+
+  // Handle user scroll end
+  const handleScrollEndDrag = useCallback(() => {
+    // Resume auto-scroll after a longer delay
+    setTimeout(() => {
+      setIsUserScrolling(false);
+    }, 3000); // Increased delay from 2000 to 3000ms
+  }, []);
+
+  // Start auto-scroll when component mounts or conditions change
+  useEffect(() => {
+    if (!isUserScrolling && originalBanners.length > 1) {
+      const timer = setTimeout(() => {
+        startAutoScroll();
+      }, 2000); // Increased delay before starting auto-scroll
+
+      return () => {
+        clearTimeout(timer);
+        stopAutoScroll();
+      };
+    } else {
+      stopAutoScroll();
+    }
+  }, [
+    isUserScrolling,
+    originalBanners.length,
+    startAutoScroll,
+    stopAutoScroll,
+  ]);
+
+  // Initialize scroll position to first real item
+  useEffect(() => {
+    if (originalBanners.length > 1) {
+      // Set initial position to first real item (index 1)
+      setTimeout(() => {
+        scrollToIndex(1, false);
+      }, 200); // Reduced delay for quicker initialization
+    }
+  }, [originalBanners.length, scrollToIndex]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      stopAutoScroll();
+    };
+  }, [stopAutoScroll]);
 
   return (
     <View style={styles.container}>
       <FlatList
         removeClippedSubviews={false}
         ref={flatListRef}
-        data={banners}
-        keyExtractor={(_, index) => index.toString()}
+        data={displayBanners}
+        keyExtractor={(item, index) => `banner-${item}-${index}`}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
@@ -165,48 +174,56 @@ const SyncScrollable = () => {
           [{nativeEvent: {contentOffset: {x: scrollX}}}],
           {useNativeDriver: false},
         )}
-        onMomentumScrollEnd={event => {
-          const index = Math.round(event.nativeEvent.contentOffset.x / width);
-          setActiveIndex(index);
-        }}
-        renderItem={({index}) => (
-          <View style={[styles.syncBanner, {width}]}>
-            <Image
-              source={require('../../assets/logo.png')}
-              style={styles.syncLogo}
-            />
-            <View style={styles.syncTextContainer}>
-              <Text style={styles.syncText}>Sync your account with Tally!</Text>
-              <Text style={styles.syncSubText}>
-                Sync for seamless management
-              </Text>
+        onScrollBeginDrag={handleScrollBeginDrag}
+        onScrollEndDrag={handleScrollEndDrag}
+        onMomentumScrollEnd={handleMomentumScrollEnd}
+        renderItem={({item, index}) => (
+          <View style={[styles.bannerContainer, {width}]}>
+            <View style={styles.syncBanner}>
+              <Image
+                source={require('../../assets/logo.png')}
+                style={styles.syncLogo}
+              />
+              <View style={styles.syncTextContainer}>
+                <Text style={styles.syncText}>
+                  Sync your account with Tally!
+                </Text>
+                <Text style={styles.syncSubText}>
+                  Sync for seamless management
+                </Text>
+              </View>
+              {/* <Icon name="chevron-right" size={24} color="#fff" /> */}
             </View>
-            {/* <Icon name="chevron-right" size={24} color="#fff" /> */}
           </View>
         )}
       />
 
       {/* Spacer to push dots down */}
-      <View style={{height: 20}} />
+      {/* <View style={{height: 20}} /> */}
 
-      {/* Indicator Dots BELOW the banner */}
+      {/* Indicator Dots BELOW the banner - only show original items */}
       {/* <View style={styles.indicatorContainer}>
-        {banners.map((_, index) => {
-          const opacity = scrollX.interpolate({
-            inputRange: banners.map((_, i) => i * width),
-            outputRange: banners.map((_, i) => (i === index ? 1 : 0.4)),
-            extrapolate: 'clamp',
-          });
+        {originalBanners.map((_, index) => {
+          // Calculate opacity based on real active index
+          const isActive = index === realActiveIndex;
 
           return (
-            <Animated.View key={index} style={[styles.indicator, {opacity}]} />
+            <View
+              key={`indicator-${index}`}
+              style={[
+                styles.indicator,
+                {
+                  opacity: isActive ? 1 : 0.4,
+                  backgroundColor: isActive ? '#009688' : '#C0C0C0',
+                },
+              ]}
+            />
           );
         })}
       </View> */}
     </View>
   );
 };
-
 
 const styles = {
   container: {alignItems: 'center'},

@@ -52,7 +52,7 @@ const FinancialMetricsCards = ({onCardPress}) => {
 
   return (
     <View style={styles.container}>
-      <View style={{padding:12}}>
+      <View style={{padding: 12}}>
         {metrics.map((metric, index) => (
           <TouchableOpacity
             key={metric.id}
@@ -79,9 +79,40 @@ const FinancialMetricsCards = ({onCardPress}) => {
             {/* Right Section - Value and Percentage in same row */}
             <View style={styles.rightSection}>
               <Text style={styles.valueText}>{metric.value}</Text>
-              <View style={styles.percentageContainer}>
-                <Feather name="trending-up" size={12} color="#10B981" />
-                <Text style={styles.percentageText}>{metric.percentage}</Text>
+              <View
+                style={[
+                  styles.percentageContainer,
+                  {
+                    backgroundColor: metric.percentage.startsWith('-')
+                      ? '#FEE2E2' // light red background
+                      : '#ECFDF5', // light green background
+                    borderColor: metric.percentage.startsWith('-')
+                      ? '#FCA5A5' // red border
+                      : '#D1FAE7', // green border
+                  },
+                ]}>
+                <Feather
+                  name={
+                    metric.percentage.startsWith('-')
+                      ? 'trending-down'
+                      : 'trending-up'
+                  }
+                  size={12}
+                  color={
+                    metric.percentage.startsWith('-') ? '#EF4444' : '#06A748'
+                  }
+                />
+                <Text
+                  style={[
+                    styles.percentageText,
+                    {
+                      color: metric.percentage.startsWith('-')
+                        ? '#EF4444'
+                        : '#06A748',
+                    },
+                  ]}>
+                  {metric.percentage}
+                </Text>
               </View>
             </View>
           </TouchableOpacity>
@@ -143,18 +174,15 @@ const styles = StyleSheet.create({
   percentageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF5',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
     gap: 4,
     borderWidth: 1,
-    borderColor: '#D1FAE7',
   },
   percentageText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#06A748',
   },
 });
 

@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useEffect, useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -13,20 +13,28 @@ import Colors from '../../utils/Colors';
 
 const {width} = Dimensions.get('window');
 const CARD_WIDTH = width * 0.85;
-const CARD_SPACING = 18;
+const CARD_SPACING = 4;
 
 const SwipeableCards = ({
   cards,
   onCardPress,
   showPercentage = true,
   removeHorizontalPadding = false,
+  autoScroll = true,
+  autoScrollInterval = 3000,
+  pauseOnTouch = true,
+  loop = true,
+  showAutoScrollIndicator = false,
 }) => {
   const navigation = useNavigation();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
   const scrollViewRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isUserScrolling, setIsUserScrolling] = useState(false);
+  const autoScrollRef = useRef(null);
 
   // Use provided cards or fallback to default cards
-  const displayCards = cards || [
+  const originalCards = cards || [
     {
       id: 1,
       title: 'Receivables',
@@ -106,35 +114,200 @@ const SwipeableCards = ({
     },
   ];
 
+  // Create infinite scroll effect by adding duplicate items
+  // Add last item at beginning and first item at end for seamless looping
+  const displayCards = useMemo(() => {
+    if (!loop || originalCards.length <= 1) {
+      return originalCards;
+    }
+
+    const lastItem = {
+      ...originalCards[originalCards.length - 1],
+      id: `clone-last-${originalCards[originalCards.length - 1].id}`,
+    };
+    const firstItem = {
+      ...originalCards[0],
+      id: `clone-first-${originalCards[0].id}`,
+    };
+
+    return [lastItem, ...originalCards, firstItem];
+  }, [originalCards, loop]);
+
+  // Get the real active index (excluding cloned items)
+  const getRealActiveIndex = index => {
+    if (!loop || originalCards.length <= 1) return index;
+
+    if (index === 0) return originalCards.length - 1; // Last item clone
+    if (index === displayCards.length - 1) return 0; // First item clone
+    return index - 1; // Adjust for the clone at the beginning
+  };
+
+  const realActiveIndex = getRealActiveIndex(activeIndex);
+
   const handleCardPress = card => {
     console.log(`Navigating to ${card.screen} with label: ${card.label}`);
 
     if (onCardPress) {
-      // Use custom onCardPress if provided
       onCardPress(card);
     } else if (card.screen === 'CashDetailScreen') {
-      // Default navigation behavior
       navigation.navigate(card.screen, {
         label: card.label,
         amount: card.amount,
         change: card.change,
       });
     } else {
-      // Fallback for other screens
       navigation.navigate(card.screen);
     }
   };
 
-  const handleScroll = event => {
-    const scrollPosition = event.nativeEvent.contentOffset.x;
-    const index = Math.round(scrollPosition / (CARD_WIDTH + CARD_SPACING));
-    setActiveIndex(index);
-  };
+  // Improved scroll to index with better position calculation
+  const scrollToIndex = useCallback((index, animated = true) => {
+    const cardWidth = CARD_WIDTH + CARD_SPACING;
+    const x = index * cardWidth;
+    scrollViewRef.current?.scrollTo({x, animated});
+  }, []);
 
-  const scrollToIndex = index => {
-    const x = index * (CARD_WIDTH + CARD_SPACING);
-    scrollViewRef.current?.scrollTo({x, animated: true});
-  };
+  const stopAutoScroll = useCallback(() => {
+    if (autoScrollRef.current) {
+      clearInterval(autoScrollRef.current);
+      autoScrollRef.current = null;
+    }
+  }, []);
+
+  // Auto-scroll functionality
+  const startAutoScroll = useCallback(() => {
+    if (!autoScroll || originalCards.length <= 1 || isUserScrolling) return;
+
+    // Clear any existing interval
+    stopAutoScroll();
+
+    autoScrollRef.current = setInterval(() => {
+      if (!isPaused && !isUserScrolling) {
+        setActiveIndex(prevIndex => {
+          const nextIndex = prevIndex + 1;
+          scrollToIndex(nextIndex);
+          return nextIndex;
+        });
+      }
+    }, autoScrollInterval);
+  }, [
+    autoScroll,
+    originalCards.length,
+    isUserScrolling,
+    isPaused,
+    autoScrollInterval,
+    scrollToIndex,
+    stopAutoScroll,
+  ]);
+
+  // Handle scroll events - detect infinite scroll boundaries
+  const handleMomentumScrollEnd = useCallback(
+    event => {
+      const scrollPosition = event.nativeEvent.contentOffset.x;
+      const cardWidth = CARD_WIDTH + CARD_SPACING;
+      const index = Math.round(scrollPosition / cardWidth);
+      const clampedIndex = Math.max(
+        0,
+        Math.min(index, displayCards.length - 1),
+      );
+
+      if (loop && originalCards.length > 1) {
+        // Handle infinite scroll boundaries
+        if (clampedIndex === 0) {
+          // At first clone (last item), jump to real last item
+          const realLastIndex = originalCards.length;
+          setTimeout(() => {
+            scrollToIndex(realLastIndex, false); // No animation for seamless transition
+            setActiveIndex(realLastIndex);
+          }, 50);
+          return;
+        } else if (clampedIndex === displayCards.length - 1) {
+          // At last clone (first item), jump to real first item
+          setTimeout(() => {
+            scrollToIndex(1, false); // No animation for seamless transition
+            setActiveIndex(1);
+          }, 50);
+          return;
+        }
+      }
+
+      if (isUserScrolling) {
+        setActiveIndex(clampedIndex);
+      }
+    },
+    [
+      displayCards.length,
+      originalCards.length,
+      isUserScrolling,
+      loop,
+      scrollToIndex,
+    ],
+  );
+
+  // Handle when user starts scrolling
+  const handleScrollBeginDrag = useCallback(() => {
+    if (pauseOnTouch) {
+      setIsUserScrolling(true);
+      setIsPaused(true);
+      stopAutoScroll();
+    }
+  }, [pauseOnTouch, stopAutoScroll]);
+
+  // Handle when user stops scrolling
+  const handleScrollEndDrag = useCallback(() => {
+    if (pauseOnTouch) {
+      // Add a delay before resuming auto-scroll
+      setTimeout(() => {
+        setIsUserScrolling(false);
+        setIsPaused(false);
+      }, 1500); // Increased delay to ensure smooth transition
+    }
+  }, [pauseOnTouch]);
+
+  // Start auto-scroll on mount and when conditions change
+  useEffect(() => {
+    if (
+      autoScroll &&
+      !isPaused &&
+      !isUserScrolling &&
+      originalCards.length > 1
+    ) {
+      const timer = setTimeout(() => {
+        startAutoScroll();
+      }, 500); // Small delay to ensure component is ready
+
+      return () => {
+        clearTimeout(timer);
+        stopAutoScroll();
+      };
+    } else {
+      stopAutoScroll();
+    }
+  }, [
+    autoScroll,
+    isPaused,
+    isUserScrolling,
+    originalCards.length,
+    startAutoScroll,
+    stopAutoScroll,
+  ]);
+
+  // Initialize scroll position to first real item
+  useEffect(() => {
+    if (loop && originalCards.length > 1) {
+      // Set initial position to first real item (index 1)
+      setTimeout(() => {
+        scrollToIndex(1, false);
+      }, 100);
+    }
+  }, [loop, originalCards.length, scrollToIndex]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      stopAutoScroll();
+    };
+  }, [stopAutoScroll]);
 
   return (
     <View style={styles.container}>
@@ -147,14 +320,16 @@ const SwipeableCards = ({
           styles.scrollContent,
           {paddingHorizontal: removeHorizontalPadding ? 0 : 12},
         ]}
-        onScroll={handleScroll}
         scrollEventThrottle={16}
         snapToInterval={CARD_WIDTH + CARD_SPACING}
         decelerationRate="fast"
-        snapToAlignment="center">
+        snapToAlignment="center"
+        onScrollBeginDrag={handleScrollBeginDrag}
+        onScrollEndDrag={handleScrollEndDrag}
+        onMomentumScrollEnd={handleMomentumScrollEnd}>
         {displayCards.map((card, index) => (
           <TouchableOpacity
-            key={card.id}
+            key={card.id || `card-${index}`}
             style={[styles.card, index === activeIndex && styles.activeCard]}
             onPress={() => handleCardPress(card)}
             activeOpacity={0.8}>
@@ -175,8 +350,8 @@ const SwipeableCards = ({
                       styles.changeIndicator,
                       {
                         backgroundColor: card.change.startsWith('+')
-                          ? '#10B981'
-                          : '#EF4444',
+                          ? '#ECFDF5'
+                          : '#FEE2E2', // lighter red background
                       },
                     ]}>
                     <Feather
@@ -186,34 +361,75 @@ const SwipeableCards = ({
                           : 'trending-down'
                       }
                       size={10}
-                      color={Colors.white}
+                      color={
+                        card.change.startsWith('+') ? '#06A748' : '#EF4444'
+                      }
                     />
-                    <Text style={styles.changeText}>{card.change}</Text>
+                    <Text
+                      style={[
+                        styles.changeText,
+                        {
+                          color: card.change.startsWith('+')
+                            ? '#06A748'
+                            : '#EF4444',
+                        },
+                      ]}>
+                      {card.change}
+                    </Text>
                   </View>
                 )}
               </View>
             </View>
-
-            {/* Arrow Indicator */}
-            {/* <View style={styles.arrowContainer}>
-              <Feather name="chevron-right" size={20} color="#9CA3AF" />
-            </View> */}
           </TouchableOpacity>
         ))}
       </ScrollView>
 
       {/* Pagination Dots */}
       <View style={styles.paginationContainer}>
-        {displayCards.map((_, index) => (
+        {originalCards.map((card, index) => (
           <TouchableOpacity
-            key={index}
+            key={`pagination-${card.id || index}`}
             style={[
               styles.paginationDot,
-              index === activeIndex && styles.activePaginationDot,
+              index === realActiveIndex && styles.activePaginationDot,
             ]}
-            onPress={() => scrollToIndex(index)}
+            onPress={() => {
+              // Stop current auto-scroll
+              stopAutoScroll();
+              setIsPaused(true);
+              setIsUserScrolling(true);
+
+              // Calculate the real index (accounting for clone at beginning)
+              const targetIndex =
+                loop && originalCards.length > 1 ? index + 1 : index;
+
+              // Scroll to selected index
+              scrollToIndex(targetIndex);
+              setActiveIndex(targetIndex);
+
+              // Resume auto-scroll after a longer delay
+              setTimeout(() => {
+                setIsUserScrolling(false);
+                setIsPaused(false);
+              }, 2500);
+            }}
           />
         ))}
+
+        {/* Auto-scroll indicator */}
+        {autoScroll && showAutoScrollIndicator && originalCards.length > 1 && (
+          <View style={styles.autoScrollIndicator}>
+            <View
+              style={[
+                styles.autoScrollDot,
+                (isPaused || isUserScrolling) && styles.pausedDot,
+              ]}
+            />
+            <Text style={styles.autoScrollText}>
+              {isPaused || isUserScrolling ? 'Paused' : 'Auto-scroll'}
+            </Text>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -279,7 +495,6 @@ const styles = StyleSheet.create({
   changeText: {
     fontSize: 10,
     fontWeight: '500',
-    color: Colors.white,
     marginLeft: 2,
   },
   paginationContainer: {
@@ -299,6 +514,26 @@ const styles = StyleSheet.create({
   activePaginationDot: {
     backgroundColor: '#10B981',
     width: 8,
+  },
+  autoScrollIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 16,
+    gap: 6,
+  },
+  autoScrollDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#10B981',
+  },
+  pausedDot: {
+    backgroundColor: '#F59E0B',
+  },
+  autoScrollText: {
+    fontSize: 10,
+    color: '#6B7280',
+    fontWeight: '500',
   },
 });
 

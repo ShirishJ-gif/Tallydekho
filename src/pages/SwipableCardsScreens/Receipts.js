@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import {View, ScrollView, StyleSheet, Text} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
+import Colors from '../../utils/Colors';
 import {
   CashVsBankRatio,
   TimeFilters,
   CategoryFilters,
   TransactionList,
   DailyOutflowChart,
-} from '../components/payments-receipts';
-import {FilterBar, FinancialMetricsSection} from '../components/financial';
+} from '../../components/payments-receipts';
+import {FilterBar, FinancialMetricsSection} from '../../components/financial';
 
 const Receipts = () => {
   const navigation = useNavigation();

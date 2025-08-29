@@ -7,13 +7,13 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Colors from '../utils/Colors';
-import {FilterBar, FinancialMetricsSection} from '../components/financial';
+import Colors from '../../utils/Colors';
+import {FilterBar, FinancialMetricsSection} from '../../components/financial';
 import {
   LoanCard,
   OutstandingODSection,
   NearTermCalendar,
-} from '../components/loans';
+} from '../../components/loans';
 import Feather from 'react-native-vector-icons/Feather';
 
 const LoansODs = () => {

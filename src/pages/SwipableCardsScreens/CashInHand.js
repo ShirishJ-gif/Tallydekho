@@ -8,13 +8,13 @@ import {
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../utils/Colors';
-import {FilterBar, FinancialMetricsSection} from '../components/financial';
+import Colors from '../../utils/Colors';
+import {FilterBar, FinancialMetricsSection} from '../../components/financial';
 import {
   ReceiptsVsPaymentsChart,
   RecentTransactions,
-} from '../components/cash-in-hand';
-import DailyOutflowChart from '../components/payments-receipts/DailyOutflowChart';
+} from '../../components/cash-in-hand';
+import DailyOutflowChart from '../../components/payments-receipts/DailyOutflowChart';
 
 const CashInHand = () => {
   const navigation = useNavigation();
@@ -142,8 +142,6 @@ const CashInHand = () => {
   const handleCardPress = () => {
     // Cards are not clickable - no navigation
   };
-
-
 
   return (
     <>
