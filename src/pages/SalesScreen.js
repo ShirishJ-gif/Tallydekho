@@ -18,7 +18,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
-import Alert from '../components/common/Alert';
+import AlertSwipeableCards from '../components/common/AlertSwipeableCards';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const SalesScreen = () => {
@@ -259,52 +259,60 @@ const SalesScreen = () => {
   );
 
   return (
-    <ErrorBoundary>
-      <Header
-        title="Sales"
-        leftIcon="chevron-left"
-        rightIconType="Ionicons"
-        onLeftPress={() => {
-          if (navigation.canGoBack()) {
-            navigation.goBack();
-          } else {
-            navigation.navigate('MainTabs', {screen: 'dashboard'});
-          }
-        }}
-      />
-
-      {/* Top white section with filters and metrics */}
-      <TopSection
-        selectedPeriod={selectedPeriod}
-        setSelectedPeriod={setSelectedPeriod}
-        selectedStatus={selectedStatus}
-        setSelectedStatus={setSelectedStatus}
-        salesCards={salesCards}
-        handleCardPress={handleCardPress}
-      />
-      <ScrollView
-        style={styles.scrollView}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
-        {/* Main content section with white background */}
-        <MainContent
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          recentData={recentSales}
-          topData={topParties}
-          renderTransactionItem={renderTransactionItem}
-          renderTopItem={renderPartyItem}
-          tab1Name="Recent Sales"
-          tab2Name="Top Parties"
-          tab2Value="parties"
-          onViewAllRecent={() => navigation.navigate('salesRegister')}
-          onViewAllTop={() =>
-            navigation.navigate('MainTabs', {screen: 'ledger'})
-          }
+    <>
+      <ErrorBoundary>
+        <Header
+          title="Sales"
+          leftIcon="chevron-left"
+          rightIconType="Ionicons"
+          rightText="E-way Bill"
+          rightIcon="filter"
+          onLeftPress={() => {
+            if (navigation.canGoBack()) {
+              navigation.goBack();
+            } else {
+              navigation.navigate('MainTabs', {screen: 'dashboard'});
+            }
+          }}
+          onRightPress={() => navigation.navigate('EWayBill')}
         />
-        <Alert />
-      </ScrollView>
-    </ErrorBoundary>
+
+        {/* Top white section with filters and metrics */}
+        <TopSection
+          selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
+          selectedStatus={selectedStatus}
+          setSelectedStatus={setSelectedStatus}
+          salesCards={salesCards}
+          handleCardPress={handleCardPress}
+        />
+        <ScrollView
+          style={styles.scrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}>
+          {/* Main content section with white background */}
+          <MainContent
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            recentData={recentSales}
+            topData={topParties}
+            renderTransactionItem={renderTransactionItem}
+            renderTopItem={renderPartyItem}
+            tab1Name="Recent Sales"
+            tab2Name="Top Parties"
+            tab2Value="parties"
+            onViewAllRecent={() => navigation.navigate('salesRegister')}
+            onViewAllTop={() =>
+              navigation.navigate('MainTabs', {screen: 'ledger'})
+            }
+          />
+
+          {/* <Alert /> */}
+          {/* <AlertSection /> */}
+          <AlertSwipeableCards />
+        </ScrollView>
+      </ErrorBoundary>
+    </>
   );
 };
 

@@ -7,8 +7,9 @@ import {
   Dimensions,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import Colors from '../../utils/Colors';
+
 import Svg, {Circle, Text as SvgText, Path} from 'react-native-svg';
+import Colors from '../../../utils/Colors';
 
 const {width} = Dimensions.get('window');
 

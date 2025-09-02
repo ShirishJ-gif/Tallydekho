@@ -11,9 +11,9 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
-import {TextSemibold, TextRegular} from '../../utils/CustomText';
-import Colors from '../../utils/Colors';
-import Header from '../common/Header';
+import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
+import Colors from '../../../../utils/Colors';
+import Header from '../../../common/Header';
 import Svg, {Circle, Path, Text as SvgText} from 'react-native-svg';
 
 const {width} = Dimensions.get('window');
@@ -113,7 +113,10 @@ const Compliance = () => {
     };
 
     return (
-      <View style={styles.sectionCard}>
+      <TouchableOpacity
+        style={styles.sectionCard}
+        onPress={() => navigation.navigate('complianceewaybill')}
+        activeOpacity={0.7}>
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
@@ -218,7 +221,7 @@ const Compliance = () => {
             </View>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -228,7 +231,10 @@ const Compliance = () => {
       100;
 
     return (
-      <View style={styles.sectionCard}>
+      <TouchableOpacity
+        style={styles.sectionCard}
+        onPress={() => navigation.navigate('complianceeinvoicing')}
+        activeOpacity={0.7}>
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
@@ -259,7 +265,7 @@ const Compliance = () => {
             </View>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 

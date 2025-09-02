@@ -11,10 +11,10 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
-import {TextSemibold, TextRegular} from '../../utils/CustomText';
-import Colors from '../../utils/Colors';
-import Header from '../common/Header';
-import CustomBottomButton from '../common/BottomButton';
+import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
+import Colors from '../../../../utils/Colors';
+import Header from '../../../common/Header';
+import CustomBottomButton from '../../../common/BottomButton';
 
 const {width} = Dimensions.get('window');
 
@@ -255,12 +255,7 @@ const OtherTaxes = () => {
           </View>
         </ScrollView>
       </View>
-      <CustomBottomButton
-        buttonText="Open Register"
-        showSecondButton
-        secondButtonText="Export as PDF"
-        secondButtonColor="#F2F9FC"
-      />
+      <CustomBottomButton buttonText="Export as PDF" />
     </>
   );
 };

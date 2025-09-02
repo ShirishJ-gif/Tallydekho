@@ -1,15 +1,17 @@
 import React, {useRef, useEffect, useState, useMemo, useCallback} from 'react';
-import {View, Text, Image, FlatList, Dimensions, Animated} from 'react-native';
+import {View, Text, Image, ScrollView, Dimensions} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 
 const SyncScrollable = () => {
   const {width} = Dimensions.get('window');
+  const BANNER_WIDTH = width * 0.92;
+  const BANNER_SPACING = 10;
   const originalBanners = [1, 2, 3, 4]; // Original banner items
 
-  const flatListRef = useRef(null);
-  const scrollX = useRef(new Animated.Value(0)).current;
+  const scrollViewRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
+  const [isPaused, setIsPaused] = useState(false);
   const [isUserScrolling, setIsUserScrolling] = useState(false);
   const autoScrollRef = useRef(null);
 
@@ -38,17 +40,16 @@ const SyncScrollable = () => {
   // Scroll to specific index
   const scrollToIndex = useCallback(
     (index, animated = true) => {
-      flatListRef.current?.scrollToOffset({
-        offset: index * width,
-        animated,
-      });
+      const bannerWidth = BANNER_WIDTH + BANNER_SPACING;
+      const x = index * bannerWidth;
+      scrollViewRef.current?.scrollTo({x, animated});
     },
-    [width],
+    [BANNER_WIDTH, BANNER_SPACING],
   );
 
   // Auto-scroll functionality
   const startAutoScroll = useCallback(() => {
-    if (originalBanners.length <= 1 || isUserScrolling) return;
+    if (originalBanners.length <= 1 || isUserScrolling || isPaused) return;
 
     // Clear any existing interval
     if (autoScrollRef.current) {
@@ -56,7 +57,7 @@ const SyncScrollable = () => {
     }
 
     autoScrollRef.current = setInterval(() => {
-      if (!isUserScrolling) {
+      if (!isPaused && !isUserScrolling) {
         setActiveIndex(prevIndex => {
           const nextIndex = prevIndex + 1;
           scrollToIndex(nextIndex, true);
@@ -64,7 +65,7 @@ const SyncScrollable = () => {
         });
       }
     }, 4000); // Increased interval from 3000 to 4000ms (4 seconds)
-  }, [originalBanners.length, isUserScrolling, scrollToIndex]);
+  }, [originalBanners.length, isUserScrolling, isPaused, scrollToIndex]);
 
   const stopAutoScroll = useCallback(() => {
     if (autoScrollRef.current) {
@@ -77,7 +78,8 @@ const SyncScrollable = () => {
   const handleMomentumScrollEnd = useCallback(
     event => {
       const scrollPosition = event.nativeEvent.contentOffset.x;
-      const index = Math.round(scrollPosition / width);
+      const bannerWidth = BANNER_WIDTH + BANNER_SPACING;
+      const index = Math.round(scrollPosition / bannerWidth);
       const clampedIndex = Math.max(
         0,
         Math.min(index, displayBanners.length - 1),
@@ -103,14 +105,24 @@ const SyncScrollable = () => {
         }
       }
 
-      setActiveIndex(clampedIndex);
+      if (isUserScrolling) {
+        setActiveIndex(clampedIndex);
+      }
     },
-    [displayBanners.length, originalBanners.length, scrollToIndex, width],
+    [
+      displayBanners.length,
+      originalBanners.length,
+      scrollToIndex,
+      BANNER_WIDTH,
+      BANNER_SPACING,
+      isUserScrolling,
+    ],
   );
 
   // Handle user scroll start
   const handleScrollBeginDrag = useCallback(() => {
     setIsUserScrolling(true);
+    setIsPaused(true);
     stopAutoScroll();
   }, [stopAutoScroll]);
 
@@ -119,15 +131,16 @@ const SyncScrollable = () => {
     // Resume auto-scroll after a longer delay
     setTimeout(() => {
       setIsUserScrolling(false);
-    }, 3000); // Increased delay from 2000 to 3000ms
+      setIsPaused(false);
+    }, 1500); // Reduced delay for better responsiveness
   }, []);
 
   // Start auto-scroll when component mounts or conditions change
   useEffect(() => {
-    if (!isUserScrolling && originalBanners.length > 1) {
+    if (!isPaused && !isUserScrolling && originalBanners.length > 1) {
       const timer = setTimeout(() => {
         startAutoScroll();
-      }, 2000); // Increased delay before starting auto-scroll
+      }, 500); // Reduced delay for quicker start
 
       return () => {
         clearTimeout(timer);
@@ -137,6 +150,7 @@ const SyncScrollable = () => {
       stopAutoScroll();
     }
   }, [
+    isPaused,
     isUserScrolling,
     originalBanners.length,
     startAutoScroll,
@@ -162,23 +176,25 @@ const SyncScrollable = () => {
 
   return (
     <View style={styles.container}>
-      <FlatList
-        removeClippedSubviews={false}
-        ref={flatListRef}
-        data={displayBanners}
-        keyExtractor={(item, index) => `banner-${item}-${index}`}
+      <ScrollView
+        ref={scrollViewRef}
         horizontal
-        pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onScroll={Animated.event(
-          [{nativeEvent: {contentOffset: {x: scrollX}}}],
-          {useNativeDriver: false},
-        )}
+        contentContainerStyle={styles.scrollContent}
+        scrollEventThrottle={16}
+        snapToInterval={BANNER_WIDTH + BANNER_SPACING}
+        decelerationRate="fast"
+        snapToAlignment="center"
         onScrollBeginDrag={handleScrollBeginDrag}
         onScrollEndDrag={handleScrollEndDrag}
-        onMomentumScrollEnd={handleMomentumScrollEnd}
-        renderItem={({item, index}) => (
-          <View style={[styles.bannerContainer, {width}]}>
+        onMomentumScrollEnd={handleMomentumScrollEnd}>
+        {displayBanners.map((item, index) => (
+          <View
+            key={`banner-${item}-${index}`}
+            style={[
+              styles.bannerContainer,
+              {width: BANNER_WIDTH, marginRight: BANNER_SPACING},
+            ]}>
             <View style={styles.syncBanner}>
               <Image
                 source={require('../../assets/logo.png')}
@@ -195,8 +211,8 @@ const SyncScrollable = () => {
               {/* <Icon name="chevron-right" size={24} color="#fff" /> */}
             </View>
           </View>
-        )}
-      />
+        ))}
+      </ScrollView>
 
       {/* Spacer to push dots down */}
       {/* <View style={{height: 20}} /> */}
@@ -227,6 +243,12 @@ const SyncScrollable = () => {
 
 const styles = {
   container: {alignItems: 'center'},
+  scrollContent: {
+    paddingHorizontal: 12,
+  },
+  bannerContainer: {
+    // Width and marginRight are set inline
+  },
   syncBanner: {
     backgroundColor: '#009688',
     padding: 10,

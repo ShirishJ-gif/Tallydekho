@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, Animated} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import Colors from '../../utils/Colors';
+import Colors from '../../../utils/Colors';
 
 const AuditTrailCard = ({onPress}) => {
   const [unreconciledCount, setUnreconciledCount] = useState(14);

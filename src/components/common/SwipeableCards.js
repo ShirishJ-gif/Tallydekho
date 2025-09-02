@@ -12,8 +12,8 @@ import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 
 const {width} = Dimensions.get('window');
-const CARD_WIDTH = width * 0.85;
-const CARD_SPACING = 4;
+const CARD_WIDTH = width * 0.91;
+const CARD_SPACING =10;
 
 const SwipeableCards = ({
   cards,

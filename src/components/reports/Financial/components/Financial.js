@@ -9,9 +9,9 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
-import {TextSemibold} from '../../utils/CustomText';
-import Colors from '../../utils/Colors';
-import Header from '../common/Header';
+import {TextSemibold} from '../../../../utils/CustomText';
+import Colors from '../../../../utils/Colors';
+import Header from '../../../common/Header';
 
 const Financial = () => {
   const navigation = useNavigation();

@@ -9,14 +9,11 @@ import {
   AIInsightsCard,
 } from '../components/reports';
 
-import Colors from '../utils/Colors';
-
 const Reports = () => {
   const navigation = useNavigation();
 
   const handleFinancialPress = () => {
-    console.log('Financial reports pressed');
-    // Navigate to detailed financial reports
+    navigation.navigate('financial');
   };
 
   const handleCompliancePress = () => {
@@ -24,13 +21,11 @@ const Reports = () => {
   };
 
   const handleAuditPress = () => {
-    console.log('Audit reports pressed');
-    // Navigate to audit trail details
+    navigation.navigate('audittrail');
   };
 
   const handleAIInsightsPress = () => {
-    console.log('AI Insights pressed');
-    // Navigate to AI insights details
+    navigation.navigate('aiinsights');
   };
 
   return (

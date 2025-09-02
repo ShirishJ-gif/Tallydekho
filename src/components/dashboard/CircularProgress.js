@@ -17,7 +17,7 @@ const BalanceIndicator = ({progress, amount, updatedTime}) => {
 
       {/* Text inside the Circular Progress */}
       <View style={styles.innerTextContainer}>
-        <Text style={styles.balanceLabel}>Net Realizable Balance</Text>
+        <Text style={styles.balanceLabel}>Net Cash</Text>
         <Text style={styles.balanceAmount}>₹{amount}</Text>
         <Text style={styles.updatedText}>Updated {updatedTime} ago</Text>
       </View>
