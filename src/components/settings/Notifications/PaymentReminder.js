@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   Switch,
   ScrollView,
-  StatusBar,
   TextInput,
   Platform,
 } from 'react-native';
@@ -17,6 +16,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomSlider from '../../common/CustomSlider';
+import {Checkbox} from '../../common/HelperComponents';
 
 // Import DatePicker for time selection
 import DatePicker from 'react-native-date-picker';
@@ -27,6 +27,7 @@ const PaymentReminder = () => {
   const [saveStatus, setSaveStatus] = useState('idle'); // idle, saving, saved
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [selectedReminderId, setSelectedReminderId] = useState(null);
+  const [activeTimePicker, setActiveTimePicker] = useState(null);
   const [reminders, setReminders] = useState([
     {
       id: 1,
@@ -116,6 +117,7 @@ const PaymentReminder = () => {
 
   const handleTimeSelect = reminderId => {
     setSelectedReminderId(reminderId);
+    setActiveTimePicker(reminderId);
     setShowTimePicker(true);
   };
 
@@ -132,11 +134,13 @@ const PaymentReminder = () => {
     }
     setShowTimePicker(false);
     setSelectedReminderId(null);
+    setActiveTimePicker(null);
   };
 
   const onTimeCancel = () => {
     setShowTimePicker(false);
     setSelectedReminderId(null);
+    setActiveTimePicker(null);
   };
 
   const removeException = (reminderId, exceptionIndex) => {
@@ -205,65 +209,21 @@ const PaymentReminder = () => {
   );
 
   const renderChannelToggles = reminder => {
+    const channelOptions = ['push', 'email', 'whatsapp', 'sms'];
+
     return (
       <View style={styles.channelsSection}>
         <Text style={styles.channelsLabel}>Channel</Text>
         <View style={styles.channelToggles}>
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                reminder.channels.push && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(reminder.id, 'push')}>
-              {reminder.channels.push && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>Push</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                reminder.channels.email && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(reminder.id, 'email')}>
-              {reminder.channels.email && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>Email</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                reminder.channels.whatsapp && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(reminder.id, 'whatsapp')}>
-              {reminder.channels.whatsapp && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>WhatsApp</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                reminder.channels.sms && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(reminder.id, 'sms')}>
-              {reminder.channels.sms && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>SMS</Text>
-          </View>
+          {channelOptions.map(channel => (
+            <Checkbox
+              key={channel}
+              checked={reminder.channels[channel]}
+              onPress={() => toggleChannel(reminder.id, channel)}
+              label={channel.charAt(0).toUpperCase() + channel.slice(1)}
+              style={{marginBottom: 0}}
+            />
+          ))}
         </View>
       </View>
     );
@@ -350,25 +310,17 @@ const PaymentReminder = () => {
               </View>
             </View>
 
-            <View style={styles.checkboxItem}>
-              <TouchableOpacity
-                style={[
-                  styles.checkbox,
-                  reminder.onDueDate && styles.checkboxSelected,
-                ]}
-                onPress={() =>
-                  updateReminderField(
-                    reminder.id,
-                    'onDueDate',
-                    !reminder.onDueDate,
-                  )
-                }>
-                {reminder.onDueDate && (
-                  <Ionicons name="checkmark" size={16} color="#FFF" />
-                )}
-              </TouchableOpacity>
-              <Text style={styles.checkboxLabel}>On Due Date</Text>
-            </View>
+            <Checkbox
+              checked={reminder.onDueDate}
+              onPress={() =>
+                updateReminderField(
+                  reminder.id,
+                  'onDueDate',
+                  !reminder.onDueDate,
+                )
+              }
+              label="On Due Date"
+            />
 
             {renderChannelToggles(reminder)}
 
@@ -412,7 +364,7 @@ const PaymentReminder = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollViewContent}
@@ -464,6 +416,11 @@ const PaymentReminder = () => {
           mode="time"
           onConfirm={onTimeConfirm}
           onCancel={onTimeCancel}
+          style={styles.datePicker}
+          theme="light"
+          textColor="#111827"
+          backgroundColor={Colors.white}
+          dividerColor={Colors.border}
         />
       )}
     </>
@@ -606,33 +563,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
 
-  // Checkbox styles
-  checkboxItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: '#E0E0E0',
-    backgroundColor: Colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#667085',
-    fontWeight: '400',
-    marginLeft: 8,
-  },
-  checkboxSelected: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
-  },
-
   // Channel styles
   channelsSection: {
     marginBottom: 12,
@@ -648,16 +578,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: 8,
-  },
-  channelToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  channelText: {
-    fontSize: 14,
-    color: '#667085',
-    fontWeight: '400',
   },
 
   // Exception styles
@@ -746,6 +666,9 @@ const styles = StyleSheet.create({
     borderTopColor: 'transparent',
     borderRadius: 8,
     animation: 'spin 1s linear infinite',
+  },
+  datePicker: {
+    backgroundColor: Colors.white,
   },
 });
 

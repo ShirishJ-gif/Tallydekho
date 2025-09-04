@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback} from 'react';
+import React, {useState, useRef, useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -22,61 +22,219 @@ const AgingItemsScreen = () => {
 
   // Dummy data for aging items
   const agingItems = [
+    // 30 Days or Less
     {
       id: '1',
-      name: 'Black JBL',
+      name: 'Black JBL Speaker',
       stock: '1,208',
       price: '₹125,000',
-      daysAged: 30,
+      daysAged: 25,
     },
     {
       id: '2',
-      name: 'Black JBL',
-      stock: '856',
-      price: '₹89,000',
-      daysAged: 30,
+      name: 'Blue JBL Speaker',
+      stock: '1,024',
+      price: '₹98,000',
+      daysAged: 15,
     },
     {
       id: '3',
-      name: 'Black JBL',
-      stock: '1,024',
-      price: '₹98,000',
-      daysAged: 30,
+      name: 'Gray JBL Speaker',
+      stock: '567',
+      price: '₹58,000',
+      daysAged: 5,
     },
     {
       id: '4',
-      name: 'Black JBL',
-      stock: '732',
-      price: '₹76,000',
-      daysAged: 30,
+      name: 'Pink JBL Speaker',
+      stock: '892',
+      price: '₹92,000',
+      daysAged: 35,
     },
     {
       id: '5',
-      name: 'Black JBL',
-      stock: '1,156',
-      price: '₹112,000',
-      daysAged: 30,
+      name: 'Cyan JBL Speaker',
+      stock: '756',
+      price: '₹78,000',
+      daysAged: 12,
     },
     {
       id: '6',
-      name: 'Black JBL',
-      stock: '943',
-      price: '₹87,000',
-      daysAged: 30,
+      name: 'Lime JBL Speaker',
+      stock: '1,156',
+      price: '₹115,000',
+      daysAged: 28,
     },
     {
       id: '7',
-      name: 'Black JBL',
-      stock: '1,387',
-      price: '₹134,000',
-      daysAged: 30,
+      name: 'Teal JBL Speaker',
+      stock: '634',
+      price: '₹62,000',
+      daysAged: 8,
     },
     {
       id: '8',
-      name: 'Black JBL',
+      name: 'Indigo JBL Speaker',
+      stock: '987',
+      price: '₹99,000',
+      daysAged: 22,
+    },
+    // 31-60 Days
+    {
+      id: '9',
+      name: 'White JBL Speaker',
+      stock: '856',
+      price: '₹89,000',
+      daysAged: 45,
+    },
+    {
+      id: '10',
+      name: 'Purple JBL Speaker',
+      stock: '1,387',
+      price: '₹134,000',
+      daysAged: 55,
+    },
+    {
+      id: '11',
+      name: 'Maroon JBL Speaker',
+      stock: '723',
+      price: '₹72,000',
+      daysAged: 38,
+    },
+    {
+      id: '12',
+      name: 'Navy JBL Speaker',
+      stock: '1,445',
+      price: '₹145,000',
+      daysAged: 42,
+    },
+    {
+      id: '13',
+      name: 'Olive JBL Speaker',
+      stock: '567',
+      price: '₹56,000',
+      daysAged: 51,
+    },
+    {
+      id: '14',
+      name: 'Coral JBL Speaker',
+      stock: '892',
+      price: '₹89,000',
+      daysAged: 33,
+    },
+    {
+      id: '15',
+      name: 'Gold JBL Speaker',
+      stock: '1,234',
+      price: '₹123,000',
+      daysAged: 47,
+    },
+    {
+      id: '16',
+      name: 'Silver JBL Speaker',
+      stock: '678',
+      price: '₹67,000',
+      daysAged: 59,
+    },
+    // 61-90 Days
+    {
+      id: '17',
+      name: 'Red JBL Speaker',
+      stock: '732',
+      price: '₹76,000',
+      daysAged: 67,
+    },
+    {
+      id: '18',
+      name: 'Orange JBL Speaker',
       stock: '678',
       price: '₹65,000',
-      daysAged: 30,
+      daysAged: 75,
+    },
+    {
+      id: '19',
+      name: 'Green JBL Speaker',
+      stock: '1,156',
+      price: '₹112,000',
+      daysAged: 85,
+    },
+    {
+      id: '20',
+      name: 'Burgundy JBL Speaker',
+      stock: '445',
+      price: '₹44,000',
+      daysAged: 62,
+    },
+    {
+      id: '21',
+      name: 'Turquoise JBL Speaker',
+      stock: '1,567',
+      price: '₹156,000',
+      daysAged: 78,
+    },
+    {
+      id: '22',
+      name: 'Violet JBL Speaker',
+      stock: '823',
+      price: '₹82,000',
+      daysAged: 69,
+    },
+    {
+      id: '23',
+      name: 'Amber JBL Speaker',
+      stock: '934',
+      price: '₹93,000',
+      daysAged: 88,
+    },
+    {
+      id: '24',
+      name: 'Rose JBL Speaker',
+      stock: '1,123',
+      price: '₹112,000',
+      daysAged: 71,
+    },
+    // 90+ Days
+    {
+      id: '25',
+      name: 'Yellow JBL Speaker',
+      stock: '943',
+      price: '₹87,000',
+      daysAged: 120,
+    },
+    {
+      id: '26',
+      name: 'Brown JBL Speaker',
+      stock: '1,543',
+      price: '₹156,000',
+      daysAged: 95,
+    },
+    {
+      id: '27',
+      name: 'Silver JBL Speaker',
+      stock: '1,234',
+      price: '₹128,000',
+      daysAged: 110,
+    },
+    {
+      id: '28',
+      name: 'Charcoal JBL Speaker',
+      stock: '667',
+      price: '₹66,000',
+      daysAged: 135,
+    },
+    {
+      id: '29',
+      name: 'Crimson JBL Speaker',
+      stock: '1,789',
+      price: '₹178,000',
+      daysAged: 142,
+    },
+    {
+      id: '30',
+      name: 'Azure JBL Speaker',
+      stock: '456',
+      price: '₹45,000',
+      daysAged: 98,
     },
   ];
 
@@ -89,9 +247,26 @@ const AgingItemsScreen = () => {
 
   const handlePeriodSelect = useCallback(period => {
     setSelectedPeriod(period);
-    // Here you would typically filter items based on the selected period
     console.log('Selected period:', period);
   }, []);
+
+  // Filter items based on selected period
+  const filteredAgingItems = useMemo(() => {
+    if (selectedPeriod === '30') {
+      return agingItems.filter(item => item.daysAged <= 30);
+    } else if (selectedPeriod === '60') {
+      return agingItems.filter(
+        item => item.daysAged > 30 && item.daysAged <= 60,
+      );
+    } else if (selectedPeriod === '90') {
+      return agingItems.filter(
+        item => item.daysAged > 60 && item.daysAged <= 90,
+      );
+    } else if (selectedPeriod === '120+') {
+      return agingItems.filter(item => item.daysAged > 90);
+    }
+    return agingItems; // Default: show all items
+  }, [selectedPeriod]);
 
   const renderAgingItem = useCallback(({item}) => (
     <View style={styles.itemCard}>
@@ -151,7 +326,7 @@ const AgingItemsScreen = () => {
 
       {/* Aging Items List */}
       <FlatList
-        data={agingItems}
+        data={filteredAgingItems}
         renderItem={renderAgingItem}
         keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}

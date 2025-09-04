@@ -1,4 +1,3 @@
-
 // Now the most optimized one
 
 import React, {useState, useEffect, useMemo, useCallback} from 'react';
@@ -99,6 +98,11 @@ const CustomCalendar = ({
             textColor: 'white',
           },
         });
+
+        // Call callback for single date selection
+        if (onDateRangeChange) {
+          onDateRangeChange({startDate: selected, endDate: null});
+        }
       } else {
         // Selecting end date
         const selectedDate = new Date(selected);
@@ -116,6 +120,11 @@ const CustomCalendar = ({
               textColor: 'white',
             },
           });
+
+          // Call callback for single date selection
+          if (onDateRangeChange) {
+            onDateRangeChange({startDate: selected, endDate: null});
+          }
         } else {
           // Set as end date and mark range
           setEndDate(selected);
@@ -164,6 +173,7 @@ const CustomCalendar = ({
   const handleModalPress = useCallback(() => {
     setOpenMonth(false);
     setOpenYear(false);
+    // Don't close calendar modal when clicking outside dropdowns
   }, []);
 
   const handleCancel = useCallback(() => {
@@ -201,7 +211,11 @@ const CustomCalendar = ({
         <View style={[styles.infoContainer, {width}, style]}>
           <View style={styles.labelContainer}>
             <Icon name="calendar" size={20} color="#898E9A" />
-            <Text style={styles.buttonText}>
+            <Text
+              style={[
+                styles.buttonText,
+                (startDate || endDate) && styles.buttonTextSelected,
+              ]}>
               {startDate && endDate
                 ? `${startDate} to ${endDate}`
                 : startDate
@@ -261,6 +275,7 @@ const CustomCalendar = ({
               </View>
 
               <Calendar
+                key={`${currentYear}-${currentMonth}`}
                 current={calendarDate}
                 onDayPress={onDayPress}
                 markedDates={markedDates}
@@ -297,13 +312,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 4,
   },
   buttonText: {
     marginHorizontal: 8,
     fontSize: 14,
     fontWeight: '500',
-    color: Colors.secondaryText,
+    // color: Colors.secondaryText,
+  },
+  buttonTextSelected: {
+    color: '#111111',
+    fontWeight: '600',
   },
   modalContainer: {
     flex: 1,
@@ -313,7 +331,7 @@ const styles = StyleSheet.create({
   },
   calendarWrapper: {
     backgroundColor: Colors.white,
-    padding: 15,
+    padding: 12,
     borderRadius: 10,
     elevation: 5,
     width: 320,

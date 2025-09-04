@@ -30,7 +30,7 @@ const CashInHand = () => {
     },
     {
       id: 2,
-      title: 'Daily Balance',
+      title: 'MTD',
       value: '₹100,000',
       icon: 'trending-up',
       iconColor: '#3B82F6',
@@ -38,7 +38,7 @@ const CashInHand = () => {
     },
     {
       id: 3,
-      title: 'Weekly Average',
+      title: 'Inflow Today',
       value: '₹95,000',
       icon: 'bar-chart-2',
       iconColor: '#F59E0B',
@@ -46,7 +46,7 @@ const CashInHand = () => {
     },
     {
       id: 4,
-      title: 'Monthly Total',
+      title: 'Outflow Today',
       value: '₹2.8 M',
       icon: 'calendar',
       iconColor: '#8B5CF6',
@@ -54,27 +54,11 @@ const CashInHand = () => {
     },
     {
       id: 5,
-      title: 'Cash Flow',
+      title: 'Bank',
       value: '+₹12K',
       icon: 'arrow-up-right',
       iconColor: '#10B981',
       change: '+8.5%',
-    },
-    {
-      id: 6,
-      title: 'Petty Cash',
-      value: '₹15,000',
-      icon: 'credit-card',
-      iconColor: '#06B6D4',
-      change: '+8.5%',
-    },
-    {
-      id: 7,
-      title: 'Emergency Fund',
-      value: '₹50,000',
-      icon: 'shield',
-      iconColor: '#84CC16',
-      change: '0%',
     },
   ];
 
@@ -152,11 +136,11 @@ const CashInHand = () => {
           <Text style={styles.dateText}>July 25</Text>
           <Feather name="chevron-down" size={20} color="#111827" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.dateButton}>
+        {/* <TouchableOpacity style={styles.dateButton}>
           <Feather name="calendar" size={20} color="#111827" />
           <Text style={styles.dateText}>Date Picker</Text>
           <Feather name="chevron-down" size={20} color="#111827" />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
 
       {/* Financial Metrics Section */}

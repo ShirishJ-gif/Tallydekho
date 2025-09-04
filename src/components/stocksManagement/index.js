@@ -24,5 +24,5 @@ export {default as StockSnapshotScreen} from './StockActions/StockReports/StockS
 export {default as TransferHistoryScreen} from './StockActions/StockReports/TransferHistoryScreen';
 export {default as StockLedgerScreen} from './StockActions/StockReports/StockLedgerScreen';
 export {default as StockReports} from './StockActions/StockReports/StockReport';
-export {default as FastVsSlowMovingScreen} from './StockActions/StockReports/FastandSlowMoving';
+export {default as FastVsSlowMovingScreen} from './StockActions/StockReports/FastVsSlowMoving';
 export {default as ExpiryScheduleScreen} from './StockActions/StockReports/ExpiryScheduleScreen';

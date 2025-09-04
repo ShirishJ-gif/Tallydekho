@@ -10,10 +10,12 @@ import {
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import Icon from 'react-native-vector-icons/Feather';
+import WhatsNewModal from './WhatsNewModal';
 
 const AboutVersions = () => {
   const [blockScreenCapture, setBlockScreenCapture] = useState(false);
   const [shredTempFiles, setShredTempFiles] = useState(false);
+  const [showWhatsNewModal, setShowWhatsNewModal] = useState(false);
 
   const handleCopyDiagnostics = () => {
     Alert.alert('Success', 'Diagnostics copied to clipboard');
@@ -109,7 +111,9 @@ const AboutVersions = () => {
           <Text style={styles.appVersion}>Version : 3.7.2 (build 257)</Text>
           <Text style={styles.appDate}>05 Jul 25</Text>
 
-          <TouchableOpacity style={styles.whatsNewLink}>
+          <TouchableOpacity
+            style={styles.whatsNewLink}
+            onPress={() => setShowWhatsNewModal(true)}>
             <Text style={styles.whatsNewText}>What's new?</Text>
           </TouchableOpacity>
         </View>
@@ -129,7 +133,12 @@ const AboutVersions = () => {
           </TouchableOpacity>
         </View>
       </View>
-      {/* App Information */}
+
+      {/* WhatsNew Modal */}
+      <WhatsNewModal
+        visible={showWhatsNewModal}
+        onClose={() => setShowWhatsNewModal(false)}
+      />
     </>
   );
 };

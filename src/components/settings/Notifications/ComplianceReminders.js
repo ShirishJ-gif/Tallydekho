@@ -5,13 +5,13 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  StatusBar,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
+import {Checkbox, NumberInput} from '../../common/HelperComponents';
 
 const ComplianceReminders = () => {
   const navigation = useNavigation();
@@ -127,62 +127,21 @@ const ComplianceReminders = () => {
 
   const renderChannelToggles = (section, sectionKey) => {
     const channels = section.channels;
+    const channelOptions = ['push', 'email', 'whatsapp', 'sms'];
+
     return (
       <View style={styles.channelsSection}>
         <Text style={styles.channelsLabel}>Channel</Text>
         <View style={styles.channelToggles}>
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                channels.push && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(sectionKey, 'push')}>
-              {channels.push && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>Push</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                channels.email && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(sectionKey, 'email')}>
-              {channels.email && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>Email</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[
-                styles.checkbox,
-                channels.whatsapp && styles.checkboxSelected,
-              ]}
-              onPress={() => toggleChannel(sectionKey, 'whatsapp')}>
-              {channels.whatsapp && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>WhatsApp</Text>
-          </View>
-
-          <View style={styles.channelToggle}>
-            <TouchableOpacity
-              style={[styles.checkbox, channels.sms && styles.checkboxSelected]}
-              onPress={() => toggleChannel(sectionKey, 'sms')}>
-              {channels.sms && (
-                <Ionicons name="checkmark" size={16} color="#FFF" />
-              )}
-            </TouchableOpacity>
-            <Text style={styles.channelText}>SMS</Text>
-          </View>
+          {channelOptions.map(channel => (
+            <Checkbox
+              key={channel}
+              checked={channels[channel]}
+              onPress={() => toggleChannel(sectionKey, channel)}
+              label={channel.charAt(0).toUpperCase() + channel.slice(1)}
+              style={{marginBottom: 0}}
+            />
+          ))}
         </View>
       </View>
     );
@@ -192,19 +151,11 @@ const ComplianceReminders = () => {
     return (
       <View style={styles.numberInputSection}>
         <Text style={styles.numberInputLabel}>{label}</Text>
-        <View style={styles.numberInput}>
-          <TouchableOpacity
-            style={styles.numberButton}
-            onPress={() => updateNumberInput(section, field, -1)}>
-            <Ionicons name="remove" size={20} color="#6B7280" />
-          </TouchableOpacity>
-          <Text style={styles.numberValue}>{section[field]}</Text>
-          <TouchableOpacity
-            style={styles.numberButton}
-            onPress={() => updateNumberInput(section, field, 1)}>
-            <Ionicons name="add" size={20} color="#6B7280" />
-          </TouchableOpacity>
-        </View>
+        <NumberInput
+          value={section[field]}
+          onIncrement={() => updateNumberInput(section, field, 1)}
+          onDecrement={() => updateNumberInput(section, field, -1)}
+        />
         <Text style={styles.numberUnit}>{unit}</Text>
       </View>
     );
@@ -218,7 +169,7 @@ const ComplianceReminders = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}
@@ -242,21 +193,13 @@ const ComplianceReminders = () => {
               )}
             </View>
             <Text style={styles.channelsLabel}>Auto-pause</Text>
-            <View style={styles.checkboxItem}>
-              <TouchableOpacity
-                style={[
-                  styles.checkbox,
-                  gst.autoPause && styles.checkboxSelected,
-                ]}
-                onPress={() =>
-                  setGst(prev => ({...prev, autoPause: !prev.autoPause}))
-                }>
-                {gst.autoPause && (
-                  <Ionicons name="checkmark" size={16} color="#FFF" />
-                )}
-              </TouchableOpacity>
-              <Text style={styles.checkboxLabel}>If No Sales</Text>
-            </View>
+            <Checkbox
+              checked={gst.autoPause}
+              onPress={() =>
+                setGst(prev => ({...prev, autoPause: !prev.autoPause}))
+              }
+              label="If No Sales"
+            />
 
             {renderChannelToggles(gst, 'gst')}
 
@@ -372,56 +315,11 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     marginBottom: 12,
   },
-  numberInput: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 45,
-    paddingHorizontal: 12,
-  },
-  numberValue: {
-    fontSize: 16,
-    color: '#111827',
-    fontWeight: '600',
-    textAlign: 'center',
-    flex: 1,
-    marginHorizontal: 8,
-  },
   numberUnit: {
     fontSize: 12,
     color: '#667085',
     fontWeight: '400',
     marginTop: 4,
-  },
-
-  // Checkbox styles
-  checkboxItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    backgroundColor: Colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxSelected: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#667085',
-    fontWeight: '400',
-    marginLeft: 8,
   },
 
   // Channel styles
@@ -439,15 +337,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: 8,
-  },
-  channelToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  channelText: {
-    fontSize: 16,
-    color: '#111827',
   },
 
   // Row container for side-by-side inputs

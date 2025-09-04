@@ -18,6 +18,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
+import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
 // import FinancialMetricsSection from '../components/financial/FinancialMetricsSection';
 
 const PurchasesScreen = () => {
@@ -25,7 +26,7 @@ const PurchasesScreen = () => {
   const route = useRoute();
   const data = route.params?.data ? [route.params.data] : [];
   const [selectedPeriod, setSelectedPeriod] = useState('June 25');
-  const [selectedStatus, setSelectedStatus] = useState('Status');
+  const [selectedStatus, setSelectedStatus] = useState('All');
   const [activeTab, setActiveTab] = useState('recent');
 
   // Handle back button press safely
@@ -123,14 +124,16 @@ const PurchasesScreen = () => {
     },
   ];
 
-  // Mock transaction data
+  // Mock transaction data with full date information
   const recentPurchases = [
     {
       id: 1,
       status: 'Unpaid',
       reference: 'CN-00712',
       vendor: 'ABC Traders',
-      date: '11/01/25 | 09:00 AM',
+      date: '10 Jul',
+      fullDate: '10/07/2025', // DD/MM/YYYY format for display
+      time: '09:00 AM',
       amount: '₹3,200',
       isPaid: false,
     },
@@ -139,7 +142,9 @@ const PurchasesScreen = () => {
       status: 'Paid',
       reference: 'INV-30974',
       vendor: 'PQR Exports',
-      date: '11/01/25 | 09:00 AM',
+      date: '11 Jul',
+      fullDate: '11/07/2025',
+      time: '08:30 AM',
       amount: '₹42,500',
       isPaid: true,
     },
@@ -148,27 +153,88 @@ const PurchasesScreen = () => {
       status: 'Paid',
       reference: 'CN-00712',
       vendor: 'XYZ Retail',
-      date: '11/01/25 | 09:00 AM',
+      date: '12 Jul',
+      fullDate: '12/07/2025',
+      time: '08:00 AM',
       amount: '₹42,500',
       isPaid: true,
     },
     {
       id: 4,
-      status: 'Paid',
+      status: 'Unpaid',
       reference: 'INV-30974',
       vendor: 'PQR Exports',
-      date: '11/01/25 | 09:00 AM',
+      date: '13 Jul',
+      fullDate: '13/07/2025',
+      time: '07:30 PM',
       amount: '₹42,500',
-      isPaid: true,
+      isPaid: false,
     },
     {
       id: 5,
       status: 'Paid',
       reference: 'CN-00712',
       vendor: 'XYZ Retail',
-      date: '11/01/25 | 09:00 AM',
+      date: '14 Jul',
+      fullDate: '14/07/2025',
+      time: '10:15 AM',
       amount: '₹42,500',
       isPaid: true,
+    },
+    {
+      id: 6,
+      status: 'Unpaid',
+      reference: 'INV-30975',
+      vendor: 'Tech Solutions',
+      date: '15 Jul',
+      fullDate: '15/07/2025',
+      time: '02:45 PM',
+      amount: '₹18,750',
+      isPaid: false,
+    },
+    {
+      id: 7,
+      status: 'Paid',
+      reference: 'CN-00713',
+      vendor: 'Global Imports',
+      date: '16 Jul',
+      fullDate: '16/07/2025',
+      time: '11:20 AM',
+      amount: '₹67,300',
+      isPaid: true,
+    },
+    {
+      id: 8,
+      status: 'Unpaid',
+      reference: 'INV-30976',
+      vendor: 'Local Suppliers',
+      date: '17 Jul',
+      fullDate: '17/07/2025',
+      time: '09:15 AM',
+      amount: '₹12,800',
+      isPaid: false,
+    },
+    {
+      id: 9,
+      status: 'Paid',
+      reference: 'CN-00714',
+      vendor: 'Premium Goods',
+      date: '18 Jul',
+      fullDate: '18/07/2025',
+      time: '03:30 PM',
+      amount: '₹89,400',
+      isPaid: true,
+    },
+    {
+      id: 10,
+      status: 'Unpaid',
+      reference: 'INV-30977',
+      vendor: 'Quick Delivery',
+      date: '19 Jul',
+      fullDate: '19/07/2025',
+      time: '01:00 PM',
+      amount: '₹25,600',
+      isPaid: false,
     },
   ];
 
@@ -214,6 +280,14 @@ const PurchasesScreen = () => {
     // Handle card press if needed
     console.log('Card pressed:', card.title);
   };
+  const filteredRecentPurchases = filterDataByStatusAndPeriod(
+    recentPurchases,
+    selectedStatus,
+    selectedPeriod,
+    'date',
+    'status',
+    false,
+  );
 
   const renderTransactionItem = item => (
     <View style={styles.transactionCard}>
@@ -244,7 +318,9 @@ const PurchasesScreen = () => {
           </View>
           <View style={styles.vendorInfo}>
             <Text style={styles.vendorName}>{item.vendor}</Text>
-            <Text style={styles.transactionDate}>{item.date}</Text>
+            <Text style={styles.transactionDate}>
+              {item.fullDate} | {item.time}
+            </Text>
           </View>
         </View>
         <View style={styles.transactionRight}>
@@ -292,7 +368,7 @@ const PurchasesScreen = () => {
         setSelectedPeriod={setSelectedPeriod}
         selectedStatus={selectedStatus}
         setSelectedStatus={setSelectedStatus}
-        purchasesCards={purchasesCards}
+        cards={purchasesCards}
         handleCardPress={handleCardPress}
       />
 
@@ -304,7 +380,7 @@ const PurchasesScreen = () => {
         <MainContent
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          recentData={recentPurchases}
+          recentData={filteredRecentPurchases}
           topData={topVendors}
           renderTransactionItem={renderTransactionItem}
           renderTopItem={renderVendorItem}

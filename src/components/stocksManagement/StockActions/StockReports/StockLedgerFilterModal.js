@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback} from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,11 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import {Calendar} from 'react-native-calendars';
 
 const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
   const [warehouses, setWarehouses] = useState([
@@ -18,10 +20,12 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
   ]);
   const [isTxnTypeExpanded, setIsTxnTypeExpanded] = useState(false);
   const [selectedTxnTypes, setSelectedTxnTypes] = useState([]);
-  const [startDate, setStartDate] = useState('01/02/2025');
-  const [endDate, setEndDate] = useState('01/02/2025');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [itemSkuSearch, setItemSkuSearch] = useState('');
   const [batchSerialSearch, setBatchSerialSearch] = useState('');
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDateField, setSelectedDateField] = useState(null);
 
   const removeWarehouse = warehouseToRemove => {
     setWarehouses(
@@ -39,6 +43,49 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
     } else {
       setSelectedTxnTypes([...selectedTxnTypes, txnType]);
     }
+  };
+
+  const formatDateForDisplay = useCallback(dateString => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return '';
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  }, []);
+
+  const handleDatePress = useCallback(field => {
+    setSelectedDateField(field);
+    setShowCalendar(true);
+  }, []);
+
+  const handleDateSelected = useCallback(
+    day => {
+      const selectedDate = new Date(day.dateString);
+      const formattedDate = selectedDate.toISOString().split('T')[0]; // YYYY-MM-DD format
+
+      if (selectedDateField === 'from') {
+        setStartDate(formattedDate);
+      } else if (selectedDateField === 'to') {
+        setEndDate(formattedDate);
+      }
+
+      setShowCalendar(false);
+      setSelectedDateField(null);
+    },
+    [selectedDateField],
+  );
+
+  // Set default dates if not provided
+  const getDefaultDateRange = () => {
+    const today = new Date();
+    const todayString = today.toISOString().split('T')[0];
+    return {
+      startDate: startDate || todayString,
+      endDate: endDate || todayString,
+    };
   };
 
   return (
@@ -64,15 +111,25 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
             <View style={styles.filterSection}>
               <Text style={styles.filterLabel}>Date range</Text>
               <View style={styles.dateRangeContainer}>
-                <View style={styles.dateInput}>
+                <TouchableOpacity
+                  style={styles.dateInput}
+                  onPress={() => handleDatePress('from')}>
                   <Feather name="calendar" size={16} color="#8F939E" />
-                  <Text style={styles.dateText}>{startDate}</Text>
-                </View>
+                  <Text style={styles.dateText}>
+                    {formatDateForDisplay(getDefaultDateRange().startDate) ||
+                      'From Date'}
+                  </Text>
+                </TouchableOpacity>
                 <Text style={styles.dateSeparator}>To</Text>
-                <View style={styles.dateInput}>
+                <TouchableOpacity
+                  style={styles.dateInput}
+                  onPress={() => handleDatePress('to')}>
                   <Feather name="calendar" size={16} color="#8F939E" />
-                  <Text style={styles.dateText}>{endDate}</Text>
-                </View>
+                  <Text style={styles.dateText}>
+                    {formatDateForDisplay(getDefaultDateRange().endDate) ||
+                      'To Date'}
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
 
@@ -190,6 +247,58 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
           </View>
         </View>
       </View>
+
+      {/* Calendar Modal */}
+      <Modal
+        visible={showCalendar}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowCalendar(false)}>
+        <TouchableWithoutFeedback onPress={() => setShowCalendar(false)}>
+          <View style={styles.calendarOverlay}>
+            <TouchableWithoutFeedback onPress={() => {}}>
+              <View style={styles.calendarContainer}>
+                <View style={styles.calendarHeader}>
+                  <Text style={styles.calendarTitle}>
+                    Select {selectedDateField === 'from' ? 'From' : 'To'} Date
+                  </Text>
+                  <TouchableOpacity
+                    style={styles.calendarCloseButton}
+                    onPress={() => setShowCalendar(false)}>
+                    <Feather name="x" size={24} color="#666" />
+                  </TouchableOpacity>
+                </View>
+                <Calendar
+                  onDayPress={handleDateSelected}
+                  markedDates={{
+                    [new Date().toISOString().split('T')[0]]: {
+                      selected: true,
+                      selectedColor: '#16C47F',
+                    },
+                  }}
+                  theme={{
+                    backgroundColor: Colors.white,
+                    calendarBackground: Colors.white,
+                    textSectionTitleColor: '#9291A5',
+                    todayTextColor: '#16C47F',
+                    selectedDayBackgroundColor: '#16C47F',
+                    selectedDayTextColor: Colors.white,
+                    arrowColor: '#16C47F',
+                    monthTextColor: '#1A1A1A',
+                    indicatorColor: '#16C47F',
+                    textDayFontWeight: '300',
+                    textMonthFontWeight: 'bold',
+                    textDayHeaderFontWeight: '300',
+                    textDayFontSize: 16,
+                    textMonthFontSize: 16,
+                    textDayHeaderFontSize: 13,
+                  }}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
     </Modal>
   );
 };
@@ -369,6 +478,33 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  calendarOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  calendarContainer: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 16,
+    width: '90%',
+    maxWidth: 350,
+  },
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  calendarTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#1A1A1A',
+  },
+  calendarCloseButton: {
+    padding: 4,
   },
 });
 

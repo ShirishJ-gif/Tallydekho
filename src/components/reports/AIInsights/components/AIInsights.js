@@ -514,7 +514,7 @@ const AIInsights = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>

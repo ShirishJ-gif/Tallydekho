@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -10,6 +10,7 @@ import {
 import Colors from '../../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import {SwipeRow} from 'react-native-swipe-list-view';
+import CustomCalendar from '../../../components/common/Calender';
 
 const RegisterComponent = ({
   title,
@@ -26,13 +27,107 @@ const RegisterComponent = ({
   sectionTitle,
   shareButtonText = 'Share',
   shareButtonColor = '#10B981',
+  typeOptions = ['All', 'Inflow', 'Outflow'],
+  additionalFilters = [],
 }) => {
-  // Filter data based on search
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+  const [selectedType, setSelectedType] = useState('Type');
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
+  const [selectedStatus, setSelectedStatus] = useState('Status');
+  const [dateRange, setDateRange] = useState({startDate: null, endDate: null});
+
+  // Filter data based on search, type, and date range
   const filteredData = data.filter(item => {
     const searchLower = searchQuery.toLowerCase();
-    return Object.values(item).some(
+    const matchesSearch = Object.values(item).some(
       value => value && value.toString().toLowerCase().includes(searchLower),
     );
+
+    // Filter by type if not "All" or "Type"
+    const matchesType =
+      selectedType === 'All' ||
+      selectedType === 'Type' ||
+      (selectedType === 'Inflow' && item.type === 'receipt') ||
+      (selectedType === 'Outflow' && item.type === 'payment') ||
+      (selectedType === 'Direct' && item.type === 'Direct') ||
+      (selectedType === 'Indirect' && item.type === 'Indirect');
+
+    // Filter by status if not "Status"
+    const matchesStatus =
+      selectedStatus === 'Status' ||
+      selectedStatus === 'All' ||
+      (selectedStatus === 'Paid' && item.status === 'Paid') ||
+      (selectedStatus === 'Unpaid' && item.status === 'Unpaid');
+
+    // Filter by date range
+    let matchesDateRange = true;
+
+    if (dateRange.startDate) {
+      // Extract date from item.date (format: "10 Jul" or "9 Jul")
+      const dateMatch = item.date.match(/(\d+)\s+(\w+)/);
+
+      if (dateMatch) {
+        const day = parseInt(dateMatch[1]);
+        const monthName = dateMatch[2];
+
+        // Convert month name to number
+        const monthMap = {
+          Jan: 0,
+          Feb: 1,
+          Mar: 2,
+          Apr: 3,
+          May: 4,
+          Jun: 5,
+          Jul: 6,
+          Aug: 7,
+          Sep: 8,
+          Oct: 9,
+          Nov: 10,
+          Dec: 11,
+        };
+
+        const month = monthMap[monthName];
+        if (month !== undefined) {
+          // Create date object for comparison (using current year)
+          const currentYear = new Date().getFullYear();
+          const itemDate = new Date(currentYear, month, day);
+          const startDate = new Date(dateRange.startDate);
+
+          if (dateRange.endDate) {
+            // Date range selection - inclusive of both start and end dates
+            const endDate = new Date(dateRange.endDate);
+
+            // Create date objects for comparison using the same year
+            const itemDateForRange = new Date(currentYear, month, day);
+            const startDateForRange = new Date(
+              currentYear,
+              startDate.getMonth(),
+              startDate.getDate(),
+            );
+            const endDateForRange = new Date(
+              currentYear,
+              endDate.getMonth(),
+              endDate.getDate(),
+            );
+
+            // Inclusive range comparison
+            matchesDateRange =
+              itemDateForRange >= startDateForRange &&
+              itemDateForRange <= endDateForRange;
+          } else {
+            // Single date selection - compare day and month directly
+            const selectedDay = startDate.getDate();
+            const selectedMonth = startDate.getMonth();
+
+            // Compare day and month numbers directly
+            matchesDateRange = day === selectedDay && month === selectedMonth;
+          }
+        }
+      }
+    }
+
+    return matchesSearch && matchesType && matchesStatus && matchesDateRange;
   });
 
   return (
@@ -42,12 +137,178 @@ const RegisterComponent = ({
         {/* Filters */}
         <View style={styles.filtersContainer}>
           {filters.map((filter, index) => (
-            <TouchableOpacity key={index} style={styles.filterButton}>
-              <Text style={styles.filterButtonText}>{filter}</Text>
-              <Feather name="chevron-down" size={16} color="#6B7280" />
-            </TouchableOpacity>
+            <View key={index} style={styles.filterItemContainer}>
+              {filter === 'Period' ? (
+                <CustomCalendar
+                  label={selectedPeriod}
+                  style={styles.filterButton}
+                  width="auto"
+                  onDateRangeChange={({startDate, endDate}) => {
+                    setDateRange({startDate, endDate});
+                    if (startDate && endDate) {
+                      // Date range selection
+                      const startDateObj = new Date(startDate);
+                      const endDateObj = new Date(endDate);
+
+                      const formattedStart = `${startDateObj.getDate()}/${
+                        startDateObj.getMonth() + 1
+                      }/${startDateObj.getFullYear()}`;
+                      const formattedEnd = `${endDateObj.getDate()}/${
+                        endDateObj.getMonth() + 1
+                      }/${endDateObj.getFullYear()}`;
+                      setSelectedPeriod(`${formattedStart} - ${formattedEnd}`);
+                    } else if (startDate && !endDate) {
+                      // Single date selection
+                      const startDateObj = new Date(startDate);
+                      const formattedDate = `${startDateObj.getDate()}/${
+                        startDateObj.getMonth() + 1
+                      }/${startDateObj.getFullYear()}`;
+                      setSelectedPeriod(formattedDate);
+                    } else if (!startDate && !endDate) {
+                      // Reset to default when both dates are null (cancel pressed)
+                      setSelectedPeriod('Period');
+                    }
+                  }}
+                />
+              ) : (
+                <TouchableOpacity
+                  style={styles.filterButton}
+                  onPress={() => {
+                    if (filter === 'Type') {
+                      setShowTypeDropdown(!showTypeDropdown);
+                      setShowStatusDropdown(false);
+                    } else if (filter === 'Status') {
+                      setShowStatusDropdown(!showStatusDropdown);
+                      setShowTypeDropdown(false);
+                    }
+                  }}>
+                  <Text style={styles.filterButtonText}>
+                    {filter === 'Type'
+                      ? selectedType
+                      : filter === 'Status'
+                      ? selectedStatus
+                      : filter}
+                  </Text>
+                  <Feather
+                    name={
+                      (filter === 'Type' && showTypeDropdown) ||
+                      (filter === 'Status' && showStatusDropdown)
+                        ? 'chevron-up'
+                        : 'chevron-down'
+                    }
+                    size={16}
+                    color="#6B7280"
+                  />
+                </TouchableOpacity>
+              )}
+
+              {/* Type Dropdown */}
+              {filter === 'Type' && showTypeDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {typeOptions.map(option => (
+                    <TouchableOpacity
+                      key={option}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setSelectedType(option);
+                        setShowTypeDropdown(false);
+                      }}>
+                      <Text
+                        style={[
+                          styles.dropdownText,
+                          selectedType === option &&
+                            styles.dropdownTextSelected,
+                        ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+
+              {/* Status Dropdown */}
+              {filter === 'Status' && showStatusDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {['All', 'Paid', 'Unpaid'].map(option => (
+                    <TouchableOpacity
+                      key={option}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setSelectedStatus(option);
+                        setShowStatusDropdown(false);
+                      }}>
+                      <Text
+                        style={[
+                          styles.dropdownText,
+                          selectedStatus === option &&
+                            styles.dropdownTextSelected,
+                        ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
           ))}
         </View>
+
+        {/* Additional Filters Row */}
+        {additionalFilters.length > 0 && (
+          <View style={styles.filtersContainer}>
+            {additionalFilters.map((filter, index) => (
+              <View
+                key={`additional-${index}`}
+                style={styles.filterItemContainer}>
+                <TouchableOpacity
+                  style={styles.filterButton}
+                  onPress={() => {
+                    if (filter === 'Status') {
+                      setShowStatusDropdown(!showStatusDropdown);
+                      setShowTypeDropdown(false);
+                    }
+                  }}>
+                  <Text style={styles.filterButtonText}>
+                    {filter === 'Status' ? selectedStatus : filter}
+                  </Text>
+                  <Feather
+                    name={
+                      filter === 'Status' && showStatusDropdown
+                        ? 'chevron-up'
+                        : 'chevron-down'
+                    }
+                    size={16}
+                    color="#6B7280"
+                  />
+                </TouchableOpacity>
+
+                {/* Status Dropdown for Additional Filters */}
+                {filter === 'Status' && showStatusDropdown && (
+                  <View style={styles.dropdownContainer}>
+                    {['All', 'Paid', 'Unpaid'].map(option => (
+                      <TouchableOpacity
+                        key={option}
+                        style={styles.dropdownItem}
+                        onPress={() => {
+                          setSelectedStatus(option);
+                          setShowStatusDropdown(false);
+                        }}>
+                        <Text
+                          style={[
+                            styles.dropdownText,
+                            selectedStatus === option &&
+                              styles.dropdownTextSelected,
+                          ]}>
+                          {option}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              </View>
+            ))}
+          </View>
+        )}
 
         {/* Search Bar */}
         <View style={styles.searchContainer}>
@@ -151,20 +412,30 @@ export const CommonCardRenderer = ({
 };
 
 // Common status row component
-export const StatusRow = ({status, reference, statusConfig}) => (
+export const StatusRow = ({
+  status,
+  reference,
+  statusConfig,
+  showStatus = true,
+}) => (
   <View style={styles.statusRow}>
-    <View
-      style={[
-        styles.statusDot,
-        {
-          backgroundColor: statusConfig.getColor(status),
-        },
-      ]}
-    />
-    <Text style={[styles.statusText, {color: statusConfig.getColor(status)}]}>
-      {status}
-    </Text>
-    <View style={styles.dotSeparator} />
+    {showStatus && status && statusConfig ? (
+      <>
+        <View
+          style={[
+            styles.statusDot,
+            {
+              backgroundColor: statusConfig.getColor(status),
+            },
+          ]}
+        />
+        <Text
+          style={[styles.statusText, {color: statusConfig.getColor(status)}]}>
+          {status}
+        </Text>
+        <View style={styles.dotSeparator} />
+      </>
+    ) : null}
     <Text style={styles.referenceText}>{reference}</Text>
   </View>
 );
@@ -193,12 +464,16 @@ const styles = StyleSheet.create({
   },
   filtersContainer: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 6,
     marginBottom: 6,
+  },
+  filterItemContainer: {
+    position: 'relative',
   },
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: '#F6F8FA',
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -206,6 +481,7 @@ const styles = StyleSheet.create({
     gap: 6,
     borderWidth: 1,
     borderColor: Colors.border,
+    minWidth: 100,
   },
   filterButtonText: {
     fontSize: 14,
@@ -290,7 +566,6 @@ const styles = StyleSheet.create({
   statusRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 4,
   },
   statusDot: {
     width: 8,
@@ -313,7 +588,7 @@ const styles = StyleSheet.create({
   referenceText: {
     fontSize: 12,
     fontWeight: '500',
-    color: '#6B7280',
+    color: '#8F939E',
   },
   iconContainer: {
     width: 32,
@@ -347,8 +622,41 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
+  },
+  dropdownContainer: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 4,
+    zIndex: 1000,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  dropdownText: {
+    fontSize: 12,
+    color: '#6F7C97',
+    fontWeight: '400',
+  },
+  dropdownTextSelected: {
+    color: '#10B981',
+    fontWeight: '600',
   },
   shareButtonContainer: {
     backgroundColor: '#fff',

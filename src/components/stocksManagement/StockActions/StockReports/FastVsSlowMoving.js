@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback} from 'react';
 import {
   View,
   Text,
@@ -11,12 +11,42 @@ import Feather from 'react-native-vector-icons/Feather';
 import {Svg, Rect, Line, Circle} from 'react-native-svg';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../../../common/Header';
+import FastVsSlowMovingFilterModal from './FastVsSlowMovingFilterModal';
 
 const {width} = Dimensions.get('window');
 
 const FastVsSlowMovingScreen = () => {
   const navigation = useNavigation();
   const [selectedTab, setSelectedTab] = useState('fast');
+
+  // Filter state
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [selectedDateRange, setSelectedDateRange] = useState({
+    startDate: '01/02/2025',
+    endDate: '01/02/2025',
+  });
+  const [selectedWarehouses, setSelectedWarehouses] = useState(['1', '2']); // Default selected
+  const [selectedCategory, setSelectedCategory] = useState('electronics');
+  const [selectedPeriod, setSelectedPeriod] = useState('custom'); // Default to custom
+  const [customDay, setCustomDay] = useState('');
+
+  const handleFilterPress = useCallback(() => {
+    setShowFilterModal(true);
+  }, []);
+
+  const handleFilterClose = useCallback(() => {
+    setShowFilterModal(false);
+  }, []);
+
+  const handleFilterSave = useCallback(filterData => {
+    console.log('Filter applied:', filterData);
+    // Here you would apply the filters to your data
+    setSelectedDateRange(filterData.dateRange);
+    setSelectedWarehouses(filterData.warehouses);
+    setSelectedCategory(filterData.category);
+    setSelectedPeriod(filterData.period);
+    setCustomDay(filterData.customDay);
+  }, []);
 
   // Mock data for the chart
   const chartData = [
@@ -253,6 +283,7 @@ const FastVsSlowMovingScreen = () => {
         onLeftPress={navigation.goBack}
         rightIcon={'filter'}
         rightIconType="Ionicons"
+        onRightPress={handleFilterPress}
       />
       <View style={styles.container}>
         <ScrollView style={styles.content}>
@@ -297,6 +328,23 @@ const FastVsSlowMovingScreen = () => {
           </View>
         </ScrollView>
       </View>
+
+      {/* Filter Modal */}
+      <FastVsSlowMovingFilterModal
+        visible={showFilterModal}
+        onClose={handleFilterClose}
+        onSave={handleFilterSave}
+        selectedDateRange={selectedDateRange}
+        setSelectedDateRange={setSelectedDateRange}
+        selectedWarehouses={selectedWarehouses}
+        setSelectedWarehouses={setSelectedWarehouses}
+        selectedCosting={selectedCategory}
+        setSelectedCosting={setSelectedCategory}
+        selectedPeriod={selectedPeriod}
+        setSelectedPeriod={setSelectedPeriod}
+        customDay={customDay}
+        setCustomDay={setCustomDay}
+      />
     </>
   );
 };

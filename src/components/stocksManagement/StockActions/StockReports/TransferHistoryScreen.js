@@ -12,6 +12,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
 import TransferHistoryFilterModal from './TransferHistoryFilterModal';
+import Header from '../../../common/Header';
 
 const TransferHistoryScreen = () => {
   const navigation = useNavigation();
@@ -26,8 +27,8 @@ const TransferHistoryScreen = () => {
       status: 'In Transit',
       statusColor: '#16C47F',
       date: '08 July',
-      origin: 'Jaipur Delhi',
-      destination: 'Delhi',
+      origin: 'Main Warehouse',
+      destination: 'North Branch',
       itemCount: 3,
       items: ['iPhone 15 Pro', 'Samsung Galaxy S24', 'MacBook Air M2'],
     },
@@ -36,8 +37,8 @@ const TransferHistoryScreen = () => {
       status: 'Completed',
       statusColor: '#10B981',
       date: '07 July',
-      origin: 'Mumbai Central',
-      destination: 'Pune',
+      origin: 'Central Hub',
+      destination: 'West Storage',
       itemCount: 5,
       items: [
         'Dell XPS 13',
@@ -52,8 +53,8 @@ const TransferHistoryScreen = () => {
       status: 'Pending',
       statusColor: '#F59E0B',
       date: '06 July',
-      origin: 'Bangalore South',
-      destination: 'Chennai',
+      origin: 'South Depot',
+      destination: 'East Facility',
       itemCount: 2,
       items: ['MacBook Pro M3', 'Samsung Galaxy Tab S9'],
     },
@@ -62,8 +63,8 @@ const TransferHistoryScreen = () => {
       status: 'Completed',
       statusColor: '#10B981',
       date: '05 July',
-      origin: 'Hyderabad Central',
-      destination: 'Vizag',
+      origin: 'Tech Warehouse',
+      destination: 'Port Storage',
       itemCount: 4,
       items: [
         'iPhone 14 Pro',
@@ -77,8 +78,8 @@ const TransferHistoryScreen = () => {
       status: 'In Transit',
       statusColor: '#16C47F',
       date: '04 July',
-      origin: 'Kolkata East',
-      destination: 'Siliguri',
+      origin: 'Metro Hub',
+      destination: 'Suburban Depot',
       itemCount: 6,
       items: [
         'Dell Inspiron',
@@ -89,23 +90,232 @@ const TransferHistoryScreen = () => {
         'MSI Gaming',
       ],
     },
+    {
+      id: 'TX-2451',
+      status: 'Draft',
+      statusColor: '#6B7280',
+      date: '03 July',
+      origin: 'Regional Center',
+      destination: 'Local Storage',
+      itemCount: 3,
+      items: ['iPad Mini', 'Samsung Galaxy A54', 'OnePlus Nord'],
+    },
+    {
+      id: 'TX-2450',
+      status: 'Cancelled',
+      statusColor: '#EF4444',
+      date: '02 July',
+      origin: 'West Storage',
+      destination: 'Central Hub',
+      itemCount: 4,
+      items: ['MacBook Pro M2', 'iPhone 13', 'Samsung Galaxy S22', 'iPad Air'],
+    },
+    {
+      id: 'TX-2449',
+      status: 'Received',
+      statusColor: '#10B981',
+      date: '01 July',
+      origin: 'North Branch',
+      destination: 'Main Warehouse',
+      itemCount: 7,
+      items: [
+        'Dell Latitude',
+        'HP EliteBook',
+        'Lenovo Yoga',
+        'ASUS ZenBook',
+        'Acer Aspire',
+        'MSI Creator',
+        'Razer Blade',
+      ],
+    },
+    {
+      id: 'TX-2448',
+      status: 'In Transit',
+      statusColor: '#16C47F',
+      date: '30 June',
+      origin: 'Port Storage',
+      destination: 'Tech Warehouse',
+      itemCount: 2,
+      items: ['MacBook Air M3', 'Samsung Galaxy Tab S9 Ultra'],
+    },
+    {
+      id: 'TX-2447',
+      status: 'Completed',
+      statusColor: '#10B981',
+      date: '29 June',
+      origin: 'Suburban Depot',
+      destination: 'Metro Hub',
+      itemCount: 5,
+      items: [
+        'iPhone 15',
+        'Samsung Galaxy S24 Ultra',
+        'MacBook Pro M3 Pro',
+        'iPad Pro 12.9',
+        'AirPods Max',
+      ],
+    },
+    {
+      id: 'TX-2446',
+      status: 'Pending',
+      statusColor: '#F59E0B',
+      date: '28 June',
+      origin: 'Local Storage',
+      destination: 'Regional Center',
+      itemCount: 3,
+      items: ['Dell XPS 15', 'Sony WH-1000XM4', 'Apple Watch Ultra'],
+    },
+    {
+      id: 'TX-2445',
+      status: 'Draft',
+      statusColor: '#6B7280',
+      date: '27 June',
+      origin: 'Central Hub',
+      destination: 'West Storage',
+      itemCount: 4,
+      items: [
+        'Lenovo ThinkPad X1',
+        'HP Spectre',
+        'ASUS ROG Strix',
+        'MSI Raider',
+      ],
+    },
+    {
+      id: 'TX-2444',
+      status: 'Cancelled',
+      statusColor: '#EF4444',
+      date: '26 June',
+      origin: 'North Branch',
+      destination: 'Main Warehouse',
+      itemCount: 6,
+      items: [
+        'MacBook Pro M3 Max',
+        'iPhone 15 Pro Max',
+        'Samsung Galaxy Z Fold',
+        'iPad Air 6th Gen',
+        'Sony WH-1000XM5',
+        'Apple Watch Series 9',
+      ],
+    },
+    {
+      id: 'TX-2443',
+      status: 'Received',
+      statusColor: '#10B981',
+      date: '25 June',
+      origin: 'South Depot',
+      destination: 'Central Hub',
+      itemCount: 3,
+      items: ['Dell Precision', 'HP ZBook', 'Lenovo Legion'],
+    },
   ];
 
-  const filteredHistory = transferHistory.filter(
-    transfer =>
+  const filteredHistory = transferHistory.filter(transfer => {
+    // Search filter
+    const searchMatch =
       transfer.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
       transfer.origin.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      transfer.destination.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+      transfer.destination.toLowerCase().includes(searchQuery.toLowerCase());
+
+    if (!searchMatch) return false;
+
+    // Status filter
+    if (activeFilters.status && activeFilters.status !== 'In Transit') {
+      if (transfer.status !== activeFilters.status) return false;
+    }
+
+    // Source warehouse filter
+    if (activeFilters.sourceWarehouse) {
+      if (transfer.origin !== activeFilters.sourceWarehouse) return false;
+    }
+
+    // Destination warehouse filter
+    if (activeFilters.destinationWarehouse) {
+      if (transfer.destination !== activeFilters.destinationWarehouse)
+        return false;
+    }
+
+    // Date range filter
+    if (activeFilters.fromDate) {
+      // Convert transfer date to comparable format
+      const transferDateParts = transfer.date.split(' ');
+      const month = transferDateParts[1];
+      const day = transferDateParts[0];
+
+      // Simple month comparison for demo (in real app, use proper date parsing)
+      const monthOrder = {
+        June: 6,
+        July: 7,
+        August: 8,
+        September: 9,
+        October: 10,
+        November: 11,
+        December: 12,
+      };
+
+      const transferMonth = monthOrder[month] || 0;
+      const transferDay = parseInt(day);
+
+      // Compare with fromDate (YYYY-MM-DD format from CustomCalendar)
+      const fromDateParts = activeFilters.fromDate.split('-');
+      const fromYear = parseInt(fromDateParts[0]);
+      const fromMonth = parseInt(fromDateParts[1]);
+      const fromDay = parseInt(fromDateParts[2]);
+
+      if (
+        transferMonth < fromMonth ||
+        (transferMonth === fromMonth && transferDay < fromDay)
+      ) {
+        return false;
+      }
+    }
+
+    if (activeFilters.toDate) {
+      const transferDateParts = transfer.date.split(' ');
+      const month = transferDateParts[1];
+      const day = transferDateParts[0];
+
+      const monthOrder = {
+        June: 6,
+        July: 7,
+        August: 8,
+        September: 9,
+        October: 10,
+        November: 11,
+        December: 12,
+      };
+
+      const transferMonth = monthOrder[month] || 0;
+      const transferDay = parseInt(day);
+
+      // Compare with toDate (YYYY-MM-DD format from CustomCalendar)
+      const toDateParts = activeFilters.toDate.split('-');
+      const toYear = parseInt(toDateParts[0]);
+      const toMonth = parseInt(toDateParts[1]);
+      const toDay = parseInt(toDateParts[2]);
+
+      if (
+        transferMonth > toMonth ||
+        (transferMonth === toMonth && transferDay > toDay)
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  });
 
   const getStatusIcon = status => {
     switch (status) {
       case 'In Transit':
         return 'truck';
       case 'Completed':
+      case 'Received':
         return 'check-circle';
       case 'Pending':
         return 'clock';
+      case 'Draft':
+        return 'edit-3';
+      case 'Cancelled':
+        return 'x-circle';
       default:
         return 'circle';
     }
@@ -128,48 +338,42 @@ const TransferHistoryScreen = () => {
     setActiveFilters({});
   }, []);
 
-  const getActiveFilterCount = useCallback(() => {
-    let count = 0;
-    if (activeFilters.status && activeFilters.status !== 'In Transit')
-      count += 1;
-    if (activeFilters.fromDate && activeFilters.fromDate !== '01/02/2025')
-      count += 1;
-    if (activeFilters.toDate && activeFilters.toDate !== '01/02/2025')
-      count += 1;
-    if (activeFilters.sourceWarehouse) count += 1;
-    if (activeFilters.destinationWarehouse) count += 1;
-    return count;
-  }, [activeFilters]);
-
-  const handleTransferPress = useCallback(transfer => {
-    // TODO: Navigate to transfer details
-    console.log('Transfer pressed:', transfer.id);
-  }, []);
+  const handleTransferPress = useCallback(
+    transfer => {
+      // Navigate to transfer details screen
+      navigation.navigate('TransferDetails', {
+        transferData: {
+          ...transfer,
+          items: transfer.items.map((item, index) => ({
+            id: `PRD-${1000 + index}-${String.fromCharCode(
+              65 + index,
+            )}${String.fromCharCode(65 + index + 1)}${String.fromCharCode(
+              65 + index + 2,
+            )}`,
+            name: item,
+            price: `₹${Math.floor(Math.random() * 50000) + 25000}`,
+            quantity: Math.floor(Math.random() * 5) + 1,
+          })),
+        },
+      });
+    },
+    [navigation],
+  );
 
   return (
     <>
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        {/* <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" /> */}
 
         {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton} onPress={handleBackPress}>
-            <Feather name="chevron-left" size={24} color="#8F939E" />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Transfer History</Text>
-          <TouchableOpacity
-            style={styles.filterButton}
-            onPress={handleFilterPress}>
-            <Feather
-              name="menu"
-              size={24}
-              color={getActiveFilterCount() > 0 ? '#07624C' : '#1A1A1A'}
-            />
-            {getActiveFilterCount() > 0 && (
-              <View style={styles.filterIndicator} />
-            )}
-          </TouchableOpacity>
-        </View>
+        <Header
+          title="Transfer History"
+          leftIcon="chevron-left"
+          onLeftPress={handleBackPress}
+          rightIcon="filter"
+          rightIconType="Ionicons"
+          onRightPress={handleFilterPress}
+        />
 
         {/* Search Bar */}
         <View style={styles.searchContainer}>
@@ -185,23 +389,6 @@ const TransferHistoryScreen = () => {
               autoCapitalize="none"
             />
           </View>
-
-          {/* Active Filters Display */}
-          {/* {getActiveFilterCount() > 0 && (
-            <View style={styles.activeFiltersContainer}>
-              <View style={styles.activeFiltersRow}>
-                <Text style={styles.activeFiltersText}>
-                  {getActiveFilterCount()} filter
-                  {getActiveFilterCount() !== 1 ? 's' : ''} active
-                </Text>
-                <TouchableOpacity
-                  onPress={handleReset}
-                  style={styles.clearFiltersButton}>
-                  <Text style={styles.clearFiltersText}>Clear all</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )} */}
         </View>
 
         {/* Transfer History List */}
@@ -274,64 +461,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F4F5FA',
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingTop: 20,
-    paddingBottom: 12,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  backButton: {
-    padding: 4,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#1A1A1A',
-  },
-  filterButton: {
-    padding: 4,
-    position: 'relative',
-  },
-  filterIndicator: {
-    position: 'absolute',
-    top: 2,
-    right: 2,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#07624C',
-  },
   searchContainer: {
     paddingHorizontal: 12,
     paddingVertical: 12,
-  },
-  activeFiltersContainer: {
-    marginTop: 12,
-    paddingHorizontal: 4,
-  },
-  activeFiltersRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  activeFiltersText: {
-    fontSize: 14,
-    color: '#6B7280',
-    fontWeight: '500',
-  },
-  clearFiltersButton: {
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-  },
-  clearFiltersText: {
-    fontSize: 14,
-    color: '#07624C',
-    fontWeight: '600',
   },
   searchBar: {
     flexDirection: 'row',
@@ -361,7 +493,7 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#F0F2F9',
+    borderColor: Colors.border,
   },
   statusRow: {
     flexDirection: 'row',
@@ -411,9 +543,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   routeIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',

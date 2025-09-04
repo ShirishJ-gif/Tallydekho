@@ -141,7 +141,7 @@ const DayBook = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F4F5FA" />
+      {/* <StatusBar barStyle="dark-content" backgroundColor="#F4F5FA" /> */}
 
       {/* Header */}
       <Header
@@ -455,6 +455,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
+    minWidth: 110,
+    justifyContent: 'space-between',
   },
   filterItemContainer: {
     position: 'relative',

@@ -112,24 +112,29 @@ const GeneralSettings = () => {
           <View style={styles.uomSection}>
             <Text style={styles.label}>Default UoM</Text>
             <View style={styles.chipBox}>
-              <View style={styles.chipContainer}>
-                {defaultUoM.map((uom, index) => (
-                  <View key={index} style={styles.chip}>
-                    <Text style={styles.chipText}>{uom}</Text>
-                    <TouchableOpacity
-                      style={styles.chipRemove}
-                      onPress={() => removeUoM(uom)}>
-                      <Feather name="x" size={12} color="#1A1A1A" />
-                    </TouchableOpacity>
-                  </View>
-                ))}
+              <View style={styles.chipBoxHeader}>
+                <View style={styles.chipContainer}>
+                  {defaultUoM.map((uom, index) => (
+                    <View key={index} style={styles.chip}>
+                      <Text style={styles.chipText}>{uom}</Text>
+                      <TouchableOpacity
+                        style={styles.chipRemove}
+                        onPress={() => removeUoM(uom)}>
+                        <Feather name="x" size={12} color="#1A1A1A" />
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                </View>
+                <TouchableOpacity
+                  style={styles.chevronButton}
+                  onPress={toggleUoMDropdown}>
+                  <Feather
+                    name={isUoMDropdownOpen ? 'chevron-up' : 'chevron-down'}
+                    size={20}
+                    color="#8F939E"
+                  />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={styles.dropdownButton}
-                onPress={toggleUoMDropdown}>
-                <Text style={styles.dropdownText}>Add UoM</Text>
-                <Feather name="chevron-down" size={16} color="#8F939E" />
-              </TouchableOpacity>
             </View>
             {isUoMDropdownOpen && (
               <View style={styles.dropdownOptions}>
@@ -158,7 +163,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginBottom: 16,
+    marginBottom: 12,
     overflow: 'hidden',
   },
   header: {
@@ -235,13 +240,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 6,
-    padding: 12,
+    padding: 8,
+  },
+  chipBoxHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   chipContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-    marginBottom: 12,
   },
   chip: {
     flexDirection: 'row',
@@ -261,20 +270,9 @@ const styles = StyleSheet.create({
   chipRemove: {
     padding: 2,
   },
-  dropdownButton: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-  },
-  dropdownText: {
-    fontSize: 14,
-    color: '#1A1A1A',
+  chevronButton: {
+    padding: 4,
+    marginTop: 4,
   },
   dropdownOptions: {
     backgroundColor: '#FFFFFF',

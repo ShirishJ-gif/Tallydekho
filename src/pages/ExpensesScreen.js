@@ -18,6 +18,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
+import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const ExpensesScreen = () => {
@@ -25,7 +26,7 @@ const ExpensesScreen = () => {
   const route = useRoute();
   const data = route.params?.data ? [route.params.data] : [];
   const [selectedPeriod, setSelectedPeriod] = useState('June 25');
-  const [selectedStatus, setSelectedStatus] = useState('Status');
+  const [selectedStatus, setSelectedStatus] = useState('All');
   const [activeTab, setActiveTab] = useState('recent');
 
   // Handle back button press safely
@@ -127,43 +128,113 @@ const ExpensesScreen = () => {
   const recentExpenses = [
     {
       id: 1,
-      reference: 'INV-30975',
-      vendor: 'ABC Traders',
-      date: '11/01/25 | 09:00 AM',
-      amount: '₹42,500',
+      status: 'Paid',
+      reference: 'EXP-001',
+      vendor: 'Office Supplies Co.',
+      date: '10 Jul',
+      fullDate: '10/07/2025',
+      time: '09:00 AM',
+      amount: '₹2,500',
       isPaid: true,
     },
     {
       id: 2,
-      reference: 'INV-30974',
-      vendor: 'PQR Exports',
-      date: '11/01/25 | 08:30 AM',
-      amount: '₹38,200',
+      status: 'Unpaid',
+      reference: 'EXP-002',
+      vendor: 'Internet Provider',
+      date: '11 Jul',
+      fullDate: '11/07/2025',
+      time: '08:30 AM',
+      amount: '₹1,200',
       isPaid: false,
     },
     {
       id: 3,
-      reference: 'CN-00712',
-      vendor: 'XYZ Retail',
-      date: '11/01/25 | 08:00 AM',
-      amount: '₹55,800',
+      status: 'Paid',
+      reference: 'EXP-003',
+      vendor: 'Cleaning Services',
+      date: '12 Jul',
+      fullDate: '12/07/2025',
+      time: '08:00 AM',
+      amount: '₹3,800',
       isPaid: true,
     },
     {
       id: 4,
-      reference: 'INV-30974',
-      vendor: 'PQR Exports',
-      date: '11/01/25 | 08:30 AM',
-      amount: '₹38,200',
+      status: 'Unpaid',
+      reference: 'EXP-004',
+      vendor: 'Marketing Agency',
+      date: '13 Jul',
+      fullDate: '13/07/2025',
+      time: '07:30 PM',
+      amount: '₹5,600',
       isPaid: false,
     },
     {
       id: 5,
-      reference: 'CN-00712',
-      vendor: 'XYZ Retail',
-      date: '11/01/25 | 08:00 AM',
-      amount: '₹55,800',
+      status: 'Paid',
+      reference: 'EXP-005',
+      vendor: 'Electricity Board',
+      date: '14 Jul',
+      fullDate: '14/07/2025',
+      time: '06:45 PM',
+      amount: '₹4,200',
       isPaid: true,
+    },
+    {
+      id: 6,
+      status: 'Unpaid',
+      reference: 'EXP-006',
+      vendor: 'Legal Services',
+      date: '15 Jul',
+      fullDate: '15/07/2025',
+      time: '05:15 PM',
+      amount: '₹8,900',
+      isPaid: false,
+    },
+    {
+      id: 7,
+      status: 'Paid',
+      reference: 'EXP-007',
+      vendor: 'Transport Services',
+      date: '16 Jul',
+      fullDate: '16/07/2025',
+      time: '04:30 PM',
+      amount: '₹3,400',
+      isPaid: true,
+    },
+    {
+      id: 8,
+      status: 'Unpaid',
+      reference: 'EXP-008',
+      vendor: 'Security Services',
+      date: '17 Jul',
+      fullDate: '17/07/2025',
+      time: '03:45 PM',
+      amount: '₹6,800',
+      isPaid: false,
+    },
+    {
+      id: 9,
+      status: 'Paid',
+      reference: 'EXP-009',
+      vendor: 'IT Services',
+      date: '18 Jul',
+      fullDate: '18/07/2025',
+      time: '02:20 PM',
+      amount: '₹7,500',
+      isPaid: true,
+    },
+    {
+      id: 10,
+      status: 'Unpaid',
+      reference: 'EXP-010',
+      vendor: 'Maintenance Services',
+      date: '19 Jul',
+      fullDate: '19/07/2025',
+      time: '01:15 PM',
+      amount: '₹2,100',
+      isPaid: false,
     },
   ];
 
@@ -205,6 +276,16 @@ const ExpensesScreen = () => {
     },
   ];
 
+  // Filter recent expenses based on selected status and period
+  const filteredRecentExpenses = filterDataByStatusAndPeriod(
+    recentExpenses,
+    selectedStatus,
+    selectedPeriod,
+    'date',
+    'status',
+    false, // useIsPaid = false for ExpensesScreen
+  );
+
   const handleCardPress = card => {
     // Handle card press if needed
     console.log('Card pressed:', card.title);
@@ -215,7 +296,7 @@ const ExpensesScreen = () => {
       <View style={styles.transactionContent}>
         <View style={styles.transactionLeft}>
           <View style={styles.vendorIcon}>
-           <Feather name="arrow-down-left" size={16} color="#10B981" />
+            <Feather name="arrow-down-left" size={16} color="#10B981" />
           </View>
           <View style={styles.vendorInfo}>
             <View style={styles.vendorRow}>
@@ -223,7 +304,9 @@ const ExpensesScreen = () => {
               <View style={styles.dotSeparator} />
               <Text style={styles.referenceText}>{item.reference}</Text>
             </View>
-            <Text style={styles.transactionDate}>{item.date}</Text>
+            <Text style={styles.transactionDate}>
+              {item.fullDate} | {item.time}
+            </Text>
           </View>
         </View>
         <View style={styles.transactionRight}>
@@ -268,7 +351,7 @@ const ExpensesScreen = () => {
         setSelectedPeriod={setSelectedPeriod}
         selectedStatus={selectedStatus}
         setSelectedStatus={setSelectedStatus}
-        expensesCards={expensesCards}
+        cards={expensesCards}
         handleCardPress={handleCardPress}
       />
 
@@ -280,7 +363,7 @@ const ExpensesScreen = () => {
         <MainContent
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          recentData={recentExpenses}
+          recentData={filteredRecentExpenses}
           topData={topCategories}
           renderTransactionItem={renderTransactionItem}
           renderTopItem={renderCategoryItem}

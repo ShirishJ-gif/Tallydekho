@@ -40,35 +40,32 @@ const AlertSwipeableCards = ({
     {
       id: '1',
       type: 'warning',
-      title: 'IRN Generation Required',
-      message: '14 invoices due for IRN generation',
+      title: '14 invoices',
+      message: 'due for IRN generation',
       buttonText: 'Generate now',
       priority: 'high',
       icon: 'alert-triangle',
-
       action: () => navigation.navigate('EWayBill'),
     },
     {
       id: '2',
       type: 'warning',
-      title: 'E-Invoice Pending',
-      message: '10 invoices due for E-Invoice generation',
-      buttonText: 'Generate Now',
+      title: 'Credits left: 28',
+      message: '',
+      buttonText: 'Buy Now',
       priority: 'medium',
-      icon: 'truck',
-
-      action: () => navigation.navigate('eInvoices'),
+      icon: 'alert-triangle',
+      action: () => console.log('Navigate to buy credits'),
     },
     {
       id: '3',
       type: 'info',
-      title: 'Credits Running Low',
-      message: 'Credits Left: 28',
-      buttonText: 'Buy Now',
+      title: '10 invoices',
+      message: 'due for E-Invoice generation',
+      buttonText: 'Generate Now',
       priority: 'low',
-      icon: 'credit-card',
-
-      action: () => console.log('Navigate to buy credits'),
+      icon: 'alert-triangle',
+      action: () => navigation.navigate('eInvoices'),
     },
   ];
 
@@ -301,21 +298,23 @@ const AlertSwipeableCards = ({
             <View style={styles.cardContent}>
               {/* Alert Icon */}
               <View style={styles.alertIconContainer}>
-                <Feather name="alert-triangle" size={24} color="#fff" />
+                <Feather name="alert-triangle" size={20} color="#fff" />
               </View>
 
-              {/* Title */}
-              <Text style={styles.cardTitle}>{card.title}</Text>
-
-              {/* Message */}
-              <Text style={styles.cardMessage}>{card.message}</Text>
+              {/* Text Content */}
+              <View style={styles.textContent}>
+                <Text style={styles.cardTitle}>{card.title}</Text>
+                {card.message ? (
+                  <Text style={styles.cardMessage}>{card.message}</Text>
+                ) : null}
+              </View>
 
               {/* Action Button */}
               <TouchableOpacity
                 style={styles.actionButton}
                 onPress={() => handleCardPress(card)}>
                 <Text style={styles.actionButtonText}>{card.buttonText}</Text>
-                <Feather name="chevron-right" size={16} color="#374151" />
+                <Feather name="chevron-right" size={14} color="#374151" />
               </TouchableOpacity>
             </View>
           </View>
@@ -400,10 +399,10 @@ const styles = StyleSheet.create({
     padding: 12,
     marginRight: CARD_SPACING,
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
-    minHeight: 120,
+    minHeight: 55,
   },
   activeCard: {
     borderColor: Colors.border,
@@ -411,45 +410,50 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 80,
   },
   alertIconContainer: {
-    marginBottom: 6,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    justifyContent: 'center',
     alignItems: 'center',
+    marginRight: 12,
+  },
+  textContent: {
+    flex: 1,
+    justifyContent: 'center',
   },
   cardTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#fff',
-    textAlign: 'center',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   cardMessage: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '400',
     color: '#fff',
-    textAlign: 'center',
-    lineHeight: 20,
-    marginBottom: 10,
+    lineHeight: 18,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 8,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.border,
-    alignSelf: 'center',
+    gap: 4,
   },
   actionButtonText: {
     color: '#374151',
     fontSize: 12,
     fontWeight: '500',
-    marginRight: 4,
   },
   paginationContainer: {
     flexDirection: 'row',

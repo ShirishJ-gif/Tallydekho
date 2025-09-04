@@ -417,7 +417,7 @@ const VoucherConfiguration = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollViewContent}

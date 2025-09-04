@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   Modal,
   ScrollView,
-  TextInput,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -23,12 +22,15 @@ const ExpiryScheduleFilterModal = ({
   const [localWarehouses, setLocalWarehouses] = useState([]);
   const [localItemGroup, setLocalItemGroup] = useState(selectedItemGroup);
   const [isItemGroupDropdownOpen, setIsItemGroupDropdownOpen] = useState(false);
-  const [warehouseSearchText, setWarehouseSearchText] = useState('');
+  const [isWarehouseDropdownOpen, setIsWarehouseDropdownOpen] = useState(false);
 
   const availableWarehouses = [
     'Echo Depot',
     'Sierra Storage',
     'Meniji warehouse',
+    'Central Hub',
+    'North Terminal',
+    'South Complex',
   ];
 
   const itemGroupOptions = [
@@ -39,10 +41,13 @@ const ExpiryScheduleFilterModal = ({
     'Automotive',
   ];
 
-  // Filter warehouses based on search text
-  const filteredWarehouses = availableWarehouses.filter(warehouse =>
-    warehouse.toLowerCase().includes(warehouseSearchText.toLowerCase()),
-  );
+  // Initialize local state when modal opens
+  useEffect(() => {
+    if (visible) {
+      setLocalWarehouses(warehouses);
+      setLocalItemGroup(selectedItemGroup);
+    }
+  }, [visible, warehouses, selectedItemGroup]);
 
   const toggleWarehouse = warehouse => {
     if (localWarehouses.includes(warehouse)) {
@@ -56,6 +61,10 @@ const ExpiryScheduleFilterModal = ({
     setLocalWarehouses(
       localWarehouses.filter(warehouse => warehouse !== warehouseToRemove),
     );
+  };
+
+  const toggleWarehouseDropdown = () => {
+    setIsWarehouseDropdownOpen(!isWarehouseDropdownOpen);
   };
 
   const toggleItemGroupDropdown = () => {
@@ -74,39 +83,15 @@ const ExpiryScheduleFilterModal = ({
     onClose();
   };
 
-  const renderWarehouseChips = () => {
-    if (localWarehouses.length === 0) {
-      return null; // don't render anything if nothing is selected
-    }
-
-    return (
-      <View style={styles.chipBox}>
-        <View style={styles.chipContainer}>
-          {localWarehouses.map((warehouse, index) => (
-            <View key={index} style={styles.chip}>
-              <Text style={styles.chipText}>{warehouse}</Text>
-              <TouchableOpacity
-                style={styles.chipRemove}
-                onPress={() => removeWarehouse(warehouse)}>
-                <Feather name="x" size={12} color="#1A1A1A" />
-              </TouchableOpacity>
-            </View>
-          ))}
-        </View>
-      </View>
-    );
-  };
-
   const renderWarehouseOptions = () => {
-    // Only show options if there's search text and filtered results
-    if (!warehouseSearchText.trim() || filteredWarehouses.length === 0) {
+    if (!isWarehouseDropdownOpen) {
       return null;
     }
 
     return (
       <View style={styles.optionsBox}>
         <View style={styles.optionsContainer}>
-          {filteredWarehouses.map((warehouse, index) => {
+          {availableWarehouses.map((warehouse, index) => {
             const isSelected = localWarehouses.includes(warehouse);
             return (
               <TouchableOpacity
@@ -161,41 +146,39 @@ const ExpiryScheduleFilterModal = ({
             {/* Warehouse Section */}
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Warehouse</Text>
-              {renderWarehouseChips()}
 
-              {/* Search Input */}
-              <View style={styles.searchInputContainer}>
-                <Feather
-                  name="search"
-                  size={16}
-                  color="#8F939E"
-                  style={styles.searchIcon}
-                />
-                <TextInput
-                  style={styles.searchInput}
-                  placeholder="Search warehouse..."
-                  placeholderTextColor="#8F939E"
-                  value={warehouseSearchText}
-                  onChangeText={setWarehouseSearchText}
-                />
-                {warehouseSearchText.length > 0 && (
-                  <TouchableOpacity
-                    onPress={() => setWarehouseSearchText('')}
-                    style={styles.clearButton}>
-                    <Feather name="x" size={14} color="#8F939E" />
-                  </TouchableOpacity>
-                )}
-              </View>
-
-              {/* Show message when search text exists but no results */}
-              {warehouseSearchText.trim() &&
-                filteredWarehouses.length === 0 && (
-                  <View style={styles.noResultsContainer}>
-                    <Text style={styles.noResultsText}>
-                      No warehouses found
+              {/* Warehouse Selection Box */}
+              <TouchableOpacity
+                style={styles.chipBox}
+                onPress={toggleWarehouseDropdown}>
+                {localWarehouses.length === 0 ? (
+                  <View style={styles.dropdownContent}>
+                    <Text style={styles.placeholderText}>
+                      Select warehouses
                     </Text>
+                    <Feather
+                      name={
+                        isWarehouseDropdownOpen ? 'chevron-up' : 'chevron-down'
+                      }
+                      size={16}
+                      color="#8F939E"
+                    />
+                  </View>
+                ) : (
+                  <View style={styles.chipContainer}>
+                    {localWarehouses.map((warehouse, index) => (
+                      <View key={index} style={styles.chip}>
+                        <Text style={styles.chipText}>{warehouse}</Text>
+                        <TouchableOpacity
+                          style={styles.chipRemove}
+                          onPress={() => removeWarehouse(warehouse)}>
+                          <Feather name="x" size={12} color="#1A1A1A" />
+                        </TouchableOpacity>
+                      </View>
+                    ))}
                   </View>
                 )}
+              </TouchableOpacity>
 
               {renderWarehouseOptions()}
             </View>
@@ -318,41 +301,15 @@ const styles = StyleSheet.create({
   chipRemove: {
     padding: 2,
   },
-  searchInputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    marginBottom: 8,
-  },
-  searchIcon: {
-    marginRight: 8,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    color: '#1A1A1A',
-    padding: 0,
-  },
-  clearButton: {
-    padding: 4,
-    marginLeft: 4,
-  },
-  noResultsContainer: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    padding: 16,
-    alignItems: 'center',
-  },
-  noResultsText: {
+  placeholderText: {
     fontSize: 14,
     color: '#8F939E',
+    fontStyle: 'italic',
+  },
+  dropdownContent: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   optionsBox: {
     backgroundColor: '#FFFFFF',

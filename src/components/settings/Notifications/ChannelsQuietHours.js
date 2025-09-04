@@ -5,19 +5,19 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  StatusBar,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
+import CustomTimePicker from '../../common/CustomTimePicker';
+import {Checkbox} from '../../common/HelperComponents';
+import DatePicker from 'react-native-date-picker';
 
 const ChannelsQuietHours = () => {
   const navigation = useNavigation();
   const [saveStatus, setSaveStatus] = useState('save'); // 'save', 'saving', 'saved'
-  const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
-  const [showEndTimeDropdown, setShowEndTimeDropdown] = useState(false);
 
   const [deliveryChannels, setDeliveryChannels] = useState({
     email: false,
@@ -28,40 +28,16 @@ const ChannelsQuietHours = () => {
 
   const [quietHours, setQuietHours] = useState({
     doNotDisturb: true,
-    startTime: '06:00',
-    endTime: '22:00',
+    startTime: '06:00 AM',
+    endTime: '10:00 PM',
     weekends: {
       saturday: true,
       sunday: true,
     },
   });
 
-  const timeOptions = [
-    '00:00',
-    '01:00',
-    '02:00',
-    '03:00',
-    '04:00',
-    '05:00',
-    '06:00',
-    '07:00',
-    '08:00',
-    '09:00',
-    '10:00',
-    '11:00',
-    '12:00',
-    '13:00',
-    '14:00',
-    '15:00',
-    '16:00',
-    '17:00',
-    '18:00',
-    '19:00',
-    '20:00',
-    '21:00',
-    '22:00',
-    '23:00',
-  ];
+  const [showStartPicker, setShowStartPicker] = useState(false);
+  const [showEndPicker, setShowEndPicker] = useState(false);
 
   const toggleChannel = channel => {
     setDeliveryChannels(prev => ({
@@ -87,24 +63,10 @@ const ChannelsQuietHours = () => {
     }));
   };
 
-  const handleStartTimeSelect = time => {
-    setQuietHours(prev => ({...prev, startTime: time}));
-    setShowStartTimeDropdown(false);
-  };
-
-  const handleEndTimeSelect = time => {
-    setQuietHours(prev => ({...prev, endTime: time}));
-    setShowEndTimeDropdown(false);
-  };
-
   const handleSave = async () => {
     setSaveStatus('saving');
-
-    // Simulate API call
     setTimeout(() => {
       setSaveStatus('saved');
-
-      // Reset to 'save' after 2 seconds
       setTimeout(() => {
         setSaveStatus('save');
       }, 2000);
@@ -113,6 +75,16 @@ const ChannelsQuietHours = () => {
 
   const handleCancel = () => {
     navigation.goBack();
+  };
+
+  const handleStartTimeConfirm = timeString => {
+    setQuietHours(prev => ({...prev, startTime: timeString}));
+    setShowStartPicker(false);
+  };
+
+  const handleEndTimeConfirm = timeString => {
+    setQuietHours(prev => ({...prev, endTime: timeString}));
+    setShowEndPicker(false);
   };
 
   // Custom Switch Component
@@ -132,7 +104,6 @@ const ChannelsQuietHours = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}
@@ -182,7 +153,6 @@ const ChannelsQuietHours = () => {
             <View style={styles.separator} />
 
             {/* Quiet Hours Section */}
-
             <Text style={styles.sectionTitle}>Quiet Hours</Text>
 
             <View style={styles.quietHoursItem}>
@@ -191,131 +161,47 @@ const ChannelsQuietHours = () => {
             </View>
 
             <View style={styles.timeSection}>
+              {/* Start Time */}
               <View style={styles.timePicker}>
                 <Text style={styles.timeLabel}>Start</Text>
                 <TouchableOpacity
                   style={styles.timeInput}
-                  onPress={() =>
-                    setShowStartTimeDropdown(!showStartTimeDropdown)
-                  }>
+                  onPress={() => setShowStartPicker(true)}>
                   <Text style={styles.timeValue}>{quietHours.startTime}</Text>
-                  <Ionicons name="chevron-down" size={16} color="#6B7280" />
+                  {/* <Ionicons name="time-outline" size={16} color="#6B7280" /> */}
                 </TouchableOpacity>
-
-                {showStartTimeDropdown && (
-                  <View style={styles.dropdownOptions}>
-                    <ScrollView
-                      showsVerticalScrollIndicator={false}
-                      nestedScrollEnabled={true}>
-                      {timeOptions.map((time, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={[
-                            styles.dropdownOption,
-                            quietHours.startTime === time &&
-                              styles.selectedOption,
-                          ]}
-                          onPress={() => handleStartTimeSelect(time)}>
-                          <Text
-                            style={[
-                              styles.dropdownOptionText,
-                              quietHours.startTime === time &&
-                                styles.selectedOptionText,
-                            ]}>
-                            {time}
-                          </Text>
-                          {quietHours.startTime === time && (
-                            <Ionicons
-                              name="checkmark"
-                              size={16}
-                              color="#10B981"
-                            />
-                          )}
-                        </TouchableOpacity>
-                      ))}
-                    </ScrollView>
-                  </View>
-                )}
               </View>
 
+              {/* End Time */}
               <View style={styles.timePicker}>
                 <Text style={styles.timeLabel}>End</Text>
                 <TouchableOpacity
                   style={styles.timeInput}
-                  onPress={() => setShowEndTimeDropdown(!showEndTimeDropdown)}>
+                  onPress={() => setShowEndPicker(true)}>
                   <Text style={styles.timeValue}>{quietHours.endTime}</Text>
-                  <Ionicons name="chevron-down" size={16} color="#6B7280" />
+                  {/* <Ionicons name="time-outline" size={16} color="#6B7280" /> */}
                 </TouchableOpacity>
-
-                {showEndTimeDropdown && (
-                  <View style={styles.dropdownOptions}>
-                    <ScrollView
-                      showsVerticalScrollIndicator={false}
-                      nestedScrollEnabled={true}>
-                      {timeOptions.map((time, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={[
-                            styles.dropdownOption,
-                            quietHours.endTime === time &&
-                              styles.selectedOption,
-                          ]}
-                          onPress={() => handleEndTimeSelect(time)}>
-                          <Text
-                            style={[
-                              styles.dropdownOptionText,
-                              quietHours.endTime === time &&
-                                styles.selectedOptionText,
-                            ]}>
-                            {time}
-                          </Text>
-                          {quietHours.endTime === time && (
-                            <Ionicons
-                              name="checkmark"
-                              size={16}
-                              color="#10B981"
-                            />
-                          )}
-                        </TouchableOpacity>
-                      ))}
-                    </ScrollView>
-                  </View>
-                )}
               </View>
             </View>
 
+            {/* Weekends */}
             <View style={styles.weekendSection}>
               <Text style={styles.weekendLabel}>Weekends</Text>
               <View style={styles.muteRow}>
                 <Text style={styles.muteLabel}>Mute :</Text>
                 <View style={styles.weekendCheckboxes}>
-                  <View style={styles.checkboxItem}>
-                    <TouchableOpacity
-                      style={[
-                        styles.checkbox,
-                        quietHours.weekends.saturday && styles.checkboxSelected,
-                      ]}
-                      onPress={() => toggleWeekend('saturday')}>
-                      {quietHours.weekends.saturday && (
-                        <Ionicons name="checkmark" size={16} color="#FFF" />
-                      )}
-                    </TouchableOpacity>
-                    <Text style={styles.checkboxLabel}>Saturday</Text>
-                  </View>
-
-                  <View style={styles.checkboxItem}>
-                    <TouchableOpacity
-                      style={[
-                        styles.checkbox,
-                        quietHours.weekends.sunday && styles.checkboxSelected,
-                      ]}
-                      onPress={() => toggleWeekend('sunday')}>
-                      {quietHours.weekends.sunday && (
-                        <Ionicons name="checkmark" size={16} color="#FFF" />
-                      )}
-                    </TouchableOpacity>
-                    <Text style={styles.checkboxLabel}>Sunday</Text>
-                  </View>
+                  <Checkbox
+                    checked={quietHours.weekends.saturday}
+                    onPress={() => toggleWeekend('saturday')}
+                    label="Saturday"
+                    style={{marginBottom: 0, marginRight: 8}}
+                  />
+                  <Checkbox
+                    checked={quietHours.weekends.sunday}
+                    onPress={() => toggleWeekend('sunday')}
+                    label="Sunday"
+                    style={{marginBottom: 0}}
+                  />
                 </View>
               </View>
             </View>
@@ -329,6 +215,22 @@ const ChannelsQuietHours = () => {
           saveState={saveStatus}
         />
       </View>
+
+      {/* Custom Time Pickers */}
+      <CustomTimePicker
+        visible={showStartPicker}
+        onClose={() => setShowStartPicker(false)}
+        onConfirm={handleStartTimeConfirm}
+        initialTime={quietHours.startTime}
+        title="Start Time"
+      />
+      <CustomTimePicker
+        visible={showEndPicker}
+        onClose={() => setShowEndPicker(false)}
+        onConfirm={handleEndTimeConfirm}
+        initialTime={quietHours.endTime}
+        title="End Time"
+      />
     </>
   );
 };
@@ -470,41 +372,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
+    backgroundColor: Colors.white,
   },
   timeValue: {
     fontSize: 14,
     color: '#111827',
-    fontWeight: '500',
-  },
-
-  // Dropdown styles
-  dropdownOptions: {
-    backgroundColor: Colors.white,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: 8,
-    maxHeight: 160,
-  },
-  dropdownOption: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  dropdownOptionText: {
-    fontSize: 14,
-    color: '#111827',
-    fontWeight: '400',
-  },
-  selectedOption: {
-    backgroundColor: '#fff',
-  },
-  selectedOptionText: {
-    color: '#10B981',
     fontWeight: '500',
   },
 
@@ -522,38 +394,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
-  checkboxItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   muteRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
   muteLabel: {
-    fontSize: 12,
-    color: '#667085',
-    fontWeight: '400',
-  },
-
-  // Checkbox styles
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    backgroundColor: Colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 4,
-  },
-  checkboxSelected: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
-  },
-  checkboxLabel: {
     fontSize: 12,
     color: '#667085',
     fontWeight: '400',

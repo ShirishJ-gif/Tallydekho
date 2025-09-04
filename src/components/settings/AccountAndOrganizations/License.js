@@ -13,6 +13,7 @@ import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import BuyCreditModal from './Components/BuyCreditModal';
 import MultiUserAccessModal from './Components/MultiUserAccessModal';
+import {Checkbox} from '../../common/HelperComponents';
 
 const LicenseScreen = () => {
   const navigation = useNavigation();
@@ -144,53 +145,24 @@ const LicenseScreen = () => {
             <Text style={styles.creditsSectionTitle}>Use Credits For</Text>
 
             <View style={styles.preferencesRow}>
-              <TouchableOpacity
-                style={styles.preferenceItem}
+              <Checkbox
+                checked={creditPreferences.email}
                 onPress={() => togglePreference('email')}
-                activeOpacity={0.7}>
-                <View
-                  style={[
-                    styles.checkboxContainer,
-                    creditPreferences.email && styles.checkedCheckbox,
-                  ]}>
-                  {creditPreferences.email && (
-                    <Icon name="check" size={16} color={Colors.white} />
-                  )}
-                </View>
-                <Text style={styles.preferenceText}>Email</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.preferenceItem}
+                label="Email"
+                style={styles.preferenceCheckbox}
+              />
+              <Checkbox
+                checked={creditPreferences.whatsapp}
                 onPress={() => togglePreference('whatsapp')}
-                activeOpacity={0.7}>
-                <View
-                  style={[
-                    styles.checkboxContainer,
-                    creditPreferences.whatsapp && styles.checkedCheckbox,
-                  ]}>
-                  {creditPreferences.whatsapp && (
-                    <Icon name="check" size={16} color={Colors.white} />
-                  )}
-                </View>
-                <Text style={styles.preferenceText}>WhatsApp</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.preferenceItem}
+                label="WhatsApp"
+                style={styles.preferenceCheckbox}
+              />
+              <Checkbox
+                checked={creditPreferences.sms}
                 onPress={() => togglePreference('sms')}
-                activeOpacity={0.7}>
-                <View
-                  style={[
-                    styles.checkboxContainer,
-                    creditPreferences.sms && styles.checkedCheckbox,
-                  ]}>
-                  {creditPreferences.sms && (
-                    <Icon name="check" size={16} color={Colors.white} />
-                  )}
-                </View>
-                <Text style={styles.preferenceText}>SMS</Text>
-              </TouchableOpacity>
+                label="SMS"
+                style={styles.preferenceCheckbox}
+              />
             </View>
           </View>
         </View>
@@ -308,32 +280,12 @@ const styles = StyleSheet.create({
   },
   preferencesRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+
     alignItems: 'center',
+    gap: 18,
   },
-  preferenceItem: {
-    flexDirection: 'row',
-    flex: 1,
-    alignItems: 'center',
-  },
-  checkboxContainer: {
-    marginRight: 12,
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkedCheckbox: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
-  },
-  preferenceText: {
-    fontSize: 14,
-    fontWeight: '400',
-    color: '#111111',
+  preferenceCheckbox: {
+    marginBottom: 0,
   },
 });
 

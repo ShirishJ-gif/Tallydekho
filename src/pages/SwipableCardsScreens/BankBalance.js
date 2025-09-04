@@ -24,52 +24,21 @@ const BankBalance = () => {
     },
     {
       id: 2,
-      title: 'HDFC Bank',
-      value: '₹1,12,50,000',
-      icon: 'sunset',
-      iconColor: '#3B82F6',
-      change: '+8.5%',
-    },
-    {
-      id: 3,
-      title: 'SBI Bank',
-      value: '₹75,00,000',
-      icon: 'home',
-      iconColor: '#8B5CF6',
-      change: '+15.2%',
-    },
-    {
-      id: 4,
-      title: 'ICICI Bank',
-      value: '₹45,00,000',
+      title: 'Inflow Today',
+      value: '₹1.27M',
       icon: 'trending-up',
       iconColor: '#F59E0B',
       change: '+6.8%',
     },
     {
-      id: 5,
-      title: 'Axis Bank',
-      value: '₹38,00,000',
+      id: 3,
+      title: 'Outflow Today',
+      value: '₹7.4M',
       icon: 'dollar-sign',
       iconColor: '#EF4444',
       change: '+9.1%',
     },
-    {
-      id: 6,
-      title: 'This Month',
-      value: '₹12,50,000',
-      icon: 'calendar',
-      iconColor: '#06B6D4',
-      change: '+18.9%',
-    },
-    {
-      id: 7,
-      title: 'Last Month',
-      value: '₹8,90,000',
-      icon: 'bar-chart-2',
-      iconColor: '#84CC16',
-      change: '+4.2%',
-    },
+    
   ];
 
   // Bank account cards data

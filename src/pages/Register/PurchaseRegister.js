@@ -22,14 +22,16 @@ const PurchaseRegister = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPurchases, setSelectedPurchases] = useState([]);
 
-  // Mock data for purchases
+  // Mock data for purchases with full date information
   const purchases = [
     {
       id: 1,
       status: 'Paid',
       reference: 'PO-001',
       vendor: 'Tech Supplies Ltd.',
-      date: '11/01/25 | 09:00 AM',
+      date: '10 Jul',
+      fullDate: '10/07/2025', // DD/MM/YYYY format for display
+      time: '09:00 AM',
       amount: '₹45,000',
       isReceived: true,
       category: 'Electronics',
@@ -39,7 +41,9 @@ const PurchaseRegister = () => {
       status: 'Paid',
       reference: 'PO-002',
       vendor: 'Raw Materials Co.',
-      date: '11/01/25 | 08:30 AM',
+      date: '11 Jul',
+      fullDate: '11/07/2025',
+      time: '08:30 AM',
       amount: '₹28,500',
       isReceived: false,
       category: 'Raw Materials',
@@ -49,10 +53,48 @@ const PurchaseRegister = () => {
       status: 'Unpaid',
       reference: 'PO-003',
       vendor: 'Packaging Solutions',
-      date: '11/01/25 | 08:00 AM',
+      date: '12 Jul',
+      fullDate: '12/07/2025',
+      time: '08:00 AM',
       amount: '₹12,800',
       isReceived: true,
       category: 'Packaging',
+    },
+    {
+      id: 4,
+      status: 'Unpaid',
+      reference: 'PO-004',
+      vendor: 'Office Supplies Inc.',
+      date: '13 Jul',
+      fullDate: '13/07/2025',
+      time: '07:30 PM',
+      amount: '₹8,900',
+      isReceived: false,
+      category: 'Office Supplies',
+    },
+    {
+      id: 5,
+      status: 'Paid',
+      reference: 'PO-005',
+      vendor: 'Machinery Corp.',
+      date: '14 Jul',
+      fullDate: '14/07/2025',
+      time: '06:45 PM',
+      amount: '₹67,300',
+      isReceived: true,
+      category: 'Machinery',
+    },
+    {
+      id: 6,
+      status: 'Unpaid',
+      reference: 'PO-006',
+      vendor: 'Software Solutions',
+      date: '15 Jul',
+      fullDate: '15/07/2025',
+      time: '05:15 PM',
+      amount: '₹23,400',
+      isReceived: false,
+      category: 'Software',
     },
   ];
 
@@ -144,11 +186,13 @@ const PurchaseRegister = () => {
           {/* Second row: Icon + Vendor + Amount */}
           <View style={styles.purchaseMainRow}>
             <IconContainer iconConfig={iconConfig}>
-             <Feather name="arrow-down-left" size={16} color="#10B981" />
+              <Feather name="arrow-down-left" size={16} color="#10B981" />
             </IconContainer>
             <View style={styles.vendorInfo}>
               <Text style={styles.vendorName}>{purchase.vendor}</Text>
-              <Text style={styles.purchaseDate}>{purchase.date}</Text>
+              <Text style={styles.purchaseDate}>
+                {purchase.fullDate} | {purchase.time}
+              </Text>
             </View>
             <Text style={styles.purchaseAmount}>{purchase.amount}</Text>
           </View>
@@ -158,7 +202,7 @@ const PurchaseRegister = () => {
   };
 
   // Configuration for common component
-  const filters = ['June 25', 'Status'];
+  const filters = ['Period', 'Status'];
   const summaryCards = [
     {label: 'Total', value: '₹95,200'},
     {label: 'Tax', value: '₹17,136'},
@@ -194,7 +238,7 @@ const PurchaseRegister = () => {
           filters={filters}
           summaryCards={summaryCards}
           sectionTitle="Purchase Orders"
-          shareButtonText="Share"
+          shareButtonText={`Share ${selectedPurchases.length} Purchase Order(s)`}
           shareButtonColor="#07624C"
         />
       </ErrorBoundary>

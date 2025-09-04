@@ -16,6 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
+import {Checkbox} from '../../common/HelperComponents';
 
 const CompanyInformation = () => {
   const navigation = useNavigation();
@@ -182,7 +183,9 @@ const CompanyInformation = () => {
               <View style={styles.logoContainer}>
                 <View style={styles.logoBackground}>
                   <Image
-                    source={selectedImage || require('../../../assets/logo.png')}
+                    source={
+                      selectedImage || require('../../../assets/logo.png')
+                    }
                     style={styles.logo}
                     defaultSource={require('../../../assets/logo.png')}
                   />
@@ -337,26 +340,13 @@ const CompanyInformation = () => {
               )}
             </View>
 
-            {/* Books Lock Date */}
-            <View style={styles.checkboxGroup}>
-              <TouchableOpacity
-                style={styles.checkboxContainer}
-                onPress={() =>
-                  updateFormData('booksLockDate', !formData.booksLockDate)
-                }
-                activeOpacity={0.7}>
-                <View
-                  style={[
-                    styles.checkbox,
-                    formData.booksLockDate && styles.checkedCheckbox,
-                  ]}>
-                  {formData.booksLockDate && (
-                    <Icon name="check" size={16} color={Colors.white} />
-                  )}
-                </View>
-                <Text style={styles.checkboxLabel}>30 days after FY end</Text>
-              </TouchableOpacity>
-            </View>
+            <Checkbox
+              checked={formData.booksLockDate}
+              onPress={() =>
+                updateFormData('booksLockDate', !formData.booksLockDate)
+              }
+              label="30 days after FY end"
+            />
 
             {/* Phone */}
             <View style={styles.inputGroup}>
@@ -527,33 +517,6 @@ const styles = StyleSheet.create({
   selectedOptionText: {
     color: '#10B981',
     fontWeight: '500',
-  },
-  checkboxGroup: {
-    marginBottom: 20,
-  },
-  checkboxContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 4,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginRight: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-  },
-  checkedCheckbox: {
-    backgroundColor: '#10B981',
-    borderColor: '#10B981',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#374151',
   },
 });
 

@@ -88,7 +88,7 @@ const DailyOutflowChart = ({
       return {
         value: Math.round(value),
         label: formatCurrency(Math.round(value)),
-        y: (i / (steps - 1)) * chartDimensions.chartHeight + 15,
+        y: (i / (steps - 1)) * chartDimensions.chartHeight + 8,
       };
     });
   }, [chartDimensions]);
@@ -287,8 +287,8 @@ const DailyOutflowChart = ({
           {yAxisLabels.map((label, idx) => (
             <SvgText
               key={`y-${idx}`}
-              x={32}
-              y={label.y + 5}
+              x={35}
+              y={label.y + 6}
               fontSize="10"
               fill="#8F939E"
               textAnchor="end"
@@ -351,8 +351,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '500',
     color: '#111',
     marginBottom: 12,
   },

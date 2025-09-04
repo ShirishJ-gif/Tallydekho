@@ -10,10 +10,10 @@ import Svg, {
 } from 'react-native-svg';
 
 const {width} = Dimensions.get('window');
-const CHART_WIDTH = width - 48; // Account for padding
+const CHART_WIDTH = width - 24; // Reduced padding to accommodate more spacing
 const CHART_HEIGHT = 200;
 const BAR_WIDTH = 18;
-const BAR_SPACING = 38;
+const BAR_SPACING = 50;
 
 const ReceiptsVsPaymentsChart = ({data = []}) => {
   const maxValue = Math.max(
@@ -47,7 +47,7 @@ const ReceiptsVsPaymentsChart = ({data = []}) => {
       <SvgText
         key={label}
         x={0}
-        y={index * step + 12}
+        y={index * step + 8}
         fontSize="10"
         fill="#6B7280"
         textAnchor="start">
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#111827',
     marginBottom: 12,

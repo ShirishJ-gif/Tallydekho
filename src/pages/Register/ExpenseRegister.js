@@ -22,14 +22,17 @@ const ExpenseRegister = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExpenses, setSelectedExpenses] = useState([]);
 
-  // Mock data for expenses
+  // Mock data for expenses with full date information
   const expenses = [
     {
       id: 1,
       status: 'Paid',
+      type: 'Direct',
       reference: 'EXP-001',
       vendor: 'Office Supplies Co.',
-      date: '11/01/25 | 09:00 AM',
+      date: '10 Jul',
+      fullDate: '10/07/2025', // DD/MM/YYYY format for display
+      time: '09:00 AM',
       amount: '₹2,500',
       isPaid: true,
       category: 'Office Supplies',
@@ -37,9 +40,12 @@ const ExpenseRegister = () => {
     {
       id: 2,
       status: 'Unpaid',
+      type: 'Direct',
       reference: 'EXP-002',
       vendor: 'Internet Provider',
-      date: '11/01/25 | 08:30 AM',
+      date: '11 Jul',
+      fullDate: '11/07/2025',
+      time: '08:30 AM',
       amount: '₹1,200',
       isPaid: false,
       category: 'Utilities',
@@ -47,12 +53,54 @@ const ExpenseRegister = () => {
     {
       id: 3,
       status: 'Paid',
+      type: 'Indirect',
       reference: 'EXP-003',
       vendor: 'Cleaning Services',
-      date: '11/01/25 | 08:00 AM',
+      date: '12 Jul',
+      fullDate: '12/07/2025',
+      time: '08:00 AM',
       amount: '₹3,800',
       isPaid: true,
       category: 'Services',
+    },
+    {
+      id: 4,
+      status: 'Unpaid',
+      type: 'Indirect',
+      reference: 'EXP-004',
+      vendor: 'Marketing Agency',
+      date: '13 Jul',
+      fullDate: '13/07/2025',
+      time: '07:30 PM',
+      amount: '₹5,600',
+      isPaid: false,
+      category: 'Marketing',
+    },
+    {
+      id: 5,
+      status: 'Paid',
+      type: 'Direct',
+      reference: 'EXP-005',
+      vendor: 'Electricity Board',
+      date: '14 Jul',
+      fullDate: '14/07/2025',
+      time: '06:45 PM',
+      amount: '₹4,200',
+      isPaid: true,
+      category: 'Utilities',
+    },
+    {
+      id: 6,
+      status: 'Unpaid',
+      type: 'Indirect',
+      reference: 'EXP-006',
+      vendor: 'Legal Services',
+      date: '15 Jul',
+      fullDate: '15/07/2025',
+      time: '05:15 PM',
+      amount: '₹8,900',
+      isPaid: false,
+      category: 'Legal',
     },
   ];
 
@@ -148,7 +196,9 @@ const ExpenseRegister = () => {
             </IconContainer>
             <View style={styles.vendorInfo}>
               <Text style={styles.vendorName}>{expense.vendor}</Text>
-              <Text style={styles.expenseDate}>{expense.date}</Text>
+              <Text style={styles.expenseDate}>
+                {expense.fullDate} | {expense.time}
+              </Text>
             </View>
             <Text style={styles.expenseAmount}>{expense.amount}</Text>
           </View>
@@ -158,7 +208,7 @@ const ExpenseRegister = () => {
   };
 
   // Configuration for common component
-  const filters = ['June 25', 'Direct', 'Payment'];
+  const filters = ['Period', 'Type'];
   const summaryCards = [
     {label: 'Total', value: '₹16,400'},
     {label: 'Tax', value: '₹2,940'},
@@ -192,8 +242,10 @@ const ExpenseRegister = () => {
           filters={filters}
           summaryCards={summaryCards}
           sectionTitle="List Of Expenses"
-          shareButtonText="Share"
+          shareButtonText={`Share ${selectedExpenses.length} Expense(s)`}
           shareButtonColor="#07624C"
+          typeOptions={['All', 'Direct', 'Indirect']}
+          additionalFilters={['Status']}
         />
       </ErrorBoundary>
     </>

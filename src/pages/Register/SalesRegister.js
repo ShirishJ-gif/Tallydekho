@@ -11,22 +11,27 @@ import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
-import RegisterComponent, { CommonCardRenderer, IconContainer, StatusRow } from './common/RegisterComponent';
-
+import RegisterComponent, {
+  CommonCardRenderer,
+  IconContainer,
+  StatusRow,
+} from './common/RegisterComponent';
 
 const SalesRegister = () => {
   const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedInvoices, setSelectedInvoices] = useState([]);
 
-  // Mock data for sales invoices
+  // Mock data for sales invoices with full date information
   const salesInvoices = [
     {
       id: 1,
       status: 'Paid',
       reference: 'INV-30975',
       customer: 'ABC Traders',
-      date: '11/01/25 | 09:00 AM',
+      date: '10 Jul',
+      fullDate: '10/07/2025', // DD/MM/YYYY format for display
+      time: '09:00 AM',
       amount: '₹42,500',
       isPaid: true,
       category: 'Electronics',
@@ -36,7 +41,9 @@ const SalesRegister = () => {
       status: 'Unpaid',
       reference: 'INV-30976',
       customer: 'PQR Exports',
-      date: '11/01/25 | 08:30 AM',
+      date: '11 Jul',
+      fullDate: '11/07/2025',
+      time: '08:30 AM',
       amount: '₹38,200',
       isPaid: false,
       category: 'Textiles',
@@ -46,20 +53,48 @@ const SalesRegister = () => {
       status: 'Paid',
       reference: 'INV-30977',
       customer: 'XYZ Retail',
-      date: '11/01/25 | 08:00 AM',
+      date: '12 Jul',
+      fullDate: '12/07/2025',
+      time: '08:00 AM',
       amount: '₹55,800',
       isPaid: true,
       category: 'Electronics',
     },
     {
       id: 4,
-      status: 'Paid',
+      status: 'Unpaid',
       reference: 'INV-30978',
       customer: 'LMN Industries',
-      date: '10/01/25 | 07:30 PM',
+      date: '13 Jul',
+      fullDate: '13/07/2025',
+      time: '07:30 PM',
       amount: '₹28,900',
-      isPaid: true,
+      isPaid: false,
       category: 'Machinery',
+    },
+    {
+      id: 5,
+      status: 'Paid',
+      reference: 'INV-30979',
+      customer: 'DEF Corporation',
+      date: '14 Jul',
+      fullDate: '14/07/2025',
+      time: '06:45 PM',
+      amount: '₹67,300',
+      isPaid: true,
+      category: 'Automotive',
+    },
+    {
+      id: 6,
+      status: 'Unpaid',
+      reference: 'INV-30980',
+      customer: 'GHI Solutions',
+      date: '15 Jul',
+      fullDate: '15/07/2025',
+      time: '05:15 PM',
+      amount: '₹23,400',
+      isPaid: false,
+      category: 'Software',
     },
   ];
 
@@ -155,7 +190,9 @@ const SalesRegister = () => {
             </IconContainer>
             <View style={styles.customerInfo}>
               <Text style={styles.customerName}>{invoice.customer}</Text>
-              <Text style={styles.invoiceDate}>{invoice.date}</Text>
+              <Text style={styles.invoiceDate}>
+                {invoice.fullDate} | {invoice.time}
+              </Text>
             </View>
             <Text style={styles.invoiceAmount}>{invoice.amount}</Text>
           </View>
@@ -165,7 +202,7 @@ const SalesRegister = () => {
   };
 
   // Configuration for common component
-  const filters = ['June 25', 'Status'];
+  const filters = ['Period', 'Status'];
   const summaryCards = [
     {label: 'Total', value: '₹1,274,560'},
     {label: 'Tax', value: '₹14,380'},

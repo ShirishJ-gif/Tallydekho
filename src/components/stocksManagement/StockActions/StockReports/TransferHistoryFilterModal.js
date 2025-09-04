@@ -11,15 +11,19 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import {CustomBottomButton} from '../../../common';
+import CustomCalendar from '../../../common/Calender';
+import {Calendar} from 'react-native-calendars';
 
 const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
-  const [fromDate, setFromDate] = useState('01/02/2025');
-  const [toDate, setToDate] = useState('01/02/2025');
+  const [dateRange, setDateRange] = useState({startDate: null, endDate: null});
   const [sourceWarehouse, setSourceWarehouse] = useState('');
   const [destinationWarehouse, setDestinationWarehouse] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('In Transit');
   const [showSourceDropdown, setShowSourceDropdown] = useState(false);
   const [showDestinationDropdown, setShowDestinationDropdown] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDateField, setSelectedDateField] = useState(null);
 
   const statusOptions = [
     {id: 'draft', label: 'Draft'},
@@ -29,23 +33,60 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
   ];
 
   const warehouseOptions = [
-    'Jaipur Delhi',
-    'Mumbai Central',
-    'Bangalore South',
-    'Hyderabad Central',
-    'Kolkata East',
-    'Chennai Central',
-    'Pune Hub',
+    'Main Warehouse',
+    'Central Hub',
+    'North Branch',
+    'South Depot',
+    'West Storage',
+    'East Facility',
+    'Tech Warehouse',
+    'Port Storage',
+    'Metro Hub',
+    'Suburban Depot',
+    'Regional Center',
+    'Local Storage',
   ];
 
   const handleStatusSelect = useCallback(status => {
     setSelectedStatus(status);
   }, []);
 
+  const formatDateForDisplay = useCallback(dateString => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  }, []);
+
+  const handleDatePress = useCallback(field => {
+    setSelectedDateField(field);
+    setShowCalendar(true);
+  }, []);
+
+  const handleDateSelected = useCallback(
+    day => {
+      const selectedDate = new Date(day.dateString);
+      const formattedDate = selectedDate.toISOString().split('T')[0]; // YYYY-MM-DD format
+
+      if (selectedDateField === 'from') {
+        setDateRange(prev => ({...prev, startDate: formattedDate}));
+      } else if (selectedDateField === 'to') {
+        setDateRange(prev => ({...prev, endDate: formattedDate}));
+      }
+
+      setShowCalendar(false);
+      setSelectedDateField(null);
+    },
+    [selectedDateField],
+  );
+
   const handleApplyFilters = useCallback(() => {
     const filters = {
-      fromDate,
-      toDate,
+      fromDate: dateRange.startDate,
+      toDate: dateRange.endDate,
       sourceWarehouse,
       destinationWarehouse,
       status: selectedStatus,
@@ -53,8 +94,7 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
     onApplyFilters(filters);
     onClose();
   }, [
-    fromDate,
-    toDate,
+    dateRange,
     sourceWarehouse,
     destinationWarehouse,
     selectedStatus,
@@ -63,8 +103,7 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
   ]);
 
   const handleReset = useCallback(() => {
-    setFromDate('01/02/2025');
-    setToDate('01/02/2025');
+    setDateRange({startDate: null, endDate: null});
     setSourceWarehouse('');
     setDestinationWarehouse('');
     setSelectedStatus('In Transit');
@@ -80,174 +119,217 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
   }, [onClose]);
 
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="slide"
-      onRequestClose={handleClose}
-      statusBarTranslucent={true}>
-      <TouchableWithoutFeedback onPress={handleClose}>
-        <View style={styles.overlay}>
-          <TouchableWithoutFeedback onPress={() => {}}>
-            <View style={styles.modalContainer}>
-              <View style={styles.header}>
-                <Text style={styles.headerTitle}>Filter</Text>
-                <TouchableOpacity
-                  style={styles.closeButton}
-                  onPress={handleClose}>
-                  <Feather name="x" size={24} color="#666" />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView
-                style={styles.content}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.scrollContent}>
-                {/* Date Range Filter */}
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Date range</Text>
-                  <View style={styles.dateInputGroup}>
-                    <View style={styles.dateInput}>
-                      <Feather name="calendar" size={16} color="#8F939E" />
-                      <TextInput
-                        style={styles.dateTextInput}
-                        value={fromDate}
-                        onChangeText={setFromDate}
-                        placeholder="DD/MM/YYYY"
-                        placeholderTextColor="#8F939E"
-                      />
-                    </View>
-                    <Text style={styles.dateLabel}>To</Text>
-                    <View style={styles.dateInput}>
-                      <Feather name="calendar" size={16} color="#8F939E" />
-                      <TextInput
-                        style={styles.dateTextInput}
-                        value={toDate}
-                        onChangeText={setToDate}
-                        placeholder="DD/MM/YYYY"
-                        placeholderTextColor="#8F939E"
-                      />
-                    </View>
-                  </View>
-                </View>
-
-                {/* Source Warehouse Filter */}
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Source WH</Text>
+    <>
+      <Modal
+        visible={visible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={handleClose}
+        statusBarTranslucent={true}>
+        <TouchableWithoutFeedback onPress={handleClose}>
+          <View style={styles.overlay}>
+            <TouchableWithoutFeedback onPress={() => {}}>
+              <View style={styles.modalContainer}>
+                <View style={styles.header}>
+                  <Text style={styles.headerTitle}>Filter</Text>
                   <TouchableOpacity
-                    style={styles.dropdownField}
-                    onPress={() => setShowSourceDropdown(!showSourceDropdown)}>
-                    <Text
-                      style={[
-                        styles.dropdownText,
-                        !sourceWarehouse && styles.placeholderText,
-                      ]}>
-                      {sourceWarehouse || 'Select Category'}
-                    </Text>
-                    <Feather name="chevron-down" size={16} color="#8F939E" />
+                    style={styles.closeButton}
+                    onPress={handleClose}>
+                    <Feather name="x" size={24} color="#666" />
                   </TouchableOpacity>
-
-                  {showSourceDropdown && (
-                    <View style={styles.dropdownOptions}>
-                      {warehouseOptions.map((warehouse, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={styles.dropdownOption}
-                          onPress={() => {
-                            setSourceWarehouse(warehouse);
-                            setShowSourceDropdown(false);
-                          }}>
-                          <Text style={styles.dropdownOptionText}>
-                            {warehouse}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
                 </View>
 
-                {/* Destination Warehouse Filter */}
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Destination WH</Text>
-                  <TouchableOpacity
-                    style={styles.dropdownField}
-                    onPress={() =>
-                      setShowDestinationDropdown(!showDestinationDropdown)
-                    }>
-                    <Text
-                      style={[
-                        styles.dropdownText,
-                        !destinationWarehouse && styles.placeholderText,
-                      ]}>
-                      {destinationWarehouse || 'Select Category'}
-                    </Text>
-                    <Feather name="chevron-down" size={16} color="#8F939E" />
-                  </TouchableOpacity>
-
-                  {showDestinationDropdown && (
-                    <View style={styles.dropdownOptions}>
-                      {warehouseOptions.map((warehouse, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={styles.dropdownOption}
-                          onPress={() => {
-                            setDestinationWarehouse(warehouse);
-                            setShowDestinationDropdown(false);
-                          }}>
-                          <Text style={styles.dropdownOptionText}>
-                            {warehouse}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
-                </View>
-
-                {/* Status Filter */}
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Status</Text>
-                  <View style={styles.statusChipsContainer}>
-                    {statusOptions.map(status => (
+                <ScrollView
+                  style={styles.content}
+                  showsVerticalScrollIndicator={false}
+                  contentContainerStyle={styles.scrollContent}>
+                  {/* Date Range Filter */}
+                  <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Date range</Text>
+                    <View style={styles.dateInputGroup}>
                       <TouchableOpacity
-                        key={status.id}
-                        style={[
-                          styles.statusChip,
-                          selectedStatus === status.label &&
-                            styles.statusChipSelected,
-                        ]}
-                        onPress={() => handleStatusSelect(status.label)}>
-                        <Text
-                          style={[
-                            styles.statusChipText,
-                            selectedStatus === status.label &&
-                              styles.statusChipTextSelected,
-                          ]}>
-                          {status.label}
+                        style={styles.dateInput}
+                        onPress={() => handleDatePress('from')}>
+                        <Feather name="calendar" size={16} color="#8F939E" />
+                        <Text style={styles.dateTextInput}>
+                          {dateRange.startDate
+                            ? formatDateForDisplay(dateRange.startDate)
+                            : 'From Date'}
                         </Text>
                       </TouchableOpacity>
-                    ))}
+                      <Text style={styles.dateLabel}>To</Text>
+                      <TouchableOpacity
+                        style={styles.dateInput}
+                        onPress={() => handleDatePress('to')}>
+                        <Feather name="calendar" size={16} color="#8F939E" />
+                        <Text style={styles.dateTextInput}>
+                          {dateRange.endDate
+                            ? formatDateForDisplay(dateRange.endDate)
+                            : 'To Date'}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
                   </View>
-                </View>
-              </ScrollView>
 
-              {/* Bottom Actions */}
-              <View style={styles.bottomActions}>
-                <TouchableOpacity
-                  style={styles.resetButton}
-                  onPress={handleReset}>
-                  <Text style={styles.resetButtonText}>Reset</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.applyButton}
-                  onPress={handleApplyFilters}>
-                  <Text style={styles.applyButtonText}>Apply</Text>
-                </TouchableOpacity>
+                  {/* Source Warehouse Filter */}
+                  <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Source WH</Text>
+                    <TouchableOpacity
+                      style={styles.dropdownField}
+                      onPress={() =>
+                        setShowSourceDropdown(!showSourceDropdown)
+                      }>
+                      <Text
+                        style={[
+                          styles.dropdownText,
+                          !sourceWarehouse && styles.placeholderText,
+                        ]}>
+                        {sourceWarehouse || 'Select Category'}
+                      </Text>
+                      <Feather name="chevron-down" size={16} color="#8F939E" />
+                    </TouchableOpacity>
+
+                    {showSourceDropdown && (
+                      <View style={styles.dropdownOptions}>
+                        {warehouseOptions.map((warehouse, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            style={styles.dropdownOption}
+                            onPress={() => {
+                              setSourceWarehouse(warehouse);
+                              setShowSourceDropdown(false);
+                            }}>
+                            <Text style={styles.dropdownOptionText}>
+                              {warehouse}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Destination Warehouse Filter */}
+                  <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Destination WH</Text>
+                    <TouchableOpacity
+                      style={styles.dropdownField}
+                      onPress={() =>
+                        setShowDestinationDropdown(!showDestinationDropdown)
+                      }>
+                      <Text
+                        style={[
+                          styles.dropdownText,
+                          !destinationWarehouse && styles.placeholderText,
+                        ]}>
+                        {destinationWarehouse || 'Select Category'}
+                      </Text>
+                      <Feather name="chevron-down" size={16} color="#8F939E" />
+                    </TouchableOpacity>
+
+                    {showDestinationDropdown && (
+                      <View style={styles.dropdownOptions}>
+                        {warehouseOptions.map((warehouse, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            style={styles.dropdownOption}
+                            onPress={() => {
+                              setDestinationWarehouse(warehouse);
+                              setShowDestinationDropdown(false);
+                            }}>
+                            <Text style={styles.dropdownOptionText}>
+                              {warehouse}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Status Filter */}
+                  <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Status</Text>
+                    <View style={styles.statusChipsContainer}>
+                      {statusOptions.map(status => (
+                        <TouchableOpacity
+                          key={status.id}
+                          style={[
+                            styles.statusChip,
+                            selectedStatus === status.label &&
+                              styles.statusChipSelected,
+                          ]}
+                          onPress={() => handleStatusSelect(status.label)}>
+                          <Text
+                            style={[
+                              styles.statusChipText,
+                              selectedStatus === status.label &&
+                                styles.statusChipTextSelected,
+                            ]}>
+                            {status.label}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+                </ScrollView>
               </View>
-            </View>
-          </TouchableWithoutFeedback>
-        </View>
-      </TouchableWithoutFeedback>
-    </Modal>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+        <CustomBottomButton buttonText="Save" onPress={handleApplyFilters} />
+      </Modal>
+
+      {/* Calendar Modal */}
+      <Modal
+        visible={showCalendar}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowCalendar(false)}>
+        <TouchableWithoutFeedback onPress={() => setShowCalendar(false)}>
+          <View style={styles.calendarOverlay}>
+            <TouchableWithoutFeedback onPress={() => {}}>
+              <View style={styles.calendarContainer}>
+                <View style={styles.calendarHeader}>
+                  <Text style={styles.calendarTitle}>
+                    Select {selectedDateField === 'from' ? 'From' : 'To'} Date
+                  </Text>
+                  <TouchableOpacity
+                    style={styles.calendarCloseButton}
+                    onPress={() => setShowCalendar(false)}>
+                    <Feather name="x" size={24} color="#666" />
+                  </TouchableOpacity>
+                </View>
+                <Calendar
+                  onDayPress={handleDateSelected}
+                  markedDates={{
+                    [new Date().toISOString().split('T')[0]]: {
+                      selected: true,
+                      selectedColor: '#16C47F',
+                    },
+                  }}
+                  theme={{
+                    backgroundColor: Colors.white,
+                    calendarBackground: Colors.white,
+                    textSectionTitleColor: '#9291A5',
+                    todayTextColor: '#16C47F',
+                    selectedDayBackgroundColor: '#16C47F',
+                    selectedDayTextColor: Colors.white,
+                    arrowColor: '#16C47F',
+                    monthTextColor: '#1A1A1A',
+                    indicatorColor: '#16C47F',
+                    textDayFontWeight: '300',
+                    textMonthFontWeight: 'bold',
+                    textDayHeaderFontWeight: '300',
+                    textDayFontSize: 16,
+                    textMonthFontSize: 16,
+                    textDayHeaderFontSize: 13,
+                  }}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+    </>
   );
 };
 
@@ -258,7 +340,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContainer: {
-    backgroundColor: '#F4F5FA',
+    backgroundColor: '#f6f9fc',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     maxHeight: '85%',
@@ -275,7 +357,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   headerTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#333',
   },
@@ -284,14 +366,12 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 12,
-    paddingTop: 10,
   },
   scrollContent: {
     paddingBottom: 20,
-    paddingTop: 8,
   },
   section: {
-    marginBottom: 16,
+    marginBottom: 10,
   },
   sectionTitle: {
     fontSize: 12,
@@ -371,8 +451,6 @@ const styles = StyleSheet.create({
   dropdownOption: {
     paddingHorizontal: 12,
     paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
   },
   dropdownOptionText: {
     fontSize: 14,
@@ -407,38 +485,59 @@ const styles = StyleSheet.create({
     color: '#111',
     fontWeight: '500',
   },
-  bottomActions: {
+  dateInputGroup: {
     flexDirection: 'row',
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    backgroundColor: '#FFF',
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
+    alignItems: 'center',
     gap: 12,
   },
-  resetButton: {
+  dateInput: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
-    paddingVertical: 16,
-    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    gap: 8,
+  },
+  dateTextInput: {
+    flex: 1,
+    fontSize: 14,
+    color: '#1A1A1A',
+  },
+  dateLabel: {
+    fontSize: 14,
+    color: '#8F939E',
+    fontWeight: '500',
+  },
+  calendarOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  resetButtonText: {
-    color: '#666',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  applyButton: {
-    flex: 1,
-    backgroundColor: '#07624C',
-    paddingVertical: 16,
+  calendarContainer: {
+    backgroundColor: Colors.white,
     borderRadius: 12,
-    alignItems: 'center',
+    padding: 16,
+    width: '90%',
+    maxWidth: 350,
   },
-  applyButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  calendarTitle: {
+    fontSize: 18,
     fontWeight: '600',
+    color: '#1A1A1A',
+  },
+  calendarCloseButton: {
+    padding: 4,
   },
 });
 

@@ -26,47 +26,75 @@ const CashRegister = () => {
   const transactions = [
     {
       id: 1,
-      status: 'Completed',
       reference: 'DEP-114',
       description: 'Payment to SBI',
-      date: '10 Jul | 09:00 AM',
+      date: '12 Jul',
       amount: '₹15,000',
       type: 'payment',
       bank: 'SBI',
-      isCompleted: true,
     },
     {
       id: 2,
-      status: 'Completed',
       reference: 'DEP-113',
       description: 'Deposit to ICICI Bank',
-      date: '10 Jul | 08:30 AM',
+      date: '11 Mar',
       amount: '₹15,000',
       type: 'payment',
       bank: 'ICICI',
-      isCompleted: true,
     },
     {
       id: 3,
-      status: 'Completed',
       reference: 'DEP-112',
       description: 'Transfer to Axis Bank',
-      date: '10 Jul | 08:00 AM',
+      date: '12 Mar',
       amount: '₹15,000',
       type: 'payment',
       bank: 'Axis',
-      isCompleted: true,
     },
     {
       id: 4,
-      status: 'Completed',
       reference: 'DEP-111',
       description: 'Cash Receipt',
-      date: '9 Jul | 07:30 PM',
+      date: '9 Jan',
       amount: '₹25,000',
       type: 'receipt',
       bank: 'Cash',
-      isCompleted: true,
+    },
+    {
+      id: 5,
+      reference: 'DEP-110',
+      description: 'Payment to HDFC',
+      date: '8 Jul',
+      amount: '₹30,000',
+      type: 'payment',
+      bank: 'HDFC',
+    },
+    {
+      id: 6,
+      reference: 'DEP-109',
+      description: 'Cash Receipt',
+      date: '7 Jul',
+      amount: '₹45,000',
+      type: 'receipt',
+      bank: 'Cash',
+    },
+    {
+      id: 7,
+      reference: 'DEP-108',
+      description: 'Transfer to Kotak',
+      date: '6 Jul',
+      amount: '₹20,000',
+      type: 'payment',
+      bank: 'Kotak',
+    },
+    {
+      id: 8,
+      reference: 'DEP-107',
+      description: 'Cash Receipt',
+      date: '5 Jul',
+      amount: '₹35,000',
+      type: 'receipt',
+      bank: 'Cash',
     },
   ];
 
@@ -124,10 +152,6 @@ const CashRegister = () => {
   };
 
   // Configuration objects
-  const statusConfig = {
-    getColor: status => (status === 'Completed' ? '#10B981' : '#EF4444'),
-  };
-
   const iconConfig = {
     backgroundColor: '#F0F2F9',
   };
@@ -143,16 +167,12 @@ const CashRegister = () => {
         isSelected={isSelected}
         onPress={handleTap}
         onLongPress={handleLongPress}
-        statusConfig={statusConfig}
+        // statusConfig={statusConfig}
         iconConfig={iconConfig}>
         <View style={styles.transactionContent}>
-          {/* Top row: Status + Reference */}
+          {/* Top row: Reference only (no status) */}
           <View style={styles.transactionHeader}>
-            <StatusRow
-              status={transaction.status}
-              reference={transaction.reference}
-              statusConfig={statusConfig}
-            />
+            <StatusRow reference={transaction.reference} showStatus={false} />
           </View>
 
           {/* Second row: Icon + Description + Amount */}
@@ -211,8 +231,9 @@ const CashRegister = () => {
           filters={filters}
           summaryCards={summaryCards}
           sectionTitle="List Transactions"
-          shareButtonText="Share"
+          shareButtonText={`Share ${selectedTransactions.length} Transaction(s)`}
           shareButtonColor="#07624C"
+          typeOptions={['All', 'Inflow', 'Outflow']}
         />
       </ErrorBoundary>
     </>
@@ -234,17 +255,17 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   transactionDescription: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: 4,
+    fontSize: 12,
+    fontWeight: '500',
+    color: '#000',
   },
   transactionHeader: {
     marginBottom: 4,
   },
   transactionDate: {
-    fontSize: 12,
-    color: '#6B7280',
+    fontSize: 10,
+    color: '#667085',
+    fontWeight: '400',
   },
   transactionAmount: {
     fontSize: 14,

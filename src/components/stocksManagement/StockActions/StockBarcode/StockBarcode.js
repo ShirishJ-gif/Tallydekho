@@ -62,14 +62,95 @@ const StockBarcode = () => {
 
   // Dummy data for products
   const [products] = useState([
-    {id: 'PRD-1002-ABC', name: 'Black JBL', quantity: 245},
-    {id: 'PRD-1003-DEF', name: 'White JBL', quantity: 189},
-    {id: 'PRD-1004-GHI', name: 'Red JBL', quantity: 156},
-    {id: 'PRD-1005-JKL', name: 'Blue JBL', quantity: 234},
-    {id: 'PRD-1006-MNO', name: 'Green JBL', quantity: 98},
-    {id: 'PRD-1007-PQR', name: 'Yellow JBL', quantity: 167},
-    {id: 'PRD-1008-STU', name: 'Purple JBL', quantity: 145},
-    {id: 'PRD-1009-VWX', name: 'Orange JBL', quantity: 223},
+    // Audio Products
+    {id: 'PRD-1002-ABC', name: 'Black JBL Speaker', quantity: 245},
+    {id: 'PRD-1003-DEF', name: 'White JBL Speaker', quantity: 189},
+    {id: 'PRD-1004-GHI', name: 'Red JBL Speaker', quantity: 156},
+    {id: 'PRD-1005-JKL', name: 'Blue JBL Speaker', quantity: 234},
+    {id: 'PRD-1006-MNO', name: 'Green JBL Speaker', quantity: 98},
+    {id: 'PRD-1007-PQR', name: 'Yellow JBL Speaker', quantity: 167},
+    {id: 'PRD-1008-STU', name: 'Purple JBL Speaker', quantity: 145},
+    {id: 'PRD-1009-VWX', name: 'Orange JBL Speaker', quantity: 223},
+    {id: 'PRD-1010-YZA', name: 'Sony WH-1000XM4', quantity: 78},
+    {id: 'PRD-1011-BCD', name: 'Bose QuietComfort 35', quantity: 92},
+    {id: 'PRD-1012-EFG', name: 'Samsung Galaxy Buds Pro', quantity: 156},
+    {id: 'PRD-1013-HIJ', name: 'Apple AirPods Pro', quantity: 203},
+    {id: 'PRD-1014-KLM', name: 'Beats Studio3 Wireless', quantity: 134},
+    {id: 'PRD-1015-NOP', name: 'Jabra Elite 85t', quantity: 87},
+
+    // Electronics
+    {id: 'PRD-1016-QRS', name: 'iPhone 14 Pro Max', quantity: 45},
+    {id: 'PRD-1017-TUV', name: 'Samsung Galaxy S23 Ultra', quantity: 67},
+    {id: 'PRD-1018-WXY', name: 'MacBook Pro M2', quantity: 23},
+    {id: 'PRD-1019-ZAB', name: 'Dell XPS 13 Laptop', quantity: 34},
+    {id: 'PRD-1020-CDE', name: 'iPad Pro 12.9"', quantity: 56},
+    {id: 'PRD-1021-FGH', name: 'Samsung Galaxy Tab S9', quantity: 41},
+    {id: 'PRD-1022-IJK', name: 'Apple Watch Series 8', quantity: 89},
+    {id: 'PRD-1023-LMN', name: 'Samsung Galaxy Watch 6', quantity: 73},
+    {id: 'PRD-1024-OPQ', name: 'Nintendo Switch OLED', quantity: 112},
+    {id: 'PRD-1025-RST', name: 'PlayStation 5 Console', quantity: 28},
+    {id: 'PRD-1026-UVW', name: 'Xbox Series X Console', quantity: 31},
+
+    // Computer Accessories
+    {id: 'PRD-1027-XYZ', name: 'Logitech MX Master 3 Mouse', quantity: 156},
+    {id: 'PRD-1028-ABC', name: 'Apple Magic Keyboard', quantity: 89},
+    {id: 'PRD-1029-DEF', name: 'Corsair K100 RGB Keyboard', quantity: 67},
+    {id: 'PRD-1030-GHI', name: 'BenQ PD2700U Monitor', quantity: 34},
+    {id: 'PRD-1031-JKL', name: 'LG 27UK850-W Monitor', quantity: 42},
+    {id: 'PRD-1032-MNO', name: 'Samsung Odyssey G9 Monitor', quantity: 18},
+    {id: 'PRD-1033-PQR', name: 'WD My Passport 2TB SSD', quantity: 234},
+    {id: 'PRD-1034-STU', name: 'SanDisk Extreme Pro 1TB', quantity: 189},
+    {id: 'PRD-1035-VWX', name: 'Seagate Expansion 4TB HDD', quantity: 76},
+
+    // Smart Home
+    {id: 'PRD-1036-YZA', name: 'Amazon Echo Dot 4th Gen', quantity: 298},
+    {id: 'PRD-1037-BCD', name: 'Google Nest Mini', quantity: 245},
+    {id: 'PRD-1038-EFG', name: 'Apple HomePod Mini', quantity: 167},
+    {id: 'PRD-1039-HIJ', name: 'Philips Hue Starter Kit', quantity: 89},
+    {id: 'PRD-1040-KLM', name: 'Ring Video Doorbell Pro', quantity: 134},
+    {id: 'PRD-1041-NOP', name: 'Nest Learning Thermostat', quantity: 67},
+    {id: 'PRD-1042-QRS', name: 'Samsung SmartThings Hub', quantity: 45},
+    {id: 'PRD-1043-TUV', name: 'Wyze Cam v3 Security Camera', quantity: 178},
+    {id: 'PRD-1044-WXY', name: 'Arlo Pro 4 Security Camera', quantity: 92},
+
+    // Gaming
+    {id: 'PRD-1045-ZAB', name: 'Razer DeathAdder V3 Pro', quantity: 123},
+    {id: 'PRD-1046-CDE', name: 'SteelSeries Arctis Pro Wireless', quantity: 87},
+    {id: 'PRD-1047-FGH', name: 'Logitech G Pro X Superlight', quantity: 156},
+    {id: 'PRD-1048-IJK', name: 'Corsair Vengeance RGB Pro RAM', quantity: 234},
+    {id: 'PRD-1049-LMN', name: 'NVIDIA RTX 4080 Graphics Card', quantity: 12},
+    {id: 'PRD-1050-OPQ', name: 'AMD Ryzen 9 7950X CPU', quantity: 23},
+    {
+      id: 'PRD-1051-RST',
+      name: 'ASUS ROG Strix B650-F Motherboard',
+      quantity: 45,
+    },
+    {id: 'PRD-1052-UVW', name: 'Corsair RM850x Power Supply', quantity: 67},
+
+    // Mobile Accessories
+    {id: 'PRD-1053-XYZ', name: 'Anker PowerCore 20000mAh', quantity: 189},
+    {
+      id: 'PRD-1054-ABC',
+      name: 'Belkin Boost Charge Wireless Pad',
+      quantity: 145,
+    },
+    {id: 'PRD-1055-DEF', name: 'Spigen Tough Armor Case', quantity: 267},
+    {id: 'PRD-1056-GHI', name: 'OtterBox Defender Series Case', quantity: 198},
+    {id: 'PRD-1057-JKL', name: 'PopSockets PopGrip', quantity: 345},
+    {id: 'PRD-1058-MNO', name: 'Moment Tele Lens 58mm', quantity: 78},
+    {id: 'PRD-1059-PQR', name: 'DJI OM 5 Gimbal Stabilizer', quantity: 56},
+    {id: 'PRD-1060-STU', name: 'GoPro HERO11 Black', quantity: 34},
+
+    // Office & Productivity
+    {id: 'PRD-1061-VWX', name: 'Canon PIXMA TS8320 Printer', quantity: 89},
+    {id: 'PRD-1062-YZA', name: 'HP LaserJet Pro M404n', quantity: 67},
+    {id: 'PRD-1063-BCD', name: 'Brother HL-L2350DW Printer', quantity: 123},
+    {id: 'PRD-1064-EFG', name: 'Epson EcoTank ET-4760', quantity: 78},
+    {id: 'PRD-1065-HIJ', name: 'Fujitsu ScanSnap iX1500', quantity: 45},
+    {id: 'PRD-1066-KLM', name: 'Logitech C920 HD Webcam', quantity: 167},
+    {id: 'PRD-1067-NOP', name: 'Blue Yeti USB Microphone', quantity: 98},
+    {id: 'PRD-1068-QRS', name: 'Elgato Stream Deck MK.2', quantity: 67},
+    {id: 'PRD-1069-TUV', name: 'Wacom Intuos Pro Tablet', quantity: 34},
   ]);
 
   const toggleSelection = productId => {
@@ -264,7 +345,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    borderRadius: 8,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,

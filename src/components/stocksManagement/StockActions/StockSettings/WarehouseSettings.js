@@ -197,14 +197,14 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginBottom: 16,
+    marginBottom: 12,
     overflow: 'hidden',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
+    padding: 10,
     backgroundColor: '#fff',
   },
   headerLeft: {
@@ -226,8 +226,8 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
   },
   content: {
-    padding: 16,
-    gap: 16,
+    padding: 8,
+    gap: 10,
   },
   warehouseItem: {
     borderWidth: 1,
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
+    padding: 10,
     backgroundColor: '#fff',
   },
   warehouseHeaderLeft: {
@@ -270,19 +270,19 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   warehouseDetails: {
-    padding: 12,
+    padding: 10,
     gap: 12,
   },
   inputRow: {
     flexDirection: 'row',
-    gap: 16,
+    gap: 12,
   },
   inputGroup: {
     flex: 1,
   },
   label: {
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '400',
     color: '#8F939E',
     marginBottom: 6,
   },

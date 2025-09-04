@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginBottom: 16,
+    marginBottom: 12,
     overflow: 'hidden',
   },
   header: {

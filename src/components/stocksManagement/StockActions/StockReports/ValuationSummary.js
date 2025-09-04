@@ -1,10 +1,18 @@
-import React from 'react';
-import {View, Text, StyleSheet, FlatList, ScrollView} from 'react-native';
+import React, {useState, useCallback} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {PieChart} from 'react-native-svg-charts';
 import {Circle, G, Text as SvgText} from 'react-native-svg';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
+import ValuationSummaryFilterModal from './ValuationSummaryFilterModal';
 
 const warehouses = [
   {
@@ -62,6 +70,31 @@ const Labels = () => (
 );
 
 const ValuationSummary = () => {
+  // Filter state
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [selectedDateRange, setSelectedDateRange] = useState({
+    startDate: '01/02/2025',
+    endDate: '01/02/2025',
+  });
+  const [selectedWarehouses, setSelectedWarehouses] = useState(['1', '2']); // Default selected
+  const [selectedCosting, setSelectedCosting] = useState('fifo');
+
+  const handleFilterPress = useCallback(() => {
+    setShowFilterModal(true);
+  }, []);
+
+  const handleFilterClose = useCallback(() => {
+    setShowFilterModal(false);
+  }, []);
+
+  const handleFilterSave = useCallback(filterData => {
+    console.log('Filter applied:', filterData);
+    // Here you would apply the filters to your data
+    setSelectedDateRange(filterData.dateRange);
+    setSelectedWarehouses(filterData.warehouses);
+    setSelectedCosting(filterData.costing);
+  }, []);
+
   return (
     <>
       <Header
@@ -69,6 +102,7 @@ const ValuationSummary = () => {
         leftIcon="chevron-left"
         rightIconType="Ionicons"
         rightIcon="filter"
+        onRightPress={handleFilterPress}
       />
       <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         {/* Placeholder for Pie Chart */}
@@ -130,16 +164,28 @@ const ValuationSummary = () => {
         />
       </ScrollView>
       <CustomBottomButton buttonText="Share" />
+
+      {/* Filter Modal */}
+      <ValuationSummaryFilterModal
+        visible={showFilterModal}
+        onClose={handleFilterClose}
+        onSave={handleFilterSave}
+        selectedDateRange={selectedDateRange}
+        setSelectedDateRange={setSelectedDateRange}
+        selectedWarehouses={selectedWarehouses}
+        setSelectedWarehouses={setSelectedWarehouses}
+        selectedCosting={selectedCosting}
+        setSelectedCosting={setSelectedCosting}
+      />
     </>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-   padding: 12, 
+    padding: 12,
     backgroundColor: '#F6F8FA',
     flex: 1,
-    
   },
   chartContainer: {
     backgroundColor: 'white',

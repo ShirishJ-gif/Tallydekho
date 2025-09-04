@@ -152,9 +152,10 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 10,
     paddingHorizontal: 12,
-    borderRadius: 12,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: Colors.border,
+    alignSelf: 'center',
   },
   viewAllText: {
     fontSize: 14,

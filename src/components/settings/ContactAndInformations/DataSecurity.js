@@ -14,24 +14,26 @@ import CustomBottomButtons from '../../common/CustomBottomButtons';
 
 // Reusable Security Setting Row Component
 const SecuritySettingRow = ({setting, isEnabled, onToggle}) => (
-  <TouchableOpacity
-    style={styles.settingRow}
-    onPress={() => onToggle(setting.key)}
-    activeOpacity={0.7}>
+  <View style={styles.settingRow}>
+    {/* Text side (not clickable) */}
     <View style={styles.settingInfo}>
       <Text style={styles.settingLabel}>{setting.label}</Text>
       {setting.subtext && (
         <Text style={styles.settingSubtext}>{setting.subtext}</Text>
       )}
     </View>
-    <View
-      style={[
-        styles.checkmarkContainer,
-        isEnabled ? styles.checkmarkEnabled : styles.checkmarkDisabled,
-      ]}>
-      {isEnabled && <Icon name="check" size={20} color="#fff" />}
-    </View>
-  </TouchableOpacity>
+
+    {/* Checkmark side (clickable only here) */}
+    <TouchableOpacity onPress={() => onToggle(setting.key)} activeOpacity={0.7}>
+      <View
+        style={[
+          styles.checkmarkContainer,
+          isEnabled ? styles.checkmarkEnabled : styles.checkmarkDisabled,
+        ]}>
+        {isEnabled && <Icon name="check" size={16} color="#fff" />}
+      </View>
+    </TouchableOpacity>
+  </View>
 );
 
 const DataSecurity = () => {
@@ -208,9 +210,9 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   checkmarkContainer: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },

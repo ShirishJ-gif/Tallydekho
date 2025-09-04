@@ -32,7 +32,7 @@ const LoansODs = () => {
     },
     {
       id: 2,
-      title: 'Active Loans',
+      title: 'Utilised',
       value: '₹8.2 M',
       icon: 'credit-card',
       iconColor: '#3B82F6',
@@ -40,7 +40,7 @@ const LoansODs = () => {
     },
     {
       id: 3,
-      title: 'OD Utilisation',
+      title: 'EMI Due this Month',
       value: '₹4.2 M',
       icon: 'trending-up',
       iconColor: '#F59E0B',
@@ -48,7 +48,7 @@ const LoansODs = () => {
     },
     {
       id: 4,
-      title: 'EMI Due',
+      title: 'Avg Rate',
       value: '₹185 K',
       icon: 'calendar',
       iconColor: '#EF4444',
@@ -56,27 +56,11 @@ const LoansODs = () => {
     },
     {
       id: 5,
-      title: 'Interest Rate',
+      title: 'Next Maturity',
       value: '8.5%',
       icon: 'percent',
       iconColor: '#8B5CF6',
       change: '-0.2%',
-    },
-    {
-      id: 6,
-      title: 'Maturity',
-      value: '14 Aug 26',
-      icon: 'clock',
-      iconColor: '#06B6D4',
-      change: 'Fixed',
-    },
-    {
-      id: 7,
-      title: 'Overdue',
-      value: '₹0',
-      icon: 'alert-circle',
-      iconColor: '#84CC16',
-      change: '0%',
     },
   ];
 
