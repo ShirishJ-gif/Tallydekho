@@ -14,6 +14,7 @@ import Colors from '../../utils/Colors';
 import LedgerInformationModal from './LedgerInformationModal';
 import LedgerTilesList from './LedgerTilesList';
 import CustomCalendar from '../common/Calender';
+import { CustomBottomButton } from '../common';
 
 const LedgerDetails = () => {
   const route = useRoute();
@@ -47,7 +48,7 @@ const LedgerDetails = () => {
         rightIconType="Feather"
       />
 
-      <View style={{flex: 1, backgroundColor: Colors.backgroundColorPrimary}}>
+      <View style={{flex: 1, backgroundColor: '#F6F8FA'}}>
         <ScrollView
           contentContainerStyle={{
             paddingHorizontal: 12,
@@ -124,6 +125,7 @@ const LedgerDetails = () => {
           </View>
         </ScrollView>
       </View>
+      <CustomBottomButton buttonText="Share PDF/XLSX" />
     </>
   );
 };

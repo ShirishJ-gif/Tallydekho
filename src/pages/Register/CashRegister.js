@@ -22,14 +22,16 @@ const CashRegister = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTransactions, setSelectedTransactions] = useState([]);
 
-  // Transaction data adapted for the common component
-  const transactions = [
+  // Transaction data with full date information for filtering and calculation
+  const allTransactions = [
     {
       id: 1,
       reference: 'DEP-114',
       description: 'Payment to SBI',
       date: '12 Jul',
+      fullDate: '2025-07-12',
       amount: '₹15,000',
+      amountValue: 15000,
       type: 'payment',
       bank: 'SBI',
     },
@@ -38,7 +40,9 @@ const CashRegister = () => {
       reference: 'DEP-113',
       description: 'Deposit to ICICI Bank',
       date: '11 Mar',
+      fullDate: '2025-03-11',
       amount: '₹15,000',
+      amountValue: 15000,
       type: 'payment',
       bank: 'ICICI',
     },
@@ -47,7 +51,9 @@ const CashRegister = () => {
       reference: 'DEP-112',
       description: 'Transfer to Axis Bank',
       date: '12 Mar',
+      fullDate: '2025-03-12',
       amount: '₹15,000',
+      amountValue: 15000,
       type: 'payment',
       bank: 'Axis',
     },
@@ -56,7 +62,9 @@ const CashRegister = () => {
       reference: 'DEP-111',
       description: 'Cash Receipt',
       date: '9 Jan',
+      fullDate: '2025-01-09',
       amount: '₹25,000',
+      amountValue: 25000,
       type: 'receipt',
       bank: 'Cash',
     },
@@ -65,7 +73,9 @@ const CashRegister = () => {
       reference: 'DEP-110',
       description: 'Payment to HDFC',
       date: '8 Jul',
+      fullDate: '2025-07-08',
       amount: '₹30,000',
+      amountValue: 30000,
       type: 'payment',
       bank: 'HDFC',
     },
@@ -74,7 +84,9 @@ const CashRegister = () => {
       reference: 'DEP-109',
       description: 'Cash Receipt',
       date: '7 Jul',
+      fullDate: '2025-07-07',
       amount: '₹45,000',
+      amountValue: 45000,
       type: 'receipt',
       bank: 'Cash',
     },
@@ -83,7 +95,9 @@ const CashRegister = () => {
       reference: 'DEP-108',
       description: 'Transfer to Kotak',
       date: '6 Jul',
+      fullDate: '2025-07-06',
       amount: '₹20,000',
+      amountValue: 20000,
       type: 'payment',
       bank: 'Kotak',
     },
@@ -92,7 +106,53 @@ const CashRegister = () => {
       reference: 'DEP-107',
       description: 'Cash Receipt',
       date: '5 Jul',
+      fullDate: '2025-07-05',
       amount: '₹35,000',
+      amountValue: 35000,
+      type: 'receipt',
+      bank: 'Cash',
+    },
+    {
+      id: 9,
+      reference: 'DEP-106',
+      description: 'Payment to Axis',
+      date: '4 Jul',
+      fullDate: '2025-07-04',
+      amount: '₹18,000',
+      amountValue: 18000,
+      type: 'payment',
+      bank: 'Axis',
+    },
+    {
+      id: 10,
+      reference: 'DEP-105',
+      description: 'Cash Receipt',
+      date: '3 Jul',
+      fullDate: '2025-07-03',
+      amount: '₹50,000',
+      amountValue: 50000,
+      type: 'receipt',
+      bank: 'Cash',
+    },
+    {
+      id: 11,
+      reference: 'DEP-104',
+      description: 'Payment to SBI',
+      date: '2 Jul',
+      fullDate: '2025-07-02',
+      amount: '₹22,000',
+      amountValue: 22000,
+      type: 'payment',
+      bank: 'SBI',
+    },
+    {
+      id: 12,
+      reference: 'DEP-103',
+      description: 'Cash Receipt',
+      date: '1 Jul',
+      fullDate: '2025-07-01',
+      amount: '₹40,000',
+      amountValue: 40000,
       type: 'receipt',
       bank: 'Cash',
     },
@@ -196,12 +256,48 @@ const CashRegister = () => {
     );
   };
 
+  // Calculate inflow and outflow based on filtered data
+  const calculateCashFlow = filteredTransactions => {
+    let totalInflow = 0;
+    let totalOutflow = 0;
+
+    filteredTransactions.forEach(transaction => {
+      if (transaction.type === 'receipt') {
+        totalInflow += transaction.amountValue;
+      } else if (transaction.type === 'payment') {
+        totalOutflow += transaction.amountValue;
+      }
+    });
+
+    return {
+      inflow: totalInflow,
+      outflow: totalOutflow,
+    };
+  };
+
+  // Format currency with proper formatting
+  const formatCurrency = amount => {
+    if (amount >= 100000) {
+      return `₹${(amount / 100000).toFixed(1)}L`;
+    } else if (amount >= 1000) {
+      return `₹${(amount / 1000).toFixed(0)}K`;
+    } else {
+      return `₹${amount.toLocaleString()}`;
+    }
+  };
+
   // Configuration for common component
   const filters = ['Period', 'Type'];
-  const summaryCards = [
-    {label: 'Inflow', value: '+₹1,274,560'},
-    {label: 'Outflow', value: '-₹138,240'},
-  ];
+
+  // Dynamic summary cards - will be calculated based on filtered data
+  const getSummaryCards = filteredTransactions => {
+    const {inflow, outflow} = calculateCashFlow(filteredTransactions);
+
+    return [
+      {label: 'Inflow', value: `+${formatCurrency(inflow)}`},
+      {label: 'Outflow', value: `-${formatCurrency(outflow)}`},
+    ];
+  };
 
   return (
     <>
@@ -220,7 +316,7 @@ const CashRegister = () => {
         />
 
         <RegisterComponent
-          data={transactions}
+          data={allTransactions}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           selectedItems={selectedTransactions}
@@ -229,7 +325,7 @@ const CashRegister = () => {
           onShareSelected={shareSelectedTransactions}
           renderCard={renderTransactionCard}
           filters={filters}
-          summaryCards={summaryCards}
+          summaryCards={getSummaryCards}
           sectionTitle="List Transactions"
           shareButtonText={`Share ${selectedTransactions.length} Transaction(s)`}
           shareButtonColor="#07624C"

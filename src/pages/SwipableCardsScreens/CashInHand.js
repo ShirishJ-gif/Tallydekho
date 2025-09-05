@@ -1,13 +1,6 @@
 import React, {useState} from 'react';
-import {
-  View,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-} from 'react-native';
+import {View, ScrollView, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 import {FilterBar, FinancialMetricsSection} from '../../components/financial';
 import {
@@ -15,9 +8,12 @@ import {
   RecentTransactions,
 } from '../../components/cash-in-hand';
 import DailyOutflowChart from '../../components/payments-receipts/DailyOutflowChart';
+import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
 
 const CashInHand = () => {
   const navigation = useNavigation();
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
+  const [selectedFilter, setSelectedFilter] = useState('Period');
   // Financial metrics cards data for Cash in Hand
   const cashInHandCards = [
     {
@@ -76,16 +72,16 @@ const CashInHand = () => {
     {date: '4 Aug', receipts: 105000, payments: 72000},
     {date: '5 Aug', receipts: 115000, payments: 68000},
     {date: '6 Aug', receipts: 78000, payments: 89000},
-    {date: '7 Aug', receipts: 95000, payments: 82000},
   ];
 
-  // Recent transactions data
-  const recentTransactions = [
+  // Recent transactions data with full date information for filtering
+  const allRecentTransactions = [
     {
       id: 1,
       title: 'Cash Sales',
       reference: 'RC-1452',
       date: '10 Jul',
+      fullDate: '2025-07-10',
       amount: 8000,
       type: 'receipt',
     },
@@ -94,6 +90,7 @@ const CashInHand = () => {
       title: 'Taxi Reimburse',
       reference: 'PMT-3491',
       date: '10 Jul',
+      fullDate: '2025-07-10',
       amount: 1200,
       type: 'payment',
     },
@@ -102,6 +99,7 @@ const CashInHand = () => {
       title: 'Cash Sales',
       reference: 'RC-1453',
       date: '9 Jul',
+      fullDate: '2025-07-09',
       amount: 12000,
       type: 'receipt',
     },
@@ -110,6 +108,7 @@ const CashInHand = () => {
       title: 'Office Supplies',
       reference: 'PMT-3492',
       date: '9 Jul',
+      fullDate: '2025-07-09',
       amount: 2500,
       type: 'payment',
     },
@@ -118,10 +117,66 @@ const CashInHand = () => {
       title: 'Cash Sales',
       reference: 'RC-1454',
       date: '8 Jul',
+      fullDate: '2025-07-08',
       amount: 6500,
       type: 'receipt',
     },
+    {
+      id: 6,
+      title: 'Petty Cash',
+      reference: 'PMT-3493',
+      date: '8 Jul',
+      fullDate: '2025-07-08',
+      amount: 1500,
+      type: 'payment',
+    },
+    {
+      id: 7,
+      title: 'Cash Sales',
+      reference: 'RC-1455',
+      date: '7 Jul',
+      fullDate: '2025-07-07',
+      amount: 9500,
+      type: 'receipt',
+    },
+    {
+      id: 8,
+      title: 'Transportation',
+      reference: 'PMT-3494',
+      date: '7 Jul',
+      fullDate: '2025-07-07',
+      amount: 800,
+      type: 'payment',
+    },
+    {
+      id: 9,
+      title: 'Cash Sales',
+      reference: 'RC-1456',
+      date: '6 Jul',
+      fullDate: '2025-07-06',
+      amount: 11000,
+      type: 'receipt',
+    },
+    {
+      id: 10,
+      title: 'Office Rent',
+      reference: 'PMT-3495',
+      date: '6 Jul',
+      fullDate: '2025-07-06',
+      amount: 5000,
+      type: 'payment',
+    },
   ];
+
+  // Filter data based on selected period using the helper function
+  const filteredRecentTransactions = filterDataByStatusAndPeriod(
+    allRecentTransactions,
+    'All', // selectedStatus - not used in cash in hand
+    selectedPeriod,
+    'date', // dateField - use 'date' field which is in "10 Jul" format
+    'status', // statusField - not used in cash in hand
+    false, // useIsPaid = false
+  );
 
   const handleCardPress = () => {
     // Cards are not clickable - no navigation
@@ -129,22 +184,15 @@ const CashInHand = () => {
 
   return (
     <>
-      {/* Header with Date Pickers */}
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.dateButton}>
-          <Feather name="calendar" size={20} color="#111827" />
-          <Text style={styles.dateText}>July 25</Text>
-          <Feather name="chevron-down" size={20} color="#111827" />
-        </TouchableOpacity>
-        {/* <TouchableOpacity style={styles.dateButton}>
-          <Feather name="calendar" size={20} color="#111827" />
-          <Text style={styles.dateText}>Date Picker</Text>
-          <Feather name="chevron-down" size={20} color="#111827" />
-        </TouchableOpacity> */}
-      </View>
-
       {/* Financial Metrics Section */}
-      <View style={{backgroundColor: '#fff', paddingTop: 16}}>
+      <View style={{backgroundColor: '#fff'}}>
+        <FilterBar
+          selectedFilter={selectedFilter}
+          setSelectedFilter={setSelectedFilter}
+          selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
+          filters={['Period']}
+        />
         <FinancialMetricsSection
           cards={cashInHandCards}
           onCardPress={handleCardPress}
@@ -168,7 +216,7 @@ const CashInHand = () => {
           <ReceiptsVsPaymentsChart data={receiptsVsPaymentsData} />
 
           {/* Recent Transactions */}
-          <RecentTransactions transactions={recentTransactions} />
+          <RecentTransactions transactions={filteredRecentTransactions} />
         </View>
       </ScrollView>
     </>
@@ -176,30 +224,6 @@ const CashInHand = () => {
 };
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  dateButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 16,
-    backgroundColor: '#F6F8FA',
-  },
-  dateText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#111827',
-  },
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,

@@ -94,22 +94,19 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
   const handlePhoneKeyPress = key => {
     setPhoneInput(prev => {
       const newPhone = prev.split('');
-      if (focusedPosition >= 0 && focusedPosition < newPhone.length) {
-        // Replace digit at focused position
-        newPhone[focusedPosition] = key;
-      } else {
-        // Add new digit at the end
+      // Always add to the end unless we're at max length
+      if (newPhone.length < 10) {
         newPhone.push(key);
       }
       return newPhone.join('');
     });
 
     // Move to next position
-    if (focusedPosition < 9) {
-      setFocusedPosition(focusedPosition + 1);
-    } else if (focusedPosition === -1) {
+    if (focusedPosition === -1) {
       // If no position focused, focus the first position
       setFocusedPosition(0);
+    } else if (focusedPosition < 9) {
+      setFocusedPosition(focusedPosition + 1);
     }
   };
 
@@ -138,25 +135,19 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
   const handleNewPhoneKeyPress = key => {
     setNewPhoneInput(prev => {
       const newPhone = prev.split('');
-      if (
-        newPhoneFocusedPosition >= 0 &&
-        newPhoneFocusedPosition < newPhone.length
-      ) {
-        // Replace digit at focused position
-        newPhone[newPhoneFocusedPosition] = key;
-      } else {
-        // Add new digit at the end
+      // Always add to the end unless we're at max length
+      if (newPhone.length < 10) {
         newPhone.push(key);
       }
       return newPhone.join('');
     });
 
     // Move to next position
-    if (newPhoneFocusedPosition < 9) {
-      setNewPhoneFocusedPosition(newPhoneFocusedPosition + 1);
-    } else if (newPhoneFocusedPosition === -1) {
+    if (newPhoneFocusedPosition === -1) {
       // If no position focused, focus the first position
       setNewPhoneFocusedPosition(0);
+    } else if (newPhoneFocusedPosition < 9) {
+      setNewPhoneFocusedPosition(newPhoneFocusedPosition + 1);
     }
   };
 
@@ -281,6 +272,7 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
             isReadOnly={false}
             onDigitPress={setFocusedPosition}
             focusedPosition={focusedPosition}
+            dialpadMode={true}
           />
         </View>
       </View>
@@ -368,6 +360,7 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
             isReadOnly={false}
             onDigitPress={setNewPhoneFocusedPosition}
             focusedPosition={newPhoneFocusedPosition}
+            dialpadMode={true}
           />
         </View>
       </View>

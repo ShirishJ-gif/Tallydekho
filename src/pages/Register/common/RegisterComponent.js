@@ -331,7 +331,10 @@ const RegisterComponent = ({
 
         {/* Summary Cards */}
         <View style={styles.summaryCardsContainer}>
-          {summaryCards.map((card, index) => (
+          {(typeof summaryCards === 'function'
+            ? summaryCards(filteredData)
+            : summaryCards
+          ).map((card, index) => (
             <View key={index} style={styles.summaryCard}>
               <Text style={styles.summaryLabel}>{card.label}</Text>
               <Text style={styles.summaryValue}>{card.value}</Text>

@@ -49,7 +49,7 @@ const RecentTransactions = ({transactions = []}) => {
       <View style={styles.header}>
         <Text style={styles.title}>Recent Transactions</Text>
         <TouchableOpacity style={styles.menuButton}>
-          <Feather name="more-horizontal" size={20} color="#6B7280" />
+          {/* <Feather name="more-horizontal" size={20} color="#6B7280" /> */}
         </TouchableOpacity>
       </View>
 

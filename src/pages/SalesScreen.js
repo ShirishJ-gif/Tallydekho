@@ -26,7 +26,7 @@ const SalesScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const data = route.params?.data ? [route.params.data] : [];
-  const [selectedPeriod, setSelectedPeriod] = useState('June 25');
+  const [selectedPeriod, setSelectedPeriod] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
   const [activeTab, setActiveTab] = useState('recent');
 

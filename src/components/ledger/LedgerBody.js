@@ -1,4 +1,4 @@
-import React, {useState, useRef , useCallback} from 'react';
+import React, {useState, useRef, useCallback} from 'react';
 import {
   View,
   Text,
@@ -14,81 +14,201 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import {useNavigation} from '@react-navigation/native';
+import {makePhoneCall, openWhatsAppChat} from '../common/CommunicationUtils';
 
 const data = [
+  // Sundry Creditors
   {
     id: '1',
     name: 'Indian Export House',
     type: 'Sundry Creditor',
     amount: '₹ 34,000.00',
     amountType: 'Cr',
+    nature: 'Liabilities',
+    group: 'Liabilities Group',
+    phone: '+91 82338 26566',
   },
   {
     id: '2',
-    name: 'Global Textiles Ltd.',
-    type: 'Sundry Debtor',
-    amount: '₹ 12,500.00',
-    amountType: 'Dr',
-  },
-  {
-    id: '3',
     name: 'Sunrise Traders',
     type: 'Sundry Creditor',
     amount: '₹ 8,200.00',
     amountType: 'Cr',
+    nature: 'Liabilities',
+    group: 'Liabilities Group',
+    phone: '+91 87654 32109',
   },
   {
-    id: '4',
-    name: 'Blue Ocean Imports',
-    type: 'Sundry Debtor',
-    amount: '₹ 19,000.00',
-    amountType: 'Dr',
-  },
-  {
-    id: '5',
+    id: '3',
     name: 'Metro Electronics',
     type: 'Sundry Creditor',
     amount: '₹ 5,000.00',
     amountType: 'Cr',
+    nature: 'Liabilities',
+    group: 'Liabilities Group',
+    phone: '+91 76543 21098',
+  },
+  {
+    id: '4',
+    name: 'Tech Solutions Pvt Ltd',
+    type: 'Sundry Creditor',
+    amount: '₹ 25,500.00',
+    amountType: 'Cr',
+    nature: 'Liabilities',
+    group: 'Liabilities Group',
+    phone: '+91 43210 98765',
+  },
+
+  // Sundry Debtors
+  {
+    id: '5',
+    name: 'Global Textiles Ltd.',
+    type: 'Sundry Debtor',
+    amount: '₹ 12,500.00',
+    amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 98765 12345',
   },
   {
     id: '6',
+    name: 'Blue Ocean Imports',
+    type: 'Sundry Debtor',
+    amount: '₹ 19,000.00',
+    amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 87654 23456',
+  },
+  {
+    id: '7',
     name: 'Green Valley Farms',
     type: 'Sundry Debtor',
     amount: '₹ 22,000.00',
     amountType: 'Dr',
-  },
-  {
-    id: '7',
-    name: 'Urban Supplies',
-    type: 'Sundry Creditor',
-    amount: '₹ 15,700.00',
-    amountType: 'Cr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 76543 34567',
   },
   {
     id: '8',
-    name: 'Prime Distributors',
-    type: 'Sundry Debtor',
-    amount: '₹ 9,800.00',
-    amountType: 'Dr',
-  },
-  {
-    id: '9',
-    name: 'Silverline Agencies',
-    type: 'Sundry Creditor',
-    amount: '₹ 11,300.00',
-    amountType: 'Cr',
-  },
-  {
-    id: '10',
     name: 'Everest Exports',
     type: 'Sundry Debtor',
     amount: '₹ 00.00',
     amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 54321 56789',
+  },
+
+  // Income Accounts
+  {
+    id: '9',
+    name: 'Sales Revenue',
+    type: 'Income Account',
+    amount: '₹ 125,000.00',
+    amountType: 'Cr',
+    nature: 'Income',
+    group: 'Income Group',
+    phone: '+91 98765 11111',
+  },
+  {
+    id: '10',
+    name: 'Service Income',
+    type: 'Income Account',
+    amount: '₹ 45,500.00',
+    amountType: 'Cr',
+    nature: 'Income',
+    group: 'Income Group',
+    phone: '+91 87654 22222',
+  },
+  {
+    id: '11',
+    name: 'Interest Income',
+    type: 'Income Account',
+    amount: '₹ 8,200.00',
+    amountType: 'Cr',
+    nature: 'Income',
+    group: 'Income Group',
+    phone: '+91 76543 33333',
+  },
+
+  // Expense Accounts
+  {
+    id: '12',
+    name: 'Office Rent',
+    type: 'Expense Account',
+    amount: '₹ 15,000.00',
+    amountType: 'Dr',
+    nature: 'Expense',
+    group: 'Expense Group',
+    phone: '+91 43210 66666',
+  },
+  {
+    id: '13',
+    name: 'Electricity Bill',
+    type: 'Expense Account',
+    amount: '₹ 8,500.00',
+    amountType: 'Dr',
+    nature: 'Expense',
+    group: 'Expense Group',
+    phone: '+91 32109 77777',
+  },
+  {
+    id: '14',
+    name: 'Travel Expenses',
+    type: 'Expense Account',
+    amount: '₹ 12,800.00',
+    amountType: 'Dr',
+    nature: 'Expense',
+    group: 'Expense Group',
+    phone: '+91 21098 88888',
+  },
+  {
+    id: '15',
+    name: 'Marketing Expenses',
+    type: 'Expense Account',
+    amount: '₹ 25,000.00',
+    amountType: 'Dr',
+    nature: 'Expense',
+    group: 'Expense Group',
+    phone: '+91 10987 99999',
+  },
+
+  // Additional Assets
+  {
+    id: '16',
+    name: 'Cash in Hand',
+    type: 'Asset Account',
+    amount: '₹ 50,000.00',
+    amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 98765 12345',
+  },
+  {
+    id: '17',
+    name: 'Bank Account',
+    type: 'Asset Account',
+    amount: '₹ 125,000.00',
+    amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 87654 23456',
+  },
+  {
+    id: '18',
+    name: 'Office Equipment',
+    type: 'Asset Account',
+    amount: '₹ 85,000.00',
+    amountType: 'Dr',
+    nature: 'Assets',
+    group: 'Assets Group',
+    phone: '+91 76543 34567',
   },
 ];
 
-const LedgerBody = () => {
+const LedgerBody = ({filterData}) => {
   const [searchText, setSearchText] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const [sortType, setSortType] = useState(null); // 'alpha' or 'amount'
@@ -106,7 +226,6 @@ const LedgerBody = () => {
       };
     }, []),
   );
-
 
   const handleSortAlpha = () => {
     setSortType('alpha');
@@ -145,11 +264,13 @@ const LedgerBody = () => {
         {/* Hidden row (actions) */}
         <View style={styles.rowBack}>
           <TouchableOpacity
-            style={[styles.actionButton, {backgroundColor: '#fff'}]}>
+            style={[styles.actionButton, {backgroundColor: '#fff'}]}
+            onPress={() => makePhoneCall(item.phone)}>
             <MaterialIcons name="phone" size={22} color="#6F7C97" />
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.actionButton, {backgroundColor: '#fff'}]}>
+            style={[styles.actionButton, {backgroundColor: '#fff'}]}
+            onPress={() => openWhatsAppChat(item.phone)}>
             <FontAwesome name="whatsapp" size={22} color="#25D366" />
           </TouchableOpacity>
         </View>
@@ -193,6 +314,25 @@ const LedgerBody = () => {
   };
 
   const filteredData = data.filter(item => {
+    // Apply filter modal filters if available
+    if (filterData) {
+      // Filter by nature (Assets, Liabilities, Income, Expense)
+      if (filterData.nature && item.nature !== filterData.nature) {
+        return false;
+      }
+
+      // Filter by group
+      if (filterData.group && item.group !== filterData.group) {
+        return false;
+      }
+
+      // Filter by hide zero amounts
+      if (filterData.hideZero) {
+        const numericAmount = parseFloat(item.amount.replace(/[^\d.]/g, ''));
+        if (numericAmount === 0) return false;
+      }
+    }
+
     // Filter by selectedType (Credit/Debit) and remove zero-amount entries only if a type is selected
     if (selectedType === 'Credit') {
       const numericAmount = parseFloat(item.amount.replace(/[^\d.]/g, ''));
@@ -314,7 +454,7 @@ const LedgerBody = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 4,
-    backgroundColor: '#F2F2F2',
+    backgroundColor: '#F6F8FA',
     flex: 1,
   },
   searchInput: {
@@ -333,10 +473,10 @@ const styles = StyleSheet.create({
   },
   toggleButton: {
     paddingVertical: 6,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: '#E8EFF6',
     marginRight: 10,
   },
   selectedToggle: {
@@ -354,10 +494,12 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 10,
-    backgroundColor: '#F9F9F9',
+    padding: 12,
+    backgroundColor: '#fff',
     borderRadius: 12,
     marginBottom: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   iconCircle: {
     width: 40,

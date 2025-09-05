@@ -100,12 +100,12 @@ const ReceiptsVsPaymentsChart = ({data = []}) => {
         </Defs>
 
         {/* Y-axis labels */}
-        <G x={30} y={0}>
+        <G x={2} y={0}>
           {renderYAxisLabels()}
         </G>
 
         {/* Bars */}
-        <G x={60} y={0}>
+        <G x={35} y={0}>
           {data.map((item, index) => (
             <G key={index}>
               {/* Receipts bar */}
@@ -127,7 +127,7 @@ const ReceiptsVsPaymentsChart = ({data = []}) => {
         </G>
 
         {/* X-axis labels */}
-        <G x={60} y={0}>
+        <G x={35} y={0}>
           {renderXAxisLabels()}
         </G>
       </Svg>

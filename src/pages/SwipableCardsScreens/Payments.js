@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {View, ScrollView, StyleSheet, Text} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import {
   CashVsBankRatio,
@@ -9,13 +8,10 @@ import {
   TransactionList,
   DailyOutflowChart,
 } from '../../components/payments-receipts';
-import {FilterBar, FinancialMetricsSection} from '../../components/financial';
+import {FinancialMetricsSection} from '../../components/financial';
 
 const Payments = () => {
-  const navigation = useNavigation();
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
-  const [selectedPeriod, setSelectedPeriod] = useState('June 25');
-  const [selectedFilter, setSelectedFilter] = useState('Period');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('All');
 
   // Mock data for recent payments
@@ -77,22 +73,14 @@ const Payments = () => {
     },
   ];
 
-  const handleCardPress = card => {
-    // Cards are not clickable - no navigation
-    // navigation.navigate('CashDetailScreen', {
-    //   label: card.title,
-    //   amount: card.value,
-    //   change: card.change,
-    // });
-  };
-
-  // Mock data for recent payments - fixed structure to match payments-receipts TransactionList expectations
-  const recentPayments = [
+  // Mock data for recent payments with 2025 dates for filtering
+  const allRecentPayments = [
     {
       id: 1,
       transactionId: 'PMT-3010',
       name: 'AGL Traders',
       date: '10 Jul',
+      fullDate: '2025-07-10',
       amount: '₹75,000',
       method: 'Cash',
       status: 'completed',
@@ -101,7 +89,8 @@ const Payments = () => {
       id: 2,
       transactionId: 'PMT-3011',
       name: 'Global Suppliers',
-      date: '12 Jul',
+      date: '1 Sept',
+      fullDate: '2025-09-01',
       amount: '₹65,000',
       method: 'Bank',
       status: 'completed',
@@ -111,6 +100,7 @@ const Payments = () => {
       transactionId: 'PMT-3012',
       name: 'Tech Solutions',
       date: '15 Jul',
+      fullDate: '2025-07-15',
       amount: '₹95,000',
       method: 'Cash',
       status: 'completed',
@@ -120,19 +110,137 @@ const Payments = () => {
       transactionId: 'PMT-3013',
       name: 'Quality Imports',
       date: '18 Jul',
+      fullDate: '2025-07-18',
       amount: '₹55,000',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 5,
+      transactionId: 'PMT-3014',
+      name: 'Smart Systems',
+      date: '20 Jul',
+      fullDate: '2025-07-20',
+      amount: '₹45,000',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 6,
+      transactionId: 'PMT-3015',
+      name: 'Elite Trading',
+      date: '22 Jul',
+      fullDate: '2025-07-22',
+      amount: '₹35,000',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 7,
+      transactionId: 'PMT-3016',
+      name: 'Premium Services',
+      date: '25 Jul',
+      fullDate: '2025-07-25',
+      amount: '₹85,000',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 8,
+      transactionId: 'PMT-3017',
+      name: 'Advanced Systems',
+      date: '28 Jul',
+      fullDate: '2025-07-28',
+      amount: '₹65,000',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 9,
+      transactionId: 'PMT-3018',
+      name: 'Digital Solutions',
+      date: '30 Jul',
+      fullDate: '2025-07-30',
+      amount: '₹55,000',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 10,
+      transactionId: 'PMT-3019',
+      name: 'Innovation Corp',
+      date: '2 Aug',
+      fullDate: '2025-08-02',
+      amount: '₹75,000',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 11,
+      transactionId: 'PMT-3020',
+      name: 'Quality Imports',
+      date: '5 Aug',
+      fullDate: '2025-08-05',
+      amount: '₹45,000',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 12,
+      transactionId: 'PMT-3021',
+      name: 'Global Suppliers',
+      date: '8 Aug',
+      fullDate: '2025-08-08',
+      amount: '₹65,000',
       method: 'Bank',
       status: 'completed',
     },
   ];
 
+  // Filter payments based on selected time filter
+  const getFilteredPayments = () => {
+    const today = new Date();
+
+    return allRecentPayments.filter(payment => {
+      const paymentDate = new Date(payment.fullDate);
+
+      switch (selectedTimeFilter) {
+        case '7D':
+          // Last 7 days
+          const sevenDaysAgo = new Date(today);
+          sevenDaysAgo.setDate(today.getDate() - 7);
+          return paymentDate >= sevenDaysAgo && paymentDate <= today;
+
+        case '1M':
+          // Last 1 month - go back 1 month from today
+          const oneMonthAgo = new Date(today);
+          oneMonthAgo.setMonth(today.getMonth() - 1);
+          return paymentDate >= oneMonthAgo && paymentDate <= today;
+
+        case '3M':
+          // Last 3 months - go back 3 months from today
+          const threeMonthsAgo = new Date(today);
+          threeMonthsAgo.setMonth(today.getMonth() - 3);
+          return paymentDate >= threeMonthsAgo && paymentDate <= today;
+
+        case '6M':
+          // Last 6 months - go back 6 months from today
+          const sixMonthsAgo = new Date(today);
+          sixMonthsAgo.setMonth(today.getMonth() - 6);
+          return paymentDate >= sixMonthsAgo && paymentDate <= today;
+
+        default:
+          return true; // Show all if no filter selected
+      }
+    });
+  };
+
+  const filteredPayments = getFilteredPayments();
+
   return (
     <>
       <View style={{backgroundColor: '#fff', paddingTop: 16}}>
-        <FinancialMetricsSection
-          cards={receivablesCards}
-          onCardPress={handleCardPress}
-        />
+        <FinancialMetricsSection cards={receivablesCards} />
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -167,7 +275,7 @@ const Payments = () => {
               setSelectedFilter={setSelectedCategoryFilter}
             />
 
-            <TransactionList transactions={recentPayments} type="payment" />
+            <TransactionList transactions={filteredPayments} type="payment" />
           </View>
         </View>
       </ScrollView>

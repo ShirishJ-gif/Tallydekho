@@ -92,6 +92,7 @@ const TotalStock = () => {
         title="Total Stock"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
+        rightIcon={'calendar'}
       />
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
@@ -263,8 +264,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 16,
-    paddingHorizontal: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 12,
     backgroundColor: Colors.white,
     borderRadius: 8,
     borderWidth: 1,

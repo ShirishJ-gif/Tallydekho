@@ -9,7 +9,6 @@ import {
   Dimensions,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
@@ -122,7 +121,7 @@ const OtherTaxes = () => {
     const isVAT = selectedTab === 'VAT';
 
     return (
-      <View style={styles.sectionContainer}>
+    
         <View style={styles.financialGrid}>
           {/* Row 1 */}
           <View style={styles.financialRow}>
@@ -166,7 +165,7 @@ const OtherTaxes = () => {
             )}
           </View>
         </View>
-      </View>
+     
     );
   };
 
@@ -272,15 +271,15 @@ const styles = StyleSheet.create({
   filtersContainer: {
     flexDirection: 'row',
     gap: 8,
-    marginBottom: 20,
+    marginBottom: 10,
   },
   filterDropdown: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.white,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 24,
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
@@ -294,7 +293,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   tab: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 20,
     paddingVertical: 10,
     marginRight: 4,
     borderRadius: 20,
@@ -422,13 +421,12 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     fontWeight: '500',
   },
-  actionButtons: {
-    gap: 12,
-    marginTop: 20,
-    marginBottom: 20,
-  },
   sectionContainer: {
-    marginBottom: 1,
+    marginBottom: 10,
+    borderWidth:1,
+    borderColor:Colors.border,
+    padding:12,
+    borderRadius:16
   },
 });
 

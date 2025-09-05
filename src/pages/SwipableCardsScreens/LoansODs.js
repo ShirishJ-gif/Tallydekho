@@ -1,12 +1,5 @@
 import React, {useState} from 'react';
-import {
-  View,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import {View, ScrollView, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 import {FilterBar, FinancialMetricsSection} from '../../components/financial';
 import {
@@ -14,10 +7,9 @@ import {
   OutstandingODSection,
   NearTermCalendar,
 } from '../../components/loans';
-import Feather from 'react-native-vector-icons/Feather';
 
 const LoansODs = () => {
-  const navigation = useNavigation();
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
   const [selectedFilter, setSelectedFilter] = useState('Period');
 
   // Financial metrics cards data
@@ -146,33 +138,22 @@ const LoansODs = () => {
     },
   ];
 
-  const handleCardPress = () => {
-    // Cards are not clickable - no navigation
-  };
-
-  const handleFilterChange = filter => {
-    setSelectedFilter(filter);
-  };
-
   return (
     <>
       {/* Financial Metrics Section */}
       <View style={{backgroundColor: '#fff'}}>
         <FilterBar
           selectedFilter={selectedFilter}
-          onFilterChange={handleFilterChange}
+          setSelectedFilter={setSelectedFilter}
+          selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
           filters={['Period', 'Overdue']}
         />
-        <FinancialMetricsSection
-          cards={loansCards}
-          onCardPress={handleCardPress}
-        />
+        <FinancialMetricsSection cards={loansCards} />
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={{padding: 12}}>
-          {/* Filter Bar */}
-
           {/* Loan Cards Section */}
           <LoanCard loan={loanData} />
 

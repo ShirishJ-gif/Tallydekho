@@ -7,11 +7,12 @@ import {
   FinancialMetricsSection,
   TransactionList,
 } from '../../components/financial';
+import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
 
 const Receivables = () => {
   const navigation = useNavigation();
   const [activeTab, setActiveTab] = useState('recent');
-  const [selectedPeriod, setSelectedPeriod] = useState('June 25');
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
   const [selectedFilter, setSelectedFilter] = useState('Period');
 
   // Custom receivables cards data
@@ -73,13 +74,14 @@ const Receivables = () => {
     },
   ];
 
-  // Mock data for recent outstandings
-  const recentOutstandings = [
+  // Mock data for recent outstandings with full dates
+  const allRecentOutstandings = [
     {
       id: 1,
       name: 'ABC Traders',
       reference: 'RC-1578',
       date: '10 Jul',
+      fullDate: '2024-07-10',
       amount: '₹54,000',
     },
     {
@@ -87,6 +89,7 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1579',
       date: '12 Jul',
+      fullDate: '2024-07-12',
       amount: '₹54,000',
     },
     {
@@ -94,6 +97,7 @@ const Receivables = () => {
       name: 'ABC Traders',
       reference: 'RC-1580',
       date: '15 Jul',
+      fullDate: '2024-07-15',
       amount: '₹54,000',
     },
     {
@@ -101,6 +105,7 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1581',
       date: '18 Jul',
+      fullDate: '2024-07-18',
       amount: '₹54,000',
     },
     {
@@ -108,6 +113,7 @@ const Receivables = () => {
       name: 'ABC Traders',
       reference: 'RC-1582',
       date: '20 Jul',
+      fullDate: '2024-07-20',
       amount: '₹54,000',
     },
     {
@@ -115,9 +121,44 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1583',
       date: '22 Jul',
+      fullDate: '2024-07-22',
       amount: '₹54,000',
     },
+    {
+      id: 7,
+      name: 'DEF Corp',
+      reference: 'RC-1584',
+      date: '25 Jun',
+      fullDate: '2024-06-25',
+      amount: '₹32,000',
+    },
+    {
+      id: 8,
+      name: 'GHI Ltd',
+      reference: 'RC-1585',
+      date: '25 Jun',
+      fullDate: '2024-06-25',
+      amount: '₹28,000',
+    },
   ];
+
+  // Filter data based on selected period using the helper function
+  console.log('Receivables - selectedPeriod:', selectedPeriod);
+  console.log('Receivables - allRecentOutstandings:', allRecentOutstandings);
+
+  const filteredRecentOutstandings = filterDataByStatusAndPeriod(
+    allRecentOutstandings,
+    'All', // selectedStatus - not used in receivables
+    selectedPeriod,
+    'date', // dateField - use 'date' field which is in "10 Jul" format
+    'status', // statusField - not used in receivables
+    false, // useIsPaid = false
+  );
+
+  console.log(
+    'Receivables - filteredRecentOutstandings:',
+    filteredRecentOutstandings,
+  );
 
   // Mock data for overdue parties
   const overdueParties = [
@@ -145,6 +186,7 @@ const Receivables = () => {
           selectedFilter={selectedFilter}
           setSelectedFilter={setSelectedFilter}
           selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
         />
         <FinancialMetricsSection
           cards={receivablesCards}
@@ -157,7 +199,7 @@ const Receivables = () => {
             <TransactionList
               activeTab={activeTab}
               setActiveTab={setActiveTab}
-              recentOutstandings={recentOutstandings}
+              recentOutstandings={filteredRecentOutstandings}
               overdueParties={overdueParties}
             />
           </View>

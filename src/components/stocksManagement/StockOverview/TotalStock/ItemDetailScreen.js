@@ -70,8 +70,12 @@ const ItemDetailScreen = () => {
     },
   ];
 
-  const renderTransaction = ({item: transaction}) => (
-    <View style={styles.transactionItem}>
+  const renderTransaction = ({item: transaction, index}) => (
+    <View
+      style={[
+        styles.transactionItem,
+        index === transactions.length - 1 && styles.lastTransactionItem,
+      ]}>
       <View style={styles.transactionLeft}>
         <View style={styles.transactionIcon}>
           <Feather name={transaction.icon} size={16} color="#666" />
@@ -272,6 +276,7 @@ const ItemDetailScreen = () => {
               keyExtractor={item => item.id}
               scrollEnabled={false}
               showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.transactionsListContainer}
             />
           </View>
         </ScrollView>
@@ -300,7 +305,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 12,
-    marginBottom: 12,
+    marginBottom: 20,
   },
   itemHeader: {
     alignItems: 'center',
@@ -435,6 +440,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
+  lastTransactionItem: {
+    borderBottomWidth: 0,
+    paddingBottom: 0,
+  },
+  transactionsListContainer: {},
   transactionLeft: {
     flexDirection: 'row',
     alignItems: 'center',

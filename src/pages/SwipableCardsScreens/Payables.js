@@ -7,11 +7,12 @@ import {
   FinancialMetricsSection,
   TransactionList,
 } from '../../components/financial';
+import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
 
 const Payables = () => {
   const navigation = useNavigation();
   const [activeTab, setActiveTab] = useState('recent');
-  const [selectedPeriod, setSelectedPeriod] = useState('June 25');
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
   const [selectedFilter, setSelectedFilter] = useState('Period');
 
   // Custom payables cards data
@@ -73,13 +74,14 @@ const Payables = () => {
     },
   ];
 
-  // Mock data for recent payables
-  const recentPayables = [
+  // Mock data for recent payables with full date information
+  const allRecentPayables = [
     {
       id: 1,
       name: 'Tech Solutions Ltd',
       reference: 'PC-2578',
       date: '8 Jul',
+      fullDate: '2024-07-08',
       amount: '₹85,000',
     },
     {
@@ -87,6 +89,7 @@ const Payables = () => {
       name: 'Global Suppliers',
       reference: 'PC-2579',
       date: '10 Jul',
+      fullDate: '2024-07-10',
       amount: '₹65,000',
     },
     {
@@ -94,6 +97,7 @@ const Payables = () => {
       name: 'Innovation Corp',
       reference: 'PC-2580',
       date: '12 Jul',
+      fullDate: '2024-07-12',
       amount: '₹95,000',
     },
     {
@@ -101,6 +105,7 @@ const Payables = () => {
       name: 'Quality Imports',
       reference: 'PC-2581',
       date: '15 Jul',
+      fullDate: '2024-07-15',
       amount: '₹75,000',
     },
     {
@@ -108,6 +113,7 @@ const Payables = () => {
       name: 'Smart Systems',
       reference: 'PC-2582',
       date: '18 Jul',
+      fullDate: '2024-07-18',
       amount: '₹55,000',
     },
     {
@@ -115,9 +121,49 @@ const Payables = () => {
       name: 'Elite Trading',
       reference: 'PC-2583',
       date: '20 Jul',
+      fullDate: '2024-07-20',
       amount: '₹45,000',
     },
+    {
+      id: 7,
+      name: 'Premium Services',
+      reference: 'PC-2584',
+      date: '22 Jul',
+      fullDate: '2024-07-22',
+      amount: '₹35,000',
+    },
+    {
+      id: 8,
+      name: 'Advanced Systems',
+      reference: 'PC-2585',
+      date: '25 Jun',
+      fullDate: '2024-06-25',
+      amount: '₹28,000',
+    },
+    {
+      id: 9,
+      name: 'Digital Solutions',
+      reference: 'PC-2586',
+      date: '25 Jun',
+      fullDate: '2024-06-25',
+      amount: '₹32,000',
+    },
   ];
+
+  // Filter data based on selected period using the helper function
+  console.log('Payables - selectedPeriod:', selectedPeriod);
+  console.log('Payables - allRecentPayables:', allRecentPayables);
+
+  const filteredRecentPayables = filterDataByStatusAndPeriod(
+    allRecentPayables,
+    'All', // selectedStatus - not used in payables
+    selectedPeriod,
+    'date', // dateField - use 'date' field which is in "10 Jul" format
+    'status', // statusField - not used in payables
+    false, // useIsPaid = false
+  );
+
+  console.log('Payables - filteredRecentPayables:', filteredRecentPayables);
 
   // Mock data for overdue payables
   const overduePayables = [
@@ -145,6 +191,7 @@ const Payables = () => {
           selectedFilter={selectedFilter}
           setSelectedFilter={setSelectedFilter}
           selectedPeriod={selectedPeriod}
+          setSelectedPeriod={setSelectedPeriod}
         />
         <FinancialMetricsSection
           cards={payablesCards}
@@ -157,7 +204,7 @@ const Payables = () => {
             <TransactionList
               activeTab={activeTab}
               setActiveTab={setActiveTab}
-              recentOutstandings={recentPayables}
+              recentOutstandings={filteredRecentPayables}
               overdueParties={overduePayables}
               recentTabLabel="Recent Payables"
               overdueTabLabel="Overdue Parties"

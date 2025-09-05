@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    paddingBottom: 14,
+    paddingBottom: 12,
   },
   content: {
     flex: 1,
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFF',
     borderRadius: 12,
-    padding: 20,
+    padding: 12,
     marginBottom: 12,
   },
   itemIconContainer: {
@@ -246,32 +246,31 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
     color: '#333',
-    marginBottom: 16,
+    marginBottom: 6,
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 2,
   },
   matrixRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    paddingVertical: 6,
   },
   matrixLabel: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 12,
+    color: '#8F939E',
+    fontWeight: '400',
     flex: 1,
   },
   matrixValue: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '500',
     color: '#333',
   },
@@ -308,7 +307,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: Colors.border,
   },
   lastMovementItem: {
     borderBottomWidth: 0,

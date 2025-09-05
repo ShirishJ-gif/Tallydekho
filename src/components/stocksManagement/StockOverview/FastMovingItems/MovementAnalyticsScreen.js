@@ -485,7 +485,7 @@ const MovementAnalyticsScreen = () => {
           />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search products or codes..."
+            placeholder="Search"
             placeholderTextColor="#999"
             value={search}
             onChangeText={setSearch}
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 6,
     marginBottom: 12,
   },
   searchIcon: {

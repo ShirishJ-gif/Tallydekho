@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {View, ScrollView, StyleSheet, Text} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import {
   CashVsBankRatio,
@@ -9,13 +8,10 @@ import {
   TransactionList,
   DailyOutflowChart,
 } from '../../components/payments-receipts';
-import {FilterBar, FinancialMetricsSection} from '../../components/financial';
+import {FinancialMetricsSection} from '../../components/financial';
 
 const Receipts = () => {
-  const navigation = useNavigation();
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
-  const [selectedPeriod, setSelectedPeriod] = useState('June 25');
-  const [selectedFilter, setSelectedFilter] = useState('Period');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('All');
 
   // Receipts-specific cards data - fixed structure to match SwipeableCards expectations
@@ -40,7 +36,7 @@ const Receipts = () => {
       id: 3,
       title: 'Bank Receipts',
       value: '₹1,20,000',
-      icon: 'bank',
+      icon: 'calendar',
       iconColor: '#8B5CF6',
       change: '+15.7%',
     },
@@ -78,18 +74,14 @@ const Receipts = () => {
     },
   ];
 
-  // Handle card press (non-navigating for receipts)
-  const handleCardPress = () => {
-    // Do nothing - cards are not clickable in receipts
-  };
-
-  // Mock data for recent receipts - fixed structure to match payments-receipts TransactionList expectations
-  const recentReceipts = [
+  // Mock data for recent receipts with 2025 dates for filtering
+  const allRecentReceipts = [
     {
       id: 1,
       transactionId: 'RCT-001',
       name: 'ABC Company Ltd',
-      date: 'Today',
+      date: '10 Jul',
+      fullDate: '2025-07-10',
       amount: '₹25,000',
       method: 'Cash',
       status: 'completed',
@@ -98,7 +90,8 @@ const Receipts = () => {
       id: 2,
       transactionId: 'RCT-002',
       name: 'XYZ Corporation',
-      date: 'Yesterday',
+      date: '12 Jul',
+      fullDate: '2025-07-12',
       amount: '₹18,500',
       method: 'Bank',
       status: 'completed',
@@ -107,7 +100,8 @@ const Receipts = () => {
       id: 3,
       transactionId: 'RCT-003',
       name: 'DEF Industries',
-      date: '2 days ago',
+      date: '15 Jul',
+      fullDate: '2025-07-15',
       amount: '₹32,000',
       method: 'Cash',
       status: 'completed',
@@ -116,7 +110,8 @@ const Receipts = () => {
       id: 4,
       transactionId: 'RCT-004',
       name: 'GHI Solutions',
-      date: '3 days ago',
+      date: '18 Jul',
+      fullDate: '2025-07-18',
       amount: '₹15,750',
       method: 'Bank',
       status: 'completed',
@@ -125,12 +120,123 @@ const Receipts = () => {
       id: 5,
       transactionId: 'RCT-005',
       name: 'JKL Enterprises',
-      date: '4 days ago',
+      date: '20 Jul',
+      fullDate: '2025-07-20',
       amount: '₹28,900',
       method: 'Cash',
       status: 'completed',
     },
+    {
+      id: 6,
+      transactionId: 'RCT-006',
+      name: 'MNO Corp',
+      date: '22 Jul',
+      fullDate: '2025-07-22',
+      amount: '₹35,000',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 7,
+      transactionId: 'RCT-007',
+      name: 'PQR Ltd',
+      date: '25 Jul',
+      fullDate: '2025-07-25',
+      amount: '₹42,500',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 8,
+      transactionId: 'RCT-008',
+      name: 'STU Inc',
+      date: '28 Jul',
+      fullDate: '2025-07-28',
+      amount: '₹38,200',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 9,
+      transactionId: 'RCT-009',
+      name: 'VWX Group',
+      date: '30 Jul',
+      fullDate: '2025-07-30',
+      amount: '₹55,800',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 10,
+      transactionId: 'RCT-010',
+      name: 'YZA Corp',
+      date: '2 Aug',
+      fullDate: '2025-08-02',
+      amount: '₹28,900',
+      method: 'Bank',
+      status: 'completed',
+    },
+    {
+      id: 11,
+      transactionId: 'RCT-011',
+      name: 'BCD Ltd',
+      date: '5 Aug',
+      fullDate: '2025-08-05',
+      amount: '₹67,300',
+      method: 'Cash',
+      status: 'completed',
+    },
+    {
+      id: 12,
+      transactionId: 'RCT-012',
+      name: 'EFG Inc',
+      date: '8 Aug',
+      fullDate: '2025-08-08',
+      amount: '₹23,400',
+      method: 'Bank',
+      status: 'completed',
+    },
   ];
+
+  // Filter receipts based on selected time filter
+  const getFilteredReceipts = () => {
+    const today = new Date();
+
+    return allRecentReceipts.filter(receipt => {
+      const receiptDate = new Date(receipt.fullDate);
+
+      switch (selectedTimeFilter) {
+        case '7D':
+          // Last 7 days
+          const sevenDaysAgo = new Date(today);
+          sevenDaysAgo.setDate(today.getDate() - 7);
+          return receiptDate >= sevenDaysAgo && receiptDate <= today;
+
+        case '1M':
+          // Last 1 month - go back 1 month from today
+          const oneMonthAgo = new Date(today);
+          oneMonthAgo.setMonth(today.getMonth() - 1);
+          return receiptDate >= oneMonthAgo && receiptDate <= today;
+
+        case '3M':
+          // Last 3 months - go back 3 months from today
+          const threeMonthsAgo = new Date(today);
+          threeMonthsAgo.setMonth(today.getMonth() - 3);
+          return receiptDate >= threeMonthsAgo && receiptDate <= today;
+
+        case '6M':
+          // Last 6 months - go back 6 months from today
+          const sixMonthsAgo = new Date(today);
+          sixMonthsAgo.setMonth(today.getMonth() - 6);
+          return receiptDate >= sixMonthsAgo && receiptDate <= today;
+
+        default:
+          return true; // Show all if no filter selected
+      }
+    });
+  };
+
+  const filteredReceipts = getFilteredReceipts();
 
   // Daily inflow data for receipts (different from payments)
   const dailyInflowData = [18500, 22400, 18900, 35200, 45600, 28900, 32500];
@@ -139,10 +245,7 @@ const Receipts = () => {
   return (
     <>
       <View style={{backgroundColor: '#fff', paddingTop: 16}}>
-        <FinancialMetricsSection
-          cards={receiptsCards}
-          onCardPress={handleCardPress}
-        />
+        <FinancialMetricsSection cards={receiptsCards} />
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -180,7 +283,7 @@ const Receipts = () => {
               selectedFilter={selectedCategoryFilter}
               setSelectedFilter={setSelectedCategoryFilter}
             />
-            <TransactionList transactions={recentReceipts} type="receipt" />
+            <TransactionList transactions={filteredReceipts} type="receipt" />
           </View>
         </View>
       </ScrollView>

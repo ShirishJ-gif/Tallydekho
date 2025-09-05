@@ -9,6 +9,7 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
+import {CustomBottomButton} from '../../../common';
 
 const StockSnapshotScreen = ({navigation}) => {
   const [selectedPeriod, setSelectedPeriod] = useState('Today');
@@ -93,49 +94,45 @@ const StockSnapshotScreen = ({navigation}) => {
   );
 
   return (
-    <View style={styles.container}>
-      {/* Custom Header */}
-      <Header
-        title="Stock Snapshot"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
-      />
+    <>
+      <View style={styles.container}>
+        {/* Custom Header */}
+        <Header
+          title="Stock Snapshot"
+          leftIcon="chevron-left"
+          onLeftPress={() => navigation.goBack()}
+        />
 
-      {/* Filter Dropdowns */}
-      <View style={styles.filterContainer}>
-        <TouchableOpacity style={styles.filterDropdown}>
-          <Feather name="calendar" size={16} color="#8F939E" />
-          <Text style={styles.filterText}>{selectedPeriod}</Text>
-          <Feather name="chevron-down" size={16} color="#8F939E" />
-        </TouchableOpacity>
+        {/* Filter Dropdowns */}
+        <View style={styles.filterContainer}>
+          <TouchableOpacity style={styles.filterDropdown}>
+            <Feather name="calendar" size={16} color="#8F939E" />
+            <Text style={styles.filterText}>{selectedPeriod}</Text>
+            <Feather name="chevron-down" size={16} color="#8F939E" />
+          </TouchableOpacity>
 
-        <TouchableOpacity style={styles.filterDropdown}>
-          <Feather name="refresh-cw" size={16} color="#8F939E" />
-          <Text style={styles.filterText}>{selectedView}</Text>
-          <Feather name="chevron-down" size={16} color="#8F939E" />
-        </TouchableOpacity>
-      </View>
+          <TouchableOpacity style={styles.filterDropdown}>
+            <Feather name="refresh-cw" size={16} color="#8F939E" />
+            <Text style={styles.filterText}>{selectedView}</Text>
+            <Feather name="chevron-down" size={16} color="#8F939E" />
+          </TouchableOpacity>
+        </View>
 
-      {/* Stock Table */}
-      <View style={styles.tableWrapper}>
-        <View style={styles.tableContainer}>
-          {renderTableHeader()}
-          <ScrollView
-            style={styles.tableScrollView}
-            showsVerticalScrollIndicator={false}>
-            {stockData.map((item, index) => renderTableRow(item, index))}
-          </ScrollView>
-          {renderGrandTotal()}
+        {/* Stock Table */}
+        <View style={styles.tableWrapper}>
+          <View style={styles.tableContainer}>
+            {renderTableHeader()}
+            <ScrollView
+              style={styles.tableScrollView}
+              showsVerticalScrollIndicator={false}>
+              {stockData.map((item, index) => renderTableRow(item, index))}
+            </ScrollView>
+            {renderGrandTotal()}
+          </View>
         </View>
       </View>
-
-      {/* Share Button */}
-      <View style={styles.shareButtonContainer}>
-        <TouchableOpacity style={styles.shareButton}>
-          <Text style={styles.shareButtonText}>Share</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+      <CustomBottomButton buttonText="Share" />
+    </>
   );
 };
 
@@ -151,19 +148,17 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   filterDropdown: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 8,
+    borderRadius: 20,
     paddingHorizontal: 12,
     paddingVertical: 10,
     gap: 8,
   },
   filterText: {
-    flex: 1,
     fontSize: 14,
     color: '#1A1A1A',
     fontWeight: '500',
@@ -246,22 +241,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#111111',
-  },
-  shareButtonContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    backgroundColor: '#FFFFFF',
-  },
-  shareButton: {
-    backgroundColor: '#07624C',
-    paddingVertical: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  shareButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });
 

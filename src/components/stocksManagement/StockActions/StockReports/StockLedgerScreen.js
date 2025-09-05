@@ -309,7 +309,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Posted-by</Text>
                   <Text style={styles.detailValue}>{item.postedBy}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Note</Text>
                   <Text style={styles.detailValue}>{item.note}</Text>
                 </View>
@@ -319,7 +319,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Batch/Serial</Text>
                   <Text style={styles.detailValue}>{item.batchSerial}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Balance</Text>
                   <Text style={styles.detailValue}>{item.balance}</Text>
                 </View>
@@ -372,7 +372,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Doc Ref</Text>
                   <Text style={styles.detailValue}>{item.docRef}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Balance</Text>
                   <Text style={styles.detailValue}>{item.finalBalance}</Text>
                 </View>
@@ -382,7 +382,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Txn ID</Text>
                   <Text style={styles.detailValue}>{item.txnId}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Quantity</Text>
                   <Text style={styles.detailValue}>{item.quantity}</Text>
                 </View>
@@ -449,7 +449,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Posted-by</Text>
                   <Text style={styles.detailValue}>{item.postedBy}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Note</Text>
                   <Text style={styles.detailValue}>{item.note}</Text>
                 </View>
@@ -459,7 +459,7 @@ const StockLedgerScreen = () => {
                   <Text style={styles.detailLabel}>Batch/Serial</Text>
                   <Text style={styles.detailValue}>{item.batchSerial}</Text>
                 </View>
-                <View style={styles.detailItem}>
+                <View style={[styles.detailItem, styles.lastDetailItem]}>
                   <Text style={styles.detailLabel}>Balance</Text>
                   <Text style={styles.detailValue}>{item.balance}</Text>
                 </View>
@@ -714,6 +714,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
+  },
+  lastDetailItem: {
+    marginBottom: 0,
   },
   detailLabel: {
     fontSize: 12,

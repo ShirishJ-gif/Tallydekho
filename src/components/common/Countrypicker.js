@@ -21,6 +21,7 @@ const CountryPickernew = ({
   isReadOnly = false,
   onDigitPress,
   focusedPosition = 0,
+  dialpadMode = false,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
@@ -46,11 +47,11 @@ const CountryPickernew = ({
     }
   };
 
-  const handlePhoneNumberChange = (text) => {
+  const handlePhoneNumberChange = text => {
     // Only allow digits and limit to 10 characters
     const cleanedText = text.replace(/[^0-9]/g, '').slice(0, 10);
     setPhoneNumber(cleanedText);
-    
+
     // Show button when phone number is entered
     if (setShowButton && cleanedText.length >= 10) {
       setShowButton(true);
@@ -87,21 +88,35 @@ const CountryPickernew = ({
 
       <View style={styles.divider} />
 
-      <View style={styles.phoneInputContainer}>
+      <TouchableOpacity
+        style={styles.phoneInputContainer}
+        onPress={() => {
+          if (dialpadMode && onDigitPress) {
+            // In dialpad mode, clicking the input should focus the first position
+            onDigitPress(0);
+          } else if (!dialpadMode) {
+            focusInput();
+          }
+        }}
+        activeOpacity={dialpadMode ? 0.7 : 1}>
         {/* Phone number input */}
         <TextInput
           ref={inputRef}
           style={styles.phoneInput}
           value={phoneNumber}
-          onChangeText={handlePhoneNumberChange}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
+          onChangeText={dialpadMode ? undefined : handlePhoneNumberChange}
+          onFocus={dialpadMode ? undefined : handleInputFocus}
+          onBlur={dialpadMode ? undefined : handleInputBlur}
           keyboardType="numeric"
           maxLength={10}
           placeholder="Enter phone number"
           placeholderTextColor={Colors.placeholder}
+          editable={!isReadOnly && !dialpadMode}
+          selectTextOnFocus={false}
+          autoFocus={false}
+          showSoftInputOnFocus={!dialpadMode}
         />
-      </View>
+      </TouchableOpacity>
 
       {showDropdown && (
         <View style={styles.dropdownContainer}>

@@ -39,7 +39,7 @@ export const filterDataByStatusAndPeriod = (
 
     // Filter by period
     let matchesPeriod = true;
-    if (selectedPeriod && selectedPeriod !== 'June 25') {
+    if (selectedPeriod && selectedPeriod !== 'Period') {
       const currentYear = new Date().getFullYear();
 
       // Handle date range selection

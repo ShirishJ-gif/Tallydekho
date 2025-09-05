@@ -14,6 +14,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import CustomSwitchTwo from '../common/CustomSwitchTwo';
+import { CustomBottomButton } from '../common';
 
 const natureOptions = ['Assets', 'Liabilities', 'Income', 'Expense'];
 const groupOptions = [
@@ -47,108 +48,105 @@ const LedgerFilterModal = ({visible, onClose, onApply}) => {
   );
 
   return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      transparent
-      onRequestClose={onClose}>
-      <TouchableOpacity
-        activeOpacity={1}
-        style={styles.overlay}
-        onPress={onClose}>
+    <>
+      <Modal
+        visible={visible}
+        animationType="slide"
+        transparent
+        onRequestClose={onClose}>
         <TouchableOpacity
           activeOpacity={1}
-          style={styles.modalContent}
-          onPress={e => e.stopPropagation()}>
-          <View style={styles.headerRow}>
-            <Text style={styles.title}>Filter</Text>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-              <Ionicons name="close" size={24} color={Colors.secondaryText} />
-            </TouchableOpacity>
-          </View>
+          style={styles.overlay}
+          onPress={onClose}>
+          <TouchableOpacity
+            activeOpacity={1}
+            style={styles.modalContent}
+            onPress={e => e.stopPropagation()}>
+            <View style={styles.headerRow}>
+              <Text style={styles.title}>Filter</Text>
+              <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+                <Ionicons name="close" size={24} color={Colors.secondaryText} />
+              </TouchableOpacity>
+            </View>
 
-          {/* Nature Dropdown and Hide Zero Switch */}
-          <Text style={styles.label}>Nature</Text>
-          <View style={styles.natureRow}>
-            <TouchableOpacity
-              style={styles.dropdownNature}
-              onPress={() => setDropdownOpen(!dropdownOpen)}
-              activeOpacity={0.8}>
-              <Text style={styles.dropdownText}>{selectedNature}</Text>
-              <MaterialIcons
-                name={dropdownOpen ? 'expand-less' : 'expand-more'}
-                size={22}
-                color={Colors.secondaryText}
-              />
-            </TouchableOpacity>
-            <View style={styles.hideZeroRow}>
-              <CustomSwitch />
-              {/* <CustomSwitchTwo isOn={hideZero} onToggle={setHideZero} /> */}
-              <Text style={styles.switchLabel}>Hide Zero</Text>
+            {/* Nature Dropdown and Hide Zero Switch */}
+            <Text style={styles.label}>Nature</Text>
+            <View style={styles.natureRow}>
+              <TouchableOpacity
+                style={styles.dropdownNature}
+                onPress={() => setDropdownOpen(!dropdownOpen)}
+                activeOpacity={0.8}>
+                <Text style={styles.dropdownText}>{selectedNature}</Text>
+                <MaterialIcons
+                  name={dropdownOpen ? 'expand-less' : 'expand-more'}
+                  size={22}
+                  color={Colors.secondaryText}
+                />
+              </TouchableOpacity>
+              <View style={styles.hideZeroRow}>
+                <CustomSwitchTwo isOn={hideZero} onToggle={setHideZero} />
+                <Text style={styles.switchLabel}>Hide Zero</Text>
+              </View>
             </View>
-          </View>
-          {dropdownOpen && (
-            <View style={styles.dropdownList}>
-              {natureOptions.map(option => (
-                <TouchableOpacity
-                  key={option}
-                  style={styles.dropdownItem}
-                  onPress={() => {
-                    setSelectedNature(option);
-                    setDropdownOpen(false);
-                  }}>
-                  <Text style={styles.dropdownItemText}>{option}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-          <Text style={styles.label}>Group</Text>
-          {/* Group Search */}
-          <View style={styles.groupRow}>
-            <MaterialIcons
-              name="search"
-              size={20}
-              color={Colors.secondaryText}
-              style={{marginRight: 8}}
-            />
-            <TextInput
-              style={styles.groupInput}
-              placeholder="Search Group"
-              value={groupSearch}
-              onChangeText={text => {
-                setGroupSearch(text);
-                setGroupDropdownOpen(true);
-              }}
-              placeholderTextColor={Colors.secondaryText}
-            />
-          </View>
-          {groupDropdownOpen && filteredGroups.length > 0 && (
-            <View style={styles.groupDropdownList}>
-              <FlatList
-                data={filteredGroups}
-                keyExtractor={item => item}
-                removeClippedSubviews={false}
-                renderItem={({item}) => (
+            {dropdownOpen && (
+              <View style={styles.dropdownList}>
+                {natureOptions.map(option => (
                   <TouchableOpacity
-                    style={styles.groupDropdownItem}
+                    key={option}
+                    style={styles.dropdownItem}
                     onPress={() => {
-                      setGroupSearch(item);
-                      setGroupDropdownOpen(false);
+                      setSelectedNature(option);
+                      setDropdownOpen(false);
                     }}>
-                    <Text style={styles.groupDropdownItemText}>{item}</Text>
+                    <Text style={styles.dropdownItemText}>{option}</Text>
                   </TouchableOpacity>
-                )}
+                ))}
+              </View>
+            )}
+            <Text style={styles.label}>Group</Text>
+            {/* Group Search */}
+            <View style={styles.groupRow}>
+              <MaterialIcons
+                name="search"
+                size={20}
+                color={Colors.secondaryText}
+                style={{marginRight: 8}}
+              />
+              <TextInput
+                style={styles.groupInput}
+                placeholder="Search Group"
+                value={groupSearch}
+                onChangeText={text => {
+                  setGroupSearch(text);
+                  setGroupDropdownOpen(true);
+                }}
+                placeholderTextColor={Colors.secondaryText}
               />
             </View>
-          )}
-
-          {/* Save & Use Button */}
-          <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
-            <Text style={styles.saveBtnText}>Save & Use</Text>
+            {groupDropdownOpen && filteredGroups.length > 0 && (
+              <View style={styles.groupDropdownList}>
+                <FlatList
+                  data={filteredGroups}
+                  keyExtractor={item => item}
+                  removeClippedSubviews={false}
+                  renderItem={({item}) => (
+                    <TouchableOpacity
+                      style={styles.groupDropdownItem}
+                      onPress={() => {
+                        setGroupSearch(item);
+                        setGroupDropdownOpen(false);
+                      }}>
+                      <Text style={styles.groupDropdownItemText}>{item}</Text>
+                    </TouchableOpacity>
+                  )}
+                />
+              </View>
+            )}
           </TouchableOpacity>
         </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+        <CustomBottomButton buttonText='Save & Use' onPress={handleSave}/>
+      </Modal>
+    </>
   );
 };
 
@@ -253,18 +251,6 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     padding: 0,
     minHeight: 18,
-  },
-  saveBtn: {
-    backgroundColor: '#07624C',
-    borderRadius: 8,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  saveBtnText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 17,
   },
   groupDropdownList: {
     backgroundColor: Colors.white,
