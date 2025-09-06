@@ -4,10 +4,12 @@ import Header from '../components/common/Header';
 import LedgerBody from '../components/ledger/LedgerBody';
 import LedgerCreationModal from '../components/ledger/LedgerCreationModal';
 import LedgerFilterModal from '../components/ledger/LedgerFilterModal';
+import Colors from '../utils/Colors';
 
 const Ledger = ({navigation}) => {
   const [showCreation, setShowCreation] = React.useState(false);
   const [showFilter, setShowFilter] = React.useState(false);
+  const [filterData, setFilterData] = React.useState(null);
 
   return (
     <>
@@ -21,7 +23,7 @@ const Ledger = ({navigation}) => {
         onRightPress2={() => setShowFilter(true)}
       />
       <View style={styles.container}>
-        <LedgerBody />
+        <LedgerBody filterData={filterData} />
       </View>
       <LedgerCreationModal
         visible={showCreation}
@@ -30,6 +32,7 @@ const Ledger = ({navigation}) => {
       <LedgerFilterModal
         visible={showFilter}
         onClose={() => setShowFilter(false)}
+        onApply={setFilterData}
       />
     </>
   );
@@ -38,10 +41,10 @@ const Ledger = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F2F2F2',
-    marginTop: 10,
+    backgroundColor: '#F6F8FA',
+    paddingTop: 10,
     paddingHorizontal: 8,
-    marginBottom: 6,
+    paddingBottom: 6,
   },
 });
 

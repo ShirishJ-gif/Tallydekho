@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -18,9 +18,15 @@ const CountryPickernew = ({
   setShowButton,
   setCountryCode,
   style,
+  isReadOnly = false,
+  onDigitPress,
+  focusedPosition = 0,
+  dialpadMode = false,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[1]);
+  const [isInputFocused, setIsInputFocused] = useState(false);
+  const inputRef = useRef(null);
 
   const toggleDropdown = () => {
     setShowDropdown(!showDropdown);
@@ -35,6 +41,40 @@ const CountryPickernew = ({
     if (setCountryCode) setCountryCode(country.code);
   };
 
+  const handleDigitClick = position => {
+    if (onDigitPress) {
+      onDigitPress(position);
+    }
+  };
+
+  const handlePhoneNumberChange = text => {
+    // Only allow digits and limit to 10 characters
+    const cleanedText = text.replace(/[^0-9]/g, '').slice(0, 10);
+    setPhoneNumber(cleanedText);
+
+    // Show button when phone number is entered
+    if (setShowButton && cleanedText.length >= 10) {
+      setShowButton(true);
+    }
+  };
+
+  const handleInputFocus = () => {
+    setIsInputFocused(true);
+  };
+
+  const handleInputBlur = () => {
+    setIsInputFocused(false);
+  };
+
+  const focusInput = () => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
+  // Calculate the current cursor position
+  const currentCursorPosition = phoneNumber.length;
+
   return (
     <View style={[styles.inputRow, style]}>
       <TouchableOpacity
@@ -48,15 +88,35 @@ const CountryPickernew = ({
 
       <View style={styles.divider} />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Phone Number"
-        placeholderTextColor={Colors.secondaryText}
-        keyboardType="numeric"
-        value={phoneNumber}
-        onChangeText={setPhoneNumber}
-        maxLength={10}
-      />
+      <TouchableOpacity
+        style={styles.phoneInputContainer}
+        onPress={() => {
+          if (dialpadMode && onDigitPress) {
+            // In dialpad mode, clicking the input should focus the first position
+            onDigitPress(0);
+          } else if (!dialpadMode) {
+            focusInput();
+          }
+        }}
+        activeOpacity={dialpadMode ? 0.7 : 1}>
+        {/* Phone number input */}
+        <TextInput
+          ref={inputRef}
+          style={styles.phoneInput}
+          value={phoneNumber}
+          onChangeText={dialpadMode ? undefined : handlePhoneNumberChange}
+          onFocus={dialpadMode ? undefined : handleInputFocus}
+          onBlur={dialpadMode ? undefined : handleInputBlur}
+          keyboardType="numeric"
+          maxLength={10}
+          placeholder="Enter phone number"
+          placeholderTextColor={Colors.placeholder}
+          editable={!isReadOnly && !dialpadMode}
+          selectTextOnFocus={false}
+          autoFocus={false}
+          showSoftInputOnFocus={!dialpadMode}
+        />
+      </TouchableOpacity>
 
       {showDropdown && (
         <View style={styles.dropdownContainer}>
@@ -120,6 +180,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 10,
   },
+  readOnlyInput: {
+    backgroundColor: '#fff',
+    color: '#6B7280',
+  },
   dropdownContainer: {
     position: 'absolute',
     top: 50,
@@ -138,6 +202,71 @@ const styles = StyleSheet.create({
     padding: 10,
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  phoneInput: {
+    flex: 1,
+    fontSize: 16,
+    color: Colors.primaryText,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+  },
+  phoneInputContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    gap: 2,
+    position: 'relative',
+    paddingVertical: 8,
+  },
+  hiddenInput: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    opacity: 0,
+    zIndex: 1,
+  },
+  phoneDigitBox: {
+    borderWidth: 1,
+    borderColor: 'transparent',
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    position: 'relative',
+    minWidth: 24,
+    height: 40,
+    marginHorizontal: 1,
+  },
+  phoneDigitBoxFocused: {
+    borderColor: Colors.primary,
+    borderWidth: 2,
+    borderRadius: 4,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
+  phoneDigitBoxFilled: {
+    borderColor: Colors.primary,
+    borderWidth: 1,
+    borderRadius: 4,
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
+  phoneDigit: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: Colors.primaryText,
+  },
+  phoneDigitFilled: {
+    color: Colors.primary,
+  },
+  cursor: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    width: 2,
+    height: 20,
+    backgroundColor: Colors.primary,
+    borderRadius: 1,
   },
 });
 

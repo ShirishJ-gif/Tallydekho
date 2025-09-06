@@ -86,7 +86,7 @@ const tilesData = [
 const LedgerTilesList = () => {
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
-  const [openMonths, setOpenMonths] = useState(['May 2025', 'July 2025']);
+  const [openMonths, setOpenMonths] = useState(['May 2025', 'June 2025', 'July 2025']);
 
   const handleToggleMonth = month => {
     setOpenMonths(prev =>
@@ -212,9 +212,6 @@ const LedgerTilesList = () => {
           </View>
         );
       })}
-      <TouchableOpacity style={styles.shareButton}>
-        <Text style={styles.shareButtonText}>Share PDF/XLSX</Text>
-      </TouchableOpacity>
     </View>
   );
 };
@@ -232,6 +229,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingHorizontal: 10,
     marginBottom: 12,
+    paddingVertical:6
   },
   searchIcon: {
     marginRight: 8,
@@ -319,15 +317,15 @@ const styles = StyleSheet.create({
   tileAmount: {
     color: '#838F9A',
     fontWeight: '400',
-    fontSize: 13,
+    fontSize: 12,
   },
   tileBal: {
-    color: '#888',
-    fontSize: 13,
+    color: '#838F9A',
+    fontSize: 12,
   },
   tileDate: {
-    color: '#888',
-    fontSize: 13,
+    color: '#838F9A',
+    fontSize: 12,
     marginRight: 8,
   },
   amountBalRow: {
@@ -335,18 +333,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 6,
     gap: 16,
-  },
-  shareButton: {
-    backgroundColor: '#07624C',
-    borderRadius: 8,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  shareButtonText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
   },
   clearIcon: {
     marginLeft: 4,

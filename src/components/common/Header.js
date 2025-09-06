@@ -23,11 +23,13 @@ const Header = ({
   rightIconColor = '#8F939E',
   leftIconColor = '#8F939E',
   style,
-  hideBottomBorder = false, // New prop
+  hideBottomBorder = false,
   rightIcon2,
   rightIcon2Type = 'Feather',
   onRightPress2,
   rightIcon2Color = '#8F939E',
+  rightText = false, // 👈 new prop (default false)
+  rightTextStyle, // 👈 optional custom style for text
 }) => {
   const navigation = useNavigation();
 
@@ -37,14 +39,24 @@ const Header = ({
 
   return (
     <View
-      style={[
-        styles.header,
-        !hideBottomBorder && styles.headerBorder, // Conditionally apply border
-        style,
-      ]}>
+      style={[styles.header, !hideBottomBorder && styles.headerBorder, style]}>
       <View style={styles.leftIconContainer}>
         <TouchableOpacity
-          onPress={onLeftPress ? onLeftPress : () => navigation.goBack()}>
+          onPress={
+            onLeftPress
+              ? onLeftPress
+              : () => {
+                  if (navigation.canGoBack()) {
+                    navigation.goBack();
+                  } else {
+                    try {
+                      navigation.navigate('MainTabs', {screen: 'dashboard'});
+                    } catch (error) {
+                      console.warn('Navigation fallback failed:', error);
+                    }
+                  }
+                }
+          }>
           <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
         </TouchableOpacity>
       </View>
@@ -58,6 +70,10 @@ const Header = ({
       </TextSemibold>
 
       <View style={styles.rightIconContainer}>
+        {rightText ? (
+          <Text style={[styles.rightText, rightTextStyle]}>{rightText}</Text>
+        ) : null}
+
         {rightIcon && (
           <TouchableOpacity
             onPress={onRightPress}
@@ -105,10 +121,14 @@ const styles = StyleSheet.create({
     minWidth: 30,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    gap: 12,
+    gap: 8,
+  },
+  rightText: {
+    fontSize: 10,
+    color: '#494D58',
   },
   leftIconContainer: {
-    minWidth: 54, // 2 icons * 24px + gap
+    minWidth: 54,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },

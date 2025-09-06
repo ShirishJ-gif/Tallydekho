@@ -28,6 +28,12 @@ const Colors = {
 
   //BackgroundColor
   backgroundColorPrimary: '#F5F5F5',
+
+  // Primary color for focus states
+  primary: '#07624c',
+
+  // Placeholder text color
+  placeholder: '#8F939E',
 };
 
 export default Colors;

@@ -12,7 +12,6 @@ import {
 import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import OverviewCard from '../components/dashboard/OverviewCard';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {allItems, categoryColors} from '../utils/Constants';
 import Feather from 'react-native-vector-icons/Feather';
@@ -22,6 +21,9 @@ import SyncScrollable from '../components/dashboard/SyncScrollable';
 import Header from '../components/common/Header';
 import CustomCalendar from '../components/common/Calender';
 import Colors from '../utils/Colors';
+import SwipeableCards from '../components/common/SwipeableCards';
+import FinancialMetricsCards from '../components/common/FinancialMetricsCards';
+import RecentActivity from '../components/dashboard/RecentActivity';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -45,47 +47,6 @@ const Dashboard = ({navigation}) => {
       return () => backHandler.remove(); // Correct cleanup
     }, [navigation]),
   );
-
-  const data = [
-    {
-      index: '0',
-      title: 'Expenses',
-      amount: '₹130.00',
-      // percentage: 50,
-      color: '#FF5733',
-      categories: ['Direct', 'Indirect'],
-      icon: 'trending-down',
-    },
-    {
-      index: '1',
-      title: 'Sales',
-      amount: '₹130.00',
-      // percentage: 75,
-      color: '#33B5E5',
-      categories: [
-        'Online Sales',
-        'In-Store Sales',
-        'B2B Orders',
-        'Seasonal Promotions',
-      ],
-      icon: 'shopping-cart',
-    },
-    {
-      index: '2',
-      title: 'Purchases',
-      amount: '₹130.00',
-      // percentage: 30,
-      color: '#8BC34A',
-      categories: [
-        'Raw Materials',
-        'Packaging Supplies',
-        'Others',
-        'Inventory Restocking',
-        'Vendor Services',
-      ],
-      icon: 'shopping-bag',
-    },
-  ];
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
@@ -183,30 +144,15 @@ const Dashboard = ({navigation}) => {
             />
           ) : (
             <>
-              {/* Dashboard Content */}
-
-              {/* <ScrollView
-              style={styles.scrollContainer}
-              showsVerticalScrollIndicator={false}>
-              <View style={styles.syncBanner}>
-                <Image
-                  source={require('../assets/logo.png')}
-                  style={styles.syncLogo}
-                />
-                <View style={styles.syncTextContainer}>
-                  <Text style={styles.syncText}>
-                    Sync your account with Tally!
-                  </Text>
-                  <Text style={styles.syncSubText}>
-                    Sync for seamless management
-                  </Text>
-                </View>
-                <Icon name="chevron-right" size={24} color="#fff" />
-              </View> */}
-
               <SyncScrollable />
+              <View style={styles.swipeableCardsContainer}>
+                <SwipeableCards
+                  showPercentage={false}
+                  removeHorizontalPadding={true}
+                />
+              </View>
 
-              <View
+              {/* <View
                 style={{
                   flexDirection: 'row',
                   justifyContent: 'space-between',
@@ -217,40 +163,12 @@ const Dashboard = ({navigation}) => {
                 <TouchableOpacity>
                   <CustomCalendar />
                 </TouchableOpacity>
-              </View>
+              </View> */}
 
               <DateRangeSelector onRangeChange={setSelectedRange} />
-
-              <FlatList
-                data={data}
-                removeClippedSubviews={false}
-                scrollEnabled={false}
-                keyExtractor={(item, index) => index.toString()}
-                renderItem={({item, index}) => (
-                  <OverviewCard
-                    title={item.title}
-                    amount={item.amount}
-                    // percentage={item.percentage}
-                    color={item.color}
-                    categories={item.categories}
-                    icon={item.icon}
-                    categoryColors={categoryColors}
-                    // onPress={() => {
-                    //   if (index === 0) navigation.navigate('expenses');
-                    //   else if (index === 1) navigation.navigate('sales');
-                    //   else if (index === 2) navigation.navigate('purchases');
-                    // }}
-
-                    onPress={() => {
-                      navigation.navigate(item.title.toLowerCase(), {
-                        data: item,
-                      });
-                    }}
-                  />
-                )}
-              />
-
+              <FinancialMetricsCards />
               <NetCashCard />
+              <RecentActivity />
             </>
           )}
         </View>
@@ -278,62 +196,9 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     marginTop: 14,
   },
-  overviewRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginVertical: 10,
-  },
-  infoContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.white,
-    paddingHorizontal: 5,
-    paddingVertical: 5,
-  },
-  infoText: {
-    marginHorizontal: 8,
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#555',
-  },
   searchIcon: {marginRight: 8},
   searchInput: {flex: 1, color: Colors.black},
   micIcon: {marginLeft: 16},
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  modalContent: {
-    backgroundColor: Colors.white,
-    padding: 20,
-    borderRadius: 10,
-    width: '90%',
-  },
-  modalTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 10},
-
-  // scrollContainer: {flex: 1, marginTop: 100},
-  // syncBanner: {
-  //   backgroundColor: '#07624C',
-  //   padding: 10,
-  //   borderRadius: 8,
-  //   flexDirection: 'row',
-  //   alignItems: 'center',
-  // },
-  // syncLogo: {width: 24, height: 24, marginRight: 10},
-  // syncTextContainer: {flex: 1},
-  // syncText: {color: Colors.white, fontWeight: 'bold'},
-  // syncSubText: {color: Colors.white},
-
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginVertical: 10,
-    marginLeft: 10,
-    color: Colors.primaryTitle,
-  },
   dropdown: {
     position: 'absolute',
     top: 1,
@@ -364,6 +229,11 @@ const styles = StyleSheet.create({
   buttonText: {
     color: Colors.white,
     fontSize: 14,
+  },
+  swipeableCardsContainer: {
+    marginTop: 10,
+    marginBottom: 10,
+    paddingHorizontal: 8, // Match Dashboard's container padding
   },
 });
 

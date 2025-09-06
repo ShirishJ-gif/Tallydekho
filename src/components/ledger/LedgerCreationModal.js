@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 8,
-    padding: 10,
+    padding: 14,
     fontSize: 16,
     backgroundColor: Colors.white,
   },
@@ -484,6 +484,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderWidth: 0,
     padding: 0,
+    paddingVertical:6
   },
   openingRow: {
     flexDirection: 'row',
@@ -503,6 +504,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderWidth: 0,
     padding: 0,
+    paddingVertical:6
   },
   drLabel: {
     fontSize: 15,
@@ -565,7 +567,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     marginBottom: 8,
     paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingVertical: 12,
   },
   partyInput: {
     fontSize: 15,
@@ -573,6 +575,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     borderWidth: 0,
     padding: 0,
+    paddingVertical:2
   },
   partyRow: {
     flexDirection: 'row',
