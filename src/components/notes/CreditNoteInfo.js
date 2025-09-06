@@ -11,11 +11,12 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
-import AddProductSection from '../quotations/AddProduct';
+import AddProductSection from '../Quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import SearchReferenceDropdown from './ReferenceSearch';
+
 
 const CreditNoteInfo = () => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
