@@ -1,0 +1,88 @@
+import React from 'react';
+import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
+import BackgroundWrapper from '../components/common/Backgroundwrapper';
+import Logolight from '../components/common/LogoLight';
+import {globalStyles} from '../utils/Constants';
+import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
+import Colors from '../utils/Colors';
+
+const SyncTally = ({navigation}) => {
+  const next = () => {
+    navigation.navigate('pairWithPassKey');
+  };
+
+  const skip = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{name: 'MainTabs'}],
+      // routes: [{name: 'invoice'}],
+    });
+  };
+
+  return (
+    <BackgroundWrapper>
+      <Logolight/>
+      <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
+        Would you like to sync with Tally?
+      </TextSemibold>
+      <TextRegular fontSize={14} color={'#93b1a3'} style={styles.subText}>
+        Syncing with Tally ensures accurate, real-time financial data
+        integration, keeping records up-to-date and business operations smooth.
+      </TextRegular>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity style={styles.syncButton} onPress={next}>
+          <TextMedium
+            fontSize={16}
+            fontWeight={500}
+            color={'#00513B'}
+            style={styles.syncButtonText}>
+            Sync with Tally
+          </TextMedium>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.skipButton} onPress={skip}>
+          <TextRegular
+            fontSize={16}
+            color={Colors.white}
+            style={styles.skipButtonText}>
+            Skip
+          </TextRegular>
+        </TouchableOpacity>
+      </View>
+    </BackgroundWrapper>
+  );
+};
+
+const styles = StyleSheet.create({
+  heading: {
+    marginTop: 20,
+  },
+  subText: {
+    marginTop: 14,
+    paddingRight: 20,
+  },
+  buttonContainer: {
+    alignItems: 'center',
+    marginTop: 30,
+  },
+  syncButton: {
+    marginTop: 50,
+    backgroundColor: Colors.white,
+    paddingVertical: 15,
+    width: '100%',
+    borderRadius: 30,
+    alignSelf: 'center',
+  },
+  syncButtonText: {
+    textAlign: 'center',
+  },
+  skipButton: {
+    marginTop: 25,
+    alignSelf: 'center',
+  },
+  skipButtonText: {
+    textDecorationLine: 'underline',
+    textAlign: 'center',
+  },
+});
+
+export default SyncTally;
