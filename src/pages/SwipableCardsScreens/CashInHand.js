@@ -8,7 +8,8 @@ import {
   RecentTransactions,
 } from '../../components/cash-in-hand';
 import DailyOutflowChart from '../../components/payments-receipts/DailyOutflowChart';
-import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../../components/Helper/DateFilterHelper';
+import {Icons} from '../../utils/Icons';
 
 const CashInHand = () => {
   const navigation = useNavigation();
@@ -20,40 +21,37 @@ const CashInHand = () => {
       id: 1,
       title: 'Cash on Hand',
       value: '₹107,000',
-      icon: 'file-text',
-      iconColor: '#10B981',
+      icon: Icons.CashOnHand,
       change: '+58.5%',
     },
     {
       id: 2,
       title: 'MTD',
       value: '₹100,000',
-      icon: 'trending-up',
-      iconColor: '#3B82F6',
+      icon: Icons.Calender,
       change: '+28.5%',
     },
     {
       id: 3,
       title: 'Inflow Today',
       value: '₹95,000',
-      icon: 'bar-chart-2',
-      iconColor: '#F59E0B',
+      icon: Icons.ArrowDown,
+      iconSize: {width: 14, height: 14},
       change: '+5.5%',
     },
     {
       id: 4,
       title: 'Outflow Today',
       value: '₹2.8 M',
-      icon: 'calendar',
-      iconColor: '#8B5CF6',
+      icon: Icons.ArrowUp,
+      iconSize: {width: 14, height: 14},
       change: '+12.5%',
     },
     {
       id: 5,
       title: 'Bank',
       value: '+₹12K',
-      icon: 'arrow-up-right',
-      iconColor: '#10B981',
+      icon: Icons.Bank,
       change: '+8.5%',
     },
   ];

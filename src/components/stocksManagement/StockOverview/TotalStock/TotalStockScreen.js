@@ -15,6 +15,7 @@ import EditStockModal from './EditStockModal';
 import AddNewItemModal from './AddNewItemModal';
 import BulkTransferModal from './BulkTransferModal';
 import Colors from '../../../../utils/Colors';
+import { Icons } from '../../../../utils/Icons';
 
 const TotalStockScreen = () => {
   const navigation = useNavigation();
@@ -320,7 +321,7 @@ const TotalStockScreen = () => {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
-          <Feather name="chevron-left" size={24} color="#666" />
+          <Feather name="chevron-left" size={24} color="#6f7c97" />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Total Stock</Text>
@@ -329,12 +330,12 @@ const TotalStockScreen = () => {
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => setShowAddNewItemModal(true)}>
-            <Feather name="plus" size={20} color="#666" />
+            <Feather name="plus" size={20} color="#6f7c97" />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => setShowBulkTransferModal(true)}>
-            <Feather name="arrow-up" size={20} color="#666" />
+            <Icons.ArrowUpDown />
           </TouchableOpacity>
         </View>
       </View>

@@ -9,6 +9,7 @@ import {
   DailyOutflowChart,
 } from '../../components/payments-receipts';
 import {FinancialMetricsSection} from '../../components/financial';
+import {Icons} from '../../utils/Icons';
 
 const Payments = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
@@ -20,9 +21,7 @@ const Payments = () => {
       id: 1,
       title: 'Today',
       value: '₹75,000',
-      icon: 'file-text',
-      iconColor: '#3B82F6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹75,000',
       change: '+12%',
@@ -31,9 +30,7 @@ const Payments = () => {
       id: 2,
       title: 'MTD',
       value: '₹25,000',
-      icon: 'alert-circle',
-      iconColor: '#EF4444',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹25,000',
       change: '+8%',
@@ -42,9 +39,7 @@ const Payments = () => {
       id: 3,
       title: 'YTD',
       value: '₹35,000',
-      icon: 'calendar',
-      iconColor: '#10B981',
-      // screen: 'CashDetailScreen',
+      icon: Icons.CalenderYear,
       label: 'Receivables',
       amount: '₹35,000',
       change: '+15%',
@@ -53,9 +48,7 @@ const Payments = () => {
       id: 4,
       title: 'Cash',
       value: '₹45,000',
-      icon: 'clock',
-      iconColor: '#F59E0B',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹45,000',
       change: '-5%',
@@ -64,9 +57,7 @@ const Payments = () => {
       id: 5,
       title: 'Bank',
       value: '₹95,000',
-      icon: 'trending-up',
-      iconColor: '#8B5CF6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Bank,
       label: 'Receivables',
       amount: '₹95,000',
       change: '+22%',

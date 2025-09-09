@@ -296,7 +296,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
   },
-
   otpContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -358,7 +357,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   keypad: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 8,
     paddingVertical: 8,
   },
   keypadRow: {
@@ -367,7 +366,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   keypadButton: {
-    width: 95,
+    width: 122,
     height: 45,
     borderRadius: 10,
     backgroundColor: '#fff',
@@ -386,7 +385,7 @@ const styles = StyleSheet.create({
     borderWidth: 0,
   },
   emptyButton: {
-    width: 95,
+    width: 125,
     height: 45,
   },
 });

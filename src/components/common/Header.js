@@ -28,14 +28,36 @@ const Header = ({
   rightIcon2Type = 'Feather',
   onRightPress2,
   rightIcon2Color = '#8F939E',
-  rightText = false, // 👈 new prop (default false)
-  rightTextStyle, // 👈 optional custom style for text
+  rightText = false,
+  rightTextStyle,
 }) => {
   const navigation = useNavigation();
 
   const LeftIconComponent = iconSets[leftIconType] || Feather;
   const RightIconComponent = iconSets[rightIconType] || Feather;
   const RightIconComponent2 = iconSets[rightIcon2Type] || Feather;
+
+  // helper for rendering right icons (string = vector-icon, component = svg)
+  const renderRightIcon = (icon, IconComponent, color, onPress) => {
+    if (!icon) return null;
+
+    if (typeof icon === 'string') {
+      // vector icon
+      return (
+        <TouchableOpacity onPress={onPress}>
+          <IconComponent name={icon} size={24} color={color} />
+        </TouchableOpacity>
+      );
+    }
+
+    // svg component
+    const SvgIcon = icon;
+    return (
+      <TouchableOpacity onPress={onPress}>
+        <SvgIcon width={24} height={24} fill={color} />
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <View
@@ -74,25 +96,17 @@ const Header = ({
           <Text style={[styles.rightText, rightTextStyle]}>{rightText}</Text>
         ) : null}
 
-        {rightIcon && (
-          <TouchableOpacity
-            onPress={onRightPress}
-            style={{marginLeft: rightIcon2 ? 1 : 0}}>
-            <RightIconComponent
-              name={rightIcon}
-              size={24}
-              color={rightIconColor}
-            />
-          </TouchableOpacity>
+        {renderRightIcon(
+          rightIcon,
+          RightIconComponent,
+          rightIconColor,
+          onRightPress,
         )}
-        {rightIcon2 && (
-          <TouchableOpacity onPress={onRightPress2}>
-            <RightIconComponent2
-              name={rightIcon2}
-              size={24}
-              color={rightIcon2Color}
-            />
-          </TouchableOpacity>
+        {renderRightIcon(
+          rightIcon2,
+          RightIconComponent2,
+          rightIcon2Color,
+          onRightPress2,
         )}
       </View>
     </View>

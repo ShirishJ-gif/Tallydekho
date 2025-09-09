@@ -8,14 +8,13 @@ import {
 } from 'react-native';
 import Header from '../../components/common/Header';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
-import Colors from '../../utils/Colors';
-import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
 import RegisterComponent, {
   CommonCardRenderer,
   IconContainer,
   StatusRow,
 } from './common/RegisterComponent';
+import {Icons} from '../../utils/Icons';
 
 const CashRegister = () => {
   const navigation = useNavigation();
@@ -238,7 +237,8 @@ const CashRegister = () => {
           {/* Second row: Icon + Description + Amount */}
           <View style={styles.transactionMainRow}>
             <IconContainer iconConfig={iconConfig}>
-              <Feather name={'arrow-down-left'} size={16} color={'#10B981'} />
+              <Icons.DollarCard height={20} width={20} />
+              {/* <Feather name={'arrow-down-left'} size={16} color={'#10B981'} /> */}
             </IconContainer>
             <View style={styles.transactionInfo}>
               <Text style={styles.transactionDescription}>

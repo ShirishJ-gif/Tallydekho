@@ -9,6 +9,7 @@ import {
   DailyOutflowChart,
 } from '../../components/payments-receipts';
 import {FinancialMetricsSection} from '../../components/financial';
+import { Icons } from '../../utils/Icons';
 
 const Receipts = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
@@ -20,56 +21,49 @@ const Receipts = () => {
       id: 1,
       title: 'Total Receipts',
       value: '₹2,45,000',
-      icon: 'trending-up',
-      iconColor: '#10B981',
+      icon: Icons.Payment,
       change: '+12.5%',
     },
     {
       id: 2,
       title: 'Cash Receipts',
       value: '₹1,25,000',
-      icon: 'credit-card',
-      iconColor: '#3B82F6',
+      icon: Icons.Payment,
       change: '+8.3%',
     },
     {
       id: 3,
       title: 'Bank Receipts',
       value: '₹1,20,000',
-      icon: 'calendar',
-      iconColor: '#8B5CF6',
+      icon: Icons.Payment,
       change: '+15.7%',
     },
     {
       id: 4,
       title: 'Pending',
       value: '₹45,000',
-      icon: 'clock',
-      iconColor: '#F59E0B',
+      icon: Icons.Payment,
       change: '-5.2%',
     },
     {
       id: 5,
       title: 'Overdue',
       value: '₹12,000',
-      icon: 'alert-circle',
-      iconColor: '#EF4444',
+      icon: Icons.Payment,
       change: '-2.1%',
     },
     {
       id: 6,
       title: 'This Month',
       value: '₹85,000',
-      icon: 'calendar',
-      iconColor: '#06B6D4',
+      icon: Icons.Payment,
       change: '+18.9%',
     },
     {
       id: 7,
       title: 'Last Month',
       value: '₹1,60,000',
-      icon: 'bar-chart-2',
-      iconColor: '#84CC16',
+      icon: Icons.Payment,
       change: '+6.4%',
     },
   ];

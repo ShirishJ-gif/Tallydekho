@@ -1,4 +1,4 @@
-import React , {useState} from 'react';
+import React, {useState} from 'react';
 import {View, ScrollView, StyleSheet} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
@@ -7,6 +7,7 @@ import {
   BankAccountCards,
   RecentTransactions,
 } from '../../components/bankBalance';
+import {Icons} from '../../utils/Icons';
 // import {BankAccountCards, RecentTransactions} from '../components/bankbalance';
 
 const BankBalance = () => {
@@ -18,27 +19,23 @@ const BankBalance = () => {
       id: 1,
       title: 'Total Balance',
       value: '₹92,00,000',
-      icon: 'credit-card',
-      iconColor: '#10B981',
+      icon: Icons.CoinStack,
       change: '+12%',
     },
     {
       id: 2,
       title: 'Inflow Today',
       value: '₹1.27M',
-      icon: 'trending-up',
-      iconColor: '#F59E0B',
+      icon: Icons.BankNote,
       change: '+6.8%',
     },
     {
       id: 3,
       title: 'Outflow Today',
       value: '₹7.4M',
-      icon: 'dollar-sign',
-      iconColor: '#EF4444',
+      icon: Icons.Wallet,
       change: '+9.1%',
     },
-    
   ];
 
   // Bank account cards data

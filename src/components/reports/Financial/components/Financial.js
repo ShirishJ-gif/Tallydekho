@@ -394,7 +394,8 @@ const Financial = () => {
         {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}>
           {/* Financial Overview */}
           <View style={styles.contentCard}>
             {renderProfitLossSection()}
@@ -415,12 +416,15 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
     padding: 12,
+    paddingBottom: 40,
+  },
+  scrollContent: {
+    paddingBottom: 20,
   },
   contentCard: {
     backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 12,
-    marginBottom: 10,
     borderWidth: 1,
     borderColor: Colors.border,
   },

@@ -7,6 +7,7 @@ import {
   OutstandingODSection,
   NearTermCalendar,
 } from '../../components/loans';
+import {Icons} from '../../utils/Icons';
 
 const LoansODs = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('Period');
@@ -18,41 +19,36 @@ const LoansODs = () => {
       id: 1,
       title: 'Total Principal',
       value: '₹12.4 M',
-      icon: 'file-text',
-      iconColor: '#10B981',
       change: '+8.5%',
+      icon: Icons.CashOnHand,
     },
     {
       id: 2,
       title: 'Utilised',
       value: '₹8.2 M',
-      icon: 'credit-card',
-      iconColor: '#3B82F6',
       change: '+12.3%',
+      icon: Icons.Calender,
     },
     {
       id: 3,
       title: 'EMI Due this Month',
       value: '₹4.2 M',
-      icon: 'trending-up',
-      iconColor: '#F59E0B',
       change: '+5.7%',
+      icon: Icons.Calender,
     },
     {
       id: 4,
       title: 'Avg Rate',
       value: '₹185 K',
-      icon: 'calendar',
-      iconColor: '#EF4444',
       change: '+2.1%',
+      icon: Icons.Payment,
     },
     {
       id: 5,
       title: 'Next Maturity',
       value: '8.5%',
-      icon: 'percent',
-      iconColor: '#8B5CF6',
       change: '-0.2%',
+      icon: Icons.Bank,
     },
   ];
 

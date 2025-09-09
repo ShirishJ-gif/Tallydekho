@@ -18,7 +18,8 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
-import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
+import {Icons} from '../utils/Icons';
 // import FinancialMetricsSection from '../components/financial/FinancialMetricsSection';
 
 const PurchasesScreen = () => {
@@ -63,64 +64,49 @@ const PurchasesScreen = () => {
       id: 'purchase-today',
       title: 'Today',
       value: '₹92.000',
-      iconColor: '#10B981',
       change: '+12%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.Calender,
     },
     {
       id: 'purchase-week',
-      title: 'This Week',
+      title: 'MTD',
       value: '₹245.500',
-      iconColor: '#3B82F6',
       change: '+8%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.CalenderDate,
     },
     {
       id: 'purchase-month',
-      title: 'This Month',
+      title: 'YTD',
       value: '₹892.750',
-      iconColor: '#8B5CF6',
       change: '+15%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.CalenderYear,
     },
     {
       id: 'purchase-pending',
-      title: 'Pending',
+      title: 'Avg Ticket',
       value: '₹45.200',
-      iconColor: '#F59E0B',
       change: '-3%',
       changeType: 'negative',
-      icon: 'clock',
+      icon: Icons.Bill,
     },
     {
       id: 'purchase-overdue',
-      title: 'Overdue',
+      title: 'Debit Notes',
       value: '₹18.500',
-      iconColor: '#EF4444',
       change: '+5%',
       changeType: 'negative',
-      icon: 'alert-circle',
+      icon: Icons.Checklist,
     },
     {
       id: 'purchase-total',
-      title: 'Total',
+      title: 'Outstanding',
       value: '₹1,201.950',
-      iconColor: '#059669',
       change: '+11%',
       changeType: 'positive',
-      icon: 'trending-up',
-    },
-    {
-      id: 'purchase-average',
-      title: 'Average',
-      value: '₹85.850',
-      iconColor: '#06B6D4',
-      change: '+7%',
-      changeType: 'positive',
-      icon: 'bar-chart-2',
+      icon: Icons.Medal,
     },
   ];
 

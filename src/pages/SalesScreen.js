@@ -19,7 +19,9 @@ import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
 import AlertSwipeableCards from '../components/common/AlertSwipeableCards';
-import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
+import {Icons} from '../utils/Icons';
+import EwayBill from '../assets/icons/ewaybill.svg';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const SalesScreen = () => {
@@ -64,64 +66,49 @@ const SalesScreen = () => {
       id: 'sales-today',
       title: 'Today',
       value: '₹125.000',
-      iconColor: '#10B981',
       change: '+18%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.Calender,
     },
     {
       id: 'sales-week',
-      title: 'This Week',
+      title: 'MTD',
       value: '₹345.500',
-      iconColor: '#3B82F6',
       change: '+12%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.CalenderDate,
     },
     {
       id: 'sales-month',
-      title: 'This Month',
+      title: 'YTD',
       value: '₹1,192.750',
-      iconColor: '#8B5CF6',
       change: '+22%',
       changeType: 'positive',
-      icon: 'calendar',
+      icon: Icons.CalenderYear,
     },
     {
       id: 'sales-pending',
-      title: 'Pending',
+      title: 'Avg Ticket',
       value: '₹65.200',
-      iconColor: '#F59E0B',
       change: '-2%',
       changeType: 'negative',
-      icon: 'clock',
+      icon: Icons.Bill,
     },
     {
       id: 'sales-overdue',
-      title: 'Overdue',
+      title: 'Credit Notes',
       value: '₹28.500',
-      iconColor: '#EF4444',
       change: '+8%',
       changeType: 'negative',
-      icon: 'alert-circle',
+      icon: Icons.Cheque,
     },
     {
       id: 'sales-total',
-      title: 'Total',
+      title: 'Outstanding',
       value: '₹1,756.950',
-      iconColor: '#059669',
+      icon: Icons.Medal,
       change: '+16%',
       changeType: 'positive',
-      icon: 'trending-up',
-    },
-    {
-      id: 'sales-average',
-      title: 'Average',
-      value: '₹125.850',
-      iconColor: '#06B6D4',
-      change: '+9%',
-      changeType: 'positive',
-      icon: 'bar-chart-2',
     },
   ];
 
@@ -342,9 +329,8 @@ const SalesScreen = () => {
         <Header
           title="Sales"
           leftIcon="chevron-left"
-          rightIconType="Ionicons"
           rightText="E-way Bill"
-          rightIcon="filter"
+          rightIcon={EwayBill}
           onLeftPress={() => {
             if (navigation.canGoBack()) {
               navigation.goBack();
@@ -384,8 +370,7 @@ const SalesScreen = () => {
               navigation.navigate('MainTabs', {screen: 'ledger'})
             }
           />
-          <AlertSwipeableCards
-          />
+          <AlertSwipeableCards />
         </ScrollView>
       </ErrorBoundary>
     </>

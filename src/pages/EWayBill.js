@@ -202,16 +202,11 @@ const EWayBill = ({navigation}) => {
             </View>
           </View>
 
-          <View style={styles.buttonRow}>
-            <TouchableOpacity style={styles.generatedButton}>
-              <Text style={styles.generatedButtonText}>Generated 265</Text>
-              <Feather
-                name="chevron-right"
-                size={16}
-                color="#FFFFFF"
-                style={styles.arrowIcon}
-              />
-            </TouchableOpacity>
+          <View style={styles.statusItem}>
+            <View style={styles.statusBox}>
+              <Text style={styles.statusLabel}>Generated</Text>
+              <Text style={styles.statusCount}>265</Text>
+            </View>
           </View>
         </View>
       </View>
@@ -251,7 +246,7 @@ const EWayBill = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#F6F8FA',
   },
   listContainer: {
     paddingBottom: 10,
@@ -300,8 +295,10 @@ const styles = StyleSheet.create({
   statusSection: {
     backgroundColor: '#FFFFFF',
     padding: 12,
-    marginTop: 10,
+    marginTop: 20,
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   statusRow: {
     flexDirection: 'row',
@@ -338,24 +335,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#111111',
-  },
-  generatedButton: {
-    backgroundColor: '#07624C',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  generatedButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  arrowIcon: {
-    marginLeft: 4,
   },
   billCard: {
     backgroundColor: '#FFFFFF',

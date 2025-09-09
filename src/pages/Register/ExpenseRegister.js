@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import Header from '../../components/common/Header';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
-import Colors from '../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
 import RegisterComponent, {

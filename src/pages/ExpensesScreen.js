@@ -18,7 +18,8 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
-import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
+import { Icons } from '../utils/Icons';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const ExpensesScreen = () => {
@@ -63,64 +64,33 @@ const ExpensesScreen = () => {
       id: 'expense-today',
       title: 'Today',
       value: '₹85.000',
-      iconColor: '#EF4444',
       change: '+15%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.Calender,
     },
     {
       id: 'expense-week',
-      title: 'This Week',
+      title: 'MTD',
       value: '₹245.500',
-      iconColor: '#F59E0B',
       change: '+8%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.CalenderDate,
     },
     {
       id: 'expense-month',
-      title: 'This Month',
+      title: 'YTD',
       value: '₹892.750',
-      iconColor: '#DC2626',
       change: '+12%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.CalenderYear,
     },
     {
       id: 'expense-pending',
-      title: 'Pending',
+      title: 'Cash Expenses',
       value: '₹45.200',
-      iconColor: '#F59E0B',
       change: '+3%',
       changeType: 'negative',
-      icon: 'clock',
-    },
-    {
-      id: 'expense-overdue',
-      title: 'Overdue',
-      value: '₹18.500',
-      iconColor: '#EF4444',
-      change: '+5%',
-      changeType: 'negative',
-      icon: 'alert-circle',
-    },
-    {
-      id: 'expense-total',
-      title: 'Total',
-      value: '₹1,286.950',
-      iconColor: '#DC2626',
-      change: '+11%',
-      changeType: 'negative',
-      icon: 'trending-down',
-    },
-    {
-      id: 'expense-average',
-      title: 'Average',
-      value: '₹95.850',
-      iconColor: '#F59E0B',
-      change: '+7%',
-      changeType: 'negative',
-      icon: 'bar-chart-2',
+      icon: Icons.Bill,
     },
   ];
 

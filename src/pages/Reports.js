@@ -55,7 +55,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   cardsContainer: {
-    padding: 12,
+    paddingLeft: 12,
+    paddingRight: 12,
+    paddingTop: 12,
   },
 });
 

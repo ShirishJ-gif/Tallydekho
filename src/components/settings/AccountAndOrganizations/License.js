@@ -13,7 +13,7 @@ import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import BuyCreditModal from './Components/BuyCreditModal';
 import MultiUserAccessModal from './Components/MultiUserAccessModal';
-import {Checkbox} from '../../common/HelperComponents';
+import {Checkbox} from '../../Helper/HelperComponents';
 
 const LicenseScreen = () => {
   const navigation = useNavigation();

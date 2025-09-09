@@ -14,7 +14,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import {useNavigation} from '@react-navigation/native';
-import {makePhoneCall, openWhatsAppChat} from '../common/CommunicationUtils';
+import {makePhoneCall, openWhatsAppChat} from '../Helper/CommunicationUtils';
 
 const data = [
   // Sundry Creditors

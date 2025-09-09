@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginVertical: 10,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f4f5fa',
     padding: 6,
     borderRadius: 8,
     borderWidth: 1,

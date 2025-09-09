@@ -11,6 +11,7 @@ import Colors from '../../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import CustomCalendar from '../../../components/common/Calender';
+import {Icons} from '../../../utils/Icons';
 
 const RegisterComponent = ({
   title,
@@ -395,6 +396,7 @@ export const CommonCardRenderer = ({
               console.log('Share PDF for:', item.reference || item.id)
             }>
             <View style={styles.editIconContainer}>
+              {/* <Icons.Share /> */}
               <Feather name="share-2" size={20} color="#16C47F" />
             </View>
             <Text style={styles.editActionText}>Share PDF</Text>
@@ -625,6 +627,10 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
   },
   dropdownContainer: {
     position: 'absolute',
@@ -648,9 +654,9 @@ const styles = StyleSheet.create({
   },
   dropdownItem: {
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: Colors.border,
   },
   dropdownText: {
     fontSize: 12,

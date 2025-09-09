@@ -7,7 +7,8 @@ import {
   FinancialMetricsSection,
   TransactionList,
 } from '../../components/financial';
-import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../../components/Helper/DateFilterHelper';
+import {Icons} from '../../utils/Icons';
 
 const Receivables = () => {
   const navigation = useNavigation();
@@ -21,9 +22,7 @@ const Receivables = () => {
       id: 1,
       title: 'Total Due',
       value: '₹75,000',
-      icon: 'file-text',
-      iconColor: '#3B82F6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.CashOnHand,
       label: 'Receivables',
       amount: '₹75,000',
       change: '+12%',
@@ -32,9 +31,7 @@ const Receivables = () => {
       id: 2,
       title: '1-30d',
       value: '₹25,000',
-      icon: 'alert-circle',
-      iconColor: '#EF4444',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹25,000',
       change: '+8%',
@@ -43,9 +40,7 @@ const Receivables = () => {
       id: 3,
       title: '31-60d',
       value: '₹35,000',
-      icon: 'calendar',
-      iconColor: '#10B981',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹35,000',
       change: '+15%',
@@ -54,9 +49,7 @@ const Receivables = () => {
       id: 4,
       title: '61-90d',
       value: '₹45,000',
-      icon: 'clock',
-      iconColor: '#F59E0B',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹45,000',
       change: '-5%',
@@ -65,9 +58,7 @@ const Receivables = () => {
       id: 5,
       title: '90+d',
       value: '₹95,000',
-      icon: 'trending-up',
-      iconColor: '#8B5CF6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹95,000',
       change: '+22%',

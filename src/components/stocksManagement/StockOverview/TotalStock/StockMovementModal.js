@@ -211,7 +211,7 @@ const StockMovementModal = ({visible, onClose, item}) => {
                     style={styles.textInput}
                     value={batchSerial}
                     onChangeText={setBatchSerial}
-                    placeholder="Enter batch number"
+                    placeholder="Enter batch no."
                     placeholderTextColor="#8F939E"
                   />
                 </View>
@@ -294,7 +294,7 @@ const StockMovementModal = ({visible, onClose, item}) => {
                     value={transferQty}
                     onChangeText={setTransferQty}
                     keyboardType="numeric"
-                    placeholder="Enter transfer quantity"
+                    placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
                   />
                 </View>

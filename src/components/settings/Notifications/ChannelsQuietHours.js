@@ -12,7 +12,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomTimePicker from '../../common/CustomTimePicker';
-import {Checkbox} from '../../common/HelperComponents';
+import {Checkbox} from '../../Helper/HelperComponents';
 import DatePicker from 'react-native-date-picker';
 
 const ChannelsQuietHours = () => {

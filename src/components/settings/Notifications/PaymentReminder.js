@@ -16,7 +16,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomSlider from '../../common/CustomSlider';
-import {Checkbox} from '../../common/HelperComponents';
+import {Checkbox} from '../../Helper/HelperComponents';
 
 // Import DatePicker for time selection
 import DatePicker from 'react-native-date-picker';
