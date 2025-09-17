@@ -104,7 +104,7 @@ const WarehouseAvailabilityModal = ({visible, onClose, productName}) => {
       </View>
       <View style={styles.quantityContainer}>
         <Text style={styles.quantityText}>{item.quantity}</Text>
-        <Text style={styles.unitText}>{item.unit}</Text>
+        <Text style={styles.quantityText}>{item.unit}</Text>
       </View>
     </View>
   );
@@ -121,7 +121,6 @@ const WarehouseAvailabilityModal = ({visible, onClose, productName}) => {
         </TouchableWithoutFeedback>
 
         <View style={styles.modalContent}>
-
           {/* Header */}
           <View style={styles.header}>
             <Text style={styles.headerTitle}>Warehouse Availability</Text>
@@ -129,13 +128,7 @@ const WarehouseAvailabilityModal = ({visible, onClose, productName}) => {
               <Feather name="x" size={24} color="#666" />
             </TouchableOpacity>
           </View>
-
-          {/* Product Name
-          {productName && (
-            <Text style={styles.productName}>{productName}</Text>
-          )} */}
-
-          {/* Warehouse List */}
+          
           <FlatList
             data={warehouseData}
             renderItem={renderWarehouseItem}
@@ -167,7 +160,7 @@ const styles = StyleSheet.create({
     bottom: 0,
   },
   modalContent: {
-    backgroundColor: '#F4F5FA',
+    backgroundColor: '#F8FBFD',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     width: '100%',
@@ -210,33 +203,30 @@ const styles = StyleSheet.create({
     backgroundColor: '#16C47F',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 8,
   },
   warehouseInfo: {
     flex: 1,
   },
   warehouseName: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '600',
     color: '#333',
     marginBottom: 2,
   },
   warehouseLocation: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
+    fontWeight: '400',
   },
   quantityContainer: {
-    alignItems: 'flex-end',
+    flexDirection: 'row',
+    gap: 4,
   },
   quantityText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 2,
-  },
-  unitText: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#000000',
   },
 });
 

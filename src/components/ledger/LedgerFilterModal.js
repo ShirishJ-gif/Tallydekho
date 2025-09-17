@@ -14,7 +14,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import CustomSwitchTwo from '../common/CustomSwitchTwo';
-import { CustomBottomButton } from '../common';
+import {CustomBottomButton} from '../common';
 
 const natureOptions = ['Assets', 'Liabilities', 'Income', 'Expense'];
 const groupOptions = [
@@ -144,7 +144,7 @@ const LedgerFilterModal = ({visible, onClose, onApply}) => {
             )}
           </TouchableOpacity>
         </TouchableOpacity>
-        <CustomBottomButton buttonText='Save & Use' onPress={handleSave}/>
+        <CustomBottomButton buttonText="Save & Use" onPress={handleSave} />
       </Modal>
     </>
   );

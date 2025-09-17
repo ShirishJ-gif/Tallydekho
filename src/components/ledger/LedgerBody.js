@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   ledgerName: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
   },
   ledgerType: {
@@ -524,7 +524,7 @@ const styles = StyleSheet.create({
   },
   amount: {
     fontWeight: '600',
-    fontSize: 15,
+    fontSize: 14,
     color: '#000',
   },
   crdr: {

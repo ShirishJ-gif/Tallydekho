@@ -295,7 +295,7 @@ const ItemDetailScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f6f8fa',
   },
   content: {
     flex: 1,

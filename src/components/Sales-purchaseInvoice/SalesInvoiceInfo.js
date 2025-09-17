@@ -163,9 +163,9 @@ const SalesInvoiceInfo = () => {
       </View>
 
       {/* Customer Selection */}
-      {confirmationMessage !== '' && (
+      {/* {confirmationMessage !== '' && (
         <Text style={styles.confirmationText}>{confirmationMessage}</Text>
-      )}
+      )} */}
 
       <View style={{marginTop: 12}}>
         <Text style={styles.label}>Customer Selection</Text>

@@ -27,6 +27,7 @@ const CustomBottomButtons = ({
   const getSaveButtonContent = () => {
     switch (saveState) {
       case 'saving':
+      case 'transferring':
         return (
           <>
             <ActivityIndicator size="small" color={Colors.white} />
@@ -34,6 +35,7 @@ const CustomBottomButtons = ({
           </>
         );
       case 'saved':
+      case 'transferred':
         return (
           <>
             <Icon name="check" size={16} color={Colors.white} />
@@ -54,8 +56,10 @@ const CustomBottomButtons = ({
 
     switch (saveState) {
       case 'saving':
+      case 'transferring':
         return [...baseStyle, styles.savingButton, customStyles.savingButton];
       case 'saved':
+      case 'transferred':
         return [...baseStyle, styles.savedButton, customStyles.savedButton];
       default:
         return baseStyle;
@@ -67,7 +71,9 @@ const CustomBottomButtons = ({
       <TouchableOpacity
         style={getSaveButtonStyle()}
         onPress={onSave}
-        disabled={disabled || saveState === 'saving'}>
+        disabled={
+          disabled || saveState === 'saving' || saveState === 'transferring'
+        }>
         {getSaveButtonContent()}
       </TouchableOpacity>
 

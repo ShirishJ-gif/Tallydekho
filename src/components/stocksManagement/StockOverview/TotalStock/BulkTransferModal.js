@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import ModalStyles from '../../../../utils/ModalStyles';
 
 const BulkTransferModal = ({visible, onClose, onTransfer}) => {
   const [sourceWarehouse, setSourceWarehouse] = useState('');
@@ -36,6 +38,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const [transferState, setTransferState] = useState('transfer'); // 'transfer', 'transferring', 'transferred'
 
   // Available products from TotalStockScreen
   const availableProducts = [
@@ -136,16 +139,26 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     setSelectedItems(selectedItems.filter(item => item.id !== itemId));
   };
 
-  const handleTransfer = useCallback(() => {
-    console.log('Bulk transfer data:', {
-      selectedItems,
-      sourceWarehouse,
-      sourceRack,
-      destinationWarehouse,
-      destinationRack,
-      narration,
-    });
-    onTransfer();
+  const handleTransfer = useCallback(async () => {
+    setTransferState('transferring');
+
+    // Simulate API call
+    setTimeout(() => {
+      setTransferState('transferred');
+      setTimeout(() => {
+        setTransferState('transfer');
+        console.log('Bulk transfer data:', {
+          selectedItems,
+          sourceWarehouse,
+          sourceRack,
+          destinationWarehouse,
+          destinationRack,
+          narration,
+        });
+        onTransfer();
+        onClose();
+      }, 2000);
+    }, 1500);
   }, [
     selectedItems,
     sourceWarehouse,
@@ -154,9 +167,12 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     destinationRack,
     narration,
     onTransfer,
+    onClose,
   ]);
 
   const handleOutsidePress = useCallback(() => {
+    // Reset state when closing
+    setTransferState('transfer');
     onClose();
   }, [onClose]);
 
@@ -168,6 +184,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     setNarration('');
     setSelectedItems([]);
     setSearchQuery('');
+    setTransferState('transfer'); // Reset transfer state
     onClose();
   }, [onClose]);
 
@@ -218,41 +235,38 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
       statusBarTranslucent={true}
       hardwareAccelerated={true}>
       <TouchableOpacity
-        style={styles.modalOverlay}
+        style={ModalStyles.modalOverlay}
         activeOpacity={1}
         onPress={handleOutsidePress}>
         <TouchableOpacity
-          style={styles.modalContainer}
+          style={ModalStyles.modalContainer}
           activeOpacity={1}
           onPress={() => {}}>
           {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Bulk Transfer</Text>
-            <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
+          <View style={ModalStyles.header}>
+            <Text style={ModalStyles.headerTitle}>Bulk Transfer</Text>
+            <TouchableOpacity
+              style={ModalStyles.closeButton}
+              onPress={handleClose}>
               <Feather name="x" size={24} color="#666" />
             </TouchableOpacity>
           </View>
 
           <ScrollView
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
+            style={ModalStyles.content}
+            contentContainerStyle={ModalStyles.scrollContent}
             showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="always"
-            bounces={false}
-            scrollEventThrottle={16}
-            removeClippedSubviews={false}
-            nestedScrollEnabled={true}
-            overScrollMode="never"
-            decelerationRate="normal"
-            snapToAlignment="start">
+            keyboardShouldPersistTaps="handled"
+            bounces={true}
+            scrollEventThrottle={32}>
             {/* Item Name (SKU) */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Item Name (SKU)</Text>
-                <View style={styles.searchContainer}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Item Name (SKU)</Text>
+                <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
-                    style={styles.searchInput}
+                    style={ModalStyles.searchInput}
                     value={searchQuery}
                     onChangeText={setSearchQuery}
                     placeholder="Search items..."
@@ -265,26 +279,23 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
                 {/* Search Results Dropdown */}
                 {searchQuery.length > 0 && (
-                  <View style={styles.searchResultsDropdown}>
+                  <View style={ModalStyles.searchResultsDropdown}>
                     <ScrollView
-                      style={styles.searchResultsScroll}
+                      style={ModalStyles.searchResultsScroll}
                       showsVerticalScrollIndicator={false}
-                      nestedScrollEnabled={true}
-                      scrollEventThrottle={16}
-                      bounces={false}
-                      removeClippedSubviews={false}
-                      keyboardShouldPersistTaps="always">
+                      scrollEventThrottle={32}
+                      bounces={true}>
                       {filteredProducts.map(product => (
                         <TouchableOpacity
                           key={product.id}
-                          style={styles.searchResultItem}
+                          style={ModalStyles.searchResultItem}
                           activeOpacity={0.7}
                           onPress={() => handleItemSelect(product)}>
-                          <View style={styles.searchResultContent}>
-                            <Text style={styles.searchResultName}>
+                          <View style={ModalStyles.searchResultContent}>
+                            <Text style={ModalStyles.searchResultName}>
                               {product.name}
                             </Text>
-                            <Text style={styles.searchResultId}>
+                            <Text style={ModalStyles.searchResultId}>
                               {product.productId}
                             </Text>
                           </View>
@@ -301,12 +312,12 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
                 {/* Selected Items Chips */}
                 {selectedItems.length > 0 && (
-                  <View style={styles.selectedItemsContainer}>
+                  <View style={ModalStyles.selectedItemsContainer}>
                     {selectedItems.map((item, index) => (
-                      <View key={item.id} style={styles.selectedItemChip}>
-                        <Text style={styles.chipText}>{item.name}</Text>
+                      <View key={item.id} style={ModalStyles.selectedItemChip}>
+                        <Text style={ModalStyles.chipText}>{item.name}</Text>
                         <TouchableOpacity
-                          style={styles.removeChipButton}
+                          style={ModalStyles.removeChipButton}
                           onPress={() => removeSelectedItem(item.id)}>
                           <Feather name="x" size={18} color="#13A76D" />
                         </TouchableOpacity>
@@ -319,17 +330,17 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
             {/* Dynamic Item Cards based on selected items */}
             {selectedItems.map((item, index) => (
-              <View key={item.id} style={styles.section}>
-                <View style={styles.itemSection}>
-                  <View style={styles.itemHeader}>
-                    <Text style={styles.itemTitle}>{item.name}</Text>
+              <View key={item.id} style={ModalStyles.section}>
+                <View style={ModalStyles.itemSection}>
+                  <View style={ModalStyles.itemHeader}>
+                    <Text style={ModalStyles.itemTitle}>{item.name}</Text>
                   </View>
 
-                  <View style={styles.detailRow}>
-                    <View style={styles.detailItem}>
-                      <Text style={styles.detailLabel}>On-hand Qty</Text>
+                  <View style={ModalStyles.detailRow}>
+                    <View style={ModalStyles.detailItem}>
+                      <Text style={ModalStyles.detailLabel}>On-hand Qty</Text>
                       <TextInput
-                        style={styles.textInput}
+                        style={ModalStyles.textInput}
                         value={item.onHandQty || ''}
                         onChangeText={value => {
                           const updatedItems = selectedItems.map(selectedItem =>
@@ -344,12 +355,12 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                         keyboardType="numeric"
                       />
                     </View>
-                    <View style={styles.detailItemLast}>
-                      <Text style={styles.detailLabel}>
+                    <View style={ModalStyles.detailItemLast}>
+                      <Text style={ModalStyles.detailLabel}>
                         Batch / Serial Picker
                       </Text>
                       <TextInput
-                        style={styles.textInput}
+                        style={ModalStyles.textInput}
                         value={item.batchSerial || ''}
                         onChangeText={value => {
                           const updatedItems = selectedItems.map(selectedItem =>
@@ -364,14 +375,14 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                       />
                     </View>
                   </View>
-                  <View style={styles.detailItem}>
-                    <Text style={styles.detailLabel}>
+                  <View style={ModalStyles.detailItem}>
+                    <Text style={ModalStyles.detailLabel}>
                       Quantity to Transfer{' '}
-                      <Text style={styles.required}>**required</Text>
+                      <Text style={ModalStyles.required}>**required</Text>
                     </Text>
-                    <View style={styles.quantityInputContainer}>
+                    <View style={ModalStyles.quantityInputContainer}>
                       <TouchableOpacity
-                        style={styles.quantityButton}
+                        style={ModalStyles.quantityButton}
                         onPress={() => {
                           const current = parseInt(item.transferQty) || 0;
                           const updatedItems = selectedItems.map(selectedItem =>
@@ -390,7 +401,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                         <Feather name="minus" size={16} color="#666" />
                       </TouchableOpacity>
                       <TextInput
-                        style={styles.quantityTextInput}
+                        style={ModalStyles.quantityTextInput}
                         value={item.transferQty}
                         onChangeText={value => {
                           // Only allow numeric input and empty string
@@ -409,7 +420,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                         keyboardType="numeric"
                       />
                       <TouchableOpacity
-                        style={styles.quantityButton}
+                        style={ModalStyles.quantityButton}
                         onPress={() => {
                           const current = parseInt(item.transferQty) || 0;
                           const updatedItems = selectedItems.map(selectedItem =>
@@ -431,13 +442,13 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             ))}
 
             {/* Source Warehouse */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Source Warehouse</Text>
-                <View style={styles.searchContainer}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Source Warehouse</Text>
+                <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
-                    style={styles.searchInput}
+                    style={ModalStyles.searchInput}
                     value={sourceWarehouse}
                     onChangeText={handleSourceWarehouseChange}
                     placeholder="Search Warehouse"
@@ -451,13 +462,13 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             </View>
 
             {/* Source Rack */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Source Rack</Text>
-                <View style={styles.searchContainer}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Source Rack</Text>
+                <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
-                    style={styles.searchInput}
+                    style={ModalStyles.searchInput}
                     value={sourceRack}
                     onChangeText={handleSourceRackChange}
                     placeholder="Search Rack"
@@ -471,22 +482,25 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             </View>
 
             {/* Destination Warehouse */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>
                   Destination Warehouse{' '}
-                  <Text style={styles.required}>*required</Text>
+                  <Text style={ModalStyles.required}>* required</Text>
                 </Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() =>
                     setShowDestinationDropdown(!showDestinationDropdown)
                   }>
-                  <View style={styles.dropdownContent}>
-                    <Feather name="home" size={16} color="#666" />
-                    <Text style={styles.dropdownText}>
-                      {destinationWarehouse}
-                    </Text>
+                  <View style={ModalStyles.dropdownContent}>
+                    <View style={{flexDirection: 'row'}}>
+                      <Feather name="home" size={16} color="#666" />
+                      <Text
+                        style={[ModalStyles.dropdownText, {marginLeft: 10}]}>
+                        {destinationWarehouse}
+                      </Text>
+                    </View>
                   </View>
                   <Feather
                     name={
@@ -499,23 +513,23 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
                 {/* Dropdown Options */}
                 {showDestinationDropdown && (
-                  <View style={styles.dropdownOptions}>
+                  <View style={ModalStyles.dropdownOptions}>
                     {destinationWarehouses.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
                         style={[
-                          styles.dropdownOption,
+                          ModalStyles.dropdownOption,
                           destinationWarehouse === warehouse &&
-                            styles.dropdownOptionSelected,
+                            ModalStyles.dropdownOptionSelected,
                         ]}
                         onPress={() =>
                           handleDestinationWarehouseSelect(warehouse)
                         }>
                         <Text
                           style={[
-                            styles.dropdownOptionText,
+                            ModalStyles.dropdownOptionText,
                             destinationWarehouse === warehouse &&
-                              styles.dropdownOptionTextSelected,
+                              ModalStyles.dropdownOptionTextSelected,
                           ]}>
                           {warehouse}
                         </Text>
@@ -527,13 +541,13 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             </View>
 
             {/* Destination Rack */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Destination Rack</Text>
-                <View style={styles.searchContainer}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Destination Rack</Text>
+                <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
-                    style={styles.searchInput}
+                    style={ModalStyles.searchInput}
                     value={destinationRack}
                     onChangeText={handleDestinationRackChange}
                     placeholder="Search Rack"
@@ -547,11 +561,11 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             </View>
 
             {/* Narration */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Narration</Text>
+            <View style={[ModalStyles.section]}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Narration</Text>
                 <TextInput
-                  style={styles.narrationInput}
+                  style={[ModalStyles.textInput, ModalStyles.narrationInput]}
                   value={narration}
                   onChangeText={setNarration}
                   placeholder="-"
@@ -565,334 +579,19 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
           {/* Action Buttons */}
           {!isKeyboardVisible && (
-            <View style={styles.buttonContainer}>
-              <TouchableOpacity
-                style={styles.transferButton}
-                onPress={handleTransfer}>
-                <Feather
-                  name="check"
-                  size={20}
-                  color="#FFF"
-                  style={styles.buttonIcon}
-                />
-                <Text style={styles.transferButtonText}>Transferred</Text>
-              </TouchableOpacity>
-            </View>
+            <CustomBottomButtons
+              onSave={handleTransfer}
+              saveState={transferState}
+              saveButtonText="Transfer"
+              savingText="Transferring..."
+              savedText="Transferred"
+              showCancel={false}
+            />
           )}
         </TouchableOpacity>
       </TouchableOpacity>
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    marginTop: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
-  content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
-  },
-  scrollContent: {
-    paddingBottom: 20,
-  },
-  section: {
-    marginBottom: 4,
-  },
-  inputGroup: {
-    marginBottom: 12,
-  },
-  inputLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 8,
-  },
-  required: {
-    color: '#8F939E',
-    fontWeight: '400',
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 0,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-    justifyContent: 'center',
-  },
-  searchInput: {
-    flex: 1,
-    marginLeft: 8,
-    fontSize: 14,
-    color: '#111111',
-    paddingVertical: 0,
-    paddingHorizontal: 0,
-    textAlignVertical: 'center',
-    includeFontPadding: false,
-    textDecorationLine: 'none',
-    textDecorationStyle: 'solid',
-  },
-  searchResultsDropdown: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    maxHeight: 150,
-    marginTop: 8,
-    zIndex: 1000,
-  },
-  searchResultsScroll: {
-    maxHeight: 150,
-  },
-  searchResultItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  searchResultContent: {
-    flex: 1,
-  },
-  searchResultName: {
-    fontSize: 14,
-    color: '#111111',
-    fontWeight: '500',
-  },
-  searchResultId: {
-    fontSize: 12,
-    color: '#8F939E',
-    marginTop: 2,
-  },
-  selectedItemsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: 8,
-    justifyContent: 'space-between',
-  },
-  selectedItemChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E8F5E8',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: '#16C47F',
-    marginTop: 8,
-    width: '49%',
-  },
-  chipText: {
-    fontSize: 12,
-    color: '#16C47F',
-    marginRight: 4,
-    fontWeight: '500',
-    flex: 1,
-  },
-  removeChipButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  textInput: {
-    flex: 1,
-    fontSize: 14,
-    color: '#111111',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-    textDecorationLine: 'none',
-    textDecorationStyle: 'solid',
-  },
-  quantityTextInput: {
-    flex: 1,
-    fontSize: 14,
-    color: '#111111',
-    textAlign: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    textDecorationLine: 'none',
-    textDecorationStyle: 'solid',
-  },
-  itemSection: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  itemHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-
-  itemTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  detailItem: {
-    flex: 1,
-    marginRight: 12,
-  },
-  detailItemLast: {
-    flex: 1,
-    marginRight: 0,
-  },
-  detailLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 6,
-  },
-  dropdownField: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-  },
-  dropdownContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  dropdownText: {
-    fontSize: 14,
-    color: '#666',
-    marginLeft: 8,
-  },
-  dropdownOptions: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: 4,
-    maxHeight: 200,
-    zIndex: 1000,
-    elevation: 2,
-  },
-  dropdownOption: {
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  dropdownOptionSelected: {
-    backgroundColor: '#F0F2F9',
-  },
-  dropdownOptionText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  dropdownOptionTextSelected: {
-    color: '#07624C',
-    fontWeight: '500',
-  },
-  narrationInput: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#111111',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 80,
-    textAlignVertical: 'top',
-    marginBottom: 8,
-    includeFontPadding: false,
-    textDecorationLine: 'none',
-    textDecorationStyle: 'solid',
-  },
-  buttonContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    backgroundColor: '#FFF',
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  transferButton: {
-    backgroundColor: '#07624C',
-    borderRadius: 12,
-    paddingVertical: 16,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonIcon: {
-    marginRight: 8,
-  },
-  transferButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  quantityInputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-    overflow: 'hidden',
-  },
-  quantityButton: {
-    width: 50,
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-  },
-});
 
 export default BulkTransferModal;

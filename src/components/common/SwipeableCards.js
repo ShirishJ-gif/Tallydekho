@@ -13,8 +13,8 @@ import Colors from '../../utils/Colors';
 import {Icons} from '../../utils/Icons';
 
 const {width} = Dimensions.get('window');
-const CARD_WIDTH = width * 0.91;
-const CARD_SPACING = 10;
+const CARD_WIDTH = width * 0.90;
+const CARD_SPACING = 12;
 
 const SwipeableCards = ({
   cards,

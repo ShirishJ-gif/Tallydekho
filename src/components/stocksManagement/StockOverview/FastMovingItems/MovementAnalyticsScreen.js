@@ -587,7 +587,7 @@ const MovementAnalyticsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f6f8fa',
   },
   searchContainer: {
     paddingHorizontal: 12,

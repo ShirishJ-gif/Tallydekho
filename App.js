@@ -26,17 +26,12 @@ import SaleOrders from './src/pages/Order/SalesOrders';
 import Voucher from './src/pages/Vouchers/Voucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
-import FilterScreen from './src/pages/Filter/Filter';
 import {Profile} from './src/components/settings';
-import FilterScreen3 from './src/pages/Filter/FilterPerfect';
-import FilterScreenNew from './src/pages/Filter/Filternew';
 import CreditNote from './src/pages/Notes/CreditNote';
 import DebitNote from './src/pages/Notes/DebitNote';
 import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
 import ScannerScreen from './src/pages/Scanner';
-import BarcodeScannerScreen from './src/pages/Camera';
-import CameraScreen from './src/pages/Camera';
 import Quotation from './src/pages/Quotations/Quotation';
 import {VoiceSearch as SimpleVoiceSearchScreen} from './src/components/common';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
@@ -326,10 +321,6 @@ export default function App() {
           <Stack.Screen name="notification" component={NotificationsScreen} />
           <Stack.Screen name="scanner" component={ScannerScreen} />
           <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
-          <Stack.Screen name="barcodeScanner" component={CameraScreen} />
-          <Stack.Screen name="filter" component={FilterScreen} />
-          <Stack.Screen name="filter2" component={FilterScreenNew} />
-          <Stack.Screen name="filter3" component={FilterScreen3} />
 
           {/* ===== DISPLAY & VIEW SCREENS ===== */}
           <Stack.Screen name="dummyscreen" component={DummyTestScreen} />

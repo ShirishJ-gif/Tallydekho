@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   TextInput,
+  Pressable,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {SwipeRow} from 'react-native-swipe-list-view';
@@ -15,7 +16,8 @@ import EditStockModal from './EditStockModal';
 import AddNewItemModal from './AddNewItemModal';
 import BulkTransferModal from './BulkTransferModal';
 import Colors from '../../../../utils/Colors';
-import { Icons } from '../../../../utils/Icons';
+import {Icons} from '../../../../utils/Icons';
+import {Header} from '../../../common';
 
 const TotalStockScreen = () => {
   const navigation = useNavigation();
@@ -206,6 +208,12 @@ const TotalStockScreen = () => {
     setShowAddNewItemModal(false);
   };
 
+  const handleStockTransfer = () => {
+    console.log('Stock transfer completed');
+    setMovementModalVisible(false);
+    setSelectedItem(null);
+  };
+
   const handleBulkTransfer = () => {
     console.log('Bulk transfer completed');
     setShowBulkTransferModal(false);
@@ -282,7 +290,7 @@ const TotalStockScreen = () => {
       </View>
 
       {/* Visible row */}
-      <TouchableOpacity
+      <Pressable
         style={styles.stockCard}
         onPress={() => navigation.navigate('itemDetail', {item})}
         activeOpacity={0.7}>
@@ -310,101 +318,86 @@ const TotalStockScreen = () => {
             <Text style={styles.quantityText}>{item.quantity}</Text>
           </View>
         </View>
-      </TouchableOpacity>
+      </Pressable>
     </SwipeRow>
   ));
 
   return (
     <>
-      {/* Custom Header */}
-      <View style={styles.customHeader}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}>
-          <Feather name="chevron-left" size={24} color="#6f7c97" />
-        </TouchableOpacity>
-
-        <Text style={styles.headerTitle}>Total Stock</Text>
-
-        <View style={styles.headerActions}>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={() => setShowAddNewItemModal(true)}>
-            <Feather name="plus" size={20} color="#6f7c97" />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={() => setShowBulkTransferModal(true)}>
-            <Icons.ArrowUpDown />
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* Original Header - Commented Out */}
-      {/* <Header
-        title="Total Stock"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
-      /> */}
+      <Header
+        title={'Total Stock'}
+        leftIcon={'chevron-left'}
+        rightIcon={'plus'}
+        onRightPress={() => setShowAddNewItemModal(true)}
+        rightIconType="Feather"
+        rightIcon2={Icons.ArrowUpDown}
+        onRightPress2={() => setShowBulkTransferModal(true)}
+        rightIcon2Size={18}
+        showBackgroundContainer="true"
+      />
       <View style={styles.container}>
         {/* Search Bar */}
-        <View style={styles.searchContainer}>
-          <View style={styles.searchBar}>
-            <Feather
-              name="search"
-              size={20}
-              color="#666"
-              style={styles.searchIcon}
-            />
-            <TextInput
-              style={styles.searchInput}
-              placeholder="Search"
-              placeholderTextColor="#999"
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-            />
-            {searchQuery.length > 0 && (
-              <TouchableOpacity
-                style={styles.clearButton}
-                onPress={() => setSearchQuery('')}>
-                <Feather name="x" size={18} color="#666" />
-              </TouchableOpacity>
-            )}
+        <View style={styles.section2}>
+          <View style={styles.searchContainer}>
+            <View style={styles.searchBar}>
+              <Feather
+                name="search"
+                size={20}
+                color="#666"
+                style={styles.searchIcon}
+              />
+              <TextInput
+                style={styles.searchInput}
+                placeholder="Search"
+                placeholderTextColor="#999"
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+              />
+              {searchQuery.length > 0 && (
+                <TouchableOpacity
+                  style={styles.clearButton}
+                  onPress={() => setSearchQuery('')}>
+                  <Feather name="x" size={18} color="#666" />
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+
+          {/* Filter Buttons */}
+          <View style={styles.filterContainer}>
+            <TouchableOpacity style={styles.filterButton}>
+              <Text style={styles.filterText}>Warehouse</Text>
+              <Feather name="chevron-down" size={16} color="#666" />
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.filterButton}>
+              <Text style={styles.filterText}>Category</Text>
+              <Feather name="chevron-down" size={16} color="#666" />
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.filterButton}>
+              <Text style={styles.filterText}>Item Group</Text>
+              <Feather name="chevron-down" size={16} color="#666" />
+            </TouchableOpacity>
           </View>
         </View>
-
-        {/* Filter Buttons */}
-        <View style={styles.filterContainer}>
-          <TouchableOpacity style={styles.filterButton}>
-            <Text style={styles.filterText}>Warehouse</Text>
-            <Feather name="chevron-down" size={16} color="#666" />
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.filterButton}>
-            <Text style={styles.filterText}>Category</Text>
-            <Feather name="chevron-down" size={16} color="#666" />
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.filterButton}>
-            <Text style={styles.filterText}>Item Group</Text>
-            <Feather name="chevron-down" size={16} color="#666" />
-          </TouchableOpacity>
+        <View style={styles.section}>
+          <FlatList
+            data={filteredItems}
+            removeClippedSubviews={false}
+            renderItem={renderStockItem}
+            keyExtractor={item => item.id}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.listContainer}
+          />
         </View>
-
-        <FlatList
-          data={filteredItems}
-          removeClippedSubviews={false}
-          renderItem={renderStockItem}
-          keyExtractor={item => item.id}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.listContainer}
-        />
       </View>
 
       {/* Stock Transfer Modal */}
       <StockMovementModal
         visible={movementModalVisible}
         onClose={handleCloseMovementModal}
+        onTransfer={handleStockTransfer}
         item={selectedItem}
       />
 
@@ -436,20 +429,24 @@ const TotalStockScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f6f8fa',
+  },
+  section: {
+    marginTop: 8,
+    flex: 1,
   },
   listContainer: {
     paddingHorizontal: 8,
-    paddingTop: 16,
-    paddingBottom: 20,
+    paddingTop: 12,
+    paddingBottom: 10,
   },
   hiddenRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: 90,
+    height: 80,
     marginBottom: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     marginTop: 10,
   },
   leftAction: {
@@ -486,7 +483,7 @@ const styles = StyleSheet.create({
   },
   statusLabelText: {
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '400',
     color: '#FFF',
   },
   cardContent: {
@@ -515,27 +512,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   productName: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '600',
     color: '#333',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   productId: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
   },
   rightSection: {
     alignItems: 'flex-end',
   },
   valueText: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#333',
+    color: '#000000',
     marginBottom: 2,
   },
   quantityText: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
   },
   searchContainer: {
     paddingHorizontal: 12,
@@ -543,6 +540,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     backgroundColor: '#FFF',
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   searchBar: {
     flexDirection: 'row',
@@ -567,40 +566,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginTop: 12,
-    marginHorizontal: 8,
   },
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderRadius: 20,
     backgroundColor: '#fff',
   },
   filterText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#333',
-    marginRight: 5,
-  },
-  customHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    backgroundColor: '#FFF',
-  },
-  backButton: {
-    padding: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  headerActions: {
-    flexDirection: 'row',
+    fontSize: 12,
+    fontWeight: '400',
+    color: '#6F7C97',
+    marginRight: 8,
   },
 });
 

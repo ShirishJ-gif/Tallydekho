@@ -324,7 +324,7 @@ const StockBarcode = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f6f8fa',
   },
 
   // Filter Section

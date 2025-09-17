@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import ModalStyles from '../../../../utils/ModalStyles';
 
 const AddNewItemModal = ({visible, onClose, onSave}) => {
   const [group, setGroup] = useState('');
@@ -28,6 +30,7 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
   const [itemNameChecked, setItemNameChecked] = useState(true);
   const [skuChecked, setSkuChecked] = useState(false);
   const [salePriceChecked, setSalePriceChecked] = useState(false);
+  const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
 
   // Dropdown states
   const [showGroupDropdown, setShowGroupDropdown] = useState(false);
@@ -46,25 +49,33 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
     'Regional Hub',
   ];
 
-  const handleSave = useCallback(() => {
-    // Handle save logic here
-    console.log('New item data:', {
-      group,
-      productName,
-      unitOfMeasure,
-      taxRate,
-      purchasePrice,
-      warehousePlacement,
-      quantity,
-      defaultSalePrice,
-      expiryDate,
-      batchNumber,
-      generateBarcode,
-      itemNameChecked,
-      skuChecked,
-      salePriceChecked,
-    });
-    onSave();
+  const handleSave = useCallback(async () => {
+    setSaveState('saving');
+
+    // Simulate API call
+    setTimeout(() => {
+      setSaveState('saved');
+      setTimeout(() => {
+        setSaveState('save');
+        console.log('New item data:', {
+          group,
+          productName,
+          unitOfMeasure,
+          taxRate,
+          purchasePrice,
+          warehousePlacement,
+          quantity,
+          defaultSalePrice,
+          expiryDate,
+          batchNumber,
+          generateBarcode,
+          itemNameChecked,
+          skuChecked,
+          salePriceChecked,
+        });
+        onSave();
+      }, 2000);
+    }, 1500);
   }, [
     group,
     productName,
@@ -115,42 +126,41 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
       statusBarTranslucent={true}
       hardwareAccelerated={true}>
       <TouchableOpacity
-        style={styles.modalOverlay}
+        style={ModalStyles.modalOverlay}
         activeOpacity={1}
         onPress={handleOutsidePress}>
         <TouchableOpacity
-          style={styles.modalContainer}
+          style={ModalStyles.modalContainer}
           activeOpacity={1}
           onPress={() => {}}>
           {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Add New Item</Text>
-            <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
+          <View style={ModalStyles.header}>
+            <Text style={ModalStyles.headerTitle}>Add New Item</Text>
+            <TouchableOpacity
+              style={ModalStyles.closeButton}
+              onPress={handleClose}>
               <Feather name="x" size={24} color="#666" />
             </TouchableOpacity>
           </View>
 
           <ScrollView
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
+            style={ModalStyles.content}
+            contentContainerStyle={ModalStyles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-            bounces={false}
-            scrollEventThrottle={16}
-            removeClippedSubviews={false}
-            nestedScrollEnabled={true}
-            overScrollMode="never">
+            bounces={true}
+            scrollEventThrottle={32}>
             {/* Group */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Group</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Group</Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() => setShowGroupDropdown(!showGroupDropdown)}>
                   <Text
                     style={[
-                      styles.dropdownText,
-                      !group && styles.placeholderText,
+                      ModalStyles.dropdownText,
+                      !group && ModalStyles.placeholderText,
                     ]}>
                     {group || 'Select group'}
                   </Text>
@@ -158,16 +168,18 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
                 </TouchableOpacity>
 
                 {showGroupDropdown && (
-                  <View style={styles.dropdownList}>
+                  <View style={ModalStyles.dropdownList}>
                     {groupOptions.map((option, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={styles.dropdownItem}
+                        style={ModalStyles.dropdownItem}
                         onPress={() => {
                           setGroup(option);
                           setShowGroupDropdown(false);
                         }}>
-                        <Text style={styles.dropdownItemText}>{option}</Text>
+                        <Text style={ModalStyles.dropdownItemText}>
+                          {option}
+                        </Text>
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -176,13 +188,13 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Product Name */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>
-                  Product name <Text style={styles.required}>*</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>
+                  Product name <Text style={ModalStyles.required}>*</Text>
                 </Text>
                 <TextInput
-                  style={styles.textInput}
+                  style={ModalStyles.textInput}
                   value={productName}
                   onChangeText={setProductName}
                   placeholder="Enter product name"
@@ -192,19 +204,19 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Unit of Measure and Tax Rate in same row */}
-            <View style={styles.section}>
-              <View style={styles.rowGroup}>
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>
-                    Unit of measure <Text style={styles.required}>*</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.rowGroup}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>
+                    Unit of measure <Text style={ModalStyles.required}>*</Text>
                   </Text>
                   <TouchableOpacity
-                    style={styles.dropdownField}
+                    style={ModalStyles.dropdownField}
                     onPress={() => setShowUnitDropdown(!showUnitDropdown)}>
                     <Text
                       style={[
-                        styles.dropdownText,
-                        !unitOfMeasure && styles.placeholderText,
+                        ModalStyles.dropdownText,
+                        !unitOfMeasure && ModalStyles.placeholderText,
                       ]}>
                       {unitOfMeasure || 'Select unit'}
                     </Text>
@@ -212,31 +224,33 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
                   </TouchableOpacity>
 
                   {showUnitDropdown && (
-                    <View style={styles.dropdownList}>
+                    <View style={ModalStyles.dropdownList}>
                       {unitOptions.map((option, index) => (
                         <TouchableOpacity
                           key={index}
-                          style={styles.dropdownItem}
+                          style={ModalStyles.dropdownItem}
                           onPress={() => {
                             setUnitOfMeasure(option);
                             setShowUnitDropdown(false);
                           }}>
-                          <Text style={styles.dropdownItemText}>{option}</Text>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {option}
+                          </Text>
                         </TouchableOpacity>
                       ))}
                     </View>
                   )}
                 </View>
 
-                <View style={[styles.halfInputGroup, {marginRight: 0}]}>
-                  <Text style={styles.inputLabel}>Tax rate</Text>
+                <View style={[ModalStyles.halfInputGroup, {marginRight: 0}]}>
+                  <Text style={ModalStyles.inputLabel}>Tax rate</Text>
                   <TouchableOpacity
-                    style={styles.dropdownField}
+                    style={ModalStyles.dropdownField}
                     onPress={() => setShowTaxDropdown(!showTaxDropdown)}>
                     <Text
                       style={[
-                        styles.dropdownText,
-                        !taxRate && styles.placeholderText,
+                        ModalStyles.dropdownText,
+                        !taxRate && ModalStyles.placeholderText,
                       ]}>
                       {taxRate || 'Select tax rate'}
                     </Text>
@@ -244,16 +258,18 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
                   </TouchableOpacity>
 
                   {showTaxDropdown && (
-                    <View style={styles.dropdownList}>
+                    <View style={ModalStyles.dropdownList}>
                       {taxOptions.map((option, index) => (
                         <TouchableOpacity
                           key={index}
-                          style={styles.dropdownItem}
+                          style={ModalStyles.dropdownItem}
                           onPress={() => {
                             setTaxRate(option);
                             setShowTaxDropdown(false);
                           }}>
-                          <Text style={styles.dropdownItemText}>{option}</Text>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {option}
+                          </Text>
                         </TouchableOpacity>
                       ))}
                     </View>
@@ -263,49 +279,53 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Purchase Price */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Purchase Price</Text>
-                <View style={styles.priceContainer}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Purchase Price</Text>
+                <View style={ModalStyles.priceContainer}>
                   <TextInput
-                    style={styles.priceInput}
+                    style={ModalStyles.priceInput}
                     value={purchasePrice}
                     onChangeText={setPurchasePrice}
                     placeholder="Enter price"
                     placeholderTextColor="#8F939E"
                     keyboardType="numeric"
                   />
-                  <View style={styles.currencyLabel}>
-                    <Text style={styles.currencyText}>INR</Text>
+                  <View style={ModalStyles.currencyLabel}>
+                    <Text style={ModalStyles.currencyText}>INR</Text>
                   </View>
                 </View>
               </View>
             </View>
 
             {/* Warehouse Placement */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Warehouse Placement</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Warehouse Placement</Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() =>
                     setShowWarehouseDropdown(!showWarehouseDropdown)
                   }>
-                  <Text style={styles.dropdownText}>{warehousePlacement}</Text>
+                  <Text style={ModalStyles.dropdownText}>
+                    {warehousePlacement}
+                  </Text>
                   <Feather name="chevron-down" size={16} color="#666" />
                 </TouchableOpacity>
 
                 {showWarehouseDropdown && (
-                  <View style={styles.dropdownList}>
+                  <View style={ModalStyles.dropdownList}>
                     {warehouseOptions.map((option, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={styles.dropdownItem}
+                        style={ModalStyles.dropdownItem}
                         onPress={() => {
                           setWarehousePlacement(option);
                           setShowWarehouseDropdown(false);
                         }}>
-                        <Text style={styles.dropdownItemText}>{option}</Text>
+                        <Text style={ModalStyles.dropdownItemText}>
+                          {option}
+                        </Text>
                       </TouchableOpacity>
                     ))}
                   </View>
@@ -314,12 +334,12 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Quantity and Default Sale Price in same row */}
-            <View style={styles.section}>
-              <View style={styles.rowGroup}>
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>Quantity</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.rowGroup}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>Quantity</Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={quantity}
                     onChangeText={setQuantity}
                     placeholder="Enter quantity"
@@ -327,19 +347,19 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
                     keyboardType="numeric"
                   />
                 </View>
-                <View style={[styles.halfInputGroup, {marginRight: 0}]}>
-                  <Text style={styles.inputLabel}>Default Sale Price</Text>
-                  <View style={styles.priceContainer}>
+                <View style={[ModalStyles.halfInputGroup, {marginRight: 0}]}>
+                  <Text style={ModalStyles.inputLabel}>Default Sale Price</Text>
+                  <View style={ModalStyles.priceContainer}>
                     <TextInput
-                      style={styles.priceInput}
+                      style={ModalStyles.priceInput}
                       value={defaultSalePrice}
                       onChangeText={setDefaultSalePrice}
                       placeholder="Enter sale price"
                       placeholderTextColor="#8F939E"
                       keyboardType="numeric"
                     />
-                    <View style={styles.currencyLabel}>
-                      <Text style={styles.currencyText}>INR</Text>
+                    <View style={ModalStyles.currencyLabel}>
+                      <Text style={ModalStyles.currencyText}>INR</Text>
                     </View>
                   </View>
                 </View>
@@ -347,22 +367,22 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Expiry Date and Batch Number in same row */}
-            <View style={styles.section}>
-              <View style={styles.rowGroup}>
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>Expiry Date</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.rowGroup}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>Expiry Date</Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={expiryDate}
                     onChangeText={setExpiryDate}
                     placeholder="DD/MM/YYYY"
                     placeholderTextColor="#8F939E"
                   />
                 </View>
-                <View style={[styles.halfInputGroup, {marginRight: 0}]}>
-                  <Text style={styles.inputLabel}>Batch Number</Text>
+                <View style={[ModalStyles.halfInputGroup, {marginRight: 0}]}>
+                  <Text style={ModalStyles.inputLabel}>Batch Number</Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={batchNumber}
                     onChangeText={setBatchNumber}
                     placeholder="Enter batch number"
@@ -373,19 +393,19 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Generate Barcode Toggle */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Generate Barcode</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Generate Barcode</Text>
                 <TouchableOpacity
                   style={[
-                    styles.toggleSwitch,
-                    generateBarcode && styles.toggleActive,
+                    ModalStyles.toggleSwitch,
+                    generateBarcode && ModalStyles.toggleActive,
                   ]}
                   onPress={() => setGenerateBarcode(!generateBarcode)}>
                   <View
                     style={[
-                      styles.toggleHandle,
-                      generateBarcode && styles.toggleHandleActive,
+                      ModalStyles.toggleHandle,
+                      generateBarcode && ModalStyles.toggleHandleActive,
                     ]}
                   />
                 </TouchableOpacity>
@@ -393,52 +413,52 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Checkboxes in same row with simple gaps */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <View style={styles.checkboxRowGroup}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <View style={ModalStyles.checkboxRowGroup}>
                   <TouchableOpacity
-                    style={styles.checkboxRow}
+                    style={ModalStyles.checkboxRow}
                     onPress={() => setItemNameChecked(!itemNameChecked)}>
                     <View
                       style={[
-                        styles.checkbox,
-                        itemNameChecked && styles.checkboxChecked,
+                        ModalStyles.checkbox,
+                        itemNameChecked && ModalStyles.checkboxChecked,
                       ]}>
                       {itemNameChecked && (
                         <Feather name="check" size={16} color="#FFF" />
                       )}
                     </View>
-                    <Text style={styles.checkboxLabel}>Item Name</Text>
+                    <Text style={ModalStyles.checkboxLabel}>Item Name</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={styles.checkboxRow}
+                    style={ModalStyles.checkboxRow}
                     onPress={() => setSkuChecked(!skuChecked)}>
                     <View
                       style={[
-                        styles.checkbox,
-                        skuChecked && styles.checkboxChecked,
+                        ModalStyles.checkbox,
+                        skuChecked && ModalStyles.checkboxChecked,
                       ]}>
                       {skuChecked && (
                         <Feather name="check" size={16} color="#FFF" />
                       )}
                     </View>
-                    <Text style={styles.checkboxLabel}>SKU</Text>
+                    <Text style={ModalStyles.checkboxLabel}>SKU</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={styles.checkboxRow}
+                    style={ModalStyles.checkboxRow}
                     onPress={() => setSalePriceChecked(!salePriceChecked)}>
                     <View
                       style={[
-                        styles.checkbox,
-                        salePriceChecked && styles.checkboxChecked,
+                        ModalStyles.checkbox,
+                        salePriceChecked && ModalStyles.checkboxChecked,
                       ]}>
                       {salePriceChecked && (
                         <Feather name="check" size={16} color="#FFF" />
                       )}
                     </View>
-                    <Text style={styles.checkboxLabel}>Sale Price</Text>
+                    <Text style={ModalStyles.checkboxLabel}>Sale Price</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -446,244 +466,18 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
           </ScrollView>
 
           {/* Action Buttons */}
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-              {/* <Feather
-                name="check"
-                size={20}
-                color="#FFF"
-                style={styles.buttonIcon}
-              /> */}
-              <Text style={styles.saveButtonText}>Save</Text>
-            </TouchableOpacity>
-          </View>
+          <CustomBottomButtons
+            onSave={handleSave}
+            saveState={saveState}
+            saveButtonText="Save"
+            savingText="Saving..."
+            savedText="Saved"
+            showCancel={false}
+          />
         </TouchableOpacity>
       </TouchableOpacity>
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    marginTop: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
-  content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
-  },
-  scrollContent: {
-    paddingBottom: 20,
-  },
-  section: {
-    marginBottom: 2,
-  },
-  inputGroup: {
-    marginBottom: 12,
-  },
-  inputLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 8,
-  },
-  required: {
-    color: '#EF4444',
-    fontWeight: '400',
-  },
-  textInput: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#111111',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-  },
-  dropdownField: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-    position: 'relative',
-  },
-  dropdownText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  placeholderText: {
-    color: '#8F939E',
-  },
-  dropdownList: {
-    position: 'absolute',
-    top: '100%',
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFF',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: 4,
-    maxHeight: 180,
-    zIndex: 1000,
-    elevation: 2,
-  },
-  dropdownItem: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  dropdownItemText: {
-    fontSize: 14,
-    color: '#111111',
-  },
-  priceContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    overflow: 'hidden',
-  },
-  priceInput: {
-    flex: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#111111',
-    height: 50,
-    borderRightWidth: 1,
-    borderRightColor: Colors.border,
-  },
-  currencyLabel: {
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-  },
-  currencyText: {
-    fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
-  },
-  toggleSwitch: {
-    width: 52,
-    height: 30,
-    backgroundColor: '#E0E0E0',
-    borderRadius: 15,
-    padding: 2,
-    justifyContent: 'center',
-  },
-  toggleActive: {
-    backgroundColor: '#16C47F',
-  },
-  toggleHandle: {
-    width: 23,
-    height: 23,
-    backgroundColor: '#FFF',
-    borderRadius: 13,
-  },
-  toggleHandleActive: {
-    transform: [{translateX: 22}],
-  },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginRight: 10,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    marginRight: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-  },
-  checkboxChecked: {
-    backgroundColor: '#16C47F',
-    borderColor: '#16C47F',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#333',
-  },
-  buttonContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    backgroundColor: '#FFF',
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  saveButton: {
-    backgroundColor: '#07624C',
-    borderRadius: 10,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonIcon: {
-    marginRight: 8,
-  },
-  saveButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  rowGroup: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  halfInputGroup: {
-    flex: 1,
-    marginRight: 10,
-  },
-  checkboxRowGroup: {
-    flexDirection: 'row',
-    marginBottom: 2,
-    marginTop: 6,
-  },
-});
 
 export default AddNewItemModal;

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   Modal,
   View,
@@ -15,8 +15,12 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../common/BottomButton';
+import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 
 const AddDispatchModal = ({visible, onClose, onSave}) => {
+  // Keyboard state
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+
   // Product and Warehouse States
   const [productSearchQuery, setProductSearchQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState([]);
@@ -50,6 +54,27 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
   const unitOptions = ['KG', 'Litre', 'Box'];
   const currencyOptions = ['INR', 'USD', 'EUR'];
 
+  // Keyboard event listeners
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setIsKeyboardVisible(true);
+      },
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setIsKeyboardVisible(false);
+      },
+    );
+
+    return () => {
+      keyboardDidHideListener?.remove();
+      keyboardDidShowListener?.remove();
+    };
+  }, []);
+
   const resetForm = () => {
     setProductSearchQuery('');
     setQuantity('');
@@ -61,6 +86,7 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     setIsUnitDropdownOpen(false);
     setIsCurrencyDropdownOpen(false);
     setFilteredProducts([]);
+    setIsKeyboardVisible(false);
   };
 
   const handleSave = () => {
@@ -97,14 +123,15 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
       Keyboard.dismiss();
     }, 50); // allows UI to process input update
   };
-  
 
   const renderDropdownTrigger = (selectedValue, isOpen, setOpen) => (
     <TouchableOpacity
-      style={styles.modernDropdownTrigger}
+      style={InvoicesModalStyles.modernDropdownTrigger}
       onPress={() => setOpen(!isOpen)}
       activeOpacity={0.7}>
-      <Text style={styles.modernDropdownText}>{selectedValue}</Text>
+      <Text style={InvoicesModalStyles.modernDropdownText}>
+        {selectedValue}
+      </Text>
       <Icon
         name="chevron-down-outline"
         size={16}
@@ -125,26 +152,26 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     isOpen,
     setOpen,
   ) => (
-    <View style={styles.smallInput}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.qtyUnitBox}>
+    <View style={InvoicesModalStyles.smallInput}>
+      <Text style={InvoicesModalStyles.label}>{label}</Text>
+      <View style={InvoicesModalStyles.qtyUnitBox}>
         <TextInput
-          style={styles.qtyInput}
+          style={InvoicesModalStyles.qtyInput}
           placeholder={placeholder}
           placeholderTextColor="#8F939E"
           keyboardType="numeric"
           value={value}
           onChangeText={onChange}
         />
-        <View style={styles.verticalDivider} />
+        <View style={InvoicesModalStyles.verticalDivider} />
         {renderDropdownTrigger(selectedValue, isOpen, setOpen)}
       </View>
       {isOpen && (
-        <View style={styles.modernDropdownMenu}>
+        <View style={InvoicesModalStyles.modernDropdownMenu}>
           {dropdownItems.map((item, idx) => (
             <TouchableOpacity
               key={item + idx}
-              style={styles.modernDropdownItem}
+              style={InvoicesModalStyles.modernDropdownItem}
               onPress={() => {
                 onSelect(item);
                 setOpen(false);
@@ -152,9 +179,9 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
               activeOpacity={0.6}>
               <Text
                 style={[
-                  styles.modernDropdownItemText,
+                  InvoicesModalStyles.modernDropdownItemText,
                   selectedValue === item &&
-                    styles.modernDropdownItemTextSelected,
+                    InvoicesModalStyles.modernDropdownItemTextSelected,
                 ]}>
                 {item}
               </Text>
@@ -166,293 +193,151 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
   );
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="slide"
-      onRequestClose={onClose} // Android back button
-    >
-      {/* 1) tappable backdrop */}
-      <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.backdrop} />
-      </TouchableWithoutFeedback>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.backdrop}>
-        <TouchableWithoutFeedback>
-          <View style={styles.modal}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Text style={styles.header}>Add Dispatch Items</Text>
-                <TouchableOpacity onPress={onClose}>
-                  <Icon name="close" color="#6F7C97" size={26} />
-                </TouchableOpacity>
-              </View>
-
-              <Text style={styles.subtext}>Fill The Form For Information</Text>
-
-              {/* Product Search */}
-              <View>
-                <Text style={styles.label}>Product Name</Text>
-                <View style={styles.inputWithIcon}>
-                  <Icon name="search" size={20} style={styles.iconLeft} />
-                  <TextInput
-                    value={productSearchQuery}
-                    placeholder="Search Product"
-                    placeholderTextColor="#8F939E"
-                    style={[styles.input1, {paddingLeft: 24}]}
-                    onChangeText={handleProductSearch}
-                  />
+    <>
+      <Modal
+        visible={visible}
+        transparent
+        animationType="slide"
+        onRequestClose={onClose} // Android back button
+      >
+        <TouchableOpacity
+          style={InvoicesModalStyles.modalOverlay}
+          activeOpacity={1}
+          onPress={onClose}>
+          <View
+            style={[
+              InvoicesModalStyles.modalContainer,
+              {
+                flex: 1,
+                maxHeight: '60%', // or any value you want
+              },
+            ]}>
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={e => e.stopPropagation()}
+              style={{flex: 1}}>
+              <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{flex: 1}}>
+                <View style={InvoicesModalStyles.header}>
+                  <Text style={InvoicesModalStyles.headerTitle}>
+                    Add Dispatch Items
+                  </Text>
+                  <TouchableOpacity
+                    onPress={onClose}
+                    style={InvoicesModalStyles.closeButton}>
+                    <Icon name="close" color="#6F7C97" size={26} />
+                  </TouchableOpacity>
                 </View>
-                {isProductDropdownOpen && filteredProducts.length > 0 && (
-                  <View style={styles.dropdownList}>
-                    {filteredProducts.map((p, i) => (
-                      <TouchableOpacity
-                        key={p + i}
-                        style={styles.dropdownItem}
-                        onPress={() => selectProduct(p)}
-                        activeOpacity={0.6}>
-                        <Text style={styles.dropdownText}>{p}</Text>
-                      </TouchableOpacity>
-                    ))}
+
+                <Text style={InvoicesModalStyles.subtext}>
+                  Fill The Form For Information
+                </Text>
+
+                <ScrollView
+                  style={[InvoicesModalStyles.content, {marginTop: 4}]}
+                  contentContainerStyle={InvoicesModalStyles.scrollContent}
+                  showsVerticalScrollIndicator={false}
+                  keyboardShouldPersistTaps="handled">
+                  {/* Product Search */}
+                  <View>
+                    <Text style={InvoicesModalStyles.label}>Product Name</Text>
+                    <View style={InvoicesModalStyles.inputWithIcon}>
+                      <Icon
+                        name="search"
+                        size={20}
+                        style={InvoicesModalStyles.iconLeft}
+                      />
+                      <TextInput
+                        value={productSearchQuery}
+                        placeholder="Search Product"
+                        placeholderTextColor="#8F939E"
+                        style={[InvoicesModalStyles.input1, {paddingLeft: 24}]}
+                        onChangeText={handleProductSearch}
+                      />
+                    </View>
+                    {isProductDropdownOpen && filteredProducts.length > 0 && (
+                      <View style={InvoicesModalStyles.dropdownList}>
+                        {filteredProducts.map((p, i) => (
+                          <TouchableOpacity
+                            key={p + i}
+                            style={InvoicesModalStyles.dropdownItem}
+                            onPress={() => selectProduct(p)}
+                            activeOpacity={0.6}>
+                            <Text style={InvoicesModalStyles.dropdownText}>
+                              {p}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
                   </View>
-                )}
-              </View>
 
-              {/* QTY & Unit / Unit Price & Currency */}
-              <View style={styles.row}>
-                {renderInputWithDropdown(
-                  'QTY. & Unit',
-                  '199',
-                  quantity,
-                  setQuantity,
-                  unitOptions,
-                  selectedUnit,
-                  setSelectedUnit,
-                  isUnitDropdownOpen,
-                  setIsUnitDropdownOpen,
-                )}
-                {renderInputWithDropdown(
-                  'Unit Price',
-                  '₹5,000',
-                  unitPrice,
-                  setUnitPrice,
-                  currencyOptions,
-                  selectedCurrency,
-                  setSelectedCurrency,
-                  isCurrencyDropdownOpen,
-                  setIsCurrencyDropdownOpen,
-                )}
-              </View>
+                  {/* QTY & Unit / Unit Price & Currency */}
+                  <View style={InvoicesModalStyles.row}>
+                    {renderInputWithDropdown(
+                      'QTY. & Unit',
+                      '199',
+                      quantity,
+                      setQuantity,
+                      unitOptions,
+                      selectedUnit,
+                      setSelectedUnit,
+                      isUnitDropdownOpen,
+                      setIsUnitDropdownOpen,
+                    )}
+                    {renderInputWithDropdown(
+                      'Unit Price',
+                      '₹5,000',
+                      unitPrice,
+                      setUnitPrice,
+                      currencyOptions,
+                      selectedCurrency,
+                      setSelectedCurrency,
+                      isCurrencyDropdownOpen,
+                      setIsCurrencyDropdownOpen,
+                    )}
+                  </View>
 
-              {/* Narration */}
-              <View style={styles.field}>
-                <Text style={styles.label}>Narration/Notes</Text>
-                <TextInput
-                  style={[styles.input, {height: 80}]}
-                  multiline
-                  placeholder="Enter Notes"
-                  placeholderTextColor="#8F939E"
-                  value={narration}
-                  onChangeText={setNarration}
-                />
-              </View>
-            </ScrollView>
+                  {/* Narration */}
+                  <View style={InvoicesModalStyles.formGroup}>
+                    <Text style={InvoicesModalStyles.label}>
+                      Narration/Notes
+                    </Text>
+                    <TextInput
+                      style={[InvoicesModalStyles.input, {height: 50}]}
+                      multiline
+                      placeholder="Enter Notes"
+                      placeholderTextColor="#8F939E"
+                      value={narration}
+                      onChangeText={setNarration}
+                    />
+                  </View>
+                </ScrollView>
+                {!isKeyboardVisible && (
+                  <CustomBottomButton
+                    onPress={handleSave}
+                    buttonText="Save"
+                    buttonColor="#07624C"
+                    textColor="#FFFFFF"
+                  />
+                )}
+              </KeyboardAvoidingView>
+            </TouchableOpacity>
           </View>
-        </TouchableWithoutFeedback>
-
-        <CustomBottomButton
-          onPress={handleSave}
-          buttonText="Save"
-          buttonColor="#07624C"
-          textColor="#FFFFFF"
-        />
-      </KeyboardAvoidingView>
-    </Modal>
+        </TouchableOpacity>
+      </Modal>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    justifyContent: 'flex-end',
-  },
-  modal: {
-    backgroundColor: '#F4F5FA',
-    paddingHorizontal: 12,
-    paddingTop: 16,
-    paddingBottom: 10,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '100%',
-  },
-  header: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 4,
-  },
-  subtext: {
-    color: 'gray',
-    marginBottom: 16,
-    marginTop: 4,
-    fontSize: 13,
-  },
-  label: {
-    marginTop: 12,
-    marginBottom: 6,
-    fontSize: 13,
-    fontWeight: '400',
-    color: '#8F939E',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 14,
-    fontSize: 14,
-    backgroundColor: '#fff',
-    color: '#000',
-  },
-  input1: {
-    flex: 1,
-    fontSize: 14,
-    color: '#000',
-  },
+  // All common styles moved to InvoicesModalStyles.js
+  // Only unique DispatchModal-specific styles remain below
 
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-  smallInput: {
-    flex: 1,
-    minWidth: '45%',
-    marginHorizontal: 4,
-    marginVertical: 2,
-  },
-  qtyUnitBox: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    overflow: 'hidden',
-  },
-  qtyInput: {
-    flex: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: '#333',
-  },
-  verticalDivider: {
-    width: 1,
-    backgroundColor: '#E5E7EB',
-    marginVertical: 8,
-  },
-  // Modern Dropdown Styles
-  modernDropdownTrigger: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    backgroundColor: '#FFFFFF',
-  },
-  modernDropdownText: {
-    fontSize: 14,
-    color: '#374151',
-    fontWeight: '500',
-    marginRight: 8,
-  },
-  chevronIcon: {
-    transform: [{rotate: '0deg'}],
-  },
-  chevronRotated: {
-    transform: [{rotate: '180deg'}],
-  },
-  modernDropdownMenu: {
-    position: 'absolute',
-    top: 85,
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-
-    elevation: 8,
-    zIndex: 1000,
-    overflow: 'hidden',
-  },
-  modernDropdownMenuTypeB: {
-    top: 50,
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    zIndex: 1000,
-    overflow: 'hidden',
-  },
-
-  modernDropdownItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    backgroundColor: '#FFFFFF',
-  },
-  modernDropdownItemBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
-  },
-  modernDropdownItemText: {
-    fontSize: 14,
-    color: '#374151',
-    fontWeight: '500',
-  },
-  modernDropdownItemTextSelected: {
-    color: '374151',
-    fontWeight: '600',
-  },
-  dropdownItem: {
-    padding: 12,
-  },
-  inputWithIcon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
-    backgroundColor: '#fff',
-    paddingVertical: 6,
-    paddingLeft: 20,
-    position: 'relative',
-  },
-  iconLeft: {
-    position: 'absolute',
-    left: 12,
-    color: '#888',
-  },
-  dropdownList: {
-    backgroundColor: '#fff',
-    borderColor: Colors.border,
-    borderWidth: 1,
-    borderRadius: 10,
-    marginTop: 4,
-    paddingVertical: 4,
-  },
-  dropdownText: {
-    color: '#333',
-    fontSize: 14,
+  // Unique styles for DispatchModal only
+  field: {
+    marginBottom: 8,
   },
 });
 

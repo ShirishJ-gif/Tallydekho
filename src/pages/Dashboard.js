@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F6F8FA',
     padding: 8,
   },
-  searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 16},
+  searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 12},
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',

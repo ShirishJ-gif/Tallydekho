@@ -10,6 +10,33 @@ import {
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 
+const ledgerData = {
+  GST: {
+    GSTIN: '27ABCDE1234F2Z5',
+    'GST Rate': '18 %',
+    'HSN/SAC': '998313',
+  },
+  CONTACT: {
+    'Contact Person': 'Ashish Agarwal',
+    Mobile: '+91-9672222367',
+    Email: 'xyz@sample.com',
+    Address:
+      'Plot No. 11, Sitapura Industrial Area, Jaipur, Rajasthan - 302020 INDIA',
+  },
+  BANK: {
+    Beneficiary: 'ABC Traders Private Limited',
+    'Bank Name': 'ININI Bank',
+    'Account Number': '123456789',
+    IFSC: 'HDFCO000123',
+    Branch: 'MI Road',
+    SWIFT: 'XYZ00099LM1',
+  },
+  NARRATION: {
+    Notes:
+      'Key distributor for Jaipur region and customers will make advance booking only. Also look at the transaction history and note that it is a sample data.',
+  },
+};
+
 const LedgerInformationModal = ({visible, onClose}) => {
   return (
     <>
@@ -41,44 +68,25 @@ const LedgerInformationModal = ({visible, onClose}) => {
             <ScrollView
               style={{marginTop: 8}}
               showsVerticalScrollIndicator={false}>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>GST</Text>
-                <Text style={styles.infoText}>GSTIN: 27ABCDE1234F2Z5</Text>
-                <Text style={styles.infoText}>GST Rate: 18 %</Text>
-                <Text style={styles.infoText}>HSN/SAC: 998313</Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>CONTACT</Text>
-                <Text style={styles.infoText}>
-                  Contact Person: Ashish Agarwal
-                </Text>
-                <Text style={styles.infoText}>Mobile: +91-9672222367</Text>
-                <Text style={styles.infoText}>Email: xyz@sample.com</Text>
-                <Text style={styles.infoText}>
-                  Address: Plot No. 11, Sitapura Industrial Area, Jaipur,
-                  Rajasthan - 302020 INDIA
-                </Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>BANK</Text>
-                <Text style={styles.infoText}>
-                  Beneficiary: ABC Traders Private Limited
-                </Text>
-                <Text style={styles.infoText}>Bank Name: ININI Bank</Text>
-                <Text style={styles.infoText}>Account Number: 123456789</Text>
-                <Text style={styles.infoText}>IFSC: HDFCO000123</Text>
-                <Text style={styles.infoText}>Branch: MI Road</Text>
-                <Text style={styles.infoText}>SWIFT: XYZ00099LM1</Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>NARRATION</Text>
-                <Text style={styles.infoText}>
-                  Key distributor for Jaipur region and customers will make
-                  advance booking only. Also look at the transaction history and
-                  note that it is a sample data.
-                </Text>
-              </View>
+              {Object.entries(ledgerData).map(([section, details]) => (
+                <View key={section} style={styles.infoCard}>
+                  <Text style={styles.infoTitle}>{section}</Text>
+
+                  {section === 'NARRATION' ? (
+                    <Text style={styles.infoText}>
+                      {Object.values(details)[0]}
+                    </Text>
+                  ) : (
+                    Object.entries(details).map(([label, value]) => (
+                      <Text key={label} style={styles.infoText}>
+                        {label}: {value}
+                      </Text>
+                    ))
+                  )}
+                </View>
+              ))}
             </ScrollView>
+
             <TouchableOpacity style={styles.closeButton} onPress={onClose}>
               <Text style={styles.closeButtonText}>Close</Text>
             </TouchableOpacity>
@@ -101,6 +109,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     maxHeight: '90%',
+    width: '100%',
     padding: 12,
   },
   headerRow: {

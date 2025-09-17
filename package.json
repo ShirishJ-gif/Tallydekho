@@ -44,7 +44,6 @@
     "react-native-vector-icons": "^10.2.0",
     "react-native-video": "^6.16.1",
     "react-native-virtualized-view": "^1.0.0",
-    "react-native-vision-camera": "^4.6.4",
     "world-countries": "^5.0.0"
   },
   "devDependencies": {

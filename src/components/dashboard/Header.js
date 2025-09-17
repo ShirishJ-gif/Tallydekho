@@ -199,6 +199,7 @@ const {width: screenWidth} = Dimensions.get('window');
 
 const DashboardHeader = () => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [fyDropdownVisible, setFyDropdownVisible] = useState(false);
   const navigation = useNavigation();
 
   const companies = [
@@ -211,21 +212,38 @@ const DashboardHeader = () => {
     {id: '3', name: 'Company ABC', logo: require('../../assets/logo.png')},
   ];
 
-  const [selectedCompany, setSelectedCompany] = useState(companies[0]);
+  const financialYears = [
+    {id: '1', name: 'FY 2023-24'},
+    {id: '2', name: 'FY 2024-25'},
+    {id: '3', name: 'FY 2025-26'},
+  ];
 
-  const minWidth = screenWidth * 0.4;
-  const maxWidth = screenWidth * 0.75;
-  const [containerWidth, setContainerWidth] = useState(minWidth);
+  const [selectedCompany, setSelectedCompany] = useState(companies[1]);
+  const [selectedFY, setSelectedFY] = useState(financialYears[2]);
+
+  const toggleFYDropdown = () => {
+    setFyDropdownVisible(!fyDropdownVisible);
+  };
+
+  const selectFY = fy => {
+    setSelectedFY(fy);
+    setFyDropdownVisible(false);
+  };
+
+  const [containerWidth, setContainerWidth] = useState(screenWidth * 0.4);
 
   useEffect(() => {
     adjustWidth(selectedCompany.name);
   }, [selectedCompany]);
 
   const adjustWidth = name => {
-    const baseWidth = 60; // Padding & icon
-    const charWidth = 8.5; // Character width estimate
+    const baseWidth = 60;
+    const charWidth = 8.5;
     const estimatedWidth = baseWidth + name.length * charWidth;
-    const newWidth = Math.min(Math.max(estimatedWidth, minWidth), maxWidth);
+    const newWidth = Math.min(
+      Math.max(estimatedWidth, screenWidth * 0.4),
+      screenWidth * 0.75,
+    );
     setContainerWidth(newWidth);
   };
 
@@ -240,7 +258,8 @@ const DashboardHeader = () => {
 
   return (
     <View style={styles.header}>
-      <View style={[styles.logoContainer, {width: containerWidth}]}>
+      {/* Company Selector */}
+      <View style={styles.logoContainer}>
         <TouchableOpacity onPress={toggleDropdown} style={styles.logoWrapper}>
           <Text style={styles.appName} numberOfLines={1} ellipsizeMode="tail">
             {selectedCompany.name}
@@ -249,7 +268,7 @@ const DashboardHeader = () => {
         </TouchableOpacity>
 
         {dropdownVisible && (
-          <View style={[styles.dropdown, {width: containerWidth}]}>
+          <View style={styles.dropdown}>
             <FlatList
               data={companies}
               keyExtractor={item => item.id}
@@ -257,7 +276,12 @@ const DashboardHeader = () => {
                 <TouchableOpacity
                   style={styles.dropdownItem}
                   onPress={() => selectCompany(item)}>
-                  <Text style={styles.companyName}>{item.name}</Text>
+                  <Text
+                    style={styles.dropdownText}
+                    numberOfLines={1}
+                    ellipsizeMode="tail">
+                    {item.name}
+                  </Text>
                 </TouchableOpacity>
               )}
             />
@@ -265,7 +289,36 @@ const DashboardHeader = () => {
         )}
       </View>
 
+      {/* Right side icons */}
       <View style={styles.iconContainer}>
+        {/* FY Dropdown */}
+        <View style={styles.fyContainer}>
+          <TouchableOpacity onPress={toggleFYDropdown} style={styles.fyWrapper}>
+            <Text style={styles.fyText}>{selectedFY.name}</Text>
+            <Icon name="chevron-down" size={18} color="#898E9A" />
+          </TouchableOpacity>
+          {fyDropdownVisible && (
+            <View style={styles.dropdown}>
+              <FlatList
+                data={financialYears}
+                keyExtractor={item => item.id}
+                renderItem={({item}) => (
+                  <TouchableOpacity
+                    style={styles.dropdownItem}
+                    onPress={() => selectFY(item)}>
+                    <Text
+                      style={styles.dropdownText}
+                      numberOfLines={1}
+                      ellipsizeMode="tail">
+                      {item.name}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+              />
+            </View>
+          )}
+        </View>
+
         <TouchableOpacity onPress={() => navigation.navigate('notification')}>
           <Icon name="bell" size={24} color="#898E9A" />
         </TouchableOpacity>
@@ -290,6 +343,29 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingVertical: 5,
   },
+
+  // Common dropdown
+  dropdown: {
+    position: 'absolute',
+    top: 45,
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    paddingVertical: 5,
+    zIndex: 10,
+    elevation: 5,
+  },
+  dropdownItem: {
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
+  dropdownText: {
+    fontSize: 14,
+    color: Colors.black,
+  },
+
+  // Company container
   logoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -297,6 +373,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     backgroundColor: Colors.white,
+    maxWidth: screenWidth * 0.6,
+    minWidth: screenWidth * 0.4,
   },
   logoWrapper: {
     flexDirection: 'row',
@@ -305,9 +383,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'transparent',
   },
   appName: {
     fontSize: 14,
@@ -316,30 +391,36 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 8,
   },
+
+  // FY container
+  fyContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 20,
+    backgroundColor: Colors.white,
+    marginRight: 10,
+  },
+  fyWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+  fyText: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginRight: 6,
+    color: Colors.black,
+  },
+
   iconContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   iconSpacing: {
     marginLeft: 15,
-  },
-  dropdown: {
-    position: 'absolute',
-    top: 50,
-    left: 0,
-    backgroundColor: Colors.white,
-    borderRadius: 8,
-    padding: 10,
-    zIndex: 10,
-    elevation: 5,
-  },
-  dropdownItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
-  },
-  companyName: {
-    fontSize: 16,
   },
 });
 

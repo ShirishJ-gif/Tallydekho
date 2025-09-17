@@ -34,6 +34,7 @@ const SettingsScreen = () => {
           name: 'License',
           icon: 'key',
           screen: 'license',
+          // screen: 'scanner',
         },
       ],
     },
@@ -159,46 +160,13 @@ const SettingsScreen = () => {
     });
   };
 
-  const handleNavigation = screenName => {
-    if (screenName === 'profile') {
-      navigation.navigate('profile');
-    } else if (screenName === 'companyInformation') {
-      navigation.navigate('companyInformation');
-    } else if (screenName === 'license') {
-      navigation.navigate('license');
-    } else if (screenName === 'languageRegion') {
-      navigation.navigate('languageRegion');
-    } else if (screenName === 'currencyNumberFormat') {
-      navigation.navigate('currencyNumberFormat');
-    } else if (screenName === 'VoucherConfig') {
-      navigation.navigate('VoucherConfig');
-    } else if (screenName === 'NotificationChannels') {
-      navigation.navigate('NotificationChannels');
-    } else if (screenName === 'StockAlerts') {
-      navigation.navigate('StockAlerts');
-    } else if (screenName === 'ComplianceReminders') {
-      navigation.navigate('ComplianceReminders');
-    } else if (screenName === 'PaymentReminders') {
-      navigation.navigate('PaymentReminders');
-    } else if (screenName === 'tallyerp') {
-      navigation.navigate('tallyerp');
-    } else if (screenName === 'BankFeeds') {
-      navigation.navigate('BankFeeds');
-    } else if (screenName === 'eWayBill') {
-      navigation.navigate('eWayBill');
-    } else if (screenName === 'EInvoice') {
-      navigation.navigate('EInvoice');
-    } else if (screenName === 'AboutVersions') {
-      navigation.navigate('AboutVersions');
-    } else if (screenName === 'DataSecurity') {
-      navigation.navigate('DataSecurity');
-    } else if (screenName === 'Support') {
-      navigation.navigate('Support');
-    } else {
-      console.log(`Navigate to ${screenName}`);
-      // Handle other screen navigation here
-    }
-  };
+ const handleNavigation = screenName => {
+   if (screenName) {
+     navigation.navigate(screenName);
+   } else {
+     console.warn('No screen defined for this option');
+   }
+ };
 
   const handleLogout = () => {
     // Handle logout logic here

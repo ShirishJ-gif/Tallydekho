@@ -340,18 +340,18 @@ const AgingItemsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f6f8fa',
   },
   filterContainer: {
     flexDirection: 'row',
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#f4f5fa',
     marginHorizontal: 12,
     marginTop: 10,
     borderRadius: 8,
-    paddingVertical: 6,
+    paddingVertical: 4,
     paddingHorizontal: 8,
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.border,
   },
   filterWrapper: {
     flex: 1,
