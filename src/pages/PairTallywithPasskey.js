@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
+    marginTop: 28,
   },
   inputBox: {
     width: 75,
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 30,
   },
   submitButton: {
     backgroundColor: Colors.white,

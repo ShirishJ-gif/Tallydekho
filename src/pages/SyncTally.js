@@ -1,10 +1,10 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
-import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import { Logo } from '../components/common';
 
 const SyncTally = ({navigation}) => {
   const next = () => {
@@ -21,7 +21,7 @@ const SyncTally = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight />
+      <Logo marginTop={50} marginBottom={20} textColor="#fff" />
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Would you like to sync with Tally?
       </TextSemibold>

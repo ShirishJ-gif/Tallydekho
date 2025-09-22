@@ -86,7 +86,11 @@ const tilesData = [
 const LedgerTilesList = () => {
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
-  const [openMonths, setOpenMonths] = useState(['May 2025', 'June 2025', 'July 2025']);
+  const [openMonths, setOpenMonths] = useState([
+    'May 2025',
+    'June 2025',
+    'July 2025',
+  ]);
 
   const handleToggleMonth = month => {
     setOpenMonths(prev =>
@@ -229,7 +233,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingHorizontal: 10,
     marginBottom: 12,
-    paddingVertical:6
+    paddingVertical: 6,
   },
   searchIcon: {
     marginRight: 8,

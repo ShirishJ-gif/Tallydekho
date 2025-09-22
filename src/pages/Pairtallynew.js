@@ -11,12 +11,11 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LinearGradient from 'react-native-linear-gradient';
 import {UIActivityIndicator} from 'react-native-indicators';
-import {BackHandler} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
-import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import { Logo } from '../components/common';
 
 const PairTallynew = ({navigation}) => {
   const progress = useRef(new Animated.Value(0)).current;
@@ -98,7 +97,7 @@ const PairTallynew = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight/>
+      <Logo marginTop={50} marginBottom={20} textColor="#fff" />
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Pairing with Tally
       </TextSemibold>

@@ -33,7 +33,6 @@ import DeliveryNote from './src/pages/Notes/DeliveryNote';
 import PurchaseOrders from './src/pages/Order/PurchaseOrders';
 import ScannerScreen from './src/pages/Scanner';
 import Quotation from './src/pages/Quotations/Quotation';
-import {VoiceSearch as SimpleVoiceSearchScreen} from './src/components/common';
 import InvoiceScreen2 from './src/pages/InvoiceScreen2';
 import CashDetailScreen from './src/pages/CashDetailScreen';
 import Receivables from './src/pages/SwipableCardsScreens/Receivables';
@@ -320,8 +319,6 @@ export default function App() {
           {/* ===== UTILITIES & TOOLS ===== */}
           <Stack.Screen name="notification" component={NotificationsScreen} />
           <Stack.Screen name="scanner" component={ScannerScreen} />
-          <Stack.Screen name="voice" component={SimpleVoiceSearchScreen} />
-
           {/* ===== DISPLAY & VIEW SCREENS ===== */}
           <Stack.Screen name="dummyscreen" component={DummyTestScreen} />
           <Stack.Screen name="invoices" component={Invoices} />

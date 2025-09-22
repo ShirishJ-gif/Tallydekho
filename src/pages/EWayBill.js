@@ -246,7 +246,7 @@ const EWayBill = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F8FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   listContainer: {
     paddingBottom: 10,

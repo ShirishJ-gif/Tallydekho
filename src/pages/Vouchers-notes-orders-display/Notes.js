@@ -4,6 +4,7 @@ import {View, Text, StyleSheet, ScrollView, TextInput} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import VoucherDisplayStyles from './css/VoucherDisplayStyles';
 
 // Common Note Component
 const CommonNote = ({data, noteType}) => {
@@ -13,51 +14,67 @@ const CommonNote = ({data, noteType}) => {
         return (
           <>
             {/* Voucher Number - with background */}
-            <View style={styles.fieldContainerWithBg}>
-              <Text style={styles.fieldLabel}>Voucher Number</Text>
-              <Text style={styles.fieldValue}>{data.voucherNumber}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWithBg}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>
+                Voucher Number
+              </Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.voucherNumber}
+              </Text>
             </View>
 
             {/* Date - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Date</Text>
-              <Text style={styles.fieldValue}>{data.date}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Date</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>{data.date}</Text>
             </View>
 
             {/* Customer - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Customer</Text>
-              <Text style={styles.fieldValue}>{data.customer}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Customer</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.customer}
+              </Text>
             </View>
 
             {/* Against - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Against</Text>
-              <Text style={styles.fieldValue}>{data.against}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Against</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.against}
+              </Text>
             </View>
 
             {/* Item Details Table */}
-            <View style={styles.tableContainer}>
-              <View style={styles.tableHeader}>
-                <Text style={styles.tableHeaderSerial}>#</Text>
-                <Text style={styles.tableHeaderItem}>ITEM</Text>
-                <Text style={styles.tableHeaderQty}>QTY</Text>
-                <Text style={styles.tableHeaderPrice}>PRICE</Text>
+            <View style={VoucherDisplayStyles.tableContainer}>
+              <View style={VoucherDisplayStyles.tableHeader}>
+                <Text style={VoucherDisplayStyles.tableHeaderSerial}>#</Text>
+                <Text style={VoucherDisplayStyles.tableHeaderItem}>ITEM</Text>
+                <Text style={VoucherDisplayStyles.tableHeaderQty}>QTY</Text>
+                <Text style={VoucherDisplayStyles.tableHeaderPrice}>PRICE</Text>
               </View>
               {data.items.map((item, index) => (
-                <View key={index} style={styles.tableRow}>
-                  <Text style={styles.tableCellSerial}>{item.srNo}</Text>
-                  <Text style={styles.tableCellItem}>{item.name}</Text>
-                  <Text style={styles.tableCellQty}>{item.quantity}</Text>
-                  <Text style={styles.tableCellPrice}>{item.price}</Text>
+                <View key={index} style={VoucherDisplayStyles.tableRow}>
+                  <Text style={VoucherDisplayStyles.tableCellSerial}>
+                    {item.srNo}
+                  </Text>
+                  <Text style={VoucherDisplayStyles.tableCellItem}>
+                    {item.name}
+                  </Text>
+                  <Text style={VoucherDisplayStyles.tableCellQty}>
+                    {item.quantity}
+                  </Text>
+                  <Text style={VoucherDisplayStyles.tableCellPrice}>
+                    {item.price}
+                  </Text>
                 </View>
               ))}
             </View>
 
             {/* Amount - with background */}
-            <View style={styles.amountRow}>
-              <Text style={styles.fieldLabel}>Amount</Text>
-              <Text style={styles.fieldValue}>{data.amount}</Text>
+            <View style={VoucherDisplayStyles.amountRowWithBorder}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Amount</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>{data.amount}</Text>
             </View>
           </>
         );
@@ -205,10 +222,10 @@ const CommonNote = ({data, noteType}) => {
       {renderNoteFields()}
 
       {/* Narration Section */}
-      <View style={styles.narrationSection}>
-        <Text style={styles.narrationLabel}>Narration</Text>
+      <View style={VoucherDisplayStyles.narrationSection}>
+        <Text style={VoucherDisplayStyles.narrationLabel}>Narration</Text>
         <TextInput
-          style={styles.narrationInput}
+          style={VoucherDisplayStyles.narrationInput}
           placeholder="Enter narration..."
           placeholderTextColor="#9CA3AF"
           multiline
@@ -312,182 +329,34 @@ const Notes = ({route, navigation}) => {
   };
 
   return (
-    <View style={styles.mainContainer}>
+    <View style={VoucherDisplayStyles.mainContainer}>
       <Header
         title={getNoteTitle()}
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
 
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <View style={styles.card}>
+      <ScrollView
+        style={VoucherDisplayStyles.container}
+        showsVerticalScrollIndicator={false}>
+        <View style={VoucherDisplayStyles.card}>
           <CommonNote data={noteData[noteType]} noteType={noteType} />
         </View>
       </ScrollView>
 
       {/* Spacer between card and button */}
-      <View style={styles.bottomSpacer} />
+      <View style={VoucherDisplayStyles.bottomSpacer} />
 
-      <CustomBottomButton buttonText={getButtonText()}  />
+      <CustomBottomButton buttonText={getButtonText()} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
-  },
-  container: {
-    flex: 1,
-    padding: 12,
-    paddingBottom: 20,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-  },
   noteContainer: {
     backgroundColor: '#FFFFFF',
   },
-  fieldLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 4,
-  },
-  fieldValue: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111111',
-  },
-  narrationSection: {
-    marginTop: 10,
-  },
-  narrationLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 8,
-  },
-  narrationInput: {
-    fontSize: 14,
-    color: '#111827',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    padding: 12,
-    minHeight: 50,
-    textAlignVertical: 'top',
-    backgroundColor: '#FFFFFF',
-  },
-  bottomSpacer: {
-    height: 5,
-  },
-  fieldContainerWithBg: {
-    backgroundColor: '#F8F9FA',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-  },
-  fieldContainerWhite: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  amountRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#F8F9FA',
-    padding: 12,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  dashSeparator: {
-    color: '#9CA3AF',
-    fontSize: 14,
-    fontWeight: '400',
-  },
-  tableContainer: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    overflow: 'hidden',
-  },
-  tableHeader: {
-    flexDirection: 'row',
-    backgroundColor: '#F8F9FA',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-  },
-  // Add specific styles for each header column
-  tableHeaderSerial: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    flex: 0.5, // Takes less space
-  },
-  tableHeaderItem: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    flex: 3, // Takes more space
-  },
-  tableHeaderQty: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    flex: 2, // Takes more space
-  },
-  tableHeaderPrice: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    flex: 1.5, // Standard space
-  },
-  tableRow: {
-    flexDirection: 'row',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-
-  // Add specific styles for each data cell
-  tableCellSerial: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#111111',
-    flex: 0.5, // Takes less space
-  },
-  tableCellItem: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#111111',
-    flex: 3, // Takes more space
-  },
-  tableCellQty: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#111111',
-    flex: 2, // Takes more space
-  },
-  tableCellPrice: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#111111',
-    flex: 1.5, // Standard space
-  },
+  // All other styles moved to VoucherDisplayStyles.js
 });
 
 export default Notes;

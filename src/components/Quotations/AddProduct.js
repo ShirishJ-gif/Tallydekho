@@ -1,9 +1,9 @@
-
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
+import QuotationStyles from './css/QuotationStyles';
 
 const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   const [showProductModal, setShowProductModal] = useState(false);
@@ -46,12 +46,11 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
   //       tax,
   //       subtotal,
   //     });
-      
 
   //     return total + subtotal;
   //   }, 0);
   // };
-  
+
   const calculateSubtotal = () => {
     return stocks.reduce((total, item) => {
       const qty = parseFloat(item.qty) || 0;
@@ -86,68 +85,72 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
       return total + subtotal;
     }, 0);
   };
-  
-  
+
   return (
-    <View style={styles.cardContainer}>
+    <View style={QuotationStyles.cardContainer}>
       {stocks.map((item, index) => (
-        <View key={index} style={styles.stockCard}>
-          <View style={styles.row}>
-            <View style={styles.textWithIcon}>
+        <View key={index} style={QuotationStyles.stockCard}>
+          <View style={QuotationStyles.row}>
+            <View style={QuotationStyles.textWithIcon}>
               <Icon
                 name="person"
                 size={18}
                 color="#6F7C97"
-                style={styles.icon}
+                style={QuotationStyles.icon}
               />
-              <Text style={styles.boldText}>{item.productName}</Text>
+              <Text style={QuotationStyles.boldText}>{item.productName}</Text>
             </View>
-            <View style={styles.verticalDivider} />
-            <View style={styles.textWithIcon}>
-              <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
-              <Text style={styles.boldText}>
+            <View style={QuotationStyles.verticalDivider} />
+            <View style={QuotationStyles.textWithIcon}>
+              <Icon
+                name="home"
+                size={18}
+                color="#6F7C97"
+                style={QuotationStyles.icon}
+              />
+              <Text style={QuotationStyles.boldText}>
                 {item.logisticsCenter?.split(' ')[0] + '...'}
               </Text>
             </View>
           </View>
 
-          <View style={styles.detailsRow}>
-            <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Qty</Text>
-              <Text style={styles.valueText}>{item.qty}</Text>
+          <View style={QuotationStyles.detailsRow}>
+            <View style={QuotationStyles.detailItem}>
+              <Text style={QuotationStyles.labelText}>Qty</Text>
+              <Text style={QuotationStyles.valueText}>{item.qty}</Text>
             </View>
-            <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Discounts</Text>
-              <Text style={styles.valueText}>{item.discount}</Text>
+            <View style={QuotationStyles.detailItem}>
+              <Text style={QuotationStyles.labelText}>Discounts</Text>
+              <Text style={QuotationStyles.valueText}>{item.discount}</Text>
             </View>
-            <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Tax</Text>
-              <Text style={styles.valueText}>{item.tax}</Text>
+            <View style={QuotationStyles.detailItem}>
+              <Text style={QuotationStyles.labelText}>Tax</Text>
+              <Text style={QuotationStyles.valueText}>{item.tax}</Text>
             </View>
-            <View style={styles.detailItem}>
-              <Text style={styles.labelText}>Unit Price</Text>
-              <Text style={styles.valueText}>{item.unitPrice}</Text>
+            <View style={QuotationStyles.detailItem}>
+              <Text style={QuotationStyles.labelText}>Unit Price</Text>
+              <Text style={QuotationStyles.valueText}>{item.unitPrice}</Text>
             </View>
           </View>
         </View>
       ))}
 
       {stocks.length > 0 && (
-        <View style={styles.subtotalRow}>
-          <Text style={styles.subtotalText}>Subtotal</Text>
-          <Text style={styles.amountText}>
+        <View style={QuotationStyles.subtotalRow}>
+          <Text style={QuotationStyles.subtotalText}>Subtotal</Text>
+          <Text style={QuotationStyles.amountText}>
             ₹{calculateSubtotal().toLocaleString()}
           </Text>
         </View>
       )}
 
       <TouchableOpacity
-        style={styles.innerCard}
+        style={QuotationStyles.innerCard}
         onPress={() => {
           // setPendingProductAdd(true);
           setShowProductModal(true);
         }}>
-        <Text style={styles.cardText}>{stockButtonText}</Text>
+        <Text style={QuotationStyles.cardText}>{stockButtonText}</Text>
       </TouchableOpacity>
 
       <AddProductModal
@@ -163,101 +166,7 @@ const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {
 };
 
 const styles = StyleSheet.create({
-  cardContainer: {
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-  },
-  heading: {
-    fontWeight: '600',
-    fontSize: 16,
-    marginBottom: 12,
-  },
-  stockCard: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginBottom: 10,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    margin: 8,
-    marginLeft: 20,
-    paddingVertical: 6,
-  },
-  textWithIcon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  icon: {
-    marginRight: 6,
-  },
-  verticalDivider: {
-    width: 1,
-    height: '100%',
-    backgroundColor: '#ccc',
-    marginHorizontal: 8,
-  },
-  boldText: {
-    fontWeight: '600',
-    fontSize: 12,
-  },
-  detailsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  detailItem: {
-    alignItems: 'center',
-    marginHorizontal: 5,
-  },
-  labelText: {
-    fontSize: 14,
-    color: '#8F939E',
-    marginBottom: 4,
-  },
-  valueText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#494D58',
-  },
-  subtotalRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    padding: 10,
-    backgroundColor: '#F7F9FC',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginBottom: 8,
-  },
-  subtotalText: {
-    fontSize: 14,
-    fontWeight: '400',
-    color: '#8F939E',
-  },
-  amountText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#16C47F',
-  },
-  innerCard: {
-    backgroundColor: '#f4f6fa',
-    paddingVertical: 14,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  cardText: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
+  // All styles moved to QuotationStyles.js
 });
 
 export default AddProductSection;

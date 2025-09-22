@@ -1,19 +1,42 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
-import {AnimatedCircularProgress} from 'react-native-circular-progress';
+import Svg, {Circle, G} from 'react-native-svg';
 
 const BalanceIndicator = ({progress, amount, updatedTime}) => {
+  const size = 180;
+  const strokeWidth = 8;
+  const center = size / 2;
+  const radius = center - strokeWidth / 2;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (circumference * progress) / 100;
+
   return (
     <View style={styles.balanceContainer}>
-      {/* Circular Progress Bar */}
-      <AnimatedCircularProgress
-        size={180}
-        width={8}
-        fill={progress} // Dynamic progress value (0 to 100)
-        tintColor="#54C392"
-        backgroundColor="#ECEFF7"
-        rotation={0}
-      />
+      <Svg width={size} height={size}>
+        <G rotation="-90" origin={`${center}, ${center}`}>
+          {/* Background Circle */}
+          <Circle
+            cx={center}
+            cy={center}
+            r={radius}
+            stroke="#ECEFF7"
+            strokeWidth={strokeWidth}
+            fill="transparent"
+          />
+          {/* Progress Circle */}
+          <Circle
+            cx={center}
+            cy={center}
+            r={radius}
+            stroke="#54C392"
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            fill="transparent"
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+          />
+        </G>
+      </Svg>
 
       {/* Text inside the Circular Progress */}
       <View style={styles.innerTextContainer}>
@@ -48,13 +71,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
-    top: '33%', // Adjusted to shift content slightly upward within the circle
+    top: '33%',
   },
   balanceLabel: {
     fontSize: 12,
     fontWeight: 'bold',
     color: '#555',
-    marginBottom: 4, // Slightly reducing the gap to the amount
+    marginBottom: 4,
   },
   balanceAmount: {
     fontSize: 22,
@@ -64,7 +87,7 @@ const styles = StyleSheet.create({
   updatedText: {
     fontSize: 10,
     color: 'gray',
-    marginTop: 2, // Reduced spacing to keep it compact
+    marginTop: 2,
   },
   legendContainer: {
     flexDirection: 'row',

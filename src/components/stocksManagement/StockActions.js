@@ -20,44 +20,24 @@ const ActionButton = ({icon, title, onPress}) => (
 const StockActions = () => {
   const navigation = useNavigation();
 
-  const handleReport = () => {
-    // Navigate to Stock Reports screen
-    navigation.navigate('stockReports');
-  };
-
-  const handleStockSettings = () => {
-    // Navigate to Stock Settings screen
-    navigation.navigate('stockSettings');
-  };
-
-  const handleBarcode = () => {
-    // Handle barcode scanning action
-    navigation.navigate('stockBarcode');
-  };
+  // Config for all actions
+  const actions = [
+    {icon: 'bar-chart-2', title: 'Report', route: 'stockReports'},
+    {icon: 'sliders', title: 'Stock Settings', route: 'stockSettings'},
+    {icon: 'maximize-2', title: 'Barcode', route: 'stockBarcode'},
+  ];
 
   return (
     <View style={styles.container}>
       <View style={styles.actionsGrid}>
-        {/* Report Button */}
-        <ActionButton
-          icon="bar-chart-2"
-          title="Report"
-          onPress={handleReport}
-        />
-
-        {/* Stock Settings Button */}
-        <ActionButton
-          icon="sliders"
-          title="Stock Settings"
-          onPress={handleStockSettings}
-        />
-
-        {/* Barcode Button */}
-        <ActionButton
-          icon="maximize-2"
-          title="Barcode"
-          onPress={handleBarcode}
-        />
+        {actions.map((action, idx) => (
+          <ActionButton
+            key={idx}
+            icon={action.icon}
+            title={action.title}
+            onPress={() => navigation.navigate(action.route)}
+          />
+        ))}
       </View>
     </View>
   );

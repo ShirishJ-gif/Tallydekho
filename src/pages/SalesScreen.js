@@ -22,6 +22,7 @@ import AlertSwipeableCards from '../components/common/AlertSwipeableCards';
 import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
 import {Icons} from '../utils/Icons';
 import EwayBill from '../assets/icons/ewaybill.svg';
+import ScreenStyles from '../components/dashboard/css/ScreenStyles';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const SalesScreen = () => {
@@ -285,213 +286,102 @@ const SalesScreen = () => {
   };
 
   const renderTransactionItem = item => (
-    <View style={styles.transactionCard}>
-      <View style={styles.transactionContent}>
-        <View style={styles.transactionLeft}>
-          <View style={styles.customerIcon}>
+    <View style={ScreenStyles.transactionCard}>
+      <View style={ScreenStyles.transactionContent}>
+        <View style={ScreenStyles.transactionLeft}>
+          <View style={ScreenStyles.transactionIcon}>
             <Feather name="arrow-down-left" size={16} color="#10B981" />
           </View>
-          <View style={styles.customerInfo}>
-            <View style={styles.customerRow}>
-              <Text style={styles.customerName}>{item.customer}</Text>
-              <View style={styles.dotSeparator} />
-              <Text style={styles.referenceText}>{item.reference}</Text>
+          <View style={ScreenStyles.transactionInfo}>
+            <View style={ScreenStyles.transactionRow}>
+              <Text style={ScreenStyles.transactionName}>{item.customer}</Text>
+              <View style={ScreenStyles.dotSeparator} />
+              <Text style={ScreenStyles.referenceText}>{item.reference}</Text>
             </View>
-            <Text style={styles.transactionDate}>
+            <Text style={ScreenStyles.transactionDate}>
               {item.fullDate} | {item.time}
             </Text>
           </View>
         </View>
-        <View style={styles.transactionRight}>
-          <Text style={styles.transactionAmount}>{item.amount}</Text>
+        <View style={ScreenStyles.transactionRight}>
+          <Text style={ScreenStyles.transactionAmount}>{item.amount}</Text>
         </View>
       </View>
     </View>
   );
 
   const renderPartyItem = item => (
-    <View style={styles.partyCard}>
-      <View style={styles.partyLeft}>
-        <View style={[styles.partyIcon, {backgroundColor: item.color}]}>
-          <Text style={styles.partyInitial}>{item.initial}</Text>
+    <View style={ScreenStyles.partyCard}>
+      <View style={ScreenStyles.partyLeft}>
+        <View style={[ScreenStyles.partyIcon, {backgroundColor: item.color}]}>
+          <Text style={ScreenStyles.partyInitial}>{item.initial}</Text>
         </View>
-        <View style={styles.partyInfo}>
-          <Text style={styles.partyName}>{item.customer}</Text>
+        <View style={ScreenStyles.partyInfo}>
+          <Text style={ScreenStyles.partyName}>{item.customer}</Text>
         </View>
       </View>
-      <Text style={styles.partyAmount}>{item.totalAmount}</Text>
+      <Text style={ScreenStyles.partyAmount}>{item.totalAmount}</Text>
     </View>
   );
 
   return (
     <>
-      <ErrorBoundary>
-        <Header
-          title="Sales"
-          leftIcon="chevron-left"
-          rightText="E-way Bill"
-          rightIcon={EwayBill}
-          onLeftPress={() => {
-            if (navigation.canGoBack()) {
-              navigation.goBack();
-            } else {
-              navigation.navigate('MainTabs', {screen: 'dashboard'});
-            }
-          }}
-          onRightPress={() => navigation.navigate('EWayBill')}
-        />
-
-        {/* Top white section with filters and metrics */}
-        <TopSection
-          selectedPeriod={selectedPeriod}
-          setSelectedPeriod={setSelectedPeriod}
-          selectedStatus={selectedStatus}
-          setSelectedStatus={setSelectedStatus}
-          cards={salesCards}
-          handleCardPress={handleCardPress}
-        />
-        <ScrollView
-          style={styles.scrollView}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scrollContent}>
-          {/* Main content section with white background */}
-          <MainContent
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            recentData={filteredRecentSales}
-            topData={topParties}
-            renderTransactionItem={renderTransactionItem}
-            renderTopItem={renderPartyItem}
-            tab1Name="Recent Sales"
-            tab2Name="Top Parties"
-            tab2Value="parties"
-            onViewAllRecent={() => navigation.navigate('salesRegister')}
-            onViewAllTop={() =>
-              navigation.navigate('MainTabs', {screen: 'ledger'})
-            }
+      <View style={ScreenStyles.container}>
+        <ErrorBoundary>
+          <Header
+            title="Sales"
+            leftIcon="chevron-left"
+            rightText="E-way Bill"
+            rightIcon={EwayBill}
+            onLeftPress={() => {
+              if (navigation.canGoBack()) {
+                navigation.goBack();
+              } else {
+                navigation.navigate('MainTabs', {screen: 'dashboard'});
+              }
+            }}
+            onRightPress={() => navigation.navigate('EWayBill')}
           />
-          <AlertSwipeableCards />
-        </ScrollView>
-      </ErrorBoundary>
+
+          {/* Top white section with filters and metrics */}
+          <TopSection
+            selectedPeriod={selectedPeriod}
+            setSelectedPeriod={setSelectedPeriod}
+            selectedStatus={selectedStatus}
+            setSelectedStatus={setSelectedStatus}
+            cards={salesCards}
+            handleCardPress={handleCardPress}
+          />
+          <ScrollView
+            style={ScreenStyles.scrollView}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={ScreenStyles.scrollContent}>
+            {/* Main content section with white background */}
+            <MainContent
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              recentData={filteredRecentSales}
+              topData={topParties}
+              renderTransactionItem={renderTransactionItem}
+              renderTopItem={renderPartyItem}
+              tab1Name="Recent Sales"
+              tab2Name="Top Parties"
+              tab2Value="parties"
+              onViewAllRecent={() => navigation.navigate('salesRegister')}
+              onViewAllTop={() =>
+                navigation.navigate('MainTabs', {screen: 'ledger'})
+              }
+            />
+            <AlertSwipeableCards />
+          </ScrollView>
+        </ErrorBoundary>
+      </View>
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 20,
-  },
-  transactionCard: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 6,
-  },
-  transactionContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  transactionLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  customerIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F0F2F9',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  customerInfo: {
-    flex: 1,
-  },
-  customerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  customerName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-  },
-  dotSeparator: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: '#9CA3AF',
-    marginHorizontal: 8,
-  },
-  referenceText: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#6B7280',
-  },
-  transactionDate: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  transactionRight: {
-    alignItems: 'flex-end',
-  },
-  transactionAmount: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-  },
-
-  partyCard: {
-    borderRadius: 12,
-    padding: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  partyLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  partyIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  partyInitial: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  partyInfo: {
-    flex: 1,
-  },
-  partyName: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#111827',
-  },
-  partyStats: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  partyAmount: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#1F1F1F',
-  },
+  // All styles moved to ScreenStyles.js
 });
 
 export default SalesScreen;

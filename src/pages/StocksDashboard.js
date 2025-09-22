@@ -32,12 +32,11 @@ const StocksManagement = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f8fa',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   contentContainer: {
     paddingHorizontal: 8,
-    paddingTop: 16,
-    paddingBottom: 20,
+    paddingTop: 10,
   },
 });
 

@@ -13,6 +13,7 @@ import CustomDatePicker from '../Sales-purchaseInvoice/CustomDatePicker';
 import AddProductSection from './AddProduct';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import QuotationStyles from './css/QuotationStyles';
 
 const peopleList = [
   'Amit Sharma',
@@ -36,35 +37,35 @@ const EntryType = () => {
     name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <View style={{marginRight: 8}}>
+    <View style={QuotationStyles.container}>
+      <View style={QuotationStyles.header}>
+        <View style={QuotationStyles.marginRight8}>
           <ToolTip label="Regular" />
         </View>
         <CustomSwitch />
       </View>
-      <View style={{marginTop: 10}}>
-        <View style={styles.rowContainer}>
-          <View style={styles.halfField}>
-            <Text style={styles.label}>Quotation No.</Text>
+      <View style={QuotationStyles.marginTop10}>
+        <View style={QuotationStyles.rowContainer}>
+          <View style={QuotationStyles.halfField}>
+            <Text style={QuotationStyles.label}>Quotation No.</Text>
             <TextInput
-              style={[styles.input, {height: 40}]}
+              style={[QuotationStyles.input, {height: 40}]}
               placeholder="QTN-TD-0001"
               value={quotationNo}
               onChangeText={setQuotationNo}
               placeholderTextColor="#8F939E"
             />
           </View>
-          <View style={styles.halfField}>
-            <Text style={styles.label}>Quotation Date</Text>
+          <View style={QuotationStyles.halfField}>
+            <Text style={QuotationStyles.label}>Quotation Date</Text>
             <CustomDatePicker />
           </View>
         </View>
       </View>
 
-      <View style={{marginTop: 1}}>
-        <Text style={styles.label}>Customer Selection</Text>
-        <View style={styles.searchContainer}>
+      <View style={QuotationStyles.marginTop1}>
+        <Text style={QuotationStyles.label}>Customer Selection</Text>
+        <View style={QuotationStyles.searchContainer}>
           <Icon
             name="search-outline"
             size={20}
@@ -80,7 +81,7 @@ const EntryType = () => {
             }}
             placeholder="Search Customer"
             placeholderTextColor="#8F939E"
-            style={styles.input1}
+            style={QuotationStyles.input1}
           />
 
           <View
@@ -104,7 +105,7 @@ const EntryType = () => {
         {searchQuery.trim().length > 1 ? (
           filteredPeople.length > 0 ? (
             <TouchableOpacity
-              style={styles.resultItem}
+              style={QuotationStyles.resultItem}
               onPress={() => {
                 setSelectedCustomer(filteredPeople[0]);
                 setSearchQuery('');
@@ -115,33 +116,35 @@ const EntryType = () => {
                 color="#444"
                 style={{marginRight: 8}}
               />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
+              <Text style={QuotationStyles.resultText}>
+                {filteredPeople[0]}
+              </Text>
             </TouchableOpacity>
           ) : (
-            <Text style={styles.noResult}>No results found</Text>
+            <Text style={QuotationStyles.noResult}>No results found</Text>
           )
         ) : null}
       </View>
-      <View style={{marginTop: 12}}>
-        <View style={styles.field}>
-          <Text style={styles.label}>Quotation Validity</Text>
+      <View style={QuotationStyles.marginTop12}>
+        <View style={QuotationStyles.field}>
+          <Text style={QuotationStyles.label}>Quotation Validity</Text>
           <CustomDatePicker />
         </View>
       </View>
 
-      <View style={styles.field}>
-        <Text style={styles.label}>Reference No. (Optional)</Text>
+      <View style={QuotationStyles.field}>
+        <Text style={QuotationStyles.label}>Reference No. (Optional)</Text>
         <TextInput
-          style={styles.input}
+          style={QuotationStyles.input}
           placeholder="-"
           placeholderTextColor={'#8f939E'}
         />
       </View>
 
-      <View style={styles.field}>
-        <Text style={styles.label}>Narration/Notes</Text>
+      <View style={QuotationStyles.field}>
+        <Text style={QuotationStyles.label}>Narration/Notes</Text>
         <TextInput
-          style={[styles.input, {height: 50}]}
+          style={[QuotationStyles.input, {height: 50}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor={'#8F939E'}
@@ -166,72 +169,7 @@ const EntryType = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Colors.white,
-    padding: 12,
-    borderRadius: 10,
-    marginTop: 2,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  field: {
-    marginBottom: 16,
-  },
-  label: {
-    fontSize: 12,
-    marginBottom: 4,
-    fontWeight: '400',
-    color: Colors.secondaryText,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    padding: 10,
-    backgroundColor: Colors.white,
-    color: Colors.primaryText,
-    paddingVertical: 12,
-  },
-  rowContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  halfField: {
-    flex: 1,
-    marginRight: 8,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-    paddingVertical: 1,
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-    marginTop: 6,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  resultText: {
-    fontSize: 14,
-    color: '#333',
-  },
+  // All styles moved to QuotationStyles.js
 });
 
 export default EntryType;

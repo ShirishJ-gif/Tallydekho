@@ -10,6 +10,7 @@ import Header from '../../components/common/Header';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
+import RegisterStyles from './css/RegisterStyles';
 import RegisterComponent, {
   CommonCardRenderer,
   StatusRow,
@@ -178,9 +179,9 @@ const ExpenseRegister = () => {
         onLongPress={handleLongPress}
         statusConfig={statusConfig}
         iconConfig={iconConfig}>
-        <View style={styles.expenseContent}>
+        <View style={RegisterStyles.content}>
           {/* Top row: Status + Reference */}
-          <View style={styles.expenseHeader}>
+          <View style={RegisterStyles.header}>
             <StatusRow
               status={expense.status}
               reference={expense.reference}
@@ -189,17 +190,17 @@ const ExpenseRegister = () => {
           </View>
 
           {/* Second row: Icon + Vendor + Amount */}
-          <View style={styles.expenseMainRow}>
+          <View style={RegisterStyles.mainRow}>
             <IconContainer iconConfig={iconConfig}>
               <Feather name="arrow-down-left" size={16} color="#10B981" />
             </IconContainer>
-            <View style={styles.vendorInfo}>
-              <Text style={styles.vendorName}>{expense.vendor}</Text>
-              <Text style={styles.expenseDate}>
+            <View style={RegisterStyles.info}>
+              <Text style={RegisterStyles.title}>{expense.vendor}</Text>
+              <Text style={RegisterStyles.date}>
                 {expense.fullDate} | {expense.time}
               </Text>
             </View>
-            <Text style={styles.expenseAmount}>{expense.amount}</Text>
+            <Text style={RegisterStyles.amount}>{expense.amount}</Text>
           </View>
         </View>
       </CommonCardRenderer>
@@ -251,38 +252,6 @@ const ExpenseRegister = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  expenseContent: {
-    flexDirection: 'column',
-    gap: 6,
-  },
-  expenseMainRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  vendorInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  vendorName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: 4,
-  },
-  expenseHeader: {
-    marginBottom: 4,
-  },
-  expenseDate: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  expenseAmount: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-  },
-});
+const styles = StyleSheet.create({});
 
 export default ExpenseRegister;

@@ -27,7 +27,7 @@ const Colors = {
   primaryTitle: '#494D58',
 
   //BackgroundColor
-  backgroundColorPrimary: '#F5F5F5',
+  backgroundColorPrimary: '#F6F8FA',
 
   // Primary color for focus states
   primary: '#07624c',

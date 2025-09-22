@@ -41,7 +41,7 @@ const Ledger = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F8FA',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingTop: 10,
     paddingHorizontal: 8,
     paddingBottom: 6,

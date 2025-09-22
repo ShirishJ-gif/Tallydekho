@@ -15,6 +15,7 @@ import RegisterComponent, {
   StatusRow,
 } from './common/RegisterComponent';
 import {Icons} from '../../utils/Icons';
+import RegisterStyles from './css/RegisterStyles';
 
 const CashRegister = () => {
   const navigation = useNavigation();
@@ -228,25 +229,25 @@ const CashRegister = () => {
         onLongPress={handleLongPress}
         // statusConfig={statusConfig}
         iconConfig={iconConfig}>
-        <View style={styles.transactionContent}>
+        <View style={RegisterStyles.content}>
           {/* Top row: Reference only (no status) */}
-          <View style={styles.transactionHeader}>
+          <View style={RegisterStyles.header}>
             <StatusRow reference={transaction.reference} showStatus={false} />
           </View>
 
           {/* Second row: Icon + Description + Amount */}
-          <View style={styles.transactionMainRow}>
+          <View style={RegisterStyles.mainRow}>
             <IconContainer iconConfig={iconConfig}>
               <Icons.DollarCard height={20} width={20} />
               {/* <Feather name={'arrow-down-left'} size={16} color={'#10B981'} /> */}
             </IconContainer>
-            <View style={styles.transactionInfo}>
-              <Text style={styles.transactionDescription}>
+            <View style={RegisterStyles.info}>
+              <Text style={RegisterStyles.titleSmall}>
                 {transaction.description}
               </Text>
-              <Text style={styles.transactionDate}>{transaction.date}</Text>
+              <Text style={RegisterStyles.dateSmall}>{transaction.date}</Text>
             </View>
-            <Text style={[styles.transactionAmount]}>
+            <Text style={RegisterStyles.amountMuted}>
               {transaction.type === 'receipt' ? '+' : '-'}
               {transaction.amount}
             </Text>
@@ -336,38 +337,6 @@ const CashRegister = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  transactionContent: {
-    flexDirection: 'column',
-    gap: 6,
-  },
-  transactionMainRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  transactionInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  transactionDescription: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#000',
-  },
-  transactionHeader: {
-    marginBottom: 4,
-  },
-  transactionDate: {
-    fontSize: 10,
-    color: '#667085',
-    fontWeight: '400',
-  },
-  transactionAmount: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#494D58',
-  },
-});
+const styles = StyleSheet.create({});
 
 export default CashRegister;

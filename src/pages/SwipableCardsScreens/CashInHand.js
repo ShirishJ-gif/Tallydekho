@@ -56,13 +56,21 @@ const CashInHand = () => {
     },
   ];
 
-  // Daily cash balance data
+  // Daily cash balance data - Updated to 7 data points
   const dailyCashData = [
     120000, 115000, 130000, 125000, 118000, 135000, 107000,
   ];
-  const dailyCashDates = ['1', '2', '3', '4', '5', '6', '7'];
+  const dailyCashDates = [
+    '1 Aug',
+    '2 Aug',
+    '3 Aug',
+    '4 Aug',
+    '5 Aug',
+    '6 Aug',
+    '7 Aug',
+  ];
 
-  // Receipts vs Payments data
+  // Receipts vs Payments data - Updated to 7 data points
   const receiptsVsPaymentsData = [
     {date: '1 Aug', receipts: 85000, payments: 65000},
     {date: '2 Aug', receipts: 92000, payments: 78000},
@@ -70,6 +78,7 @@ const CashInHand = () => {
     {date: '4 Aug', receipts: 105000, payments: 72000},
     {date: '5 Aug', receipts: 115000, payments: 68000},
     {date: '6 Aug', receipts: 78000, payments: 89000},
+    {date: '7 Aug', receipts: 125000, payments: 85000},
   ];
 
   // Recent transactions data with full date information for filtering

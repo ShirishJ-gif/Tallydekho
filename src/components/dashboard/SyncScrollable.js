@@ -64,7 +64,7 @@ const SyncScrollable = () => {
           return nextIndex;
         });
       }
-    }, 4000); // Increased interval from 3000 to 4000ms (4 seconds)
+    }, 3000); // Increased interval from 3000 to 4000ms (4 seconds)
   }, [originalBanners.length, isUserScrolling, isPaused, scrollToIndex]);
 
   const stopAutoScroll = useCallback(() => {

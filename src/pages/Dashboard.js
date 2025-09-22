@@ -182,7 +182,7 @@ const Dashboard = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F8FA',
+    backgroundColor: Colors.backgroundColorPrimary,
     padding: 8,
   },
   searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 12},

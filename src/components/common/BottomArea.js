@@ -5,6 +5,7 @@ import CustomBottomButtonTwo from './CustomBottomButtonTwo';
 
 const BottomArea = ({
   buttonText = 'Submit Credit Note',
+  secondButtonColor = '#F7F9FC',
   secondButtonText = 'Share PDF',
   showSecondButton = true,
   onPress = () => console.log('Pressed'),
@@ -19,6 +20,7 @@ const BottomArea = ({
         textColor="#FFFFFF"
         showSecondButton={showSecondButton}
         secondButtonText={secondButtonText}
+        secondButtonColor={secondButtonColor}
         onSecondPress={onSecondPress}
       />
     </View>

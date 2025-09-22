@@ -2,13 +2,12 @@ import React, {useState} from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   TextInput,
   ScrollView,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../../../../utils/Colors';
+import StockSettingsStyles from './css/StockSettingsStyles';
 
 const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -78,13 +77,15 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
   };
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity style={styles.header} onPress={toggleExpanded}>
-        <View style={styles.headerLeft}>
-          <View style={styles.iconContainer}>
+    <View style={StockSettingsStyles.container}>
+      <TouchableOpacity
+        style={StockSettingsStyles.header}
+        onPress={toggleExpanded}>
+        <View style={StockSettingsStyles.headerLeft}>
+          <View style={StockSettingsStyles.iconContainer}>
             <Feather name="home" size={20} color="#6F7C97" />
           </View>
-          <Text style={styles.headerTitle}>Warehouse</Text>
+          <Text style={StockSettingsStyles.headerTitle}>Warehouse</Text>
         </View>
         <Feather
           name={isExpanded ? 'chevron-up' : 'chevron-down'}
@@ -94,19 +95,21 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
       </TouchableOpacity>
 
       {isExpanded && (
-        <View style={styles.content}>
+        <View style={StockSettingsStyles.contentWithMinimalPadding}>
           {warehouses.map(warehouse => (
-            <View key={warehouse.id} style={styles.warehouseItem}>
+            <View key={warehouse.id} style={StockSettingsStyles.warehouseItem}>
               <TouchableOpacity
-                style={styles.warehouseHeader}
+                style={StockSettingsStyles.warehouseHeader}
                 onPress={() => toggleWarehouseExpanded(warehouse.id)}>
-                <View style={styles.warehouseHeaderLeft}>
-                  <View style={styles.warehouseIconContainer}>
+                <View style={StockSettingsStyles.warehouseHeaderLeft}>
+                  <View style={StockSettingsStyles.warehouseIconContainer}>
                     <Feather name="home" size={16} color="#fff" />
                   </View>
-                  <View style={styles.warehouseInfo}>
-                    <Text style={styles.warehouseName}>{warehouse.name}</Text>
-                    <Text style={styles.warehouseLocation}>
+                  <View style={StockSettingsStyles.warehouseInfo}>
+                    <Text style={StockSettingsStyles.warehouseName}>
+                      {warehouse.name}
+                    </Text>
+                    <Text style={StockSettingsStyles.warehouseLocation}>
                       {warehouse.location}
                     </Text>
                   </View>
@@ -119,12 +122,14 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
               </TouchableOpacity>
 
               {warehouse.isExpanded && (
-                <View style={styles.warehouseDetails}>
-                  <View style={styles.inputRow}>
-                    <View style={styles.inputGroup}>
-                      <Text style={styles.label}>Code</Text>
+                <View style={StockSettingsStyles.warehouseDetails}>
+                  <View style={StockSettingsStyles.inputRow}>
+                    <View style={StockSettingsStyles.inputGroup}>
+                      <Text style={StockSettingsStyles.labelWithSmallMargin}>
+                        Code
+                      </Text>
                       <TextInput
-                        style={styles.input}
+                        style={StockSettingsStyles.input}
                         value={warehouse.code}
                         onChangeText={value =>
                           updateWarehouseField(warehouse.id, 'code', value)
@@ -134,11 +139,13 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
                     </View>
                   </View>
 
-                  <View style={styles.inputRow}>
-                    <View style={styles.inputGroup}>
-                      <Text style={styles.label}>Cycle-count frequency</Text>
-                      <View style={styles.combinedInput}>
-                        <Text style={styles.dropdownText}>
+                  <View style={StockSettingsStyles.inputRow}>
+                    <View style={StockSettingsStyles.inputGroup}>
+                      <Text style={StockSettingsStyles.labelWithSmallMargin}>
+                        Cycle-count frequency
+                      </Text>
+                      <View style={StockSettingsStyles.combinedInput}>
+                        <Text style={StockSettingsStyles.dropdownText}>
                           {warehouse.cycleCountFrequency}
                         </Text>
                         <Feather
@@ -148,13 +155,13 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
                         />
                       </View>
                     </View>
-                    <View style={styles.inputGroup}>
-                      <Text style={styles.label}>
+                    <View style={StockSettingsStyles.inputGroup}>
+                      <Text style={StockSettingsStyles.labelWithSmallMargin}>
                         Auto-archive layer older than
                       </Text>
-                      <View style={styles.combinedInput}>
+                      <View style={StockSettingsStyles.combinedInput}>
                         <TextInput
-                          style={styles.numberInput}
+                          style={StockSettingsStyles.numberInput}
                           value={warehouse.autoArchiveLayer}
                           onChangeText={value =>
                             updateWarehouseField(
@@ -171,8 +178,10 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
                           size={16}
                           color="#8F939E"
                         />
-                        <View style={styles.separator} />
-                        <Text style={styles.unitText}>Months</Text>
+                        <View style={StockSettingsStyles.separator} />
+                        <Text style={StockSettingsStyles.unitTextSimple}>
+                          Months
+                        </Text>
                       </View>
                     </View>
                   </View>
@@ -181,8 +190,10 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
             </View>
           ))}
 
-          <TouchableOpacity style={styles.addButton} onPress={onAddWarehouse}>
-            <Text style={styles.addButtonText}>Add Warehouse</Text>
+          <TouchableOpacity
+            style={StockSettingsStyles.addButton}
+            onPress={onAddWarehouse}>
+            <Text style={StockSettingsStyles.addButtonText}>Add Warehouse</Text>
             <Feather name="plus" size={18} color="black" />
           </TouchableOpacity>
         </View>
@@ -190,158 +201,5 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginBottom: 12,
-    overflow: 'hidden',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 10,
-    backgroundColor: '#fff',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1A1A1A',
-  },
-  content: {
-    padding: 8,
-    gap: 10,
-  },
-  warehouseItem: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    overflow: 'hidden',
-  },
-  warehouseHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 10,
-    backgroundColor: '#fff',
-  },
-  warehouseHeaderLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    flex: 1,
-  },
-  warehouseIconContainer: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#13A76D',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  warehouseInfo: {
-    flex: 1,
-  },
-  warehouseName: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#1A1A1A',
-  },
-  warehouseLocation: {
-    fontSize: 12,
-    color: '#8F939E',
-    marginTop: 2,
-  },
-  warehouseDetails: {
-    padding: 10,
-    gap: 12,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  inputGroup: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 6,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    fontSize: 14,
-    color: '#1A1A1A',
-    backgroundColor: '#FFFFFF',
-  },
-  combinedInput: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'space-between',
-  },
-  numberInput: {
-    flex: 1,
-    fontSize: 14,
-    color: '#1A1A1A',
-    padding: 0,
-  },
-  unitText: {
-    fontSize: 14,
-    color: '#8F939E',
-    marginLeft: 8,
-  },
-  dropdownText: {
-    fontSize: 14,
-    color: '#1A1A1A',
-  },
-  separator: {
-    width: 1,
-    height: 20,
-    backgroundColor: Colors.border,
-    marginHorizontal: 8,
-  },
-  addButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#E9EEF7',
-    paddingVertical: 12,
-    borderRadius: 6,
-    gap: 8,
-  },
-  addButtonText: {
-    color: '#111111',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-});
 
 export default WarehouseSettings;

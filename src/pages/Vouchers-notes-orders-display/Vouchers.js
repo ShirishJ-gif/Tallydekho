@@ -4,6 +4,7 @@ import {View, Text, StyleSheet, ScrollView, TextInput} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import VoucherDisplayStyles from './css/VoucherDisplayStyles';
 
 // Common Voucher Component
 const CommonVoucher = ({data, voucherType}) => {
@@ -13,42 +14,51 @@ const CommonVoucher = ({data, voucherType}) => {
         return (
           <>
             {/* Voucher Number - with background */}
-            <View style={styles.fieldContainerWithBg}>
-              <Text style={styles.fieldLabel}>Voucher Number</Text>
-              <Text style={styles.fieldValue}>{data.voucherNumber}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWithBg}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>
+                Voucher Number
+              </Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.voucherNumber}
+              </Text>
             </View>
 
             {/* Date - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Date</Text>
-              <Text style={styles.fieldValue}>{data.date}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Date</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>{data.date}</Text>
             </View>
 
             {/* Mode - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Mode</Text>
-              <Text style={styles.fieldValue}>
-                {data.modeBank} <Text style={styles.dotSeparator}>•</Text>{' '}
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Mode</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.modeBank}{' '}
+                <Text style={VoucherDisplayStyles.dotSeparator}>•</Text>{' '}
                 {data.modeRefNo}
               </Text>
             </View>
 
             {/* Paid to - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Paid to</Text>
-              <Text style={styles.fieldValue}>{data.paidTo}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Paid to</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>{data.paidTo}</Text>
             </View>
 
             {/* Payment Reference - white background with border */}
-            <View style={styles.fieldContainerWhite}>
-              <Text style={styles.fieldLabel}>Payment Reference</Text>
-              <Text style={styles.fieldValue}>{data.paymentReference}</Text>
+            <View style={VoucherDisplayStyles.fieldContainerWhite}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>
+                Payment Reference
+              </Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>
+                {data.paymentReference}
+              </Text>
             </View>
 
             {/* Amount - with background */}
-            <View style={styles.amountRow}>
-              <Text style={styles.fieldLabel}>Amount</Text>
-              <Text style={styles.fieldValue}>{data.amount}</Text>
+            <View style={VoucherDisplayStyles.amountRow}>
+              <Text style={VoucherDisplayStyles.fieldLabel}>Amount</Text>
+              <Text style={VoucherDisplayStyles.fieldValue}>{data.amount}</Text>
             </View>
           </>
         );
@@ -183,10 +193,10 @@ const CommonVoucher = ({data, voucherType}) => {
       {renderVoucherFields()}
 
       {/* Narration Section */}
-      <View style={styles.narrationSection}>
-        <Text style={styles.narrationLabel}>Narration</Text>
+      <View style={VoucherDisplayStyles.narrationSection}>
+        <Text style={VoucherDisplayStyles.narrationLabel}>Narration</Text>
         <TextInput
-          style={styles.narrationInput}
+          style={VoucherDisplayStyles.narrationInput}
           placeholder="Enter narration..."
           placeholderTextColor="#9CA3AF"
           multiline
@@ -279,15 +289,17 @@ const Vouchers = ({route, navigation}) => {
   };
 
   return (
-    <View style={styles.mainContainer}>
+    <View style={VoucherDisplayStyles.mainContainer}>
       <Header
         title={getVoucherTitle()}
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
 
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <View style={styles.card}>
+      <ScrollView
+        style={VoucherDisplayStyles.container}
+        showsVerticalScrollIndicator={false}>
+        <View style={VoucherDisplayStyles.card}>
           <CommonVoucher
             data={voucherData[voucherType]}
             voucherType={voucherType}
@@ -296,7 +308,7 @@ const Vouchers = ({route, navigation}) => {
       </ScrollView>
 
       {/* Spacer between card and button */}
-      <View style={styles.bottomSpacer} />
+      <View style={VoucherDisplayStyles.bottomSpacer} />
 
       <CustomBottomButton buttonText={getButtonText()} />
     </View>
@@ -304,95 +316,10 @@ const Vouchers = ({route, navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
-  },
-  container: {
-    flex: 1,
-    padding: 12,
-    paddingBottom: 20,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-  },
   voucherContainer: {
     backgroundColor: '#FFFFFF',
   },
-  fieldRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: '#F8F9FA',
-    borderRadius: 8,
-    marginBottom: 8,
-  },
-  fieldLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 4,
-  },
-  fieldValue: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111111',
-  },
-  narrationSection: {
-    marginTop: 10,
-  },
-  narrationLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 8,
-  },
-  narrationInput: {
-    fontSize: 14,
-    color: '#111827',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    padding: 12,
-    minHeight: 50,
-    textAlignVertical: 'top',
-    backgroundColor: '#FFFFFF',
-  },
-  bottomSpacer: {
-    height: 5,
-  },
-  fieldContainerWithBg: {
-    backgroundColor: '#F4F5FA',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-  },
-  fieldContainerWhite: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  amountRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#F4F5FA',
-    borderRadius: 8,
-    padding: 12,
-  },
-  dotSeparator: {
-    color: '#9CA3AF',
-    fontSize: 14,
-    fontWeight: '400',
-  },
+  // All other styles moved to VoucherDisplayStyles.js
 });
 
 export default Vouchers;
