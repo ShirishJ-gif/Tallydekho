@@ -88,8 +88,8 @@ const LedgerTilesList = () => {
   const [selectedType, setSelectedType] = useState('All');
   const [openMonths, setOpenMonths] = useState([
     'May 2025',
-    'June 2025',
-    'July 2025',
+    // 'June 2025',
+    // 'July 2025',
   ]);
 
   const handleToggleMonth = month => {
@@ -250,9 +250,9 @@ const styles = StyleSheet.create({
   },
   toggleButton: {
     flex: 1,
-    marginHorizontal: 4,
+    marginHorizontal: 12,
     backgroundColor: 'transparent',
-    borderRadius: 8,
+    borderRadius: 20,
     paddingVertical: 8,
     alignItems: 'center',
     borderWidth: 1,

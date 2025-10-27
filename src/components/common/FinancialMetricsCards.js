@@ -3,6 +3,7 @@ import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import {Icons} from '../../utils/Icons';
 
 const FinancialMetricsCards = ({onCardPress}) => {
   const navigation = useNavigation();
@@ -10,33 +11,34 @@ const FinancialMetricsCards = ({onCardPress}) => {
   const metrics = [
     {
       id: 1,
-      title: 'Expenses',
-      value: '₹130.00',
-      percentage: '12%',
-      icon: 'trending-up',
-      iconColor: '#6B7280',
-      backgroundColor: '#F3F4F6',
-      screen: 'expenses',
-    },
-    {
-      id: 2,
       title: 'Sales',
       value: '₹130.00',
       percentage: '5.1%',
-      icon: 'bar-chart-2',
-      iconColor: '#6B7280',
-      backgroundColor: '#F3F4F6',
+      icon: Icons.GraphUp,
+      iconColor: '#6F7C97',
+      backgroundColor: '#fff',
       screen: 'sales',
     },
+
     {
-      id: 3,
+      id: 2,
       title: 'Purchases',
       value: '₹130.00',
       percentage: '8.7%',
-      icon: 'users',
-      iconColor: '#6B7280',
-      backgroundColor: '#F3F4F6',
+      icon: Icons.Purchases,
+      iconColor: '#6F7C97',
+      backgroundColor: '#fff',
       screen: 'purchases',
+    },
+    {
+      id: 3,
+      title: 'Expenses',
+      value: '₹130.00',
+      percentage: '12%',
+      icon: 'arrow-up-right',
+      iconColor: '#6F7C97',
+      backgroundColor: '#fff',
+      screen: 'expenses',
     },
   ];
 
@@ -68,7 +70,19 @@ const FinancialMetricsCards = ({onCardPress}) => {
                 styles.iconContainer,
                 {backgroundColor: metric.backgroundColor},
               ]}>
-              <Feather name={metric.icon} size={20} color={metric.iconColor} />
+              {typeof metric.icon === 'string' ? (
+                <Feather
+                  name={metric.icon}
+                  size={20}
+                  color={metric.iconColor}
+                />
+              ) : metric.icon === Icons.GraphUp ? (
+                <metric.icon width={15} height={16} />
+              ) : metric.icon === Icons.Purchases ? (
+                <metric.icon width={20} height={20} />
+              ) : (
+                <metric.icon width={22} height={22} />
+              )}
             </View>
 
             {/* Center Section - Title */}
@@ -150,6 +164,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   titleContainer: {
     flex: 1,

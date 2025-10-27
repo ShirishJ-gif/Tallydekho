@@ -21,6 +21,7 @@ import MainContent from '../components/dashboard/common/MainContent';
 import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
 import {Icons} from '../utils/Icons';
 import ScreenStyles from '../components/dashboard/css/ScreenStyles';
+import {FinancialMetricsSection} from '../components/financial';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const ExpensesScreen = () => {
@@ -52,6 +53,7 @@ const ExpensesScreen = () => {
     }, [navigation]),
   );
 
+  
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -319,13 +321,17 @@ const ExpensesScreen = () => {
         />
 
         {/* Top white section with filters and metrics */}
-        <TopSection
-          selectedPeriod={selectedPeriod}
-          setSelectedPeriod={setSelectedPeriod}
-          selectedStatus={selectedStatus}
-          setSelectedStatus={setSelectedStatus}
+        <View style={{zIndex: 1000}}>
+          <TopSection
+            selectedPeriod={selectedPeriod}
+            setSelectedPeriod={setSelectedPeriod}
+            selectedStatus={selectedStatus}
+            setSelectedStatus={setSelectedStatus}
+          />
+        </View>
+        <FinancialMetricsSection
           cards={expensesCards}
-          handleCardPress={handleCardPress}
+          onCardPress={handleCardPress}
         />
 
         {/* Main content section with white background */}

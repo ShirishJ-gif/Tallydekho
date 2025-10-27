@@ -24,7 +24,7 @@ const AuditTrailCard = ({onPress}) => {
       <View style={styles.header}>
         <View style={styles.titleContainer}>
           <View style={styles.iconContainer}>
-            <Icon name="hash" size={16} color="#8B5CF6" />
+            <Icon name="hash" size={20} color="#8797C3" />
           </View>
           <Text style={styles.title}>Audit Trail</Text>
         </View>
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#ECEFF7',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '600',
-    color: Colors.primaryTitle,
+    color: Colors.black,
   },
   content: {
     marginBottom: 0,

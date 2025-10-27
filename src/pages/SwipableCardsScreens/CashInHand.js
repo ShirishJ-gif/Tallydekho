@@ -200,10 +200,12 @@ const CashInHand = () => {
           setSelectedPeriod={setSelectedPeriod}
           filters={['Period']}
         />
+         <View style={{paddingBottom: 10}}>
         <FinancialMetricsSection
           cards={cashInHandCards}
           onCardPress={handleCardPress}
         />
+        </View>
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

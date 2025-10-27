@@ -6,12 +6,14 @@ import {
   TouchableOpacity,
   ScrollView,
   StatusBar,
+  Modal,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import {TextSemibold} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
+import {Calendar} from 'react-native-calendars';
 
 const Financial = () => {
   const navigation = useNavigation();
@@ -22,12 +24,27 @@ const Financial = () => {
   });
 
   const [selectedTab, setSelectedTab] = useState('Liability');
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split('T')[0],
+  );
 
   const toggleSection = section => {
     setExpandedSections(prev => ({
       ...prev,
       [section]: !prev[section],
     }));
+  };
+
+  const handleDateSelect = day => {
+    setSelectedDate(day.dateString);
+    setShowCalendar(false);
+    // You can add logic here to filter financial data based on selected date
+    console.log('Selected date:', day.dateString);
+  };
+
+  const openCalendar = () => {
+    setShowCalendar(true);
   };
 
   // Style combinations for cleaner code
@@ -50,6 +67,33 @@ const Financial = () => {
     styles.assetsTableCell,
   ];
 
+  const profitLossData = [
+    {
+      left: {label: 'Opening Stock', value: '₹150,000'},
+      right: {label: 'Closing Stock', value: '₹740,000'},
+    },
+    {
+      left: {label: 'Purchase', value: '₹150,000'},
+      right: {label: 'Sales', value: '₹740,000'},
+    },
+    {
+      left: {label: 'Direct Expense', value: '₹150,000'},
+      right: {label: 'Indirect Expense', value: '₹740,000'},
+    },
+    {
+      left: {label: 'Indirect Income', value: '₹150,000'},
+      right: {label: 'Direct Income', value: '₹740,000'},
+    },
+    {
+      left: {label: 'Gross Profit', value: '₹150,000'},
+      right: {label: 'Gross Loss', value: '₹740,000'},
+    },
+    {
+      left: {label: 'Net Profit', value: '₹150,000'},
+      right: {label: 'Net Loss', value: '₹740,000'},
+    },
+  ];
+
   const renderProfitLossSection = () => (
     <View style={styles.section}>
       <TouchableOpacity
@@ -65,272 +109,188 @@ const Financial = () => {
 
       {expandedSections.profitLoss && (
         <View style={styles.gridContainer}>
-          {/* Opening Stock and Closing Stock in same box */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Opening Stock</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Closing Stock</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
-              </View>
-            </View>
-          </View>
+          {profitLossData.map((item, index) => (
+            <View style={styles.combinedGridItem} key={index}>
+              <View style={styles.combinedItemRow}>
+                {/* Left Column */}
+                <View style={styles.combinedItemColumn}>
+                  <Text style={styles.gridLabel}>{item.left.label}</Text>
+                  <Text style={styles.gridValue}>{item.left.value}</Text>
+                </View>
 
-          {/* Purchase and Sales */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Purchase</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Sales</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
-              </View>
-            </View>
-          </View>
+                <View style={styles.verticalSeparator} />
 
-          {/* Direct Expense and Indirect Expense */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Direct Expense</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Indirect Expense</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
+                {/* Right Column */}
+                <View style={styles.combinedItemColumn}>
+                  <Text style={styles.gridLabel}>{item.right.label}</Text>
+                  <Text style={styles.gridValue}>{item.right.value}</Text>
+                </View>
               </View>
             </View>
-          </View>
-
-          {/* Indirect Income and Direct Income */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Indirect Income</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Direct Income</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Gross Profit and Gross Loss */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Gross Profit</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Gross Loss</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Net Profit and Net Loss */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Net Profit</Text>
-                <Text style={styles.gridValue}>₹150,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Net Loss</Text>
-                <Text style={styles.gridValue}>₹7.4M</Text>
-              </View>
-            </View>
-          </View>
+          ))}
         </View>
       )}
     </View>
   );
 
-  const renderBalanceSheetSection = () => (
-    <View style={styles.section}>
-      <TouchableOpacity
-        style={styles.sectionHeader}
-        onPress={() => toggleSection('balanceSheet')}>
-        <TextSemibold style={styles.sectionTitle}>Balance Sheet</TextSemibold>
-        <Ionicons
-          name={expandedSections.balanceSheet ? 'chevron-up' : 'chevron-down'}
-          size={20}
-          color="#6B7280"
-        />
-      </TouchableOpacity>
+  const renderBalanceSheetSection = () => {
+    const liabilities = [
+      {name: 'Capital Account', opening: '₹500,000', current: '₹520,000'},
+      {name: 'Current Liability', opening: '₹120,000', current: '₹100,000'},
+      {name: 'Loan Liabilities', opening: '₹300,000', current: '₹280,000'},
+      {name: 'Miscellaneous', opening: '₹25,000', current: '₹30,000'},
+      {name: 'Profit & Loss', opening: '₹0', current: '₹40,000'},
+      {
+        name: 'Total Liabilities',
+        opening: '',
+        current: '₹970,000',
+        isTotal: true,
+      },
+    ];
 
-      {expandedSections.balanceSheet && (
-        <View>
-          {/* Tabs */}
-          <View style={styles.tabsContainer}>
-            <TouchableOpacity
-              style={[
-                styles.tab,
-                selectedTab === 'Liability' && styles.selectedTab,
-              ]}
-              onPress={() => setSelectedTab('Liability')}>
-              <Text
+    const assets = [
+      {name: 'Fixed Asset', amount: '₹600,000'},
+      {name: 'Current Assets', amount: '₹250,000'},
+      {name: 'Investments', amount: '₹50,000'},
+      {name: 'Difference in Opening Balance', amount: '₹70,000'},
+      {name: 'Total Assets', amount: '₹970,000', isTotal: true},
+    ];
+
+    return (
+      <View style={styles.section}>
+        <TouchableOpacity
+          style={styles.sectionHeader}
+          onPress={() => toggleSection('balanceSheet')}>
+          <TextSemibold style={styles.sectionTitle}>Balance Sheet</TextSemibold>
+          <Ionicons
+            name={expandedSections.balanceSheet ? 'chevron-up' : 'chevron-down'}
+            size={20}
+            color="#6B7280"
+          />
+        </TouchableOpacity>
+
+        {expandedSections.balanceSheet && (
+          <View>
+            {/* Tabs */}
+            <View style={styles.tabsContainer}>
+              <TouchableOpacity
                 style={[
-                  styles.tabText,
-                  selectedTab === 'Liability' && styles.selectedTabText,
-                ]}>
-                Liability
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.tab,
-                selectedTab === 'Assets' && styles.selectedTab,
-              ]}
-              onPress={() => setSelectedTab('Assets')}>
-              <Text
-                style={[
-                  styles.tabText,
-                  selectedTab === 'Assets' && styles.selectedTabText,
-                ]}>
-                Assets
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Liability Table */}
-          {selectedTab === 'Liability' && (
-            <View style={styles.tableContainer}>
-              <View style={styles.tableHeader}>
-                <Text style={getLiabilityHeaderStyle('liabilityColumn')}>
-                  Liability
-                </Text>
-                <Text style={getLiabilityHeaderStyle('openingBalanceColumn')}>
-                  Opening Balance
-                </Text>
-                <Text style={getLiabilityHeaderStyle('currentPeriodColumn')}>
-                  Current Period
-                </Text>
-              </View>
-
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Capital Account
-                </Text>
-                <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
-                  ₹500,000
-                </Text>
-                <Text style={getLiabilityCellStyle('currentPeriodColumn')}>
-                  ₹520,000
-                </Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Current Liability
-                </Text>
-                <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
-                  ₹120,000
-                </Text>
-                <Text style={getLiabilityCellStyle('currentPeriodColumn')}>
-                  ₹100,000
-                </Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Loan Liabilities
-                </Text>
-                <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
-                  ₹300,000
-                </Text>
-                <Text style={getLiabilityCellStyle('currentPeriodColumn')}>
-                  ₹280,000
-                </Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Miscellaneous
-                </Text>
-                <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
-                  ₹25,000
-                </Text>
-                <Text style={getLiabilityCellStyle('currentPeriodColumn')}>
-                  ₹30,000
-                </Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Profit & Loss
-                </Text>
-                <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
-                  ₹0
-                </Text>
-                <Text style={getLiabilityCellStyle('currentPeriodColumn')}>
-                  ₹40,000
-                </Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={getLiabilityCellStyle('liabilityColumn')}>
-                  Total Liabilities
-                </Text>
-                <Text
-                  style={getLiabilityCellStyle('openingBalanceColumn')}></Text>
+                  styles.tab,
+                  selectedTab === 'Liability' && styles.selectedTab,
+                ]}
+                onPress={() => setSelectedTab('Liability')}>
                 <Text
                   style={[
-                    getLiabilityCellStyle('currentPeriodColumn'),
-                    styles.totalCell,
+                    styles.tabText,
+                    selectedTab === 'Liability' && styles.selectedTabText,
                   ]}>
-                  ₹970,000
+                  Liability
                 </Text>
-              </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.tab,
+                  selectedTab === 'Assets' && styles.selectedTab,
+                ]}
+                onPress={() => setSelectedTab('Assets')}>
+                <Text
+                  style={[
+                    styles.tabText,
+                    selectedTab === 'Assets' && styles.selectedTabText,
+                  ]}>
+                  Assets
+                </Text>
+              </TouchableOpacity>
             </View>
-          )}
 
-          {/* Assets Table */}
-          {selectedTab === 'Assets' && (
-            <View style={styles.tableContainer}>
-              <View style={[styles.tableHeader, styles.assetsTableHeader]}>
-                <Text style={getAssetsHeaderStyle()}>Asset</Text>
-                <Text style={getAssetsHeaderStyle()}>Amount (INR)</Text>
-              </View>
+            {/* Liability Table */}
+            {selectedTab === 'Liability' && (
+              <View style={styles.tableContainer}>
+                <View style={styles.tableHeader}>
+                  <Text style={getLiabilityHeaderStyle('liabilityColumn')}>
+                    Liability
+                  </Text>
+                  <Text style={getLiabilityHeaderStyle('openingBalanceColumn')}>
+                    Opening Balance
+                  </Text>
+                  <Text style={getLiabilityHeaderStyle('currentPeriodColumn')}>
+                    Current Period
+                  </Text>
+                </View>
 
-              <View style={[styles.tableRow, styles.assetsTableRow]}>
-                <Text style={getAssetsCellStyle()}>Fixed Asset</Text>
-                <Text style={getAssetsCellStyle()}>₹600,000</Text>
+                {liabilities.map((item, index) => (
+                  <View
+                    key={index}
+                    style={[
+                      styles.tableRow,
+                      index === liabilities.length - 1 && {
+                        borderBottomWidth: 0,
+                      },
+                      item.isTotal && {backgroundColor: '#EFF2F4'}, // ✅ inline bg color for Total
+                    ]}>
+                    <Text style={getLiabilityCellStyle('liabilityColumn')}>
+                      {item.name}
+                    </Text>
+                    <Text style={getLiabilityCellStyle('openingBalanceColumn')}>
+                      {item.opening}
+                    </Text>
+                    <Text
+                      style={[
+                        getLiabilityCellStyle('currentPeriodColumn'),
+                        item.isTotal && styles.totalCell,
+                      ]}>
+                      {item.current}
+                    </Text>
+                  </View>
+                ))}
               </View>
-              <View style={[styles.tableRow, styles.assetsTableRow]}>
-                <Text style={getAssetsCellStyle()}>Current Assets</Text>
-                <Text style={getAssetsCellStyle()}>₹250,000</Text>
+            )}
+
+            {/* Assets Table */}
+            {selectedTab === 'Assets' && (
+              <View style={styles.tableContainer}>
+                <View style={[styles.tableHeader, styles.assetsTableHeader]}>
+                  <Text style={getAssetsHeaderStyle()}>Asset</Text>
+                  <Text style={getAssetsHeaderStyle()}>Amount (INR)</Text>
+                </View>
+
+                {assets.map((item, index) => (
+                  <View
+                    key={index}
+                    style={[
+                      styles.tableRow,
+                      styles.assetsTableRow,
+                      index === assets.length - 1 && {borderBottomWidth: 0},
+                      item.isTotal && {backgroundColor: '#EFF2F4'}, // ✅ inline bg color for Total
+                    ]}>
+                    <Text style={getAssetsCellStyle()}>{item.name}</Text>
+                    <Text
+                      style={[
+                        getAssetsCellStyle(),
+                        item.isTotal && styles.totalCell,
+                      ]}>
+                      {item.amount}
+                    </Text>
+                  </View>
+                ))}
               </View>
-              <View style={[styles.tableRow, styles.assetsTableRow]}>
-                <Text style={getAssetsCellStyle()}>Investments</Text>
-                <Text style={getAssetsCellStyle()}>₹50,000</Text>
-              </View>
-              <View style={[styles.tableRow, styles.assetsTableRow]}>
-                <Text style={getAssetsCellStyle()}>
-                  Difference in Opening Balance
-                </Text>
-                <Text style={getAssetsCellStyle()}>₹70,000</Text>
-              </View>
-              <View style={[styles.tableRow, styles.assetsTableRow]}>
-                <Text style={getAssetsCellStyle()}>Total Assets</Text>
-                <Text style={[getAssetsCellStyle(), styles.totalCell]}>
-                  ₹970,000
-                </Text>
-              </View>
-            </View>
-          )}
-        </View>
-      )}
-    </View>
-  );
+            )}
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  const trialBalanceData = [
+    {
+      left: {label: 'Current Assets', value: '₹250,000'},
+      right: {label: 'Miscellaneous Expenses', value: '₹15,000'},
+    },
+    {
+      left: {label: 'Sales Account', value: '₹480,000'},
+      right: {label: 'Purchase Accounts', value: '₹320,000'},
+    },
+  ];
 
   const renderTrialBalanceSection = () => (
     <View style={styles.section}>
@@ -347,35 +307,25 @@ const Financial = () => {
 
       {expandedSections.trialBalance && (
         <View style={styles.gridContainer}>
-          {/* Current Assets and Miscellaneous Expenses */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Current Assets</Text>
-                <Text style={styles.gridValue}>₹250,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Miscellaneous Expenses</Text>
-                <Text style={styles.gridValue}>₹15,000</Text>
-              </View>
-            </View>
-          </View>
+          {trialBalanceData.map((item, index) => (
+            <View style={styles.combinedGridItem} key={index}>
+              <View style={styles.combinedItemRow}>
+                {/* Left Column */}
+                <View style={styles.combinedItemColumn}>
+                  <Text style={styles.gridLabel}>{item.left.label}</Text>
+                  <Text style={styles.gridValue}>{item.left.value}</Text>
+                </View>
 
-          {/* Sales Account and Purchase Accounts */}
-          <View style={styles.combinedGridItem}>
-            <View style={styles.combinedItemRow}>
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Sales Account</Text>
-                <Text style={styles.gridValue}>₹480,000</Text>
-              </View>
-              <View style={styles.verticalSeparator} />
-              <View style={styles.combinedItemColumn}>
-                <Text style={styles.gridLabel}>Purchase Accounts</Text>
-                <Text style={styles.gridValue}>₹320,000</Text>
+                <View style={styles.verticalSeparator} />
+
+                {/* Right Column */}
+                <View style={styles.combinedItemColumn}>
+                  <Text style={styles.gridLabel}>{item.right.label}</Text>
+                  <Text style={styles.gridValue}>{item.right.value}</Text>
+                </View>
               </View>
             </View>
-          </View>
+          ))}
         </View>
       )}
     </View>
@@ -387,8 +337,8 @@ const Financial = () => {
         title={'Financial'}
         leftIcon={'chevron-left'}
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'share'}
-        onRightPress={() => {}}
+        rightIcon={'calendar'}
+        onRightPress={openCalendar}
       />
       <View style={styles.container}>
         {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
@@ -397,13 +347,65 @@ const Financial = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}>
           {/* Financial Overview */}
-          <View style={styles.contentCard}>
-            {renderProfitLossSection()}
+          <View style={styles.contentCard}>{renderProfitLossSection()}</View>
+          <View style={[styles.contentCard, {marginTop: 10}]}>
             {renderBalanceSheetSection()}
+          </View>
+
+          <View style={[styles.contentCard, {marginTop: 10}]}>
             {renderTrialBalanceSection()}
           </View>
         </ScrollView>
       </View>
+
+      {/* Calendar Modal */}
+      <Modal
+        transparent
+        visible={showCalendar}
+        animationType="slide"
+        onRequestClose={() => setShowCalendar(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.calendarContainer}>
+            <View style={styles.calendarHeader}>
+              <Text style={styles.calendarTitle}>Select Date</Text>
+              <TouchableOpacity
+                onPress={() => setShowCalendar(false)}
+                style={styles.closeButton}>
+                <Ionicons name="close" size={24} color="#666" />
+              </TouchableOpacity>
+            </View>
+
+            <Calendar
+              current={selectedDate}
+              onDayPress={handleDateSelect}
+              markedDates={{
+                [selectedDate]: {
+                  selected: true,
+                  selectedColor: '#16C47F',
+                  selectedTextColor: 'white',
+                },
+              }}
+              theme={{
+                backgroundColor: Colors.white,
+                calendarBackground: Colors.white,
+                textSectionTitleColor: '#8F939E',
+                todayTextColor: '#16C47F',
+                dayTextColor: '#494D58',
+                textDisabledColor: '#E5E7EB',
+                dotColor: '#16C47F',
+                selectedDayBackgroundColor: '#16C47F',
+                selectedDayTextColor: 'white',
+                arrowColor: '#16C47F',
+                monthTextColor: '#111827',
+                indicatorColor: '#16C47F',
+                textDayFontWeight: '500',
+                textMonthFontWeight: '600',
+                textDayHeaderFontWeight: '500',
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
     </>
   );
 };
@@ -411,7 +413,7 @@ const Financial = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollView: {
     flex: 1,
@@ -427,15 +429,15 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: Colors.border,
+    paddingVertical: 14,
   },
   section: {
-    marginBottom: 12,
+    marginBottom: 1,
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
   },
   sectionTitle: {
     fontSize: 16,
@@ -444,6 +446,7 @@ const styles = StyleSheet.create({
   },
   gridContainer: {
     gap: 12,
+    marginTop: 12,
   },
   gridLabel: {
     fontSize: 12,
@@ -453,7 +456,7 @@ const styles = StyleSheet.create({
   },
   gridValue: {
     fontSize: 16,
-    color: '#494D58',
+    color: '#494d58',
     fontWeight: '500',
   },
   tabsContainer: {
@@ -464,6 +467,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#F3F4F6',
     padding: 4,
+    marginTop: 12,
   },
   tab: {
     flex: 1,
@@ -521,6 +525,7 @@ const styles = StyleSheet.create({
   },
   totalCell: {
     fontWeight: '700',
+    color: '#111',
   },
   combinedGridItem: {
     backgroundColor: Colors.white,
@@ -563,6 +568,47 @@ const styles = StyleSheet.create({
   },
   currentPeriodColumn: {
     flex: 0, // Takes less space
+  },
+  // Calendar Modal Styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  calendarContainer: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 16,
+    width: '90%',
+    maxWidth: 400,
+    elevation: 10,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+  },
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  calendarTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111827',
+  },
+  closeButton: {
+    padding: 4,
+    borderRadius: 20,
+    backgroundColor: '#F3F4F6',
   },
 });
 

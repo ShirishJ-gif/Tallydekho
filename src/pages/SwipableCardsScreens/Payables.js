@@ -184,10 +184,12 @@ const Payables = () => {
           selectedPeriod={selectedPeriod}
           setSelectedPeriod={setSelectedPeriod}
         />
-        <FinancialMetricsSection
-          cards={payablesCards}
-          onCardPress={handleCardPress}
-        />
+        <View style={{paddingBottom:10}}>
+          <FinancialMetricsSection
+            cards={payablesCards}
+            onCardPress={handleCardPress}
+          />
+        </View>
       </View>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={{padding: 12}}>

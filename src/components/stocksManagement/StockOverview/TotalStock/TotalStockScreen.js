@@ -328,6 +328,7 @@ const TotalStockScreen = () => {
         title={'Total Stock'}
         leftIcon={'chevron-left'}
         rightIcon={'plus'}
+        rightIconColor="#6f7c97"
         onRightPress={() => setShowAddNewItemModal(true)}
         rightIconType="Feather"
         rightIcon2={Icons.ArrowUpDown}

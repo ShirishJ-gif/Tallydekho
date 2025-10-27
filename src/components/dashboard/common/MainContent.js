@@ -22,11 +22,14 @@ const MainContent = ({
   onViewAllRecent,
   onViewAllTop,
 }) => {
+  const isRecentEmpty = activeTab === 'recent' && recentData.length === 0;
+  const isTopEmpty = activeTab === tab2Value && topData.length === 0;
+
   return (
-    <View style={[styles.mainContentSection]}>
+    <View style={styles.mainContentSection}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.scrollContentContainer]}
+        contentContainerStyle={styles.scrollContentContainer}
         style={styles.scrollContainer}
         bounces={false}
         alwaysBounceVertical={false}>
@@ -60,37 +63,59 @@ const MainContent = ({
         {/* Content based on active tab */}
         {activeTab === 'recent' ? (
           <>
-            <View style={[styles.transactionsList]}>
-              {recentData.map((item, index) => (
-                <View key={item.id || index}>
-                  {renderTransactionItem(item)}
+            {isRecentEmpty ? (
+              <View style={styles.emptyContainer}>
+                <Text style={styles.emptyText}>No vouchers found</Text>
+                <TouchableOpacity
+                  style={styles.viewAllButton}
+                  onPress={onViewAllRecent}>
+                  <Text style={styles.viewAllText}>View All</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <>
+                <View style={styles.transactionsList}>
+                  {recentData.map((item, index) => (
+                    <View key={item.id || index}>
+                      {renderTransactionItem(item)}
+                    </View>
+                  ))}
                 </View>
-              ))}
-            </View>
-
-            {/* View All Recent Button */}
-            <TouchableOpacity
-              style={styles.viewAllButton}
-              onPress={onViewAllRecent}>
-              <Text style={styles.viewAllText}>View All</Text>
-              <Feather name="chevron-right" size={20} color="#6B7280" />
-            </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.viewAllButton}
+                  onPress={onViewAllRecent}>
+                  <Text style={styles.viewAllText}>View All</Text>
+                  <Feather name="chevron-right" size={20} color="#6B7280" />
+                </TouchableOpacity>
+              </>
+            )}
           </>
         ) : (
           <>
-            <View style={[styles.topList]}>
-              {topData.map((item, index) => (
-                <View key={item.id || index}>{renderTopItem(item)}</View>
-              ))}
-            </View>
-
-            {/* View All Top Button */}
-            <TouchableOpacity
-              style={styles.viewAllButton}
-              onPress={onViewAllTop}>
-              <Text style={styles.viewAllText}>View All</Text>
-              <Feather name="chevron-right" size={20} color="#6B7280" />
-            </TouchableOpacity>
+            {isTopEmpty ? (
+              <View style={styles.emptyContainer}>
+                <Text style={styles.emptyText}>No parties found</Text>
+                <TouchableOpacity
+                  style={styles.viewAllButton}
+                  onPress={onViewAllTop}>
+                  <Text style={styles.viewAllText}>View All</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <>
+                <View style={styles.topList}>
+                  {topData.map((item, index) => (
+                    <View key={item.id || index}>{renderTopItem(item)}</View>
+                  ))}
+                </View>
+                <TouchableOpacity
+                  style={styles.viewAllButton}
+                  onPress={onViewAllTop}>
+                  <Text style={styles.viewAllText}>View All</Text>
+                  <Feather name="chevron-right" size={20} color="#6B7280" />
+                </TouchableOpacity>
+              </>
+            )}
           </>
         )}
       </ScrollView>
@@ -105,11 +130,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingTop: 12,
     paddingHorizontal: 12,
-    paddingBottom: 20,
+    minHeight: '83%'
   },
-  scrollContainer: {
-    // No flex properties - let it size naturally
-  },
+  scrollContainer: {},
   scrollContentContainer: {
     paddingBottom: 10,
   },
@@ -145,6 +168,19 @@ const styles = StyleSheet.create({
     gap: 12,
     marginBottom: 10,
   },
+  emptyContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 10,
+   minHeight:'80%'
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#6B7280',
+    marginBottom: 12,
+    fontWeight: '500',
+    
+  },
   viewAllButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -158,9 +194,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   viewAllText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '500',
-    color: '#6B7280',
+    color: '#494D58',
   },
 });
 

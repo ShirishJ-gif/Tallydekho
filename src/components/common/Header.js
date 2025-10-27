@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.white,
-    paddingVertical: 20,
+    paddingVertical: 16,
     paddingHorizontal: 14,
   },
   headerBorder: {
@@ -146,6 +146,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     textAlign: 'center',
     flex: 1,
+    color:"#000"
   },
   rightIconContainer: {
     flexDirection: 'row',
@@ -167,8 +168,8 @@ const styles = StyleSheet.create({
     marginLeft: 1, // 🔹 consistent space between icons
   },
   iconBackground: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     borderRadius: 18,
     backgroundColor: '#F6F8FA', // or pass another prop if needed
     alignItems: 'center',

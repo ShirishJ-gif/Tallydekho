@@ -1,14 +1,21 @@
-import React from 'react';
-import {View, Text, StyleSheet, ScrollView, StatusBar} from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
+import {CustomBottomButton} from '../../../common';
 
 const UnmatchedList = () => {
   const navigation = useNavigation();
+  const [selectedItems, setSelectedItems] = useState([]); // <-- selected transactions
 
-  // Mock data for unmatched transactions
   const unmatchedTransactions = [
     {
       id: 1,
@@ -84,64 +91,80 @@ const UnmatchedList = () => {
     },
   ];
 
+  // Toggle selection
+  const toggleSelection = id => {
+    setSelectedItems(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id],
+    );
+  };
+
   return (
     <>
-      <Header
-        title={'Unmatched List'}
-        leftIcon={'chevron-left'}
-        onLeftPress={() => navigation.goBack()}
-        rightIcon={'share'}
-        onRightPress={() => {}}
-      />
+      <Header title={'Unmatched List'} leftIcon={'chevron-left'} />
+
       <View style={styles.container}>
-        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={true}>
           <View style={styles.transactionsList}>
-            {unmatchedTransactions.map(transaction => (
-              <View key={transaction.id} style={styles.transactionCard}>
-                {/* Top Header Section */}
-                <View style={styles.cardHeader}>
-                  <View style={styles.errorIndicator}>
-                    <View style={styles.errorDot} />
-                    <Text style={styles.errorType}>
-                      {transaction.errorType}
+            {unmatchedTransactions.map(transaction => {
+              const isSelected = selectedItems.includes(transaction.id);
+              return (
+                <TouchableOpacity
+                  key={transaction.id}
+                  activeOpacity={0.8}
+                  onPress={() => toggleSelection(transaction.id)}
+                  onLongPress={() => toggleSelection(transaction.id)}
+                  style={[
+                    styles.transactionCard,
+                    isSelected && {borderColor: '#16C47F', borderWidth: 1},
+                  ]}>
+                  {/* Top Header Section */}
+                  <View style={styles.cardHeader}>
+                    <View style={styles.errorIndicator}>
+                      <View style={styles.errorDot} />
+                      <Text style={styles.errorType}>
+                        {transaction.errorType}
+                      </Text>
+                    </View>
+                    <Text style={styles.transactionId}>
+                      {transaction.transactionId}
                     </Text>
-                  </View>
-                  <Text style={styles.transactionId}>
-                    {transaction.transactionId}
-                  </Text>
-                  <View style={styles.headerDot} />
-                  <Text style={styles.transactionType}>{transaction.type}</Text>
-                </View>
-
-                {/* Main Content Section */}
-                <View style={styles.cardContent}>
-                  {/* Left Icon */}
-                  <View style={styles.iconContainer}>
-                    <Ionicons name="warning" size={16} color="#EF4444" />
-                  </View>
-
-                  {/* Middle Text Block */}
-                  <View style={styles.textBlock}>
-                    <Text style={styles.companyName}>
-                      {transaction.companyName}
-                    </Text>
-                    <Text style={styles.transactionDate}>
-                      {transaction.date}
+                    <View style={styles.headerDot} />
+                    <Text style={styles.transactionType}>
+                      {transaction.type}
                     </Text>
                   </View>
 
-                  {/* Right Amount */}
-                  <Text style={styles.transactionAmount}>
-                    {transaction.amount}
-                  </Text>
-                </View>
-              </View>
-            ))}
+                  {/* Main Content Section */}
+                  <View style={styles.cardContent}>
+                    <View style={styles.iconContainer}>
+                      <Ionicons name="warning" size={16} color="#EF4444" />
+                    </View>
+
+                    <View style={styles.textBlock}>
+                      <Text style={styles.companyName}>
+                        {transaction.companyName}
+                      </Text>
+                      <Text style={styles.transactionDate}>
+                        {transaction.date}
+                      </Text>
+                    </View>
+
+                    <Text style={styles.transactionAmount}>
+                      {transaction.amount}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
+
+        {/* Bottom Share PDF Button */}
+        {selectedItems.length > 0 && (
+          <CustomBottomButton buttonText="Share PDF / XLS" />
+        )}
       </View>
     </>
   );
@@ -158,7 +181,7 @@ const styles = StyleSheet.create({
   },
   transactionsList: {
     gap: 10,
-    paddingBottom: 20,
+    paddingBottom: 20, // extra space for bottom button
   },
   transactionCard: {
     backgroundColor: '#fff',

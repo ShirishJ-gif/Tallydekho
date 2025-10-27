@@ -10,7 +10,8 @@ import {Linking, Alert} from 'react-native';
  */
 export const makePhoneCall = phoneNumber => {
   if (phoneNumber) {
-   const phoneUrl = `tel:${phoneNumber.replace(/ /g, '')}`;
+  const cleanPhone = phoneNumber.replace(/[^\d+]/g, '');
+  const phoneUrl = `tel:${cleanPhone}`;
     Linking.canOpenURL(phoneUrl)
       .then(supported => {
         if (supported) {

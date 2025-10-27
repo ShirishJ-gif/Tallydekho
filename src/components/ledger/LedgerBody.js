@@ -14,6 +14,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import {useNavigation} from '@react-navigation/native';
+import {Icons} from '../../utils/Icons';
 import {makePhoneCall, openWhatsAppChat} from '../Helper/CommunicationUtils';
 
 const data = [
@@ -208,7 +209,7 @@ const data = [
   },
 ];
 
-const LedgerBody = ({filterData}) => {
+const LedgerBody = ({filterData, filterType}) => {
   const [searchText, setSearchText] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const [sortType, setSortType] = useState(null); // 'alpha' or 'amount'
@@ -228,11 +229,11 @@ const LedgerBody = ({filterData}) => {
   );
 
   const handleSortAlpha = () => {
-    setSortType('alpha');
+    setSortType(prev => (prev === 'alpha' ? null : 'alpha'));
   };
 
   const handleSortAmount = () => {
-    setSortType('amount');
+    setSortType(prev => (prev === 'amount' ? null : 'amount'));
   };
 
   const handleSelectType = type => {
@@ -314,6 +315,10 @@ const LedgerBody = ({filterData}) => {
   };
 
   const filteredData = data.filter(item => {
+    // Apply initial filterType (e.g., 'Sundry Debtor') from route
+    if (filterType && item.type !== filterType) {
+      return false;
+    }
     // Apply filter modal filters if available
     if (filterData) {
       // Filter by nature (Assets, Liabilities, Income, Expense)
@@ -366,13 +371,21 @@ const LedgerBody = ({filterData}) => {
 
   return (
     <View style={styles.container}>
-      <TextInput
-        placeholder="Search Ledgers."
-        placeholderTextColor="#999"
-        style={styles.searchInput}
-        value={searchText}
-        onChangeText={setSearchText}
-      />
+      <View style={styles.searchContainer}>
+        <MaterialIcons
+          name="search"
+          size={20}
+          color="#999"
+          style={{marginLeft: 10, marginRight: 6}}
+        />
+        <TextInput
+          placeholder="Search Ledgers"
+          placeholderTextColor="#999"
+          style={styles.searchInput}
+          value={searchText}
+          onChangeText={setSearchText}
+        />
+      </View>
 
       <View style={styles.toggleRow}>
         <TouchableOpacity
@@ -424,18 +437,19 @@ const LedgerBody = ({filterData}) => {
         <TouchableOpacity
           onPress={handleSortAlpha}
           style={{marginLeft: 'auto', marginRight: 12}}>
-          <FontAwesome
-            name="sort-alpha-asc"
-            size={20}
-            color={sortType === 'alpha' ? Colors.primaryText : '#888'}
-          />
+          {sortType === 'alpha' ? (
+            <Icons.AToZDark width={32} height={32} />
+          ) : (
+            <Icons.AToZLight width={32} height={32} />
+          )}
         </TouchableOpacity>
+
         <TouchableOpacity onPress={handleSortAmount} style={{marginRight: 12}}>
-          <FontAwesome
-            name="sort-numeric-asc"
-            size={20}
-            color={sortType === 'amount' ? Colors.primaryText : '#888'}
-          />
+          {sortType === 'amount' ? (
+            <Icons.OnetoNineDark width={32} height={32} />
+          ) : (
+            <Icons.OnetoNineLight width={32} height={32} />
+          )}
         </TouchableOpacity>
       </View>
 
@@ -457,14 +471,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#F6F8FA',
     flex: 1,
   },
-  searchInput: {
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#fff',
-    padding: 10,
-    borderRadius: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
     marginBottom: 8,
-    paddingLeft: 12,
-    fontSize: 16,
   },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 0,
+    color: '#000',
+  },
+
   toggleRow: {
     flexDirection: 'row',
     alignItems: 'center',

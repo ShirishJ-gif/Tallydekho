@@ -9,7 +9,7 @@ import {
   DailyOutflowChart,
 } from '../../components/payments-receipts';
 import {FinancialMetricsSection} from '../../components/financial';
-import { Icons } from '../../utils/Icons';
+import {Icons} from '../../utils/Icons';
 
 const Receipts = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
@@ -196,38 +196,41 @@ const Receipts = () => {
   const getFilteredReceipts = () => {
     const today = new Date();
 
-    return allRecentReceipts.filter(receipt => {
+    // Step 1: filter by time
+    const timeFiltered = allRecentReceipts.filter(receipt => {
       const receiptDate = new Date(receipt.fullDate);
 
       switch (selectedTimeFilter) {
         case '7D':
-          // Last 7 days
           const sevenDaysAgo = new Date(today);
           sevenDaysAgo.setDate(today.getDate() - 7);
           return receiptDate >= sevenDaysAgo && receiptDate <= today;
 
         case '1M':
-          // Last 1 month - go back 1 month from today
           const oneMonthAgo = new Date(today);
           oneMonthAgo.setMonth(today.getMonth() - 1);
           return receiptDate >= oneMonthAgo && receiptDate <= today;
 
         case '3M':
-          // Last 3 months - go back 3 months from today
           const threeMonthsAgo = new Date(today);
           threeMonthsAgo.setMonth(today.getMonth() - 3);
           return receiptDate >= threeMonthsAgo && receiptDate <= today;
 
         case '6M':
-          // Last 6 months - go back 6 months from today
           const sixMonthsAgo = new Date(today);
           sixMonthsAgo.setMonth(today.getMonth() - 6);
           return receiptDate >= sixMonthsAgo && receiptDate <= today;
 
         default:
-          return true; // Show all if no filter selected
+          return true;
       }
     });
+
+    // Step 2: filter by category (Cash, Bank, All)
+    if (selectedCategoryFilter === 'All') return timeFiltered;
+    return timeFiltered.filter(
+      receipt => receipt.method === selectedCategoryFilter,
+    );
   };
 
   const filteredReceipts = getFilteredReceipts();
@@ -236,10 +239,19 @@ const Receipts = () => {
   const dailyInflowData = [18500, 22400, 18900, 35200, 45600, 28900, 32500];
   const dailyInflowDates = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+  const handleCardPress = card => {
+    // Handle card press if needed
+    console.log('Card pressed:', card.title);
+  };
+
   return (
     <>
-      <View style={{backgroundColor: '#fff', paddingTop: 16}}>
-        <FinancialMetricsSection cards={receiptsCards} />
+      <View
+        style={{backgroundColor: '#fff', paddingTop: 10, paddingBottom: 10}}>
+        <FinancialMetricsSection
+          cards={receiptsCards}
+          onCardPress={handleCardPress}
+        />
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -249,10 +261,7 @@ const Receipts = () => {
             title="Daily Inflow"
             data={dailyInflowData}
             dates={dailyInflowDates}
-            lineColor="#3B82F6"
-            pointColor="#3B82F6"
           />
-
           <View
             style={{
               borderRadius: 20,
@@ -280,7 +289,7 @@ const Receipts = () => {
             <TransactionList transactions={filteredReceipts} type="receipt" />
           </View>
         </View>
-      </ScrollView>
+      </ScrollView>.
     </>
   );
 };
@@ -289,7 +298,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginTop: 10,
   },
   recentReceiptSection: {
     backgroundColor: '#fff',

@@ -21,6 +21,7 @@ import MainContent from '../components/dashboard/common/MainContent';
 import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
 import {Icons} from '../utils/Icons';
 import ScreenStyles from '../components/dashboard/css/ScreenStyles';
+import { FinancialMetricsSection } from '../components/financial';
 // import FinancialMetricsSection from '../components/financial/FinancialMetricsSection';
 
 const PurchasesScreen = () => {
@@ -353,13 +354,17 @@ const PurchasesScreen = () => {
         />
 
         {/* Top white section with filters and metrics */}
-        <TopSection
-          selectedPeriod={selectedPeriod}
-          setSelectedPeriod={setSelectedPeriod}
-          selectedStatus={selectedStatus}
-          setSelectedStatus={setSelectedStatus}
+        <View style={{zIndex: 1000}}>
+          <TopSection
+            selectedPeriod={selectedPeriod}
+            setSelectedPeriod={setSelectedPeriod}
+            selectedStatus={selectedStatus}
+            setSelectedStatus={setSelectedStatus}
+          />
+        </View>
+        <FinancialMetricsSection
           cards={purchasesCards}
-          handleCardPress={handleCardPress}
+          onCardPress={handleCardPress}
         />
 
         {/* Main content section with white background */}

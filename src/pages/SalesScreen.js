@@ -23,6 +23,7 @@ import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper
 import {Icons} from '../utils/Icons';
 import EwayBill from '../assets/icons/ewaybill.svg';
 import ScreenStyles from '../components/dashboard/css/ScreenStyles';
+import {FinancialMetricsSection} from '../components/financial';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const SalesScreen = () => {
@@ -324,64 +325,93 @@ const SalesScreen = () => {
     </View>
   );
 
-  return (
-    <>
-      <View style={ScreenStyles.container}>
-        <ErrorBoundary>
-          <Header
-            title="Sales"
-            leftIcon="chevron-left"
-            rightText="E-way Bill"
-            rightIcon={EwayBill}
-            onLeftPress={() => {
-              if (navigation.canGoBack()) {
-                navigation.goBack();
-              } else {
-                navigation.navigate('MainTabs', {screen: 'dashboard'});
-              }
-            }}
-            onRightPress={() => navigation.navigate('EWayBill')}
-          />
+  // Determine if the current tab is empty
+  const isRecentEmpty =
+    activeTab === 'recent' && filteredRecentSales.length === 0;
+  const isTopEmpty = activeTab === 'parties' && topParties.length === 0;
+  const showEmptyState = isRecentEmpty || isTopEmpty;
 
-          {/* Top white section with filters and metrics */}
+  return (
+    <View style={ScreenStyles.container}>
+      <ErrorBoundary>
+        <Header
+          title="Sales"
+          leftIcon="chevron-left"
+          rightText="E-way Bill"
+          rightIcon={EwayBill}
+          onLeftPress={() => {
+            if (navigation.canGoBack()) {
+              navigation.goBack();
+            } else {
+              navigation.navigate('MainTabs', {screen: 'dashboard'});
+            }
+          }}
+          onRightPress={() => navigation.navigate('EWayBill')}
+        />
+
+        <View style={{zIndex: 1000}}>
           <TopSection
             selectedPeriod={selectedPeriod}
             setSelectedPeriod={setSelectedPeriod}
             selectedStatus={selectedStatus}
             setSelectedStatus={setSelectedStatus}
-            cards={salesCards}
-            handleCardPress={handleCardPress}
           />
-          <ScrollView
-            style={ScreenStyles.scrollView}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={ScreenStyles.scrollContent}>
-            {/* Main content section with white background */}
-            <MainContent
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-              recentData={filteredRecentSales}
-              topData={topParties}
-              renderTransactionItem={renderTransactionItem}
-              renderTopItem={renderPartyItem}
-              tab1Name="Recent Sales"
-              tab2Name="Top Parties"
-              tab2Value="parties"
-              onViewAllRecent={() => navigation.navigate('salesRegister')}
-              onViewAllTop={() =>
-                navigation.navigate('MainTabs', {screen: 'ledger'})
-              }
-            />
+        </View>
+
+        <FinancialMetricsSection
+          cards={salesCards}
+          onCardPress={handleCardPress}
+        />
+
+        <ScrollView
+          style={ScreenStyles.scrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            ScreenStyles.scrollContent,
+            showEmptyState && {paddingBottom: 120}, // space for bottom alert card
+          ]}>
+          <MainContent
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            recentData={filteredRecentSales}
+            topData={topParties}
+            renderTransactionItem={renderTransactionItem}
+            renderTopItem={renderPartyItem}
+            tab1Name="Recent Sales"
+            tab2Name="Top Parties"
+            tab2Value="parties"
+            onViewAllRecent={() => navigation.navigate('salesRegister')}
+            onViewAllTop={() =>
+              navigation.navigate('MainTabs', {
+                screen: 'ledger',
+                params: {filterType: 'Sundry Debtor'},
+              })
+            }
+          />
+
+          {/* AlertSwipeableCards stays normal in scroll if there is data */}
+          {!showEmptyState && <AlertSwipeableCards />}
+        </ScrollView>
+
+        {/* Stick AlertSwipeableCards at bottom only if empty */}
+        {showEmptyState && (
+          <View style={styles.alertCardWrapper}>
             <AlertSwipeableCards />
-          </ScrollView>
-        </ErrorBoundary>
-      </View>
-    </>
+          </View>
+        )}
+      </ErrorBoundary>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  // All styles moved to ScreenStyles.js
+  alertCardWrapper: {
+    position: 'absolute',
+    bottom: 20,
+    left: 0,
+    right: 0,
+    zIndex: 2000, // keep it above other content
+  },
 });
 
 export default SalesScreen;

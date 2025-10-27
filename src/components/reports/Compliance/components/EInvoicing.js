@@ -396,19 +396,19 @@ const ComplianceEInvoicing = () => {
                 </Text>
               </View>
             </View>
-            {/* <View style={{marginBottom: 16}}>
+            <View style={{marginBottom: 16}}>
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryLabel}>Generated</Text>
                 <Text style={styles.summaryValue}>{summaryData.generated}</Text>
               </View>
-            </View> */}
+            </View>
 
             {/* Generated Button */}
-            <TouchableOpacity style={styles.generatedButton}>
+            {/* <TouchableOpacity style={styles.generatedButton}>
               <Text style={styles.generatedButtonText}>
-                Generated {summaryData.generated} {'>'}
+                Generated {summaryData.generated}
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Donut Chart */}
             <View style={styles.card}>{renderDonutChart()}</View>
@@ -451,6 +451,8 @@ const ComplianceEInvoicing = () => {
       </View>
       <CustomBottomButton
         buttonText="View Details"
+        // onPress={() => navigation.navigate('eInvoices')}
+        onPress={() => navigation.navigate('EInvoicesList')}
         showSecondButton
         secondButtonText="Export"
         secondButtonColor="#F7F9FC"

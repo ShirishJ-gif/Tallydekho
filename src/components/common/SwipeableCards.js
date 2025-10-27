@@ -13,7 +13,7 @@ import Colors from '../../utils/Colors';
 import {Icons} from '../../utils/Icons';
 
 const {width} = Dimensions.get('window');
-const CARD_WIDTH = width * 0.90;
+const CARD_WIDTH = width * 0.94;
 const CARD_SPACING = 12;
 
 const SwipeableCards = ({
@@ -25,7 +25,7 @@ const SwipeableCards = ({
   autoScrollInterval = 3000,
   pauseOnTouch = true,
   loop = true,
-  showAutoScrollIndicator = false,
+  showIcon = true, // ✅ new prop for showing/hiding icons
 }) => {
   const navigation = useNavigation();
   const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
@@ -254,7 +254,7 @@ const SwipeableCards = ({
       setTimeout(() => {
         setIsUserScrolling(false);
         setIsPaused(false);
-      }, 1500); // Increased delay to ensure smooth transition
+      }, 2100); // Increased delay to ensure smooth transition
     }
   }, [pauseOnTouch]);
 
@@ -328,11 +328,12 @@ const SwipeableCards = ({
             onPress={() => handleCardPress(card)}
             activeOpacity={0.8}>
             {/* Card Icon */}
-            <View style={[styles.iconContainer, {backgroundColor: '#F4F5FA'}]}>
-              {card.icon && (
+            {showIcon && card.icon && (
+              <View
+                style={[styles.iconContainer, {backgroundColor: '#F4F5FA'}]}>
                 <card.icon {...(card.iconSize || {width: 20, height: 20})} />
-              )}
-            </View>
+              </View>
+            )}
 
             {/* Card Content */}
             <View style={styles.cardContent}>
@@ -378,54 +379,6 @@ const SwipeableCards = ({
           </TouchableOpacity>
         ))}
       </ScrollView>
-
-      {/* Pagination Dots */}
-      <View style={styles.paginationContainer}>
-        {originalCards.map((card, index) => (
-          <TouchableOpacity
-            key={`pagination-${card.id || index}`}
-            style={[
-              styles.paginationDot,
-              index === realActiveIndex && styles.activePaginationDot,
-            ]}
-            onPress={() => {
-              // Stop current auto-scroll
-              stopAutoScroll();
-              setIsPaused(true);
-              setIsUserScrolling(true);
-
-              // Calculate the real index (accounting for clone at beginning)
-              const targetIndex =
-                loop && originalCards.length > 1 ? index + 1 : index;
-
-              // Scroll to selected index
-              scrollToIndex(targetIndex);
-              setActiveIndex(targetIndex);
-
-              // Resume auto-scroll after a longer delay
-              setTimeout(() => {
-                setIsUserScrolling(false);
-                setIsPaused(false);
-              }, 2500);
-            }}
-          />
-        ))}
-
-        {/* Auto-scroll indicator */}
-        {autoScroll && showAutoScrollIndicator && originalCards.length > 1 && (
-          <View style={styles.autoScrollIndicator}>
-            <View
-              style={[
-                styles.autoScrollDot,
-                (isPaused || isUserScrolling) && styles.pausedDot,
-              ]}
-            />
-            <Text style={styles.autoScrollText}>
-              {isPaused || isUserScrolling ? 'Paused' : 'Auto-scroll'}
-            </Text>
-          </View>
-        )}
-      </View>
     </View>
   );
 };
@@ -439,7 +392,7 @@ const styles = StyleSheet.create({
   },
   card: {
     width: CARD_WIDTH,
-    backgroundColor: Colors.white,
+    backgroundColor: '#fff',
     borderRadius: 16,
     padding: 12,
     marginRight: CARD_SPACING,
@@ -470,12 +423,12 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#494D58',
+    color: '#000',
   },
   cardValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#111827',
+    color: '#000',
   },
   valueSection: {
     flexDirection: 'row',

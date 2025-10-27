@@ -20,6 +20,39 @@ const BuyCreditModal = ({
 }) => {
   const [showBillingModal, setShowBillingModal] = useState(false);
 
+  const creditOptionsData = [
+    {id: '200', credits: 200, price: 199},
+    {id: '500', credits: 500, price: 449},
+    {id: '1000', credits: 1000, price: 849},
+  ];
+
+  const purchaseHistoryData = [
+    {
+      invoice: 'INV-2025-0710-001',
+      date: '23 July 20',
+      amount: 0,
+      description: 'Single User',
+    },
+    {
+      invoice: 'INV-2025-0710-002',
+      date: '22 July 20',
+      amount: 2000,
+      description: '100 Credits',
+    },
+    {
+      invoice: 'INV-2025-0710-003',
+      date: '21 July 20',
+      amount: 0,
+      description: 'Single User',
+    },
+    {
+      invoice: 'INV-2025-0710-004',
+      date: '20 July 20',
+      amount: 2000,
+      description: '100 Credits',
+    },
+  ];
+
   const handleBuyNow = () => {
     setShowBillingModal(true);
   };
@@ -61,75 +94,37 @@ const BuyCreditModal = ({
             keyboardShouldPersistTaps="always"
             bounces={false}>
             {/* Choose Credit Section */}
+
             <View style={styles.creditSection}>
               <Text style={styles.sectionTitle}>Choose a credit</Text>
 
-              <TouchableOpacity
-                style={[
-                  styles.creditOption,
-                  selectedCreditOption === '200' && styles.selectedCreditOption,
-                ]}
-                onPress={() => onCreditOptionSelect('200')}>
-                <View
+              {creditOptionsData.map(option => (
+                <TouchableOpacity
+                  key={option.id}
                   style={[
-                    styles.radioButton,
-                    selectedCreditOption === '200' &&
-                      styles.selectedRadioButton,
-                  ]}>
-                  {selectedCreditOption === '200' && (
-                    <View style={styles.radioButtonSelected} />
-                  )}
-                </View>
-                <View style={styles.creditOptionContent}>
-                  <Text style={styles.creditAmount}>200 Credits</Text>
-                  <Text style={styles.creditPrice}>₹199</Text>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.creditOption,
-                  selectedCreditOption === '500' && styles.selectedCreditOption,
-                ]}
-                onPress={() => onCreditOptionSelect('500')}>
-                <View
-                  style={[
-                    styles.radioButton,
-                    selectedCreditOption === '500' &&
-                      styles.selectedRadioButton,
-                  ]}>
-                  {selectedCreditOption === '500' && (
-                    <View style={styles.radioButtonSelected} />
-                  )}
-                </View>
-                <View style={styles.creditOptionContent}>
-                  <Text style={styles.creditAmount}>500 Credits</Text>
-                  <Text style={styles.creditPrice}>₹449</Text>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.creditOption,
-                  selectedCreditOption === '1000' &&
-                    styles.selectedCreditOption,
-                ]}
-                onPress={() => onCreditOptionSelect('1000')}>
-                <View
-                  style={[
-                    styles.radioButton,
-                    selectedCreditOption === '1000' &&
-                      styles.selectedRadioButton,
-                  ]}>
-                  {selectedCreditOption === '1000' && (
-                    <View style={styles.radioButtonSelected} />
-                  )}
-                </View>
-                <View style={styles.creditOptionContent}>
-                  <Text style={styles.creditAmount}>1000 Credits</Text>
-                  <Text style={styles.creditPrice}>₹849</Text>
-                </View>
-              </TouchableOpacity>
+                    styles.creditOption,
+                    selectedCreditOption === option.id &&
+                      styles.selectedCreditOption,
+                  ]}
+                  onPress={() => onCreditOptionSelect(option.id)}>
+                  <View
+                    style={[
+                      styles.radioButton,
+                      selectedCreditOption === option.id &&
+                        styles.selectedRadioButton,
+                    ]}>
+                    {selectedCreditOption === option.id && (
+                      <View style={styles.radioButtonSelected} />
+                    )}
+                  </View>
+                  <View style={styles.creditOptionContent}>
+                    <Text style={styles.creditAmount}>
+                      {option.credits} Credits
+                    </Text>
+                    <Text style={styles.creditPrice}>₹{option.price}</Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
             </View>
 
             {/* Buy Now Button */}
@@ -143,53 +138,19 @@ const BuyCreditModal = ({
             <View style={styles.purchaseHistorySection}>
               <Text style={styles.sectionTitle}>Purchase History</Text>
 
-              <View style={styles.purchaseItem}>
-                <Icon name="file-text" size={20} color="#9CA3AF" />
-                <View style={styles.purchaseInfo}>
-                  <Text style={styles.invoiceNumber}>INV-2025-0710-001</Text>
-                  <Text style={styles.purchaseDate}>23 July 20</Text>
+              {purchaseHistoryData.map(item => (
+                <View key={item.invoice} style={styles.purchaseItem}>
+                  <Icon name="file-text" size={20} color="#9CA3AF" />
+                  <View style={styles.purchaseInfo}>
+                    <Text style={styles.invoiceNumber}>{item.invoice}</Text>
+                    <Text style={styles.purchaseDate}>{item.date}</Text>
+                  </View>
+                  <View style={styles.purchaseAmount}>
+                    <Text style={styles.amount}>₹{item.amount.toFixed(2)}</Text>
+                    <Text style={styles.description}>{item.description}</Text>
+                  </View>
                 </View>
-                <View style={styles.purchaseAmount}>
-                  <Text style={styles.amount}>₹00.00</Text>
-                  <Text style={styles.description}>Single User</Text>
-                </View>
-              </View>
-
-              <View style={styles.purchaseItem}>
-                <Icon name="file-text" size={20} color="#9CA3AF" />
-                <View style={styles.purchaseInfo}>
-                  <Text style={styles.invoiceNumber}>INV-2025-0710-002</Text>
-                  <Text style={styles.purchaseDate}>22 July 20</Text>
-                </View>
-                <View style={styles.purchaseAmount}>
-                  <Text style={styles.amount}>₹2000.00</Text>
-                  <Text style={styles.description}>100 Credits</Text>
-                </View>
-              </View>
-
-              <View style={styles.purchaseItem}>
-                <Icon name="file-text" size={20} color="#9CA3AF" />
-                <View style={styles.purchaseInfo}>
-                  <Text style={styles.invoiceNumber}>INV-2025-0710-003</Text>
-                  <Text style={styles.purchaseDate}>21 July 20</Text>
-                </View>
-                <View style={styles.purchaseAmount}>
-                  <Text style={styles.amount}>₹00.00</Text>
-                  <Text style={styles.description}>Single User</Text>
-                </View>
-              </View>
-
-              <View style={styles.purchaseItem}>
-                <Icon name="file-text" size={20} color="#9CA3AF" />
-                <View style={styles.purchaseInfo}>
-                  <Text style={styles.invoiceNumber}>INV-2025-0710-004</Text>
-                  <Text style={styles.purchaseDate}>20 July 20</Text>
-                </View>
-                <View style={styles.purchaseAmount}>
-                  <Text style={styles.amount}>₹2000.00</Text>
-                  <Text style={styles.description}>100 Credits</Text>
-                </View>
-              </View>
+              ))}
             </View>
           </ScrollView>
         </View>

@@ -145,7 +145,9 @@ const LoansODs = () => {
           setSelectedPeriod={setSelectedPeriod}
           filters={['Period', 'Overdue']}
         />
+        <View style={{paddingBottom: 10}}>
         <FinancialMetricsSection cards={loansCards} />
+        </View>
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

@@ -5,8 +5,8 @@ import Colors from '../../utils/Colors';
 
 const SyncScrollable = () => {
   const {width} = Dimensions.get('window');
-  const BANNER_WIDTH = width * 0.90;
-  const BANNER_SPACING = 12;
+  const BANNER_WIDTH = width * 0.92;
+  const BANNER_SPACING = 18;
   const originalBanners = [1, 2, 3, 4]; // Original banner items
 
   const scrollViewRef = useRef(null);
@@ -64,7 +64,7 @@ const SyncScrollable = () => {
           return nextIndex;
         });
       }
-    }, 3000); // Increased interval from 3000 to 4000ms (4 seconds)
+    }, 4000); // Increased interval from 3000 to 4000ms (4 seconds)
   }, [originalBanners.length, isUserScrolling, isPaused, scrollToIndex]);
 
   const stopAutoScroll = useCallback(() => {

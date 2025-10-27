@@ -7,9 +7,10 @@ const ScreenStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
   },
-  
+
   scrollView: {
     flex: 1,
+    marginTop: 4,
   },
   scrollContent: {
     paddingBottom: 20,

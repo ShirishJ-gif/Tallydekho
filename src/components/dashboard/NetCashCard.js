@@ -1,9 +1,9 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import BalanceIndicator from './CircularProgress';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
+import {Icons} from '../../utils/Icons';
 
 const NetCashCard = () => {
   const navigation = useNavigation();
@@ -12,7 +12,7 @@ const NetCashCard = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.iconContainer}>
-          <MaterialIcons name="trending-up" size={24} color="#5A6B8C" />
+          <Icons.CashFlow height={28} width={28} />
         </View>
         <Text style={styles.headerText}>Cashflow</Text>
       </View>
@@ -61,6 +61,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 12,
     marginTop: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   header: {
     flexDirection: 'row',

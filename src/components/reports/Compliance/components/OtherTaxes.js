@@ -121,51 +121,49 @@ const OtherTaxes = () => {
     const isVAT = selectedTab === 'VAT';
 
     return (
-    
-        <View style={styles.financialGrid}>
-          {/* Row 1 */}
-          <View style={styles.financialRow}>
-            <View style={styles.financialItem}>
-              <Text style={styles.financialLabel}>{labels[0]}</Text>
-              <Text style={styles.financialValue}>
-                {financialData[labels[0]]}
-              </Text>
-            </View>
-            <View style={styles.financialItem}>
-              <Text style={styles.financialLabel}>{labels[1]}</Text>
-              <Text style={styles.financialValue}>
-                {financialData[labels[1]]}
-              </Text>
-            </View>
+      <View style={styles.financialGrid}>
+        {/* Row 1 */}
+        <View style={styles.financialRow}>
+          <View style={styles.financialItem}>
+            <Text style={styles.financialLabel}>{labels[0]}</Text>
+            <Text style={styles.financialValue}>
+              {financialData[labels[0]]}
+            </Text>
           </View>
-          {/* Row 2 */}
-          <View style={styles.financialRow}>
-            {!isVAT ? (
-              <>
-                <View style={styles.financialItem}>
-                  <Text style={styles.financialLabel}>{labels[2]}</Text>
-                  <Text style={styles.financialValue}>
-                    {financialData[labels[2]]}
-                  </Text>
-                </View>
-                <View style={styles.financialItem}>
-                  <Text style={styles.financialLabel}>{labels[3]}</Text>
-                  <Text style={styles.financialValue}>
-                    {financialData[labels[3]]}
-                  </Text>
-                </View>
-              </>
-            ) : (
-              <View style={styles.financialItemVAT}>
+          <View style={styles.financialItem}>
+            <Text style={styles.financialLabel}>{labels[1]}</Text>
+            <Text style={styles.financialValue}>
+              {financialData[labels[1]]}
+            </Text>
+          </View>
+        </View>
+        {/* Row 2 */}
+        <View style={styles.financialRow}>
+          {!isVAT ? (
+            <>
+              <View style={styles.financialItem}>
                 <Text style={styles.financialLabel}>{labels[2]}</Text>
                 <Text style={styles.financialValue}>
                   {financialData[labels[2]]}
                 </Text>
               </View>
-            )}
-          </View>
+              <View style={styles.financialItem}>
+                <Text style={styles.financialLabel}>{labels[3]}</Text>
+                <Text style={styles.financialValue}>
+                  {financialData[labels[3]]}
+                </Text>
+              </View>
+            </>
+          ) : (
+            <View style={styles.financialItemVAT}>
+              <Text style={styles.financialLabel}>{labels[2]}</Text>
+              <Text style={styles.financialValue}>
+                {financialData[labels[2]]}
+              </Text>
+            </View>
+          )}
         </View>
-     
+      </View>
     );
   };
 
@@ -423,10 +421,10 @@ const styles = StyleSheet.create({
   },
   sectionContainer: {
     marginBottom: 10,
-    borderWidth:1,
-    borderColor:Colors.border,
-    padding:12,
-    borderRadius:16
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 12,
+    borderRadius: 16,
   },
 });
 

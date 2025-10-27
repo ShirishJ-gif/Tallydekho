@@ -40,6 +40,44 @@ import ValuationSummaryIcon from '../assets/icons/valuationsummary.svg';
 import AgedInventoryIcon from '../assets/icons/agedinventory.svg';
 import FastMovingItemsIcon from '../assets/icons/fastmovingitems.svg';
 import LowStockItemsIcon from '../assets/icons/lowstockitems.svg';
+import ReportsIcon from '../assets/icons/home.svg';
+import ReportsDarkIcon from '../assets/icons/reportsdark.svg';
+import LedgerIcon from '../assets/icons/ledger.svg';
+import StocksIcon from '../assets/icons/stocks.svg';
+import LedgerDarkIcon from '../assets/icons/ledgerdark.svg';
+import StocksDarkIcon from '../assets/icons/stocksdark.svg';
+import GraphUp from '../assets/icons/graphup.svg';
+import CashFlow from '../assets/icons/cashflow.svg';
+import Purchases from '../assets/icons/purchases.svg';
+import TallyPrime from '../assets/tallyprime.svg';
+import HomeDark from '../assets/icons/homedark.svg';
+import HomeLight from '../assets/icons/homelight.svg';
+import StockLight from '../assets/icons/stocklight.svg';
+import StockDark from '../assets/icons/stockdark.svg';
+import LedgerLight from '../assets/icons/ledgerlight.svg';
+import LedgerDark from '../assets/icons/ledgerdarks.svg';
+import ReportLight from '../assets/icons/reportlight.svg';
+import ReportDark from '../assets/icons/reportdark.svg';
+import OnetoNineLight from '../assets/icons/1-9light.svg';
+import OnetoNineDark from '../assets/icons/1-9dark.svg';
+import AToZLight from '../assets/icons/A-Zlight.svg';
+import AToZDark from '../assets/icons/A-Zdark.svg';
+import ShareNew from '../assets/icons/sharenew.svg';
+import OtherTaxes from '../assets/icons/othertaxes.svg';
+import Gst from '../assets/icons/gst.svg';
+import Einvoicing from '../assets/icons/einvoicing.svg';
+import EwayBill2 from '../assets/icons/ewaybill2.svg';
+import FinancialIcon from '../assets/icons/financialicon.svg';
+import ComplianceIcon from '../assets/icons/complianceicon.svg';
+import AIInsightsIcon from '../assets/icons/aiinsightsicon.svg';
+import Barcode from '../assets/icons/barcode.svg';
+import Report from '../assets/icons/report.svg';
+import Settings from '../assets/icons/settings.svg';
+import Inventory from '../assets/icons/inventory.svg';
+import LowStock from '../assets/icons/lowstock.svg';
+import FastMoving from '../assets/icons/fastmoving.svg';
+import Box from '../assets/icons/box.svg';
+import Home2 from '../assets/icons/home2.svg';
 
 export const Icons = {
   BankNote,
@@ -84,4 +122,42 @@ export const Icons = {
   AgedInventoryIcon,
   FastMovingItemsIcon,
   LowStockItemsIcon,
+  ReportsIcon,
+  ReportsDarkIcon,
+  StocksIcon,
+  LedgerIcon,
+  LedgerDarkIcon,
+  StocksDarkIcon,
+  GraphUp,
+  CashFlow,
+  Purchases,
+  TallyPrime,
+  HomeLight,
+  HomeDark,
+  StockLight,
+  StockDark,
+  LedgerLight,
+  LedgerDark,
+  ReportLight,
+  ReportDark,
+  OnetoNineLight,
+  OnetoNineDark,
+  AToZLight,
+  AToZDark,
+  ShareNew,
+  OtherTaxes,
+  Gst,
+  Einvoicing,
+  EwayBill2,
+  FinancialIcon,
+  ComplianceIcon,
+  AIInsightsIcon,
+  Barcode,
+  Report,
+  Settings,
+  FastMoving,
+  LowStock,
+  Inventory,
+  Box,
+  Home2,
 };

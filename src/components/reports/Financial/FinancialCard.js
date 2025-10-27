@@ -12,12 +12,13 @@ import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
 import Svg, {Line, Circle, Text as SvgText, Path, Rect} from 'react-native-svg';
 import * as d3 from 'd3-shape';
+import {Icons} from '../../../utils/Icons';
 
 const {width} = Dimensions.get('window');
 
 const FinancialCard = ({onPress}) => {
   const [selectedIndex, setSelectedIndex] = useState(3); // Default to April (index 3)
-  const [isInteracting, setIsInteracting] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(true);
 
   // Enhanced mock data for the line graph
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
@@ -111,28 +112,77 @@ const FinancialCard = ({onPress}) => {
   }, [expensesData, xScale, yScale]);
 
   // Enhanced pan responder with better touch handling
+  // Enhanced pan responder with smooth sequential navigation
+  const lastIndexRef = useRef(3);
   const panResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponder: evt => {
+        // Check if touch is within graph bounds
+        const touchX = evt.nativeEvent.locationX;
+        const touchY = evt.nativeEvent.locationY;
+        const isInBounds =
+          touchX >= leftPadding &&
+          touchX <= graphWidth + leftPadding &&
+          touchY >= topPadding &&
+          touchY <= graphHeight + topPadding;
+        return isInBounds;
+      },
       onMoveShouldSetPanResponder: () => true,
       onPanResponderGrant: evt => {
-        setIsInteracting(true);
-        const touchX = Math.max(
-          0,
-          Math.min(evt.nativeEvent.locationX - leftPadding, graphWidth),
-        );
-        const index = Math.round((touchX / graphWidth) * (months.length - 1));
-        setSelectedIndex(Math.max(0, Math.min(index, months.length - 1)));
+        const touchX = evt.nativeEvent.locationX;
+        const touchY = evt.nativeEvent.locationY;
+
+        // Only activate if touch is within graph bounds
+        if (
+          touchX >= leftPadding &&
+          touchX <= graphWidth + leftPadding &&
+          touchY >= topPadding &&
+          touchY <= graphHeight + topPadding
+        ) {
+          setIsInteracting(true);
+          const normalizedX = touchX - leftPadding;
+          const index = Math.round(
+            (normalizedX / graphWidth) * (months.length - 1),
+          );
+          const clampedIndex = Math.max(0, Math.min(index, months.length - 1));
+          setSelectedIndex(clampedIndex);
+          lastIndexRef.current = clampedIndex;
+        }
       },
-      onPanResponderMove: evt => {
-        const touchX = Math.max(
+      onPanResponderMove: (evt, gestureState) => {
+        const touchX = evt.nativeEvent.locationX;
+
+        // Calculate movement threshold for smoother transitions
+        const normalizedX = Math.max(
           0,
-          Math.min(evt.nativeEvent.locationX - leftPadding, graphWidth),
+          Math.min(touchX - leftPadding, graphWidth),
         );
-        const index = Math.round((touchX / graphWidth) * (months.length - 1));
-        setSelectedIndex(Math.max(0, Math.min(index, months.length - 1)));
+        const rawIndex = (normalizedX / graphWidth) * (months.length - 1);
+        const newIndex = Math.round(rawIndex);
+        const clampedIndex = Math.max(0, Math.min(newIndex, months.length - 1));
+
+        // Only update if index actually changed (prevents jumps)
+        if (clampedIndex !== lastIndexRef.current) {
+          // Allow only one step at a time for smooth transitions
+          const step = clampedIndex > lastIndexRef.current ? 1 : -1;
+          const nextIndex = lastIndexRef.current + step;
+
+          // Check if we've moved enough to warrant an index change
+          const segmentWidth = graphWidth / (months.length - 1);
+          const currentX = xScale(lastIndexRef.current) - leftPadding;
+          const distanceMoved = Math.abs(normalizedX - currentX);
+
+          // Require at least 50% of segment width to move to next point
+          if (distanceMoved >= segmentWidth * 0.5) {
+            setSelectedIndex(nextIndex);
+            lastIndexRef.current = nextIndex;
+          }
+        }
       },
       onPanResponderRelease: () => {
+        setIsInteracting(false);
+      },
+      onPanResponderTerminate: () => {
         setIsInteracting(false);
       },
     }),
@@ -150,7 +200,7 @@ const FinancialCard = ({onPress}) => {
       <View style={styles.header}>
         <View style={styles.titleContainer}>
           <View style={styles.iconContainer}>
-            <Icon name="dollar-sign" size={16} color="#10B981" />
+            <Icons.FinancialIcon height={20} width={20} />
           </View>
           <Text style={styles.title}>Financial Overview</Text>
         </View>
@@ -159,42 +209,42 @@ const FinancialCard = ({onPress}) => {
 
       <View style={styles.graphContainer} {...panResponder.panHandlers}>
         {/* Enhanced Interactive Tooltip */}
-        {isInteracting && (
-          <View
-            style={[
-              styles.tooltip,
-              {
-                left: Math.min(
-                  Math.max(xScale(selectedIndex) - 80, 0),
-                  graphWidth + leftPadding - 160,
-                ),
-              },
-            ]}>
-            <Text style={styles.tooltipTitle}>
+
+        <View
+          style={[
+            styles.tooltip,
+            {
+              left: Math.min(
+                Math.max(xScale(selectedIndex) - 80, 0),
+                graphWidth + leftPadding - 160,
+              ),
+            },
+          ]}>
+          {/* <Text style={styles.tooltipTitle}>
               {months[selectedIndex]} 2024
+            </Text> */}
+          <View style={styles.tooltipRow}>
+            <View style={[styles.tooltipDot, {backgroundColor: '#10B981'}]} />
+            <Text style={styles.tooltipLabel}>Revenue:</Text>
+            <Text style={styles.tooltipValue}>
+              ₹{formatCurrency(currentRevenue)}
             </Text>
-            <View style={styles.tooltipRow}>
-              <View style={[styles.tooltipDot, {backgroundColor: '#10B981'}]} />
-              <Text style={styles.tooltipLabel}>Revenue:</Text>
-              <Text style={styles.tooltipValue}>
-                ₹{formatCurrency(currentRevenue)}
-              </Text>
-            </View>
-            <View style={styles.tooltipRow}>
-              <View style={[styles.tooltipDot, {backgroundColor: '#F59E0B'}]} />
-              <Text style={styles.tooltipLabel}>Expenses:</Text>
-              <Text style={styles.tooltipValue}>
-                ₹{formatCurrency(currentExpenses)}
-              </Text>
-            </View>
-            <View style={styles.tooltipRow}>
-              <View
+          </View>
+          <View style={styles.tooltipRow}>
+            <View style={[styles.tooltipDot, {backgroundColor: '#F59E0B'}]} />
+            <Text style={styles.tooltipLabel}>Expenses:</Text>
+            <Text style={styles.tooltipValue}>
+              ₹{formatCurrency(currentExpenses)}
+            </Text>
+          </View>
+          <View style={styles.tooltipRow}>
+            {/* <View
                 style={[
                   styles.tooltipDot,
                   {backgroundColor: currentProfit >= 0 ? '#10B981' : '#EF4444'},
                 ]}
-              />
-              <Text style={styles.tooltipLabel}>Profit:</Text>
+              /> */}
+            {/* <Text style={styles.tooltipLabel}>Profit:</Text>
               <Text
                 style={[
                   styles.tooltipValue,
@@ -202,10 +252,9 @@ const FinancialCard = ({onPress}) => {
                 ]}>
                 ₹{formatCurrency(Math.abs(currentProfit))} (
                 {profitPercentage.toFixed(1)}%)
-              </Text>
-            </View>
+              </Text> */}
           </View>
-        )}
+        </View>
 
         <Svg
           width={graphWidth + leftPadding + rightPadding}
@@ -332,39 +381,36 @@ const FinancialCard = ({onPress}) => {
             />
           ))}
 
-          {/* Interactive elements */}
-          {isInteracting && (
-            <>
-              {/* Vertical indicator line */}
-              <Line
-                x1={xScale(selectedIndex)}
-                y1={topPadding}
-                x2={xScale(selectedIndex)}
-                y2={graphHeight + topPadding}
-                stroke="#94A3B8"
-                strokeWidth={1.5}
-                strokeDasharray={[6, 4]}
-              />
+          <>
+            {/* Vertical indicator line */}
+            <Line
+              x1={xScale(selectedIndex)}
+              y1={topPadding}
+              x2={xScale(selectedIndex)}
+              y2={graphHeight + topPadding}
+              stroke="#94A3B8"
+              strokeWidth={1.5}
+              strokeDasharray={[6, 4]}
+            />
 
-              {/* Enhanced highlighted points */}
-              <Circle
-                cx={xScale(selectedIndex)}
-                cy={yScale(revenueData[selectedIndex])}
-                r={8}
-                fill="white"
-                stroke="#10B981"
-                strokeWidth={3}
-              />
-              <Circle
-                cx={xScale(selectedIndex)}
-                cy={yScale(expensesData[selectedIndex])}
-                r={8}
-                fill="white"
-                stroke="#F59E0B"
-                strokeWidth={3}
-              />
-            </>
-          )}
+            {/* Enhanced highlighted points */}
+            <Circle
+              cx={xScale(selectedIndex)}
+              cy={yScale(revenueData[selectedIndex])}
+              r={8}
+              fill="white"
+              stroke="#10B981"
+              strokeWidth={3}
+            />
+            <Circle
+              cx={xScale(selectedIndex)}
+              cy={yScale(expensesData[selectedIndex])}
+              r={8}
+              fill="white"
+              stroke="#F59E0B"
+              strokeWidth={3}
+            />
+          </>
 
           {/* Enhanced X-axis labels with better spacing and rotation */}
           {months.map((month, index) => {
@@ -421,14 +467,14 @@ const FinancialCard = ({onPress}) => {
           <View style={[styles.legendColor, {backgroundColor: '#F59E0B'}]} />
           <Text style={styles.legendText}>Expenses</Text>
         </View>
-        <View style={styles.legendItem}>
+        {/* <View style={styles.legendItem}>
           <View style={[styles.legendColor, {backgroundColor: '#10B981'}]} />
           <Text style={styles.legendText}>Profit</Text>
-        </View>
+        </View> */}
       </View>
 
       {/* Summary metrics */}
-      <View style={styles.summaryContainer}>
+      {/* <View style={styles.summaryContainer}>
         <View style={styles.summaryItem}>
           <Text style={styles.summaryLabel}>Total Revenue</Text>
           <Text style={styles.summaryValue}>
@@ -451,7 +497,7 @@ const FinancialCard = ({onPress}) => {
             )}
           </Text>
         </View>
-      </View>
+      </View> */}
     </TouchableOpacity>
   );
 };
@@ -482,7 +528,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#ECEFF7',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -490,7 +536,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.primaryTitle,
+    color: Colors.black,
   },
   graphContainer: {
     alignItems: 'center',
@@ -507,6 +553,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     zIndex: 10,
     minWidth: 150,
+    marginTop: 50,
   },
   tooltipTitle: {
     fontSize: 12,
@@ -518,7 +565,6 @@ const styles = StyleSheet.create({
   tooltipRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
     justifyContent: 'space-between',
   },
   tooltipDot: {
@@ -559,28 +605,28 @@ const styles = StyleSheet.create({
     color: Colors.secondaryText,
     fontWeight: '500',
   },
-  summaryContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  summaryItem: {
-    alignItems: 'center',
-    flex: 1,
-  },
-  summaryLabel: {
-    fontSize: 11,
-    color: '#6B7280',
-    fontWeight: '500',
-    marginBottom: 4,
-  },
-  summaryValue: {
-    fontSize: 14,
-    color: Colors.primaryTitle,
-    fontWeight: '600',
-  },
+  // summaryContainer: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   paddingTop: 10,
+  //   borderTopWidth: 1,
+  //   borderTopColor: Colors.border,
+  // },
+  // summaryItem: {
+  //   alignItems: 'center',
+  //   flex: 1,
+  // },
+  // summaryLabel: {
+  //   fontSize: 11,
+  //   color: '#6B7280',
+  //   fontWeight: '500',
+  //   marginBottom: 4,
+  // },
+  // summaryValue: {
+  //   fontSize: 14,
+  //   color: Colors.primaryTitle,
+  //   fontWeight: '600',
+  // },
 });
 
 export default FinancialCard;

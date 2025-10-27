@@ -1,0 +1,245 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Colors from '../../utils/Colors';
+
+
+export const CustomTextInput = ({
+  label,
+  value,
+  onChangeText,
+  placeholder = '-',
+  multiline = false,
+  keyboardType = 'default',
+  style = {},
+}) => (
+  <>
+    <Text style={styles.label}>{label}</Text>
+    <TextInput
+      style={[
+        styles.input,
+        multiline && {minHeight: 110, textAlignVertical: 'top'},
+        style,
+      ]}
+      placeholder={placeholder}
+      value={value}
+      onChangeText={onChangeText}
+      placeholderTextColor={Colors.secondaryText}
+      multiline={multiline}
+      numberOfLines={multiline ? 3 : 1}
+      keyboardType={keyboardType}
+    />
+  </>
+);
+
+export const CustomDropdown = ({
+  label,
+  selectedValue,
+  options,
+  expanded,
+  onToggle,
+  onSelect,
+}) => (
+  <>
+    <Text style={styles.label}>{label}</Text>
+    <View style={styles.dropdownInputRow}>
+      <TouchableOpacity
+        style={styles.dropdownInputTouchable}
+        onPress={onToggle}
+        activeOpacity={0.8}>
+        <Text style={styles.dropdownText}>{selectedValue}</Text>
+        <View style={{flex: 1}} />
+        <MaterialIcons
+          name={expanded ? 'expand-less' : 'expand-more'}
+          size={22}
+          color={Colors.secondaryText}
+        />
+      </TouchableOpacity>
+    </View>
+    {expanded && (
+      <View style={styles.dropdownList}>
+        {options.map(option => (
+          <TouchableOpacity
+            key={option}
+            style={styles.dropdownItem}
+            onPress={() => onSelect(option)}>
+            <Text style={styles.dropdownItemText}>{option}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    )}
+  </>
+);
+
+export const CollapsibleCard = ({title, expanded, onToggle, children}) => (
+  <View style={styles.partyCard}>
+    <TouchableOpacity
+      style={styles.partyHeaderRow}
+      onPress={onToggle}
+      activeOpacity={0.8}>
+      <Text style={styles.partyLabel}>{title}</Text>
+      <MaterialIcons
+        name={expanded ? 'expand-less' : 'expand-more'}
+        size={22}
+        color={Colors.secondaryText}
+      />
+    </TouchableOpacity>
+    {expanded && children}
+  </View>
+);
+
+export const PartyInput = ({
+  label,
+  value,
+  onChangeText,
+  placeholder = '-',
+  keyboardType = 'default',
+}) => (
+  <>
+    <Text style={styles.partyFieldLabel}>{label}</Text>
+    <View style={styles.partyInputBox}>
+      <TextInput
+        style={styles.partyInput}
+        placeholder={placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        placeholderTextColor={Colors.secondaryText}
+        keyboardType={keyboardType}
+      />
+    </View>
+  </>
+);
+
+export const TwoColumnRow = ({leftChild, rightChild}) => (
+  <View style={styles.partyRow}>
+    <View style={{flex: 1, marginRight: 6}}>{leftChild}</View>
+    <View style={{flex: 1, marginLeft: 6}}>{rightChild}</View>
+  </View>
+);
+
+
+const styles = StyleSheet.create({
+  // Shared label used by both TextInput and Dropdown
+  label: {
+    fontWeight: '400',
+    fontSize: 12,
+    color: '#8F939E',
+    marginBottom: 6,
+    marginTop: 10,
+  },
+
+  // For CustomTextInput
+  input: {
+    width: '100%',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    padding: 14,
+    fontSize: 16,
+    backgroundColor: Colors.white,
+  },
+
+  // For CustomDropdown
+  dropdownInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 4,
+    marginBottom: 2,
+  },
+  dropdownInputTouchable: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    minWidth: 120,
+  },
+  dropdownText: {
+    fontSize: 16,
+    color: Colors.primaryText,
+    marginRight: 8,
+  },
+  dropdownList: {
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginBottom: 8,
+    marginTop: 1,
+    overflow: 'hidden',
+  },
+  dropdownItem: {
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  dropdownItemText: {
+    fontSize: 16,
+    color: Colors.primaryText,
+  },
+
+  // For CollapsibleCard
+  partyCard: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 12,
+    marginTop: 4,
+  },
+  partyHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 2,
+  },
+  partyLabel: {
+    color: Colors.primaryText,
+    fontSize: 14,
+    fontWeight: '400',
+  },
+
+  // For PartyInput
+  partyFieldLabel: {
+    color: Colors.secondaryText,
+    fontSize: 12,
+    fontWeight: '400',
+    marginBottom: 4,
+    marginTop: 6,
+  },
+  partyInputBox: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginBottom: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    height: 50,
+  },
+  partyInput: {
+    fontSize: 15,
+    color: Colors.primaryText,
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    padding: 0,
+    paddingVertical: 2,
+  },
+
+  // For TwoColumnRow
+  partyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 2,
+    marginTop: 6,
+  },
+});

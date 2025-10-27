@@ -11,24 +11,19 @@ import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
 import Svg, {Line, Circle, Text as SvgText, Path, Rect} from 'react-native-svg';
 import * as d3 from 'd3-shape';
+import {Icons} from '../../../utils/Icons';
 
 const {width} = Dimensions.get('window');
 
 const AIInsightsCard = ({onPress}) => {
   const [selectedIndex, setSelectedIndex] = useState(3); // Default to Week 4
-  const [isInteracting, setIsInteracting] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(true);
+  const lastIndexRef = useRef(3); // Track last index for smooth transitions
+  const DEFAULT_INDEX = 3; // Week 4
+  // const lastIndexRef = useRef(DEFAULT_INDEX);
 
   // Enhanced mock data for sales forecast vs actual
-  const weeks = [
-    'Week 1',
-    'Week 2',
-    'Week 3',
-    'Week 4',
-    'Week 5',
-    'Week 6',
-    'Week 7',
-    'Week 8',
-  ];
+  const weeks = ['Wk1', 'Wk2', 'Wk3', 'Wk4', 'Wk5', 'Wk6', 'Wk7', 'Wk8'];
 
   // Sales forecast data - starts around ₹100, peaks around ₹1k
   const forecastData = [100, 200, 150, 300, 400, 600, 1100, 900];
@@ -122,30 +117,77 @@ const AIInsightsCard = ({onPress}) => {
       .curve(d3.curveCatmullRom.alpha(0.5))(actualData);
   }, [actualData, xScale, yScale]);
 
-  // Enhanced pan responder with better touch handling
+  // Enhanced pan responder with smooth sequential navigation
   const panResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponder: evt => {
+        // Check if touch is within graph bounds
+        const touchX = evt.nativeEvent.locationX;
+        const touchY = evt.nativeEvent.locationY;
+        const isInBounds =
+          touchX >= leftPadding &&
+          touchX <= graphWidth + leftPadding &&
+          touchY >= topPadding &&
+          touchY <= graphHeight + topPadding;
+        return isInBounds;
+      },
       onMoveShouldSetPanResponder: () => true,
       onPanResponderGrant: evt => {
-        setIsInteracting(true);
-        const touchX = Math.max(
-          0,
-          Math.min(evt.nativeEvent.locationX - leftPadding, graphWidth),
-        );
-        const index = Math.round((touchX / graphWidth) * (weeks.length - 1));
-        setSelectedIndex(Math.max(0, Math.min(index, weeks.length - 1)));
+        const touchX = evt.nativeEvent.locationX;
+        const touchY = evt.nativeEvent.locationY;
+
+        // Only activate if touch is within graph bounds
+        if (
+          touchX >= leftPadding &&
+          touchX <= graphWidth + leftPadding &&
+          touchY >= topPadding &&
+          touchY <= graphHeight + topPadding
+        ) {
+          setIsInteracting(true);
+          const normalizedX = touchX - leftPadding;
+          const index = Math.round(
+            (normalizedX / graphWidth) * (weeks.length - 1),
+          );
+          const clampedIndex = Math.max(0, Math.min(index, weeks.length - 1));
+          setSelectedIndex(clampedIndex);
+          lastIndexRef.current = clampedIndex;
+        }
       },
-      onPanResponderMove: evt => {
-        const touchX = Math.max(
+      onPanResponderMove: (evt, gestureState) => {
+        const touchX = evt.nativeEvent.locationX;
+
+        // Calculate movement threshold for smoother transitions
+        const normalizedX = Math.max(
           0,
-          Math.min(evt.nativeEvent.locationX - leftPadding, graphWidth),
+          Math.min(touchX - leftPadding, graphWidth),
         );
-        const index = Math.round((touchX / graphWidth) * (weeks.length - 1));
-        setSelectedIndex(Math.max(0, Math.min(index, weeks.length - 1)));
+        const rawIndex = (normalizedX / graphWidth) * (weeks.length - 1);
+        const newIndex = Math.round(rawIndex);
+        const clampedIndex = Math.max(0, Math.min(newIndex, weeks.length - 1));
+
+        // Only update if index actually changed (prevents jumps)
+        if (clampedIndex !== lastIndexRef.current) {
+          // Allow only one step at a time for smooth transitions
+          const step = clampedIndex > lastIndexRef.current ? 1 : -1;
+          const nextIndex = lastIndexRef.current + step;
+
+          // Check if we've moved enough to warrant an index change
+          const segmentWidth = graphWidth / (weeks.length - 1);
+          const currentX = xScale(lastIndexRef.current) - leftPadding;
+          const distanceMoved = Math.abs(normalizedX - currentX);
+
+          // Require at least 50% of segment width to move to next point
+          if (distanceMoved >= segmentWidth * 0.5) {
+            setSelectedIndex(nextIndex);
+            lastIndexRef.current = nextIndex;
+          }
+        }
       },
       onPanResponderRelease: () => {
-        setIsInteracting(false);
+        setIsInteracting(false); // just end interaction
+      },
+      onPanResponderTerminate: () => {
+        setIsInteracting(false); // just end interaction
       },
     }),
   ).current;
@@ -163,7 +205,7 @@ const AIInsightsCard = ({onPress}) => {
       <View style={styles.header}>
         <View style={styles.titleContainer}>
           <View style={styles.iconContainer}>
-            <Icon name="zap" size={16} color="#F59E0B" />
+            <Icons.AIInsightsIcon height={22} width={22} />
           </View>
           <Text style={styles.title}>AI Insights</Text>
         </View>
@@ -172,33 +214,32 @@ const AIInsightsCard = ({onPress}) => {
 
       <View style={styles.graphContainer} {...panResponder.panHandlers}>
         {/* Enhanced Interactive Tooltip */}
-        {isInteracting && (
-          <View
-            style={[
-              styles.tooltip,
-              {
-                left: Math.min(
-                  Math.max(xScale(selectedIndex) - 80, 0),
-                  graphWidth + leftPadding - 160,
-                ),
-              },
-            ]}>
-            <Text style={styles.tooltipTitle}>{weeks[selectedIndex]} 2024</Text>
-            <View style={styles.tooltipRow}>
-              <View style={[styles.tooltipDot, {backgroundColor: '#10B981'}]} />
-              <Text style={styles.tooltipLabel}>Forecast:</Text>
-              <Text style={styles.tooltipValue}>
-                ₹{formatCurrency(currentForecast)}
-              </Text>
-            </View>
-            <View style={styles.tooltipRow}>
-              <View style={[styles.tooltipDot, {backgroundColor: '#F59E0B'}]} />
-              <Text style={styles.tooltipLabel}>Actual:</Text>
-              <Text style={styles.tooltipValue}>
-                ₹{formatCurrency(currentActual)}
-              </Text>
-            </View>
-            <View style={styles.tooltipRow}>
+        <View
+          style={[
+            styles.tooltip,
+            {
+              left: Math.min(
+                Math.max(xScale(selectedIndex) - 80, 0),
+                graphWidth + leftPadding - 160,
+              ),
+            },
+          ]}>
+          {/* <Text style={styles.tooltipTitle}>{weeks[selectedIndex]} 2024</Text> */}
+          <View style={styles.tooltipRow}>
+            <View style={[styles.tooltipDot, {backgroundColor: '#10B981'}]} />
+            <Text style={styles.tooltipLabel}>Forecast:</Text>
+            <Text style={styles.tooltipValue}>
+              ₹{formatCurrency(currentForecast)}
+            </Text>
+          </View>
+          <View style={styles.tooltipRow}>
+            <View style={[styles.tooltipDot, {backgroundColor: '#F59E0B'}]} />
+            <Text style={styles.tooltipLabel}>Actual:</Text>
+            <Text style={styles.tooltipValue}>
+              ₹{formatCurrency(currentActual)}
+            </Text>
+          </View>
+          {/* <View style={styles.tooltipRow}>
               <View
                 style={[styles.tooltipDot, {backgroundColor: accuracyColor}]}
               />
@@ -206,9 +247,8 @@ const AIInsightsCard = ({onPress}) => {
               <Text style={[styles.tooltipValue, {color: accuracyColor}]}>
                 {accuracy.toFixed(1)}%
               </Text>
-            </View>
-          </View>
-        )}
+            </View> */}
+        </View>
 
         <Svg
           width={graphWidth + leftPadding + rightPadding}
@@ -336,7 +376,7 @@ const AIInsightsCard = ({onPress}) => {
           ))}
 
           {/* Interactive elements */}
-          {isInteracting && (
+        
             <>
               {/* Vertical indicator line */}
               <Line
@@ -367,7 +407,7 @@ const AIInsightsCard = ({onPress}) => {
                 strokeWidth={3}
               />
             </>
-          )}
+          
 
           {/* Enhanced X-axis labels with better spacing and rotation */}
           {weeks.map((week, index) => {
@@ -424,44 +464,10 @@ const AIInsightsCard = ({onPress}) => {
           <View style={[styles.legendColor, {backgroundColor: '#F59E0B'}]} />
           <Text style={styles.legendText}>Actual Sales</Text>
         </View>
-        <View style={styles.legendItem}>
+        {/* <View style={styles.legendItem}>
           <View style={[styles.legendColor, {backgroundColor: '#8B5CF6'}]} />
           <Text style={styles.legendText}>AI Accuracy</Text>
-        </View>
-      </View>
-
-      {/* Summary metrics */}
-      <View style={styles.summaryContainer}>
-        <View style={styles.summaryItem}>
-          <Text style={styles.summaryLabel}>Avg Forecast</Text>
-          <Text style={styles.summaryValue}>
-            ₹
-            {formatCurrency(
-              forecastData.reduce((a, b) => a + b, 0) / forecastData.length,
-            )}
-          </Text>
-        </View>
-        <View style={styles.summaryItem}>
-          <Text style={styles.summaryLabel}>Avg Actual</Text>
-          <Text style={styles.summaryValue}>
-            ₹
-            {formatCurrency(
-              actualData.reduce((a, b) => a + b, 0) / actualData.length,
-            )}
-          </Text>
-        </View>
-        <View style={styles.summaryItem}>
-          <Text style={styles.summaryLabel}>Avg Accuracy</Text>
-          <Text style={[styles.summaryValue, {color: '#10B981'}]}>
-            {(
-              forecastData.reduce((acc, forecast, i) => {
-                const actual = actualData[i];
-                return acc + (actual > 0 ? (forecast / actual) * 100 : 0);
-              }, 0) / forecastData.length
-            ).toFixed(1)}
-            %
-          </Text>
-        </View>
+        </View> */}
       </View>
     </TouchableOpacity>
   );
@@ -493,7 +499,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: '#ECEFF7',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -501,7 +507,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.primaryTitle,
+    color: Colors.black,
   },
   graphContainer: {
     alignItems: 'center',
@@ -518,6 +524,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     zIndex: 10,
     minWidth: 150,
+    marginTop: 60,
   },
   tooltipTitle: {
     fontSize: 12,
@@ -529,7 +536,6 @@ const styles = StyleSheet.create({
   tooltipRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
     justifyContent: 'space-between',
   },
   tooltipDot: {

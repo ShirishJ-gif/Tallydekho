@@ -14,7 +14,7 @@ import Colors from '../../utils/Colors';
 import LedgerInformationModal from './LedgerInformationModal';
 import LedgerTilesList from './LedgerTilesList';
 import CustomCalendar from '../common/Calender';
-import { CustomBottomButton } from '../common';
+import {CustomBottomButton} from '../common';
 
 const LedgerDetails = () => {
   const route = useRoute();
@@ -62,15 +62,9 @@ const LedgerDetails = () => {
           />
           <View style={styles.section}>
             <View style={styles.detailHeaderRow}>
-              <Text style={styles.detailTitle}>Detail</Text>
+              <Text style={styles.detailTitle}></Text>
               <TouchableOpacity style={styles.filterRow}>
                 <CustomCalendar label="Select Date Range" />
-                {/* <MaterialIcons
-                  name="filter-list"
-                  size={20}
-                  color={Colors.primaryText}
-                />
-                <Text style={styles.filterText}>Filter</Text> */}
               </TouchableOpacity>
             </View>
             <View style={styles.card}>

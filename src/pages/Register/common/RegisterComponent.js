@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   TextInput,
+  Pressable,
 } from 'react-native';
 import Colors from '../../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
@@ -353,19 +354,32 @@ const RegisterComponent = ({
       <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
-        {filteredData.map(renderCard)}
+        contentContainerStyle={[
+          styles.scrollContent,
+          filteredData.length === 0 && {
+            flexGrow: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+        ]}>
+        {filteredData.length > 0 ? (
+          filteredData.map(renderCard)
+        ) : (
+          <View style={styles.noDataContainer}>
+            <Text style={styles.noDataText}>No vouchers found</Text> 
+          </View>
+        )}
       </ScrollView>
 
       {/* Share Button */}
       {selectedItems.length > 0 && (
         <View style={styles.shareButtonContainer}>
-          <TouchableOpacity
+          <Pressable
             style={[styles.shareButton, {backgroundColor: shareButtonColor}]}
             onPress={onShareSelected}>
             <Feather name="share-2" size={20} color="#fff" />
             <Text style={styles.shareButtonText}>{shareButtonText}</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       )}
     </View>
@@ -383,25 +397,34 @@ export const CommonCardRenderer = ({
   renderHiddenRow,
   children,
 }) => {
+   const [showBackRow, setShowBackRow] = useState(false);
   return (
-    <SwipeRow key={item.id} rightOpenValue={-100} disableRightSwipe>
-      {/* Hidden row (swipe actions) */}
-      {renderHiddenRow ? (
-        renderHiddenRow(item)
+    <SwipeRow
+      key={item.id}
+      rightOpenValue={-100}
+      disableRightSwipe
+      onRowOpen={() => setShowBackRow(true)}
+      onRowClose={() => setShowBackRow(false)}>
+      {/* Hidden row (only visible while swiping) */}
+      {showBackRow ? (
+        renderHiddenRow ? (
+          renderHiddenRow(item)
+        ) : (
+          <View style={styles.rowBack}>
+            <TouchableOpacity
+              style={styles.editActionContainer}
+              onPress={() =>
+                console.log('Share PDF for:', item.reference || item.id)
+              }>
+              <View style={styles.editIconContainer}>
+                <Feather name="share-2" size={20} color="#16C47F" />
+              </View>
+              <Text style={styles.editActionText}>Share PDF</Text>
+            </TouchableOpacity>
+          </View>
+        )
       ) : (
-        <View style={styles.rowBack}>
-          <TouchableOpacity
-            style={styles.editActionContainer}
-            onPress={() =>
-              console.log('Share PDF for:', item.reference || item.id)
-            }>
-            <View style={styles.editIconContainer}>
-              {/* <Icons.Share /> */}
-              <Feather name="share-2" size={20} color="#16C47F" />
-            </View>
-            <Text style={styles.editActionText}>Share PDF</Text>
-          </TouchableOpacity>
-        </View>
+        <View style={{flex: 1, backgroundColor: 'transparent'}} />
       )}
 
       {/* Visible row (card) */}
@@ -459,7 +482,7 @@ export const IconContainer = ({iconConfig, children}) => (
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   topSection: {
     backgroundColor: '#fff',
@@ -543,7 +566,9 @@ const styles = StyleSheet.create({
   },
   sectionTitleContainer: {
     paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingTop: 8,
+    paddingBottom:14
+
   },
   sectionTitle: {
     fontSize: 16,
@@ -686,6 +711,15 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  noDataContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  noDataText: {
+    fontSize: 16,
+    color: Colors.gray,
+    fontWeight: '500',
   },
 });
 

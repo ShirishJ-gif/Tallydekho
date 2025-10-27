@@ -11,23 +11,25 @@ import {
   Animated,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButton from '../../common/BottomButton';
+import PairedDeviceCard from './Components/PairedDeviceCard';
 
 const TallyERPSync = () => {
   const navigation = useNavigation();
   const [code, setCode] = useState(['', '', '', '']);
   const [showModal, setShowModal] = useState(false);
   const [isPairing, setIsPairing] = useState(false);
+  const [isPaired, setIsPaired] = useState(false); // NEW: state for paired device
   const inputRefs = useRef([]);
 
   // Animation values for blinking dots
   const dot1Opacity = useRef(new Animated.Value(1)).current;
   const dot2Opacity = useRef(new Animated.Value(1)).current;
   const dot3Opacity = useRef(new Animated.Value(1)).current;
-
   // Blinking animation effect
   useEffect(() => {
     if (isPairing) {
@@ -39,6 +41,7 @@ const TallyERPSync = () => {
               duration: 600,
               useNativeDriver: true,
             }),
+
             Animated.timing(dot1Opacity, {
               toValue: 1,
               duration: 600,
@@ -70,18 +73,14 @@ const TallyERPSync = () => {
             }),
           ]),
         ];
-
-        // Stagger the animations
         Animated.stagger(200, animations).start(() => {
           if (isPairing) {
             blinkAnimation(); // Continue blinking while pairing
           }
         });
       };
-
       blinkAnimation();
     } else {
-      // Reset opacity when not pairing
       dot1Opacity.setValue(1);
       dot2Opacity.setValue(1);
       dot3Opacity.setValue(1);
@@ -92,21 +91,52 @@ const TallyERPSync = () => {
     const newCode = [...code];
     newCode[index] = text;
     setCode(newCode);
-
-    // Auto-focus next input
     if (text && index < 3) {
       inputRefs.current[index + 1]?.focus();
     }
   };
 
-  const handlePairNow = () => {
+  const handlePairNow = async () => {
     const fullCode = code.join('');
     if (fullCode.length === 4) {
-      // Handle pairing logic here
       console.log('Pairing with code:', fullCode);
       setIsPairing(true);
+
+      setTimeout(async () => {
+        setIsPairing(false);
+        setIsPaired(true);
+
+        // Save paired state locally
+        await AsyncStorage.setItem(
+          'pairedDevice',
+          JSON.stringify({
+            code: fullCode,
+            lastSync: new Date().toISOString(),
+            companies: ['Maaruji Tech', 'Demo India'],
+          }),
+        );
+      }, 5000);
     }
   };
+
+  const handleUnpair = async () => {
+    console.log('Unpair pressed');
+    setIsPaired(false);
+    setCode(['', '', '', '']);
+    await AsyncStorage.removeItem('pairedDevice');
+  };
+
+  useEffect(() => {
+    const loadPairedState = async () => {
+      const stored = await AsyncStorage.getItem('pairedDevice');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        setIsPaired(true);
+        setCode(parsed.code.split('')); // restore code if you want
+      }
+    };
+    loadPairedState();
+  }, []);
 
   const handleCancelPairing = () => {
     setIsPairing(false);
@@ -119,7 +149,6 @@ const TallyERPSync = () => {
 
   const isCodeComplete = code.every(digit => digit !== '');
 
-  // Loading animation component with blinking dots
   const LoadingDots = () => (
     <View style={styles.loadingContainer}>
       <Animated.View style={[styles.loadingDot, {opacity: dot1Opacity}]} />
@@ -131,76 +160,90 @@ const TallyERPSync = () => {
   return (
     <>
       <Header
-        title="Tally ERP Sync"
+        title="Tally Prime Sync"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
+
       <View style={styles.container}>
-        <View style={styles.contentCard}>
-          <Text style={styles.pairLabel}>Pair Device</Text>
+        {!isPaired ? (
+          <View style={styles.contentCard}>
+            <Text style={styles.pairLabel}>Pair Device</Text>
 
-          {!isPairing ? (
-            <>
-              <View style={styles.codeInputContainer}>
-                {code.map((digit, index) => (
-                  <TextInput
-                    key={index}
-                    ref={ref => (inputRefs.current[index] = ref)}
-                    style={styles.codeInput}
-                    value={digit}
-                    onChangeText={text => handleCodeChange(text, index)}
-                    placeholder="-"
-                    placeholderTextColor="#9CA3AF"
-                    keyboardType="numeric"
-                    maxLength={1}
-                    textAlign="center"
-                  />
-                ))}
-              </View>
+            {!isPairing ? (
+              <>
+                <View style={styles.codeInputContainer}>
+                  {code.map((digit, index) => (
+                    <TextInput
+                      key={index}
+                      ref={ref => (inputRefs.current[index] = ref)}
+                      style={styles.codeInput}
+                      value={digit}
+                      onChangeText={text => handleCodeChange(text, index)}
+                      placeholder="-"
+                      placeholderTextColor="#9CA3AF"
+                      keyboardType="numeric"
+                      maxLength={1}
+                      textAlign="center"
+                    />
+                  ))}
+                </View>
 
-              <Text style={styles.instructionText}>Enter 4-digit code</Text>
+                <Text style={styles.instructionText}>Enter 4-digit code</Text>
 
-              <TouchableOpacity
-                style={[
-                  styles.pairButton,
-                  !isCodeComplete && styles.pairButtonDisabled,
-                ]}
-                onPress={handlePairNow}
-                disabled={!isCodeComplete}>
-                <Text style={styles.pairButtonText}>Pair Now</Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.pairButton,
 
-              <TouchableOpacity
-                style={styles.helpLink}
-                onPress={() => setShowModal(true)}>
-                <Text style={styles.helpLinkText}>
-                  Where do I find the code?
-                </Text>
-              </TouchableOpacity>
-            </>
-          ) : (
-            <>
-              <LoadingDots />
-              <Text style={styles.statusText}>Awaiting Approval</Text>
+                    !isCodeComplete && styles.pairButtonDisabled,
+                  ]}
+                  onPress={handlePairNow}
+                  disabled={!isCodeComplete}>
+                  <Text style={styles.pairButtonText}>Pair Now</Text>
+                </TouchableOpacity>
 
-              <TouchableOpacity
-                style={styles.cancelButton}
-                onPress={handleCancelPairing}>
-                <Text style={styles.cancelButtonText}>Cancel Pairing</Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.helpLink}
+                  onPress={() => setShowModal(true)}>
+                  <Text style={styles.helpLinkText}>
+                    {' '}
+                    Where do I find the code?{' '}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <LoadingDots />
 
-              <TouchableOpacity
-                style={styles.helpLink}
-                onPress={() => setShowModal(true)}>
-                <Text style={styles.helpLinkText}>
-                  Where do I find the code?
-                </Text>
-              </TouchableOpacity>
-            </>
-          )}
-        </View>
+                <Text style={styles.statusText}>Awaiting Approval</Text>
 
-        {/* Modal */}
+                <TouchableOpacity
+                  style={styles.cancelButton}
+                  onPress={handleCancelPairing}>
+                  <Text style={styles.cancelButtonText}>Cancel Pairing</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.helpLink}
+                  onPress={() => setShowModal(true)}>
+                  <Text style={styles.helpLinkText}>
+                    {' '}
+                    Where do I find the code?{' '}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        ) : (
+          // ✅ Show Paired Device after 5 sec
+
+          <PairedDeviceCard
+            lastSync="24 Jul 2025 10:12AM"
+            companies={['Maaruji Tech', 'Demo India']}
+            onUnpair={handleUnpair}
+          />
+        )}
+
         <Modal
           visible={showModal}
           transparent={true}
@@ -296,6 +339,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
+    
   },
   pairLabel: {
     fontSize: 14,
@@ -370,7 +414,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
   },
-
   // Loading animation styles
   loadingContainer: {
     flexDirection: 'row',

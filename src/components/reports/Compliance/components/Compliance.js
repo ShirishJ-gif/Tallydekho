@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StatusBar,
   Dimensions,
+  Modal,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -15,11 +16,17 @@ import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import Svg, {Circle, Path, Text as SvgText} from 'react-native-svg';
+import {Calendar} from 'react-native-calendars';
+import {Icons} from '../../../../utils/Icons';
 
 const {width} = Dimensions.get('window');
 
 const Compliance = () => {
   const navigation = useNavigation();
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split('T')[0],
+  );
 
   // Mock data for compliance sections
   const gstData = {
@@ -43,6 +50,17 @@ const Compliance = () => {
     totalTds: 100,
   };
 
+  const handleDateSelect = day => {
+    setSelectedDate(day.dateString);
+    setShowCalendar(false);
+    // You can add logic here to filter compliance data based on selected date
+    console.log('Selected date:', day.dateString);
+  };
+
+  const openCalendar = () => {
+    setShowCalendar(true);
+  };
+
   const renderGSTSection = () => {
     return (
       <TouchableOpacity
@@ -52,7 +70,7 @@ const Compliance = () => {
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
-              <Ionicons name="document-text" size={20} color="#6B7280" />
+              <Icons.Gst height={22} width={22} />
             </View>
             <TextSemibold style={styles.cardTitle} fontSize={16}>
               GST
@@ -120,7 +138,8 @@ const Compliance = () => {
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
-              <Ionicons name="document-text" size={20} color="#6B7280" />
+              <Icons.EwayBill2 height={20} width={20} />
+              {/* <Ionicons name="document-text" size={20} color="#6B7280" /> */}
             </View>
             <TextSemibold style={styles.cardTitle} fontSize={16}>
               E-way Bill
@@ -164,7 +183,7 @@ const Compliance = () => {
                   centerY,
                 )}
                 fill="none"
-                stroke="#3B82F6"
+                stroke="#0EA5E9"
                 strokeWidth={8}
                 strokeLinecap="round"
               />
@@ -179,7 +198,7 @@ const Compliance = () => {
                   centerY,
                 )}
                 fill="none"
-                stroke="#F59E0B"
+                stroke="#E76E50"
                 strokeWidth={8}
                 strokeLinecap="round"
               />
@@ -203,7 +222,7 @@ const Compliance = () => {
             </View>
             <View style={styles.legendItem}>
               <View
-                style={[styles.legendColor, {backgroundColor: '#3B82F6'}]}
+                style={[styles.legendColor, {backgroundColor: '#0EA5E9'}]}
               />
               <Text style={styles.legendText}>Expiring soon</Text>
               <Text style={styles.legendPercentage}>
@@ -212,7 +231,7 @@ const Compliance = () => {
             </View>
             <View style={styles.legendItem}>
               <View
-                style={[styles.legendColor, {backgroundColor: '#F59E0B'}]}
+                style={[styles.legendColor, {backgroundColor: '#E76E50'}]}
               />
               <Text style={styles.legendText}>Expired</Text>
               <Text style={styles.legendPercentage}>
@@ -238,7 +257,7 @@ const Compliance = () => {
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
-              <Ionicons name="document-text" size={20} color="#6B7280" />
+              <Icons.Einvoicing height={22} width={22} />
             </View>
             <TextSemibold style={styles.cardTitle} fontSize={16}>
               E-Invoicing
@@ -281,7 +300,7 @@ const Compliance = () => {
         <View style={styles.cardHeader}>
           <View style={styles.cardTitleContainer}>
             <View style={styles.iconContainer}>
-              <Ionicons name="document-text" size={20} color="#6B7280" />
+              <Icons.OtherTaxes height={24} width={24} />
             </View>
             <TextSemibold style={styles.cardTitle} fontSize={16}>
               Other Taxes
@@ -315,6 +334,7 @@ const Compliance = () => {
       <Header
         title={'Compliance'}
         rightIcon={'calendar'}
+        onRightPress={openCalendar}
         leftIcon={'chevron-left'}
       />
       <View style={styles.container}>
@@ -335,6 +355,55 @@ const Compliance = () => {
           {renderOtherTaxesSection()}
         </ScrollView>
       </View>
+
+      {/* Calendar Modal */}
+      <Modal
+        transparent
+        visible={showCalendar}
+        animationType="slide"
+        onRequestClose={() => setShowCalendar(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.calendarContainer}>
+            <View style={styles.calendarHeader}>
+              <Text style={styles.calendarTitle}>Select Date</Text>
+              <TouchableOpacity
+                onPress={() => setShowCalendar(false)}
+                style={styles.closeButton}>
+                <Ionicons name="close" size={24} color="#666" />
+              </TouchableOpacity>
+            </View>
+
+            <Calendar
+              current={selectedDate}
+              onDayPress={handleDateSelect}
+              markedDates={{
+                [selectedDate]: {
+                  selected: true,
+                  selectedColor: '#16C47F',
+                  selectedTextColor: 'white',
+                },
+              }}
+              theme={{
+                backgroundColor: Colors.white,
+                calendarBackground: Colors.white,
+                textSectionTitleColor: '#8F939E',
+                todayTextColor: '#16C47F',
+                dayTextColor: '#494D58',
+                textDisabledColor: '#E5E7EB',
+                dotColor: '#16C47F',
+                selectedDayBackgroundColor: '#16C47F',
+                selectedDayTextColor: 'white',
+                arrowColor: '#16C47F',
+                monthTextColor: '#111827',
+                indicatorColor: '#16C47F',
+                textDayFontWeight: '500',
+                textMonthFontWeight: '600',
+                textDayHeaderFontWeight: '500',
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
     </>
   );
 };
@@ -367,11 +436,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconContainer: {
-    width: 24,
-    height: 24,
+    width: 32,
+    height: 32,
     marginRight: 12,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: '#ECEFF7',
+    borderRadius: 20,
   },
   cardTitle: {
     color: '#111827',
@@ -382,14 +453,14 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   statusLabel: {
-    fontSize: 13,
-    color: '#6B7280',
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#8F939E',
+    fontWeight: '400',
   },
   statusValue: {
-    fontSize: 13,
-    color: '#111827',
-    fontWeight: '600',
+    fontSize: 12,
+    color: '#111i',
+    fontWeight: '500',
   },
   statusCount: {
     fontSize: 13,
@@ -489,7 +560,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   statusBox: {
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#f6f8fa',
     borderRadius: 8,
     paddingVertical: 8,
     paddingHorizontal: 12,
@@ -498,6 +569,47 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flex: 1,
     marginHorizontal: 4,
+  },
+  // Calendar Modal Styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  calendarContainer: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 16,
+    width: '90%',
+    maxWidth: 400,
+    elevation: 10,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+  },
+  calendarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  calendarTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111827',
+  },
+  closeButton: {
+    padding: 4,
+    borderRadius: 20,
+    backgroundColor: '#F3F4F6',
   },
 });
 

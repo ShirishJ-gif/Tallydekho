@@ -592,7 +592,6 @@ const styles = StyleSheet.create({
   searchContainer: {
     paddingHorizontal: 12,
     marginTop: 10,
-    marginBottom: 8,
   },
   searchBar: {
     flexDirection: 'row',
@@ -601,7 +600,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    marginBottom: 12,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   searchIcon: {
     marginRight: 8,

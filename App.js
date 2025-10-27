@@ -24,6 +24,10 @@ import CreateSalesInvoice from './src/pages/Invoice/SalesInvoice';
 import PurchaseInvoice from './src/pages/Invoice/PurchaseInvoice';
 import SaleOrders from './src/pages/Order/SalesOrders';
 import Voucher from './src/pages/Vouchers/Voucher';
+import PaymentVoucher from './src/pages/Vouchers/PaymentVoucher';
+import ReceiptVoucher from './src/pages/Vouchers/ReceiptVoucher';
+import ContraVoucher from './src/pages/Vouchers/ContraVoucher';
+import JournalVoucher from './src/pages/Vouchers/JournalVoucher';
 import InvoiceScreen from './src/pages/InvoiceScreen';
 import SettingsScreen from './src/pages/Settings';
 import {Profile} from './src/components/settings';
@@ -72,7 +76,6 @@ import {
   DataSecurity,
   VoucherConfiguration,
 } from './src/components/settings';
-import EWayBillScreen from './src/pages/EWayBill';
 import {
   ValuationSummary,
   TotalStockScreen,
@@ -116,6 +119,9 @@ import {
   DayBook,
 } from './src/components/reports';
 import TransferDetails from './src/components/stocksManagement/StockActions/StockReports/TransferDetailsScreen';
+import EWayBillList from './src/pages/EWayBillList';
+import EWayBillScreen from './src/pages/EWayBill';
+import EInvoicesList from './src/pages/EInvoiceList';
 
 // Custom Bottom Nav
 
@@ -193,6 +199,10 @@ export default function App() {
           <Stack.Screen name="debitNote" component={DebitNote} />
           <Stack.Screen name="deliveryNote" component={DeliveryNote} />
           <Stack.Screen name="voucher" component={Voucher} />
+          <Stack.Screen name="paymentVoucher" component={PaymentVoucher} />
+          <Stack.Screen name="receiptVoucher" component={ReceiptVoucher} />
+          <Stack.Screen name="contraVoucher" component={ContraVoucher} />
+          <Stack.Screen name="journalVoucher" component={JournalVoucher} />
 
           {/* ===== ORDERS ===== */}
           <Stack.Screen name="salesOrders" component={SaleOrders} />
@@ -305,8 +315,10 @@ export default function App() {
           {/* ===== INTEGRATIONS & E-SERVICES ===== */}
           <Stack.Screen name="eWayBill" component={EWayBill} />
           <Stack.Screen name="EWayBill" component={EWayBillScreen} />
+          <Stack.Screen name="EWayBillList" component={EWayBillList} />
           <Stack.Screen name="EInvoice" component={EInvoice} />
           <Stack.Screen name="eInvoices" component={EInvoices} />
+          <Stack.Screen name="EInvoicesList" component={EInvoicesList} />
           <Stack.Screen
             name="complianceewaybill"
             component={ComplianceEWayBill}

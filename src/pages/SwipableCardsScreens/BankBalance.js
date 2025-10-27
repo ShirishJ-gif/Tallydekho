@@ -265,7 +265,7 @@ const BankBalance = () => {
 
   return (
     <>
-      <View style={{backgroundColor: '#fff', paddingTop: 16}}>
+      <View style={{backgroundColor: '#fff', paddingTop: 10 , paddingBottom:10}}>
         <FinancialMetricsSection
           cards={bankBalanceCards}
           onCardPress={handleCardPress}

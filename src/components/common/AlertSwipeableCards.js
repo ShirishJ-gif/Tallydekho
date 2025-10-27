@@ -21,7 +21,7 @@ const AlertSwipeableCards = ({
   onCardPress,
   removeHorizontalPadding = false,
   autoScroll = true,
-  autoScrollInterval = 3000,
+  autoScrollInterval = 5000,
   pauseOnTouch = true,
   loop = true,
   showAutoScrollIndicator = false,
@@ -322,7 +322,7 @@ const AlertSwipeableCards = ({
       </ScrollView>
 
       {/* Pagination Dots */}
-      <View style={styles.paginationContainer}>
+      {/* <View style={styles.paginationContainer}>
         {originalCards.map((card, index) => (
           <TouchableOpacity
             key={`pagination-${card.id || index}`}
@@ -331,20 +331,20 @@ const AlertSwipeableCards = ({
               index === realActiveIndex && styles.activePaginationDot,
             ]}
             onPress={() => {
-              // Stop current auto-scroll
+           
               stopAutoScroll();
               setIsPaused(true);
               setIsUserScrolling(true);
 
-              // Calculate the real index (accounting for clone at beginning)
+            
               const targetIndex =
                 loop && originalCards.length > 1 ? index + 1 : index;
 
-              // Scroll to selected index
+          
               scrollToIndex(targetIndex);
               setActiveIndex(targetIndex);
 
-              // Resume auto-scroll after a longer delay
+            
               setTimeout(() => {
                 setIsUserScrolling(false);
                 setIsPaused(false);
@@ -353,7 +353,7 @@ const AlertSwipeableCards = ({
           />
         ))}
 
-        {/* Auto-scroll indicator */}
+      
         {autoScroll && showAutoScrollIndicator && originalCards.length > 1 && (
           <View style={styles.autoScrollIndicator}>
             <View
@@ -367,7 +367,7 @@ const AlertSwipeableCards = ({
             </Text>
           </View>
         )}
-      </View>
+      </View> */}
 
       {/* Buy Credit Modal */}
       <BuyCreditModal

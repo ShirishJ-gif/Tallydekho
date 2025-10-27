@@ -101,7 +101,7 @@ const SettingsScreen = () => {
       subOptions: [
         {
           id: '13',
-          name: 'Tally ERP Sync',
+          name: 'Tally Prime Sync',
           icon: 'refresh-cw',
           screen: 'tallyerp',
         },

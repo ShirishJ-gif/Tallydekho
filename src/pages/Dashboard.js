@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import NetCashCard from '../components/dashboard/NetCashCard';
-import {allItems, categoryColors} from '../utils/Constants';
+import {allItems} from '../utils/Constants';
 import Feather from 'react-native-vector-icons/Feather';
 import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
@@ -24,9 +24,12 @@ import Colors from '../utils/Colors';
 import SwipeableCards from '../components/common/SwipeableCards';
 import FinancialMetricsCards from '../components/common/FinancialMetricsCards';
 import RecentActivity from '../components/dashboard/RecentActivity';
+import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
+import Banner from '../components/dashboard/banner';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
+  const [bannerVisible, setBannerVisible] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -144,11 +147,25 @@ const Dashboard = ({navigation}) => {
             />
           ) : (
             <>
-              <SyncScrollable />
-              <View style={styles.swipeableCardsContainer}>
+              <View style={{marginRight: 0, marginBottom: 6}}>
+                <FinancialYearDropdown />
+              </View>
+              {/* <SyncScrollable /> */}
+
+              {/* <View style={{marginTop: 10}}> */}
+              <Banner onVisibilityChange={setBannerVisible} />
+
+              {/* </View> */}
+
+              <View
+                style={[
+                  styles.swipeableCardsContainer,
+                  bannerVisible && {marginTop: 8}, // add margin only when banner visible
+                ]}>
                 <SwipeableCards
                   showPercentage={false}
                   removeHorizontalPadding={true}
+                  showPaginationDots={false}
                 />
               </View>
 
@@ -165,7 +182,12 @@ const Dashboard = ({navigation}) => {
                 </TouchableOpacity>
               </View> */}
 
+              {/* <View style={{marginBottom: 10}}>
+                <FinancialYearDropdown />
+              </View> */}
+
               <DateRangeSelector onRangeChange={setSelectedRange} />
+
               <FinancialMetricsCards />
               <NetCashCard />
               <RecentActivity />
@@ -183,7 +205,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    padding: 8,
+    padding: 5,
   },
   searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 12},
   searchContainer: {
@@ -231,9 +253,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   swipeableCardsContainer: {
-    marginTop: 10,
-    marginBottom: 10,
-    paddingHorizontal: 8, // Match Dashboard's container padding
+    paddingHorizontal: 6, // Match Dashboard's container padding
   },
 });
 
