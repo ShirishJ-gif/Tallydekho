@@ -388,7 +388,6 @@ const SalesScreen = () => {
               })
             }
           />
-
           {/* AlertSwipeableCards stays normal in scroll if there is data */}
           {!showEmptyState && <AlertSwipeableCards />}
         </ScrollView>

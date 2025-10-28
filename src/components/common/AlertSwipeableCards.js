@@ -65,7 +65,7 @@ const AlertSwipeableCards = ({
       buttonText: 'Generate Now',
       priority: 'low',
       icon: 'alert-triangle',
-      action: () => navigation.navigate('eInvoices'),
+      action: () => navigation.navigate('EInvoicesList'),
     },
   ];
 

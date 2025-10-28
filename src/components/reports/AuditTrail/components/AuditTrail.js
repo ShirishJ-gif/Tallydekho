@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  StatusBar,
   TouchableOpacity,
   Dimensions,
   Animated,
@@ -15,6 +14,7 @@ import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import Svg, {Circle, Path, Rect, Text as SvgText} from 'react-native-svg';
 import CustomBottomButton from '../../../common/BottomButton';
+import { Icons } from '../../../../utils/Icons';
 
 const AuditTrail = () => {
   const navigation = useNavigation();
@@ -284,49 +284,47 @@ const AuditTrail = () => {
             {/* Vouchers Created Button */}
             <TouchableOpacity style={styles.generatedButton}>
               <Text style={styles.generatedButtonText}>
-                Vouchers Created {summaryData.vouchersCreated} {'>'}
+                Vouchers Created {summaryData.vouchersCreated}
               </Text>
             </TouchableOpacity>
 
             {/* Bar Chart */}
-            <View style={styles.card}>{renderBarChart()}</View>
-
-            {/* Latest Entries */}
-            <View style={styles.card}>
-              <Text style={styles.sectionTitle}>Latest Entries</Text>
-              {latestEntries.map((entry, index) => (
-                <View key={index} style={styles.entryItem}>
-                  {/* Reference number at top left */}
-                  <Text style={styles.entryReference}>{entry.reference}</Text>
-
-                  {/* Main content area */}
-                  <View style={styles.entryMainContent}>
-                    <View style={styles.entryLeft}>
-                      <View style={styles.entryIconContainer}>
-                        <Ionicons
-                          name={'document'}
-                          size={20}
-                          color={'#6F7C97'}
-                        />
-                      </View>
-                      <View style={styles.entryDetails}>
-                        <Text style={styles.entryDescription}>
-                          {entry.description}
-                        </Text>
-                        <Text style={styles.entryDate}>{entry.date}</Text>
-                      </View>
-                    </View>
-                    <View style={styles.entryRight}>
-                      <Text style={styles.entryAmount}>{entry.amount}</Text>
-                    </View>
-                  </View>
-                </View>
-              ))}
+            <View style={[styles.card, {marginBottom: 0}]}>
+              {renderBarChart()}
             </View>
           </View>
 
+          <View style={{marginTop: 10}}>
+            <Text style={styles.sectionTitle}>Latest Entries</Text>
+          </View>
+          {latestEntries.map((entry, index) => (
+            <View key={index} style={styles.entryItem}>
+              {/* Reference number at top left */}
+              <Text style={styles.entryReference}>{entry.reference}</Text>
+
+              {/* Main content area */}
+              <View style={styles.entryMainContent}>
+                <View style={styles.entryLeft}>
+                  <View style={styles.entryIconContainer}>
+                  <Icons.DollarCard height={22} width={22}/>
+                    {/* <Ionicons name={'document'} size={20} color={'#6F7C97'} /> */}
+                  </View>
+                  <View style={styles.entryDetails}>
+                    <Text style={styles.entryDescription}>
+                      {entry.description}
+                    </Text>
+                    <Text style={styles.entryDate}>{entry.date}</Text>
+                  </View>
+                </View>
+                <View style={styles.entryRight}>
+                  <Text style={styles.entryAmount}>{entry.amount}</Text>
+                </View>
+              </View>
+            </View>
+          ))}
+
           {/* Bottom spacing to prevent content from sticking to buttons */}
-          <View style={{height: 20}} />
+          <View style={{height: 10}} />
         </ScrollView>
       </View>
       <CustomBottomButton
@@ -450,8 +448,8 @@ const styles = StyleSheet.create({
     minWidth: 4,
   },
   sectionTitle: {
-    fontSize: 12,
-    color: '#000000',
+    fontSize: 14,
+    color: '#111',
     fontWeight: '500',
     marginBottom: 12,
   },
@@ -485,12 +483,13 @@ const styles = StyleSheet.create({
   },
   entryDetails: {
     flex: 1,
+    gap: 2,
   },
   entryReference: {
     fontSize: 12,
     color: '#8F939E',
     fontWeight: '500',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   entryDescription: {
     fontSize: 12,

@@ -4,7 +4,7 @@ import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
-import { Logo } from '../components/common';
+import {Logo} from '../components/common';
 
 const SyncTally = ({navigation}) => {
   const next = () => {

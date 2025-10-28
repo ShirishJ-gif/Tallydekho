@@ -25,18 +25,18 @@ const AIInsights = () => {
 
   // Mock data
   const revenueData = [
-    {week: 'Week 1', value: 800},
-    {week: 'Week 2', value: 1200},
-    {week: 'Week 3', value: 1300},
-    {week: 'Week 4', value: 1100},
+    {week: 'Week 1', value: 200},
+    {week: 'Week 2', value: 700},
+    {week: 'Week 3', value: 1800},
+    {week: 'Week 4', value: 1300},
   ];
 
   const expenseData = [
-    {month: 'Jan', value: 150},
-    {month: 'Feb', value: 120},
-    {month: 'Mar', value: 180},
-    {month: 'Apr', value: 8500}, // Spike
-    {month: 'May', value: 200},
+    {month: 'Jan', value: 1500},
+    {month: 'Feb', value: 1200},
+    {month: 'Mar', value: 1000},
+    {month: 'Apr', value: 4500}, // Spike
+    {month: 'May', value: 2000},
   ];
 
   const receivablesData = {
@@ -57,64 +57,78 @@ const AIInsights = () => {
   ];
 
   const renderRevenueForecast = () => {
-    const chartHeight = 120;
+    const chartHeight = 140;
     const chartWidth = 280;
     const padding = 20;
-    const graphWidth = chartWidth - 2 * padding;
-    const graphHeight = chartHeight - 2 * padding;
+    const graphWidth = chartWidth - 3 * padding;
+    const graphHeight = chartHeight - 1.8 * padding;
+
     const maxValue = Math.max(...revenueData.map(d => d.value));
+    const minValue = 0;
+    const numGridLines = 4; // adjustable
 
-    const points = revenueData
-      .map((item, index) => {
-        const x = padding + (index / (revenueData.length - 1)) * graphWidth;
-        const y = chartHeight - padding - (item.value / maxValue) * graphHeight;
-        return `${x},${y}`;
-      })
-      .join(' ');
+    // Generate Y-axis grid positions and labels
+    const yAxisValues = Array.from({length: numGridLines}, (_, i) =>
+      Math.round(maxValue - (i * (maxValue - minValue)) / (numGridLines - 1)),
+    );
 
+    const getY = value =>
+      chartHeight -
+      padding -
+      ((value - minValue) / (maxValue - minValue)) * graphHeight;
+
+    const getX = index =>
+      padding + (index / (revenueData.length - 1)) * graphWidth + 16; // +10 shifts right
+
+    // Build smooth curve path
+    const pathData = revenueData.reduce((acc, item, index, arr) => {
+      const x = getX(index);
+      const y = getY(item.value);
+      if (index === 0) return `M${x},${y}`;
+      const prevX = getX(index - 1);
+      const prevY = getY(arr[index - 1].value);
+      const midX = (prevX + x) / 2;
+      return `${acc} C${midX},${prevY} ${midX},${y} ${x},${y}`;
+    }, '');
+
+    // Tooltip handler
     const panResponder = PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
-      onPanResponderGrant: (evt, gestureState) => {
-        const {locationX} = evt.nativeEvent;
-        const index = Math.round(
-          ((locationX - padding) / graphWidth) * (revenueData.length - 1),
-        );
-        if (index >= 0 && index < revenueData.length) {
-          const item = revenueData[index];
-          const x = padding + (index / (revenueData.length - 1)) * graphWidth;
-          const y =
-            chartHeight - padding - (item.value / maxValue) * graphHeight;
-          setTooltipData({
-            week: item.week,
-            value: `₹${item.value}`,
-          });
-          setTooltipPosition({x: x + 20, y: y - 30});
-          setTooltipVisible(true);
-        }
-      },
-      onPanResponderMove: (evt, gestureState) => {
-        const {locationX} = evt.nativeEvent;
-        const index = Math.round(
-          ((locationX - padding) / graphWidth) * (revenueData.length - 1),
-        );
-        if (index >= 0 && index < revenueData.length) {
-          const item = revenueData[index];
-          const x = padding + (index / (revenueData.length - 1)) * graphWidth;
-          const y =
-            chartHeight - padding - (item.value / maxValue) * graphHeight;
-          setTooltipData({
-            week: item.week,
-            value: `₹${item.value}`,
-          });
-          setTooltipPosition({x: x + 20, y: y - 30});
-          setTooltipVisible(true);
-        }
-      },
-      onPanResponderRelease: () => {
-        setTooltipVisible(false);
-      },
+      onPanResponderGrant: handlePan,
+      onPanResponderMove: handlePan,
+      onPanResponderRelease: () => setTooltipVisible(false),
     });
+
+    function handlePan(evt) {
+      const {locationX} = evt.nativeEvent;
+      const index = Math.round(
+        ((locationX - padding) / graphWidth) * (revenueData.length - 1),
+      );
+
+      if (index >= 0 && index < revenueData.length) {
+        const item = revenueData[index];
+        const x = getX(index);
+        const y = getY(item.value);
+
+        const tooltipWidth = 80; // approximate tooltip width
+        const tooltipHeight = 30; // approximate tooltip height
+
+        // Clamp X so tooltip stays within bounds
+        let clampedX = x - tooltipWidth / 2;
+        if (clampedX < 0) clampedX = 0;
+        if (clampedX > chartWidth - tooltipWidth)
+          clampedX = chartWidth - tooltipWidth;
+
+        // Clamp Y slightly to avoid going above chart
+        let clampedY = y - tooltipHeight - 5;
+        if (clampedY < 0) clampedY = 0;
+
+        setTooltipData({week: item.week, value: `₹${item.value}`});
+        setTooltipPosition({x: clampedX, y: clampedY});
+        setTooltipVisible(true);
+      }
+    }
 
     return (
       <View style={styles.card}>
@@ -125,67 +139,48 @@ const AIInsights = () => {
 
         <View style={styles.chartContainer} {...panResponder.panHandlers}>
           <Svg width={chartWidth} height={chartHeight}>
-            {/* Y-axis labels */}
-            <SvgText x={5} y={15} fontSize="10" fill="#6B7280">
-              ₹100k
-            </SvgText>
-            <SvgText x={5} y={45} fontSize="10" fill="#6B7280">
-              ₹10k
-            </SvgText>
-            <SvgText x={5} y={75} fontSize="10" fill="#6B7280">
-              ₹1k
-            </SvgText>
-            <SvgText x={5} y={105} fontSize="10" fill="#6B7280">
-              ₹100
-            </SvgText>
-
-            {/* Grid lines */}
-            <Path d="M20 20 L260 20" stroke="#E5E7EB" strokeWidth="1" />
-            <Path d="M20 50 L260 50" stroke="#E5E7EB" strokeWidth="1" />
-            <Path d="M20 80 L260 80" stroke="#E5E7EB" strokeWidth="1" />
-            <Path d="M20 110 L260 110" stroke="#E5E7EB" strokeWidth="1" />
+            {/* Grid lines and Y-axis labels */}
+            {yAxisValues.map((val, i) => {
+              const y = getY(val);
+              return (
+                <React.Fragment key={i}>
+                  <Path
+                    d={`M${padding + 10} ${y} L${
+                      padding + graphWidth + 30
+                    } ${y}`}
+                    stroke="#E5E7EB"
+                    strokeWidth="1"
+                    strokeDasharray="3,3"
+                  />
+                  <SvgText x={0} y={y + 4} fontSize="10" fill="#6B7280">
+                    ₹{val >= 1000 ? val / 1000 + 'k' : val}
+                  </SvgText>
+                </React.Fragment>
+              );
+            })}
 
             {/* Revenue line */}
-            <Path
-              d={`M${points.split(' ')[0].split(',')[0]} ${
-                points.split(' ')[0].split(',')[1]
-              } L${points.split(' ')[1].split(',')[0]} ${
-                points.split(' ')[1].split(',')[1]
-              } L${points.split(' ')[2].split(',')[0]} ${
-                points.split(' ')[2].split(',')[1]
-              } L${points.split(' ')[3].split(',')[0]} ${
-                points.split(' ')[3].split(',')[1]
-              }`}
-              stroke="#10B981"
-              strokeWidth="2"
-              fill="none"
-            />
+            <Path d={pathData} stroke="#10B981" strokeWidth="2" fill="none" />
 
             {/* Data points */}
-            {revenueData.map((item, index) => {
-              const x =
-                padding + (index / (revenueData.length - 1)) * graphWidth;
-              const y =
-                chartHeight - padding - (item.value / maxValue) * graphHeight;
-              return <Circle key={index} cx={x} cy={y} r={3} fill="#10B981" />;
+            {revenueData.map((item, i) => {
+              const x = getX(i);
+              const y = getY(item.value);
+              return <Circle key={i} cx={x} cy={y} r={3} fill="#10B981" />;
             })}
 
             {/* X-axis labels */}
-            {revenueData.map((item, index) => {
-              const x =
-                padding + (index / (revenueData.length - 1)) * graphWidth;
-              return (
-                <SvgText
-                  key={index}
-                  x={x}
-                  y={chartHeight - 5}
-                  fontSize="10"
-                  fill="#6B7280"
-                  textAnchor="middle">
-                  {item.week}
-                </SvgText>
-              );
-            })}
+            {revenueData.map((item, i) => (
+              <SvgText
+                key={i}
+                x={getX(i)}
+                y={chartHeight}
+                fontSize="10"
+                fill="#6B7280"
+                textAnchor="middle">
+                {item.week}
+              </SvgText>
+            ))}
           </Svg>
 
           {/* Tooltip */}
@@ -250,8 +245,8 @@ const AIInsights = () => {
   };
 
   const renderExpenseSpikeAlert = () => {
-    const chartHeight = 120;
-    const chartWidth = 280;
+    const chartHeight = 140;
+    const chartWidth = 290;
     const padding = 20;
     const graphWidth = chartWidth - 2 * padding;
     const graphHeight = chartHeight - 2 * padding;
@@ -293,8 +288,8 @@ const AIInsights = () => {
               return (
                 <SvgText
                   key={index}
-                  x={5}
-                  y={y + 4}
+                  x={0}
+                  y={y + 3}
                   fontSize="10"
                   fill="#6B7280">
                   {displayLabel}
@@ -308,7 +303,7 @@ const AIInsights = () => {
               return (
                 <Path
                   key={index}
-                  d={`M20 ${y} L260 ${y}`}
+                  d={`M${padding + 10} ${y} L${padding + graphWidth + 10} ${y}`}
                   stroke="#E5E7EB"
                   strokeWidth="1"
                 />
@@ -318,7 +313,7 @@ const AIInsights = () => {
             {/* Bars */}
             {expenseData.map((item, index) => {
               const barHeight = chartHeight - padding - getLogY(item.value);
-              const x = padding + index * (graphWidth / expenseData.length) + 4;
+              const x = padding + index * (graphWidth / expenseData.length) + 0;
               const y = getLogY(item.value);
               const isSpike = item.month === 'Apr';
               const barWidth = graphWidth / expenseData.length - 8;
@@ -326,11 +321,11 @@ const AIInsights = () => {
               return (
                 <Rect
                   key={index}
-                  x={x}
+                  x={x + 8}
                   y={y}
                   width={barWidth}
                   height={barHeight}
-                  fill={isSpike ? '#FEE2E2' : '#E9D5FF'}
+                  fill={isSpike ? '#FCEFEE' : '#E5DFFC'}
                   rx={2}
                 />
               );
@@ -338,22 +333,19 @@ const AIInsights = () => {
 
             {/* Red line on top of spike bar */}
             {expenseData.map((item, index) => {
-              if (item.month === 'Apr') {
-                const x =
-                  padding + index * (graphWidth / expenseData.length) + 4;
-                const y = getLogY(item.value);
-                const barWidth = graphWidth / expenseData.length - 8;
+              const x = padding + index * (graphWidth / expenseData.length) + 8;
+              const y = getLogY(item.value);
+              const barWidth = graphWidth / expenseData.length - 8;
+              const lineColor = item.month === 'Apr' ? '#F56359' : '#5627F1'; // red vs light gray
 
-                return (
-                  <Path
-                    key={`spike-${index}`}
-                    d={`M${x} ${y} L${x + barWidth} ${y}`}
-                    stroke="#EF4444"
-                    strokeWidth="2"
-                  />
-                );
-              }
-              return null;
+              return (
+                <Path
+                  key={`top-line-${index}`}
+                  d={`M${x} ${y} L${x + barWidth} ${y}`}
+                  stroke={lineColor}
+                  strokeWidth="2"
+                />
+              );
             })}
 
             {/* X-axis labels */}
@@ -417,7 +409,7 @@ const AIInsights = () => {
                 cx={size / 2}
                 cy={size / 2}
                 r={radius}
-                stroke="#3B82F6"
+                stroke="#0EA5E9"
                 strokeWidth={strokeWidth}
                 fill="transparent"
                 strokeDasharray={`${
@@ -431,7 +423,7 @@ const AIInsights = () => {
                 cx={size / 2}
                 cy={size / 2}
                 r={radius}
-                stroke="#F59E0B"
+                stroke="#E76E50"
                 strokeWidth={strokeWidth}
                 fill="transparent"
                 strokeDasharray={`${
@@ -466,21 +458,32 @@ const AIInsights = () => {
           <View style={styles.legend}>
             <View style={styles.legendItem}>
               <View style={[styles.legendDot, {backgroundColor: '#10B981'}]} />
-              <Text style={styles.legendText}>
-                0-30 Days - {receivablesData['0-30 Days']}%
-              </Text>
+              <View style={styles.legendRow}>
+                <Text style={styles.legendText}>0–30 Days</Text>
+                <Text style={[styles.legendValue]}>
+                  {receivablesData['0-30 Days']}%
+                </Text>
+              </View>
             </View>
+
             <View style={styles.legendItem}>
-              <View style={[styles.legendDot, {backgroundColor: '#3B82F6'}]} />
-              <Text style={styles.legendText}>
-                31-60 Days - {receivablesData['31-60 Days']}%
-              </Text>
+              <View style={[styles.legendDot, {backgroundColor: '#0EA5E9'}]} />
+              <View style={styles.legendRow}>
+                <Text style={styles.legendText}>31–60 Days</Text>
+                <Text style={[styles.legendValue]}>
+                  {receivablesData['31-60 Days']}%
+                </Text>
+              </View>
             </View>
+
             <View style={styles.legendItem}>
-              <View style={[styles.legendDot, {backgroundColor: '#F59E0B'}]} />
-              <Text style={styles.legendText}>
-                61+ Days - {receivablesData['61+ Days']}%
-              </Text>
+              <View style={[styles.legendDot, {backgroundColor: '#E76E50'}]} />
+              <View style={styles.legendRow}>
+                <Text style={styles.legendText}>61+ Days</Text>
+                <Text style={[styles.legendValue]}>
+                  {receivablesData['61+ Days']}%
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -577,9 +580,9 @@ const styles = StyleSheet.create({
   },
   headerInfo: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 10,
+    gap: 8,
   },
   filterContainer: {
     flexDirection: 'row',
@@ -619,7 +622,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 4,
   },
   cardTitle: {
     fontSize: 14,
@@ -630,12 +633,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#10B981',
     fontWeight: '600',
-    marginBottom: 12,
   },
   filterContainer: {
     flexDirection: 'row',
     gap: 12,
-    marginBottom: 16,
+    marginBottom: 12,
   },
   chartContainer: {
     alignItems: 'center',
@@ -643,14 +645,16 @@ const styles = StyleSheet.create({
   },
   tooltip: {
     position: 'absolute',
-    backgroundColor: '#1F2937',
+    backgroundColor: '#fff',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     zIndex: 1000,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   tooltipText: {
-    color: '#fff',
+    color: '#111',
     fontSize: 12,
     fontWeight: '500',
   },
@@ -737,13 +741,22 @@ const styles = StyleSheet.create({
   legendDot: {
     width: 12,
     height: 12,
-    borderRadius: 6,
-    marginRight: 8,
+    borderRadius: 10,
+    marginRight: 10,
+  },
+  legendRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    flex: 1,
   },
   legendText: {
     fontSize: 12,
-    color: '#6B7280',
+    color: '#8F939E',
     fontWeight: '400',
+  },
+  legendValue: {
+    fontWeight: '500',
+    color: '#111',
   },
   supplierItem: {
     flexDirection: 'row',
@@ -758,14 +771,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   supplierName: {
-    fontSize: 14,
-    color: '#1F2937',
+    fontSize: 12,
+    color: '#494D58',
     fontWeight: '500',
   },
   supplierPercentage: {
-    fontSize: 14,
-    color: '#6B7280',
-    fontWeight: '400',
+    fontSize: 12,
+    color: '#111',
+    fontWeight: '500',
   },
 });
 

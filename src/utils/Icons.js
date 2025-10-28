@@ -78,6 +78,7 @@ import LowStock from '../assets/icons/lowstock.svg';
 import FastMoving from '../assets/icons/fastmoving.svg';
 import Box from '../assets/icons/box.svg';
 import Home2 from '../assets/icons/home2.svg';
+import ShareGreen from '../assets/icons/sharegreen.svg';
 
 export const Icons = {
   BankNote,
@@ -160,4 +161,5 @@ export const Icons = {
   Inventory,
   Box,
   Home2,
+  ShareGreen,
 };

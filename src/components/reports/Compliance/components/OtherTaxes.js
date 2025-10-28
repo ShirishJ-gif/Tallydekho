@@ -291,11 +291,13 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   tab: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     marginRight: 4,
     borderRadius: 20,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F6F8FA',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   selectedTab: {
     backgroundColor: Colors.white,
@@ -336,7 +338,7 @@ const styles = StyleSheet.create({
     marginBottom: 12, // Added margin between rows
   },
   financialItem: {
-    width: (width - 64) / 2 - 6, // This width calculation is now relative to the row
+    width: (width - 50) / 2 - 6, // This width calculation is now relative to the row
     backgroundColor: '#F6F8FA',
     padding: 12,
     borderRadius: 8,
@@ -415,7 +417,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   activityTimestamp: {
-    fontSize: 12,
+    fontSize: 10,
     color: '#6B7280',
     fontWeight: '500',
   },

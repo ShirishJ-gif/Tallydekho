@@ -416,7 +416,7 @@ const AIInsightsCard = ({onPress}) => {
               <SvgText
                 key={`x-label-${index}`}
                 x={xScale(index)}
-                y={graphHeight + topPadding + 18}
+                y={graphHeight + topPadding + 24}
                 fontSize={isSelected ? '12' : '10'}
                 fill={isSelected ? '#1F2937' : '#64748B'}
                 textAnchor="middle"

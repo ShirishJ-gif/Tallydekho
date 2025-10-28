@@ -659,13 +659,13 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   activityText: {
-    fontSize: 14,
-    color: '#1F2937',
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#667085',
+    fontWeight: '400',
   },
   activityTime: {
     fontSize: 12,
-    color: '#6B7280',
+    color: '#667085',
     fontWeight: '400',
   },
 });

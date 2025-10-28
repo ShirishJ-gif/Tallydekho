@@ -366,7 +366,7 @@ const RegisterComponent = ({
           filteredData.map(renderCard)
         ) : (
           <View style={styles.noDataContainer}>
-            <Text style={styles.noDataText}>No vouchers found</Text> 
+            <Text style={styles.noDataText}>No vouchers found</Text>
           </View>
         )}
       </ScrollView>
@@ -397,7 +397,7 @@ export const CommonCardRenderer = ({
   renderHiddenRow,
   children,
 }) => {
-   const [showBackRow, setShowBackRow] = useState(false);
+  const [showBackRow, setShowBackRow] = useState(false);
   return (
     <SwipeRow
       key={item.id}
@@ -417,7 +417,8 @@ export const CommonCardRenderer = ({
                 console.log('Share PDF for:', item.reference || item.id)
               }>
               <View style={styles.editIconContainer}>
-                <Feather name="share-2" size={20} color="#16C47F" />
+                <Icons.ShareGreen height={20} width={20} />
+                {/* <Feather name="share-2" size={20} color="red" /> */}
               </View>
               <Text style={styles.editActionText}>Share PDF</Text>
             </TouchableOpacity>
@@ -567,8 +568,7 @@ const styles = StyleSheet.create({
   sectionTitleContainer: {
     paddingHorizontal: 12,
     paddingTop: 8,
-    paddingBottom:14
-
+    paddingBottom: 14,
   },
   sectionTitle: {
     fontSize: 16,

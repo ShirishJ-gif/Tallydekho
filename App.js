@@ -122,11 +122,14 @@ import TransferDetails from './src/components/stocksManagement/StockActions/Stoc
 import EWayBillList from './src/pages/EWayBillList';
 import EWayBillScreen from './src/pages/EWayBill';
 import EInvoicesList from './src/pages/EInvoiceList';
+import {setGlobalFont} from './src/utils/GlobalFont';
 
 // Custom Bottom Nav
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+
+// setGlobalFont({});
 
 // Screens with Bottom Navigation
 function MainTabs() {
