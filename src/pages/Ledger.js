@@ -6,6 +6,7 @@ import LedgerCreationModal from '../components/ledger/LedgerCreationModal';
 import LedgerFilterModal from '../components/ledger/LedgerFilterModal';
 import Colors from '../utils/Colors';
 
+
 const Ledger = ({navigation, route}) => {
   const [showCreation, setShowCreation] = React.useState(false);
   const [showFilter, setShowFilter] = React.useState(false);
@@ -28,6 +29,8 @@ const Ledger = ({navigation, route}) => {
       <View style={styles.container}>
         <LedgerBody filterData={filterData} filterType={initialFilterType} />
       </View>
+
+    
       <LedgerCreationModal
         visible={showCreation}
         onClose={() => setShowCreation(false)}

@@ -1,22 +1,35 @@
-import React from 'react';
+import React , {useEffect }from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
 import {Logo} from '../components/common';
+import { getDeviceDetails } from '../utils/devicedetails';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {navigateNext} from '../navigation/FlowController';
 
 const SyncTally = ({navigation}) => {
-  const next = () => {
-    navigation.navigate('pairWithPassKey');
+  const next = async () => {
+    await navigateNext(navigation, 'AFTER_SYNC');
   };
 
-  const skip = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{name: 'MainTabs'}],
-      // routes: [{name: 'invoice'}],
-    });
+   useEffect(() => {
+      const loadDeviceDetails = async () => {
+        try {
+          const deviceData = await getDeviceDetails();
+          await AsyncStorage.setItem('deviceInfo', JSON.stringify(deviceData));
+          console.log('Saved Device Info:', deviceData);
+        } catch (err) {
+          console.log('Device Info Error:', err);
+        }
+      };
+  
+      loadDeviceDetails();
+    }, []);
+
+  const skip = async () => {
+    await navigateNext(navigation, 'AFTER_PAIR_NEW');
   };
 
   return (

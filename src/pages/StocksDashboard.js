@@ -14,9 +14,6 @@ const StocksManagement = () => {
       <Header
         title="Stock Dashboard"
         leftIcon="chevron-left"
-        // rightIconType="Ionicons"
-        // rightIcon="filter"
-        onLeftPress={() => navigation.goBack()}
       />
       <ScrollView
         showsVerticalScrollIndicator={false}

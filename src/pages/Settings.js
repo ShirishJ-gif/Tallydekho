@@ -11,6 +11,8 @@ import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {navigateNext} from '../navigation/FlowController';
 
 const SettingsScreen = () => {
   const navigation = useNavigation();
@@ -168,11 +170,14 @@ const SettingsScreen = () => {
    }
  };
 
-  const handleLogout = () => {
-    // Handle logout logic here
-    console.log('Logout pressed');
-    // You can add your logout logic here
-    // navigation.navigate('Login');
+  const handleLogout = async () => {
+    try {
+      // Keep authToken so paired APIs remain accessible after OTP login
+      await AsyncStorage.setItem('loggedOut', 'true');
+      await navigateNext(navigation, 'LOGOUT');
+    } catch (e) {
+      navigation.replace('login');
+    }
   };
 
   const renderSectionHeader = section => (

@@ -9,22 +9,32 @@ import {
   ScrollView,
   Linking,
   Animated,
+  Alert,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButton from '../../common/BottomButton';
 import PairedDeviceCard from './Components/PairedDeviceCard';
+import apiService from '../../../services/api/apiService';
+import {apiDelete} from '../../../services/api/apiClient';
+import {API_ENDPOINTS} from '../../../services/api/config';
+import {Logger} from '../../../services/utils/logger';
+import {AuthContext} from '../../../context/AuthContext';
+import {useAuth} from '../../../hooks/useAuth';
 
 const TallyERPSync = () => {
   const navigation = useNavigation();
   const [code, setCode] = useState(['', '', '', '']);
   const [showModal, setShowModal] = useState(false);
   const [isPairing, setIsPairing] = useState(false);
+  const [lastSync, setLastSync] = useState(null);
   const [isPaired, setIsPaired] = useState(false); // NEW: state for paired device
   const inputRefs = useRef([]);
+
+  const {companies, fetchCompaniesData, setCompanies} = useAuth(AuthContext);
 
   // Animation values for blinking dots
   const dot1Opacity = useRef(new Animated.Value(1)).current;
@@ -87,56 +97,536 @@ const TallyERPSync = () => {
     }
   }, [isPairing, dot1Opacity, dot2Opacity, dot3Opacity]);
 
+  // Function to handle device unpairing
+  const unpairDevice = async () => {
+    try {
+      await AsyncStorage.removeItem('pairedDevice');
+      await AsyncStorage.setItem('isPaired', 'false');
+      await AsyncStorage.removeItem('authToken');
+      await AsyncStorage.removeItem('cachedCompanies');
+      await AsyncStorage.removeItem('hasFetchedCompanies');
+      // Note: We do NOT remove 'deviceInfo' as it contains device-specific information
+      // (manufacturer, model, appVersion) that is needed for future pairing and should persist
+      // Clear companies from context to show "no company found" immediately
+      if (setCompanies) {
+        setCompanies([]);
+      }
+      setIsPaired(false);
+      setCode(['', '', '', '']);
+      Logger.info('Device unpaired successfully (deviceInfo preserved)');
+    } catch (error) {
+      Logger.error('Failed to unpair device', error);
+    }
+  };
+
+  // Continuously check pairing status when screen is focused
+  // Poll every 1 second to detect unpairing from desktop app immediately
+  useFocusEffect(
+    React.useCallback(() => {
+      let intervalId = null;
+      let isChecking = false;
+
+      // Clear any stale alert flags when screen is focused to ensure alerts can show
+      AsyncStorage.removeItem('deviceUnpairedAlertShown').catch(err => {
+        Logger.error('Failed to clear deviceUnpairedAlertShown flag', err);
+      });
+
+      const checkPairedDeviceStatus = async () => {
+        // Prevent multiple simultaneous checks
+        if (isChecking) {
+          Logger.debug('Pairing check already in progress, skipping');
+          return;
+        }
+
+        try {
+          isChecking = true;
+          const isPaired = await AsyncStorage.getItem('isPaired');
+          if (isPaired !== 'true') {
+            isChecking = false;
+            // Stop polling if not paired
+            if (intervalId) {
+              clearInterval(intervalId);
+              intervalId = null;
+            }
+            return;
+          }
+
+          // Check if we just paired (skip check for a few seconds after pairing)
+          const lastPairTime = await AsyncStorage.getItem('lastPairTime');
+          if (lastPairTime) {
+            const timeSincePair = Date.now() - parseInt(lastPairTime, 10);
+            if (timeSincePair < 10000) {
+              // Skip check if paired less than 10 seconds ago
+              Logger.debug('Skipping pairing check - just paired recently');
+              isChecking = false;
+              return;
+            }
+          }
+
+          Logger.info('Checking pairing status from TallyPrimeSync (polling) - calling GET /pairing-device');
+          // Use GET API to check if device is still paired (NOT DELETE!)
+          // DELETE would actually unpair the device - we just want to CHECK status
+          // This will return 401 if device was unpaired from desktop
+          const response = await apiService.fetchPairingDetails();
+
+          // Log what we get
+          console.log('✅ Pairing check successful - device is still paired');
+          Logger.info('Pairing status check response (GET /pairing-device)', {response});
+          isChecking = false;
+        } catch (error) {
+          isChecking = false;
+          // Log what we get
+          console.log('❌ Pairing status check error:', JSON.stringify(error, null, 2));
+          console.log('❌ Error details - statusCode:', error.statusCode, 'isUnauthorized:', error.isUnauthorized);
+          Logger.error('Pairing status check error', error);
+
+          // Handle 401 response - device was unpaired on server
+          if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
+            console.log('🚨 401 DETECTED - Device was unpaired from desktop!');
+            Logger.warn('Received 401 - Device was unpaired on server');
+
+            // Stop polling once we detect unpair
+            if (intervalId) {
+              clearInterval(intervalId);
+              intervalId = null;
+            }
+
+            // Always show alert on TallyPrimeSync screen - this is where users expect to see it
+            // Clear any existing flag first to ensure alert shows
+            await AsyncStorage.removeItem('deviceUnpairedAlertShown');
+            
+            // Show alert immediately
+            console.log('🚨 Showing "Device Unpaired" alert now...');
+            Alert.alert(
+              'Device Unpaired',
+              'Your device has been unpaired from the desktop. You will need to pair again to continue.',
+              [
+                {
+                  text: 'OK',
+                  onPress: async () => {
+                    console.log('✅ User acknowledged unpair alert');
+                    // Unpair the device
+                    await unpairDevice();
+                    // Clear companies to show "no company found"
+                    if (fetchCompaniesData) {
+                      // Force clear companies
+                      await AsyncStorage.removeItem('cachedCompanies');
+                      await AsyncStorage.removeItem('hasFetchedCompanies');
+                    }
+                    Logger.info('Device unpaired after user acknowledged alert');
+                  },
+                },
+              ],
+              {cancelable: false},
+            );
+          } else {
+            // Log other types of errors
+            console.log('⚠️ Non-401 error during pairing check:', error.message);
+            Logger.debug('Non-401 error during pairing check', {
+              message: error.message,
+              isNetworkError: error.isNetworkError,
+            });
+          }
+        }
+      };
+
+      // Check immediately when screen is focused
+      console.log('🔄 TallyPrimeSync screen focused - starting pairing status polling');
+      checkPairedDeviceStatus();
+
+      // Then poll every 1 second to catch unpairing quickly
+      intervalId = setInterval(() => {
+        checkPairedDeviceStatus();
+      }, 1000);
+
+      // Cleanup interval when screen loses focus
+      return () => {
+        console.log('🛑 TallyPrimeSync screen unfocused - stopping pairing status polling');
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      };
+    }, [fetchCompaniesData, unpairDevice]),
+  );
+
+  useEffect(() => {
+    const initializePairState = async () => {
+      try {
+        const paired = await AsyncStorage.getItem('isPaired');
+
+        if (paired === 'true') {
+          setIsPaired(true);
+
+          const stored = await AsyncStorage.getItem('pairedDevice');
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            // ✅ Safely handle code (might be string or undefined)
+            if (parsed.code) {
+              const codeArray = typeof parsed.code === 'string' 
+                ? parsed.code.split('') 
+                : parsed.code;
+              setCode(codeArray);
+            }
+            if (parsed.lastSync) {
+              setLastSync(parsed.lastSync);
+            }
+          }
+
+          // ✅ Fetch latest sync time from server
+          await fetchPairing();
+
+          if (companies.length === 0) {
+            fetchCompaniesData();
+          }
+        } else {
+          setIsPaired(false);
+        }
+      } catch (err) {
+        Logger.error('Init Pair State Error', err);
+      }
+    };
+
+    initializePairState();
+  }, []);
+
+  const fetchPairing = async () => {
+    try {
+      Logger.info('Fetching pairing details for TallyPrimeSync');
+      const res = await apiService.fetchPairingDetails();
+      
+      const syncTime = res?.data?.device?.lastSync ?? null;
+      Logger.debug('Pairing details received', {syncTime});
+
+      // ✅ Set the real sync time directly to UI
+      setLastSync(syncTime);
+
+      // ✅ Update stored sync time so next launch shows correct value immediately
+      const stored = await AsyncStorage.getItem('pairedDevice');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        parsed.lastSync = syncTime;
+        await AsyncStorage.setItem('pairedDevice', JSON.stringify(parsed));
+        Logger.info('Last sync time updated', {syncTime});
+      }
+    } catch (error) {
+      Logger.error('Fetch Pairing Error', error);
+      
+      // Handle 401 - Session expired, unpair device and clear companies
+      if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
+        Logger.warn('Received 401 - Session expired, unpairing device and clearing companies');
+        
+        // Check if alert was already shown (stored in AsyncStorage to prevent duplicates across components)
+        const alertShown = await AsyncStorage.getItem('sessionExpiredAlertShown');
+        
+        if (alertShown !== 'true') {
+          // Mark alert as shown
+          await AsyncStorage.setItem('sessionExpiredAlertShown', 'true');
+          
+          // Show alert
+          Alert.alert(
+            'Session Expired',
+            'Your session has expired. Please pair your device again.',
+            [
+              {
+                text: 'OK',
+                onPress: async () => {
+                  // Unpair device
+                  await AsyncStorage.removeItem('pairedDevice');
+                  await AsyncStorage.setItem('isPaired', 'false');
+                  await AsyncStorage.removeItem('authToken');
+                  await AsyncStorage.removeItem('cachedCompanies');
+                  await AsyncStorage.removeItem('hasFetchedCompanies');
+                  
+                  // Clear companies from context
+                  if (setCompanies) {
+                    setCompanies([]);
+                  }
+                  
+                  // Update UI state
+                  setIsPaired(false);
+                  setCode(['', '', '', '']);
+                  
+                  // Reset alert flag after delay
+                  setTimeout(async () => {
+                    await AsyncStorage.removeItem('sessionExpiredAlertShown');
+                  }, 5000);
+                  
+                  Logger.info('Device unpaired and companies cleared due to 401 in fetchPairing');
+                },
+              },
+            ],
+            {cancelable: false},
+          );
+        } else {
+          // Alert already shown, just unpair silently
+          await AsyncStorage.removeItem('pairedDevice');
+          await AsyncStorage.setItem('isPaired', 'false');
+          await AsyncStorage.removeItem('authToken');
+          await AsyncStorage.removeItem('cachedCompanies');
+          await AsyncStorage.removeItem('hasFetchedCompanies');
+          
+          // Clear companies from context
+          if (setCompanies) {
+            setCompanies([]);
+          }
+          
+          // Update UI state
+          setIsPaired(false);
+          setCode(['', '', '', '']);
+          
+          Logger.info('Device unpaired and companies cleared due to 401 in fetchPairing (silent)');
+        }
+      }
+      // Don't show error to user, just log it
+      // The last sync time will show "Not synced yet" if null
+    }
+  };
+
+  const formatDate = isoString => {
+    try {
+      if (!isoString) return 'Not synced yet';
+      return new Date(isoString).toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return 'Not synced yet';
+    }
+  };
+
   const handleCodeChange = (text, index) => {
+    // Only allow single digit
+    if (text.length > 1) {
+      // If user pastes multiple digits, take only the first one
+      text = text.charAt(0);
+    }
+    
     const newCode = [...code];
     newCode[index] = text;
     setCode(newCode);
+    
+    // Move to next input if text is entered
     if (text && index < 3) {
-      inputRefs.current[index + 1]?.focus();
+      setTimeout(() => {
+        inputRefs.current[index + 1]?.focus();
+      }, 0);
+    }
+  };
+
+  const handleKeyPress = (e, index) => {
+    // Handle backspace - move to previous input if current is empty
+    if (e.nativeEvent.key === 'Backspace' && !code[index] && index > 0) {
+      setTimeout(() => {
+        inputRefs.current[index - 1]?.focus();
+      }, 0);
     }
   };
 
   const handlePairNow = async () => {
+    // Log immediately when function is called
+    console.log('🚀🚀🚀 handlePairNow FUNCTION CALLED! 🚀🚀🚀');
+    console.log('🚀 Code array:', JSON.stringify(code));
+    console.log('🚀 Code array length:', code.length);
+    
     const fullCode = code.join('');
-    if (fullCode.length === 4) {
-      console.log('Pairing with code:', fullCode);
+    console.log('🚀 Full code:', fullCode);
+    console.log('🚀 Full code length:', fullCode.length);
+    
+    // Also log to Logger
+    Logger.info('handlePairNow called', {code, fullCode, length: fullCode.length});
+    
+    if (fullCode.length !== 4) {
+      console.log('❌ Invalid code length:', fullCode.length);
+      Alert.alert('Error', `Code must be 4 digits. Current length: ${fullCode.length}`);
+      Logger.warn('Invalid code length', {length: fullCode.length});
+      return;
+    }
+
+    try {
+      console.log('🚀 Starting pairing process...');
       setIsPairing(true);
 
-      setTimeout(async () => {
-        setIsPairing(false);
-        setIsPaired(true);
+      // Get device info for pairing request
+      const storedInfo = await AsyncStorage.getItem('deviceInfo');
+      console.log('🚀 Device info from storage:', storedInfo ? 'Found' : 'Not found');
+      
+      let requestBody = {pairingCode: fullCode};
+      
+      if (storedInfo) {
+        const deviceData = JSON.parse(storedInfo);
+        requestBody = {
+          pairingCode: fullCode,
+          manufacturer: deviceData.manufacturer,
+          model: deviceData.model,
+          isAndroid: deviceData.isAndroid,
+          appVersion: deviceData.appVersion,
+        };
+      }
 
-        // Save paired state locally
+      // Log the request being sent
+      console.log('🔵 ========== PAIR REQUEST ==========');
+      console.log('🔵 Sending request body:');
+      console.log(JSON.stringify(requestBody, null, 2));
+      console.log('🔵 ====================================');
+      Logger.info('Pair Request', requestBody);
+
+      console.log('⏳ Calling apiService.pairDevice...');
+      const response = await apiService.pairDevice(requestBody);
+      
+      // Log the full response
+      console.log('🟢 ========== PAIR RESPONSE ==========');
+      console.log('🟢 Received response:');
+      console.log(JSON.stringify(response, null, 2));
+      console.log('🟢 Response status:', response?.status);
+      console.log('🟢 Response data:', response?.data);
+      console.log('🟢 ====================================');
+      Logger.info('Pair API Response', {status: response?.status, response});
+
+      if (response?.status === true && response?.data?.token) {
+        console.log('✅ Pairing successful! Token received:', response.data.token.substring(0, 20) + '...');
+        console.log('📱 Device info from response:', JSON.stringify(response?.data?.device, null, 2));
+        
+        // Save Token
+        await AsyncStorage.setItem('authToken', response.data.token);
+
+        //  Prefer backend sync time if available
+        const syncTime = response?.data?.device?.lastSync ?? null;
+
+        // Save device pairing details
         await AsyncStorage.setItem(
           'pairedDevice',
           JSON.stringify({
             code: fullCode,
-            lastSync: new Date().toISOString(),
-            companies: ['Maaruji Tech', 'Demo India'],
+            lastSync: syncTime,
           }),
         );
-      }, 5000);
+
+        await AsyncStorage.setItem('isPaired', 'true');
+        
+        // Set lastPairTime to prevent polling from immediately checking and triggering false unpair alert
+        await AsyncStorage.setItem('lastPairTime', Date.now().toString());
+
+        console.log('💾 Saved pairing details - Code:', fullCode, 'LastSync:', syncTime);
+
+        // Update UI state
+        setLastSync(syncTime); // temporarily show backend value until fetchPairing confirms
+        setIsPaired(true);
+        setIsPairing(false);
+
+        // ✅ Fetch fresh updated pairing details
+        await fetchPairing();
+
+        // ✅ Fetch companies immediately after pairing to display in synced companies
+        Logger.info('Fetching companies after successful pairing');
+        if (fetchCompaniesData) {
+          try {
+            await fetchCompaniesData({force: true});
+            Logger.info('Companies fetched successfully after pairing');
+          } catch (err) {
+            Logger.error('Failed to fetch companies after pairing', err);
+            // Don't block the success flow if companies fetch fails
+          }
+        }
+
+        Alert.alert('Success', 'Paired Successfully!');
+        Logger.info('Device paired successfully');
+      } else {
+        console.log('❌ Pairing failed - Invalid response:', JSON.stringify(response, null, 2));
+        Alert.alert('Error', 'Invalid Code. Please try again.');
+        Logger.warn('Invalid pairing code');
+      }
+    } catch (error) {
+      console.log('❌ PAIR ERROR - Exception caught:', JSON.stringify(error, null, 2));
+      console.log('❌ PAIR ERROR - Error message:', error?.message);
+      console.log('❌ PAIR ERROR - Error response:', error?.response?.data);
+      Logger.error('Pairing failed', error);
+      Alert.alert('Error', 'Pairing failed. Please try again.');
+    } finally {
+      setIsPairing(false);
     }
   };
 
   const handleUnpair = async () => {
     console.log('Unpair pressed');
-    setIsPaired(false);
-    setCode(['', '', '', '']);
-    await AsyncStorage.removeItem('pairedDevice');
-  };
+    
+    // Show confirmation alert before unpairing
+    Alert.alert(
+      'Unpair Device',
+      'Are you sure you want to unpair this device? You will need to pair again to continue using the app.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+          onPress: () => {
+            console.log('Unpair cancelled by user');
+            Logger.info('Unpair cancelled by user');
+          },
+        },
+        {
+          text: 'Unpair',
+          style: 'destructive',
+          onPress: async () => {
+            console.log('User confirmed unpair');
+            Logger.info('User confirmed unpair, proceeding with unpair process');
+            
+            try {
+              // Call DELETE API when unpair button is clicked
+              Logger.info('Calling deletePairedDevice API from unpair button');
+              const response = await apiDelete(
+                API_ENDPOINTS.PAIRED_DEVICE,
+                null,
+                {
+                  deduplicate: false,
+                  retryAttempts: 0,
+                },
+              );
 
-  useEffect(() => {
-    const loadPairedState = async () => {
-      const stored = await AsyncStorage.getItem('pairedDevice');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        setIsPaired(true);
-        setCode(parsed.code.split('')); // restore code if you want
-      }
-    };
-    loadPairedState();
-  }, []);
+              // Log what we get
+              console.log('deletePairedDevice API Response (from unpair button):', JSON.stringify(response, null, 2));
+              Logger.info('deletePairedDevice API Response (from unpair button)', {response});
+              
+              // Unpair the device after successful API call
+              await unpairDevice();
+              
+              // Show success message
+              Alert.alert('Success', 'Device unpaired successfully.');
+            } catch (error) {
+              // Log what we get
+              console.log('deletePairedDevice API Error (from unpair button):', JSON.stringify(error, null, 2));
+              Logger.error('deletePairedDevice API Error (from unpair button)', error);
+
+              // Even if API call fails, still unpair locally
+              // Handle 401 response - device is already unpaired on server
+              if (error.isUnauthorized || error.statusCode === 401) {
+                Logger.warn('Received 401 - Device already unpaired on server');
+                await unpairDevice();
+                Alert.alert(
+                  'Device Unpaired',
+                  'Your device has been unpaired successfully.',
+                  [{text: 'OK'}],
+                  {cancelable: false},
+                );
+              } else {
+                // For other errors, still unpair locally but show a message
+                await unpairDevice();
+                Alert.alert(
+                  'Unpair Device',
+                  'There was an issue connecting to the server, but the device has been unpaired locally.',
+                  [{text: 'OK'}],
+                  {cancelable: false},
+                );
+              }
+            }
+          },
+        },
+      ],
+      {cancelable: true},
+    );
+  };
 
   const handleCancelPairing = () => {
     setIsPairing(false);
@@ -144,7 +634,9 @@ const TallyERPSync = () => {
   };
 
   const openTallyDekhoWebsite = () => {
-    Linking.openURL('https://www.tallydekho.com');
+    navigation.navigate('TallyDekhoWebView', {
+      url: 'https://www.tallydekho.com',
+    });
   };
 
   const isCodeComplete = code.every(digit => digit !== '');
@@ -180,11 +672,13 @@ const TallyERPSync = () => {
                       style={styles.codeInput}
                       value={digit}
                       onChangeText={text => handleCodeChange(text, index)}
+                      onKeyPress={e => handleKeyPress(e, index)}
                       placeholder="-"
                       placeholderTextColor="#9CA3AF"
                       keyboardType="numeric"
                       maxLength={1}
                       textAlign="center"
+                      selectTextOnFocus
                     />
                   ))}
                 </View>
@@ -235,11 +729,9 @@ const TallyERPSync = () => {
             )}
           </View>
         ) : (
-          // ✅ Show Paired Device after 5 sec
-
           <PairedDeviceCard
-            lastSync="24 Jul 2025 10:12AM"
-            companies={['Maaruji Tech', 'Demo India']}
+            lastSync={formatDate(lastSync)}
+            companies={companies.map(c => c.name)}
             onUnpair={handleUnpair}
           />
         )}
@@ -339,7 +831,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
-    
   },
   pairLabel: {
     fontSize: 14,

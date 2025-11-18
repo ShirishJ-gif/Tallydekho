@@ -60,7 +60,7 @@ const StockSettingsStyles = StyleSheet.create({
   },
   inputRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 8,
   },
 
   // Input group styles
@@ -79,7 +79,7 @@ const StockSettingsStyles = StyleSheet.create({
     marginBottom: 8,
   },
   labelWithSmallMargin: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '400',
     color: '#8F939E',
     marginBottom: 6,
@@ -91,7 +91,7 @@ const StockSettingsStyles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 6,
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingVertical: 10,
     fontSize: 14,
     color: '#1A1A1A',
     backgroundColor: '#FFFFFF',
@@ -198,7 +198,7 @@ const StockSettingsStyles = StyleSheet.create({
     gap: 6,
   },
   chipText: {
-    fontSize: 12,
+    fontSize: 10,
     color: '#1A1A1A',
   },
   chipRemove: {
@@ -288,8 +288,8 @@ const StockSettingsStyles = StyleSheet.create({
     marginTop: 2,
   },
   warehouseDetails: {
-    padding: 10,
-    gap: 12,
+    padding: 8,
+    gap: 10,
   },
   dropdownText: {
     fontSize: 14,

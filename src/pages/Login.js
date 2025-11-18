@@ -14,13 +14,14 @@ import CountryPickernew from '../components/common/Countrypicker';
 import Logo from '../components/common/Logo';
 import {TextMedium, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import {navigateNext} from '../navigation/FlowController';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [showButton, setShowButton] = useState(true);
   const [countryCode, setCountryCode] = useState('+91');
 
-  const handleSendOTP = () => {
+  const handleSendOTP = async () => {
     if (!phoneNumber || phoneNumber.length < 10) {
       Alert.alert(
         'Invalid Phone Number',
@@ -28,9 +29,7 @@ const LoginScreen = ({navigation}) => {
       );
       return;
     }
-    // Add your OTP sending logic here
-    // Alert.alert("OTP Sent", `OTP sent to +${callingCode} ${phoneNumber}`);
-    navigation.navigate('otp', {phoneNumber, countryCode});
+    await navigateNext(navigation, 'AFTER_LOGIN', {phoneNumber, countryCode});
   };
 
   const handleCountrySelect = country => {

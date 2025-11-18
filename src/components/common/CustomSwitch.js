@@ -25,7 +25,7 @@ const CustomSwitch = ({value, onValueChange}) => {
 
   const translateX = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [2, 22],
+    outputRange: [2, 26],
   });
 
   const handleToggle = () => {

@@ -531,13 +531,14 @@ const StockLedgerScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F8FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   filterContainer: {
     flexDirection: 'row',
-    paddingHorizontal: 12,
+    marginLeft: 10,
+    marginRight: 6,
     paddingVertical: 12,
-    gap: 8,
+    gap: 4,
   },
   filterButton: {
     flexDirection: 'row',
@@ -719,13 +720,13 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   detailLabel: {
-    fontSize: 12,
+    fontSize: 11,
     color: '#8F939E',
     fontWeight: '400',
     flex: 1,
   },
   detailValue: {
-    fontSize: 12,
+    fontSize: 11,
     color: '#494D58',
     fontWeight: '500',
     flex: 1,

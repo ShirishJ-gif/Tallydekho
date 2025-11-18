@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,12 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
+  RefreshControl,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetCashCard from '../components/dashboard/NetCashCard';
 import {allItems} from '../utils/Constants';
 import Feather from 'react-native-vector-icons/Feather';
@@ -26,10 +28,27 @@ import FinancialMetricsCards from '../components/common/FinancialMetricsCards';
 import RecentActivity from '../components/dashboard/RecentActivity';
 import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
 import Banner from '../components/dashboard/banner';
+import {useAuth} from '../hooks/useAuth';
+import apiService from '../services/api/apiService';
+import {Logger} from '../services/utils/logger';
+import {Alert} from 'react-native';
+import SearchVoiceField from '../components/common/VoiceFeature';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
   const [bannerVisible, setBannerVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshTimeoutRef = useRef(null);
+  const {fetchCompaniesData, setCompanies} = useAuth();
+
+  useEffect(() => {
+    const checkBannerStatus = async () => {
+      const flag = await AsyncStorage.getItem('showBannerAfterSkip');
+      setBannerVisible(flag === 'true'); // Show only if Skip was pressed
+    };
+
+    checkBannerStatus();
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -59,6 +78,146 @@ const Dashboard = ({navigation}) => {
         item.name.toLowerCase().includes(searchQuery.toLowerCase()),
       )
     : [];
+
+  const refreshPairingDetails = useCallback(async () => {
+    try {
+      const localPairingStatus = await AsyncStorage.getItem('isPaired');
+      if (localPairingStatus !== 'true') {
+        await AsyncStorage.removeItem('pairedDevice');
+        return;
+      }
+
+      Logger.debug('Refreshing pairing details from dashboard');
+      const response = await apiService.fetchPairingDetails();
+      const device = response?.data?.device;
+
+      if (!device) {
+        Logger.warn('No device in pairing response');
+        await AsyncStorage.setItem('isPaired', 'false');
+        return;
+      }
+
+      const syncTime = device?.lastSync ?? null;
+      const deviceCode = device?.code ?? null;
+
+      const stored = await AsyncStorage.getItem('pairedDevice');
+      const parsed = stored ? JSON.parse(stored) : {};
+
+      const updated = {
+        ...parsed,
+        ...(deviceCode ? {code: deviceCode} : {}),
+        lastSync: syncTime,
+      };
+
+      await AsyncStorage.setItem('pairedDevice', JSON.stringify(updated));
+      await AsyncStorage.setItem('isPaired', 'true');
+      Logger.debug('Dashboard pairing details refreshed', {deviceCode, syncTime});
+    } catch (error) {
+      Logger.error('Dashboard pairing refresh error', error);
+      
+      // Handle 401 - Session expired, unpair device and clear companies
+      if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
+        Logger.warn('Received 401 - Session expired, unpairing device and clearing companies');
+        
+        // Check if alert was already shown (stored in AsyncStorage to prevent duplicates across components)
+        const alertShown = await AsyncStorage.getItem('sessionExpiredAlertShown');
+        
+        if (alertShown !== 'true') {
+          // Mark alert as shown
+          await AsyncStorage.setItem('sessionExpiredAlertShown', 'true');
+          
+          // Show alert
+          Alert.alert(
+            'Session Expired',
+            'Your session has expired. Please pair your device again.',
+            [
+              {
+                text: 'OK',
+                onPress: async () => {
+                  // Unpair device
+                  await AsyncStorage.removeItem('pairedDevice');
+                  await AsyncStorage.setItem('isPaired', 'false');
+                  await AsyncStorage.removeItem('authToken');
+                  await AsyncStorage.removeItem('cachedCompanies');
+                  await AsyncStorage.removeItem('hasFetchedCompanies');
+                  
+                  // Clear companies from context
+                  if (setCompanies) {
+                    setCompanies([]);
+                  }
+                  
+                  // Reset alert flag after delay
+                  setTimeout(async () => {
+                    await AsyncStorage.removeItem('sessionExpiredAlertShown');
+                  }, 5000);
+                  
+                  Logger.info('Device unpaired and companies cleared due to 401');
+                },
+              },
+            ],
+            {cancelable: false},
+          );
+        } else {
+          // Alert already shown, just unpair silently
+          await AsyncStorage.removeItem('pairedDevice');
+          await AsyncStorage.setItem('isPaired', 'false');
+          await AsyncStorage.removeItem('authToken');
+          await AsyncStorage.removeItem('cachedCompanies');
+          await AsyncStorage.removeItem('hasFetchedCompanies');
+          
+          if (setCompanies) {
+            setCompanies([]);
+          }
+        }
+      } else if (error.isNetworkError) {
+        Logger.warn('Network error - pairing details not updated');
+      }
+    }
+  }, [setCompanies]);
+
+  useEffect(() => {
+    return () => {
+      if (refreshTimeoutRef.current) {
+        clearTimeout(refreshTimeoutRef.current);
+        refreshTimeoutRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      // Check if device is paired before refreshing companies
+      const isPaired = await AsyncStorage.getItem('isPaired');
+      
+      const tasks = [];
+      
+      // Only fetch companies if device is paired
+      if (isPaired === 'true') {
+        tasks.push(fetchCompaniesData?.({force: true}));
+        tasks.push(refreshPairingDetails());
+      } else {
+        // If not paired, clear companies and skip fetch
+        Logger.debug('Device not paired - skipping companies fetch on refresh');
+      }
+
+      if (tasks.length > 0) {
+        await Promise.allSettled(tasks.filter(Boolean));
+      }
+    } catch (error) {
+      console.log('❌ Dashboard refresh error:', error);
+    }
+
+    if (refreshTimeoutRef.current) {
+      clearTimeout(refreshTimeoutRef.current);
+    }
+
+    refreshTimeoutRef.current = setTimeout(() => {
+      setRefreshing(false);
+      refreshTimeoutRef.current = null;
+    }, 600);
+  }, [fetchCompaniesData, refreshPairingDetails]);
 
   const SearchHeader = () => (
     <Header
@@ -123,7 +282,18 @@ const Dashboard = ({navigation}) => {
           {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
         </View>
       </View>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={Colors.primary}
+            colors={[Colors.primary]}
+            progressBackgroundColor={Colors.white}
+          />
+        }>
         <View
           style={isSearching ? styles.searchingcontainer : styles.container}>
           {/* Conditional Rendering: Show Search Results or Dashboard */}
@@ -153,7 +323,9 @@ const Dashboard = ({navigation}) => {
               {/* <SyncScrollable /> */}
 
               {/* <View style={{marginTop: 10}}> */}
-              <Banner onVisibilityChange={setBannerVisible} />
+              {bannerVisible && (
+                <Banner onVisibilityChange={setBannerVisible} />
+              )}
 
               {/* </View> */}
 
@@ -187,8 +359,9 @@ const Dashboard = ({navigation}) => {
               </View> */}
 
               <DateRangeSelector onRangeChange={setSelectedRange} />
+              <SearchVoiceField/>
 
-              <FinancialMetricsCards />
+              <FinancialMetricsCards selectedRange={selectedRange} />
               <NetCashCard />
               <RecentActivity />
             </>

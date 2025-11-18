@@ -374,6 +374,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     padding: 10,
+    minHeight: 55, //keeps consistent height even when empty
   },
   chipContainer: {
     flexDirection: 'row',

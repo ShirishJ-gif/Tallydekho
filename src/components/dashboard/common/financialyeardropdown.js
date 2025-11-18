@@ -1,41 +1,50 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
+import {useAuth} from '../../../hooks/useAuth';
 
 const FinancialYearDropdown = () => {
-  const financialYears = [
-    {id: '1', name: 'FY 2023-2024'},
-    {id: '2', name: 'FY 2024-2025'},
-    {id: '3', name: 'FY 2025-2026'},
-  ];
-
+  const {companies, selectedCompany, selectedFY, setSelectedFY} = useAuth();
   const [fyDropdownVisible, setFyDropdownVisible] = useState(false);
-  const [selectedFY, setSelectedFY] = useState(financialYears[2]);
+  const [availableYears, setAvailableYears] = useState([]);
 
-  const toggleFYDropdown = () => setFyDropdownVisible(!fyDropdownVisible);
+  useEffect(() => {
+    if (selectedCompany?.years?.length > 0) {
+      setAvailableYears(selectedCompany.years);
+
+      // Only reset FY if previous FY does not exist in new list
+      if (
+        !selectedCompany.years.find(y => y.uniqueId === selectedFY?.uniqueId)
+      ) {
+        setSelectedFY(selectedCompany.years[0]);
+      }
+    } else {
+      setAvailableYears([]);
+      setSelectedFY(null);
+    }
+  }, [selectedCompany]);
+
+  const toggleFYDropdown = () => setFyDropdownVisible(prev => !prev);
 
   const selectFY = fy => {
     setSelectedFY(fy);
     setFyDropdownVisible(false);
   };
 
+  if (!selectedFY) return null;
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.fyContainer}>
         <TouchableOpacity onPress={toggleFYDropdown} style={styles.fyWrapper}>
-          {/* calendar icon */}
           <Feather
             name="calendar"
             size={14}
             color={Colors.black}
             style={{marginRight: 6}}
           />
-          {/* selected year */}
-          <Text style={styles.fyText}>
-            {selectedFY.name.replace('FY ', '')}
-          </Text>
-          {/* chevron */}
+          <Text style={styles.fyText}>{selectedFY.name}</Text>
           <Feather
             name={fyDropdownVisible ? 'chevron-up' : 'chevron-down'}
             size={16}
@@ -47,24 +56,18 @@ const FinancialYearDropdown = () => {
         {fyDropdownVisible && (
           <View style={styles.dropdown}>
             <FlatList
-              data={financialYears}
-              scrollEnabled={false}
-              keyExtractor={item => item.id}
+              data={availableYears}
+              keyExtractor={item => item.uniqueId.toString()}
               renderItem={({item}) => (
                 <TouchableOpacity
                   style={styles.dropdownItem}
                   onPress={() => selectFY(item)}>
-                  <Text
-                    style={[
-                      styles.dropdownText,
-                      item.id === selectedFY.id && {fontWeight: 'bold'},
-                    ]}
-                    numberOfLines={1}
-                    ellipsizeMode="tail">
-                    {item.name.replace('FY ', '')}
-                  </Text>
+                  <Text style={styles.dropdownText}>{item.name}</Text>
                 </TouchableOpacity>
               )}
+              style={{maxHeight: 140}}
+              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}
             />
           </View>
         )}
@@ -75,7 +78,7 @@ const FinancialYearDropdown = () => {
 
 const styles = StyleSheet.create({
   wrapper: {
-    alignSelf: 'flex-end', // keep it at the right end inside a row
+    alignSelf: 'flex-end',
   },
   fyContainer: {
     borderWidth: 1,
@@ -100,12 +103,12 @@ const styles = StyleSheet.create({
     right: 0,
     backgroundColor: Colors.white,
     borderRadius: 8,
-    paddingVertical: 5,
     zIndex: 10,
     elevation: 5,
+    paddingHorizontal: 16,
   },
   dropdownItem: {
-    paddingVertical: 10,
+    paddingVertical: 8,
     paddingHorizontal: 12,
   },
   dropdownText: {

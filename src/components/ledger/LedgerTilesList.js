@@ -9,81 +9,7 @@ import {
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
 
-const tilesData = [
-  {
-    month: 'May 2025',
-    tiles: [
-      {
-        type: 'Sales',
-        voucher: 'VN-20250714-0010',
-        amountType: 'Dr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-      {
-        type: 'Sales',
-        voucher: 'VN-20250719-0012',
-        amountType: 'Cr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-      {
-        type: 'Sales',
-        voucher: 'VN-20255714-0012',
-        amountType: 'Cr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-    ],
-  },
-  {
-    month: 'June 2025',
-    tiles: [
-      {
-        type: 'Sales',
-        voucher: 'VN-20240714-0012',
-        amountType: 'Cr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-      {
-        type: 'Sales',
-        voucher: 'VN-10250714-0012',
-        amountType: 'Dr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-    ],
-  },
-  {
-    month: 'July 2025',
-    tiles: [
-      {
-        type: 'Sales',
-        voucher: 'VN-28250714-0012',
-        amountType: 'Dr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-      {
-        type: 'Sales',
-        voucher: 'VN-20250714-0015',
-        amountType: 'Cr',
-        amount: '54000.00',
-        bal: '21000.00',
-        date: 'Jul 14, 2025',
-      },
-    ],
-  },
-];
-
-const LedgerTilesList = () => {
+const LedgerTilesList = ({tilesData}) => {
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
   const [openMonths, setOpenMonths] = useState([
@@ -98,17 +24,18 @@ const LedgerTilesList = () => {
     );
   };
 
-  const filteredData = tilesData
+  const filteredData = (tilesData ?? [])
     .map(monthData => ({
       ...monthData,
       tiles: monthData.tiles.filter(tile => {
         let matchesType = true;
         if (selectedType === 'Cr') matchesType = tile.amountType === 'Cr';
         else if (selectedType === 'Dr') matchesType = tile.amountType === 'Dr';
-        // 'All' shows all
+
         const matchesSearch =
           tile.type.toLowerCase().includes(search.toLowerCase()) ||
           tile.voucher.toLowerCase().includes(search.toLowerCase());
+
         return matchesType && matchesSearch;
       }),
     }))

@@ -148,11 +148,11 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
                         <Text style={StockSettingsStyles.dropdownText}>
                           {warehouse.cycleCountFrequency}
                         </Text>
-                        <Feather
+                        {/* <Feather
                           name="chevron-down"
                           size={16}
                           color="#8F939E"
-                        />
+                        /> */}
                       </View>
                     </View>
                     <View style={StockSettingsStyles.inputGroup}>
@@ -173,11 +173,11 @@ const WarehouseSettings = ({onAddWarehouse, newWarehouse}) => {
                           keyboardType="numeric"
                           placeholder="12"
                         />
-                        <Feather
+                        {/* <Feather
                           name="chevron-down"
                           size={16}
                           color="#8F939E"
-                        />
+                        /> */}
                         <View style={StockSettingsStyles.separator} />
                         <Text style={StockSettingsStyles.unitTextSimple}>
                           Months

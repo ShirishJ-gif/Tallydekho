@@ -14,6 +14,8 @@ export {default as CustomTextInput2} from './CustomTextInput2';
 export {default as CustomSwitch} from './CustomSwitch';
 export {default as CustomSwitchTwo} from './CustomSwitchTwo';
 export {default as CustomSlider} from './CustomSlider';
+export {default as CustomAnimatedModal} from './CustomAnimatedModal';
+export {default as ShimmerPlaceholder} from './ShimmerPlaceholder';
 
 // Branding & Logos
 export {default as Logo} from './Logo';

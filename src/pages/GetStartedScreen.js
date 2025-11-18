@@ -17,6 +17,7 @@ import Colors from '../utils/Colors';
 import TermsModal from './getstarted/TermsModal';
 import PrivacyPolicyModal from './getstarted/PrivacyPolicyModal';
 import CustomTextInput2 from '../components/common/CustomTextInput2'; // ✅ keep this separate
+import {navigateNext} from '../navigation/FlowController';
 
 const CustomTextInput = ({placeholder, value, onChangeText, leftIcon}) => {
   return (
@@ -58,7 +59,7 @@ const Getstarted = ({navigation}) => {
   const [isTermsModalVisible, setIsTermsModalVisible] = useState(false);
   const [isPrivacyModalVisible, setIsPrivacyModalVisible] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!checked) {
       Alert.alert(
         'Agreement Required',
@@ -66,7 +67,7 @@ const Getstarted = ({navigation}) => {
       );
       return;
     }
-    navigation.navigate('sync');
+    await navigateNext(navigation, 'AFTER_GET_STARTED');
   };
 
   return (

@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     color: '#494D58',
   },
   leftIconContainer: {
-    minWidth: 54,
+    minWidth: 34,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },

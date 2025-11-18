@@ -143,7 +143,7 @@
 
 // export default PairTallywithPasskey;
 
-import React, {useRef, useState} from 'react';
+import React, {useRef, useState, useContext} from 'react';
 import {
   View,
   Text,
@@ -157,51 +157,154 @@ import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles, Icons} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import apiService from '../services/api/apiService';
+import {Logger} from '../services/utils/logger';
+import {AuthContext} from '../context/AuthContext';
 
 const PairTallywithPasskey = ({navigation}) => {
   const [pairKey, setPairKey] = useState(['', '', '', '']);
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
   const inputRefs = [useRef(), useRef(), useRef(), useRef()];
+  const backspaceRef = useRef(false);
+  const {fetchCompaniesData} = useContext(AuthContext);
 
   const handleChange = (text, index) => {
     if (text.length > 1) return;
+    
     const newPairKey = [...pairKey];
     newPairKey[index] = text;
     setPairKey(newPairKey);
-    setError(false); // Reset error when user types
+    setError(false);
 
+    // If text is being added, move forward
     if (text && index < 3) {
       inputRefs[index + 1].current.focus();
+    }
+    // If text was deleted (backspace) and we were tracking it, move backward
+    else if (!text && backspaceRef.current && index > 0) {
+      backspaceRef.current = false;
+      // Clear the previous field and move focus to it
+      const prevIndex = index - 1;
+      inputRefs[prevIndex].current?.focus();
+    } else {
+      // Reset backspaceRef if we're not moving
+      backspaceRef.current = false;
     }
   };
 
   const handleKeyPress = (e, index) => {
-    if (e.nativeEvent.key === 'Backspace' && !pairKey[index] && index > 0) {
-      inputRefs[index - 1].current.focus();
+    if (e.nativeEvent.key === 'Backspace') {
+      e.preventDefault(); // Prevent default backspace behavior
+      backspaceRef.current = true;
+      
+      const newPairKey = [...pairKey];
+      
+      // If current field has content, clear it
+      if (pairKey[index]) {
+        newPairKey[index] = '';
+        setPairKey(newPairKey);
+        // Stay on current field so user can type again
+      }
+      // If current field is empty, move to previous field
+      else if (index > 0) {
+        newPairKey[index - 1] = '';
+        setPairKey(newPairKey);
+        inputRefs[index - 1].current?.focus();
+      }
+      
+      backspaceRef.current = false;
+    } else {
+      backspaceRef.current = false;
     }
   };
 
-  const checkKeyAndProceed = () => {
-    Keyboard.dismiss(); // Close the keyboard
-
+  const checkKeyAndProceed = async () => {
+    Keyboard.dismiss();
     const enteredKey = pairKey.join('');
-    const correctKey = '1234';
 
-    if (enteredKey === correctKey) {
-      setError(false); // Remove error
-      navigation.navigate('pairNew');
-    } else {
+    if (enteredKey.length !== 4) {
       setError(true);
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const storedInfo = await AsyncStorage.getItem('deviceInfo');
+      if (!storedInfo) {
+        alert('⚠️ Device info missing. Restart the app.');
+        setLoading(false);
+        return;
+      }
+
+      const deviceData = JSON.parse(storedInfo);
+
+      const requestBody = {
+        pairingCode: enteredKey,
+        manufacturer: deviceData.manufacturer,
+        model: deviceData.model,
+        isAndroid: deviceData.isAndroid,
+        appVersion: deviceData.appVersion,
+      };
+
+      Logger.info('Pairing device with code', {code: enteredKey});
+      const response = await apiService.pairDevice(requestBody);
+      const token = response?.data?.token;
+
+      if (!token) {
+        Logger.warn('No token received from pairing');
+        setError(true);
+        setLoading(false);
+        return;
+      }
+
+      await AsyncStorage.setItem('authToken', token);
+      Logger.info('Auth token saved');
+
+      // Verifying token (logged in apiService)
+      const verifyResponse = await apiService.verifyToken(token);
+      const responseData = verifyResponse?.data || verifyResponse;
+
+      if (responseData?.status === true) {
+        setError(false);
+        Logger.info('Token verified successfully');
+
+        // ✅ Mark device as paired for future flow decisions
+        await AsyncStorage.setItem('isPaired', 'true');
+
+        // ✅ FETCH COMPANIES IN BACKGROUND (don't block navigation)
+        fetchCompaniesData().catch(err => {
+          Logger.error('Failed to prefetch companies', err);
+          // Continue anyway - companies will be fetched later
+        });
+
+        setLoading(false);
+        Logger.info('Navigating to pairNew screen');
+        navigation.replace('pairNew');
+      } else {
+        Logger.warn('Token verification failed');
+        setError(true);
+        setLoading(false);
+      }
+    } catch (err) {
+      Logger.error('Pairing failed', err);
+      // Better error handling with new API service
+      if (err.isNetworkError) {
+        alert('Network error. Please check your connection.');
+      } else if (err.isTimeout) {
+        alert('Request timed out. Please try again.');
+      } else {
+        alert(err.message || 'Pairing failed. Please try again.');
+      }
+      setError(true);
+      setLoading(false);
     }
   };
 
   return (
     <BackgroundWrapper>
-      {/* <TouchableOpacity
-        style={styles.iconContainer}
-        onPress={() => navigation.goBack()}>
-        <View style={styles.iconBackground}>{Icons.Left(24, '#07624c')}</View>
-      </TouchableOpacity> */}
       <View style={styles.logoRow}>
         <Image source={require('../assets/logo.png')} style={styles.logo} />
         <Text style={styles.tallyDekhoText}>Tallydekho</Text>
@@ -217,26 +320,28 @@ const PairTallywithPasskey = ({navigation}) => {
           <TextInput
             key={index}
             ref={inputRefs[index]}
-            style={[styles.inputBox, error && styles.inputError]} // Change color on error
+            style={[styles.inputBox, error && styles.inputError]}
             value={value}
             maxLength={1}
             keyboardType="numeric"
             onChangeText={text => handleChange(text, index)}
             onKeyPress={e => handleKeyPress(e, index)}
+            editable={!loading}
           />
         ))}
       </View>
       {error && <Text style={styles.errorText}>Key does not match</Text>}
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          style={styles.submitButton}
-          onPress={checkKeyAndProceed}>
+          style={[styles.submitButton, loading && styles.submitButtonDisabled]}
+          onPress={checkKeyAndProceed}
+          disabled={loading}>
           <TextMedium
             fontSize={16}
             fontWeight={500}
-            color={'#00513B'}
+            color={loading ? '#ccc' : '#00513B'}
             style={styles.submitButtonText}>
-            Submit
+            {loading ? 'Verifying...' : 'Submit'}
           </TextMedium>
         </TouchableOpacity>
       </View>
@@ -296,8 +401,12 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#00513b',
   },
+  inputError: {
+    borderColor: '#fff',
+   
+  },
   errorText: {
-    color: Colors.white,
+    color: '#fff',
     textAlign: 'start',
     marginTop: 15,
     marginLeft: 5,
@@ -312,6 +421,9 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 30,
     alignSelf: 'center',
+  },
+  submitButtonDisabled: {
+    backgroundColor: '#e0e0e0',
   },
   submitButtonText: {
     textAlign: 'center',

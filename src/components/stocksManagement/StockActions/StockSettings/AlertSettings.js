@@ -236,7 +236,7 @@ const AlertSettings = () => {
             onPress={() => setIsDropdownOpen(!isDropdownOpen)}>
             <Feather
               name={isDropdownOpen ? 'chevron-up' : 'chevron-down'}
-              size={16}
+              size={20}
               color="#8F939E"
             />
           </TouchableOpacity>

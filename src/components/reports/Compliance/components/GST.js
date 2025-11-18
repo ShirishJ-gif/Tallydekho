@@ -18,7 +18,7 @@ import ShareNew from '../../../../assets/icons/sharenew';
 
 const {width} = Dimensions.get('window');
 
-const GST = () => {
+const GSTScreen = () => {
   const navigation = useNavigation();
   const [selectedTab, setSelectedTab] = useState('GSTR-1');
   const [selectedItems, setSelectedItems] = useState([]); // 👈 track selected cards
@@ -386,4 +386,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default GST;
+export default GSTScreen;
