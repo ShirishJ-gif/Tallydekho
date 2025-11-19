@@ -1,108 +1,91 @@
 import React from 'react';
-import {
-  Modal,
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import CustomAnimatedModal from '../common/CustomAnimatedModal';
 
-const LedgerInformationModal = ({visible, onClose}) => {
+const transformLedgerData = data => {
+  if (!data) return {};
+
+  return {
+    GST: {
+      GSTIN: data.gstNumber || '',
+      'GST Rate': data.gstRate ? `${data.gstRate} %` : '',
+      'GST Type': data.gstTypeOfSupply || '',
+    },
+    CONTACT: {
+      'Contact Person': data.name || '',
+      Mobile: data.mobile || '',
+      Email: data.email || '',
+      Address: data.address || '',
+    },
+    BANK: {
+      Beneficiary: data.bankAccHolderName || '',
+      'Bank Name': data.bankName || '',
+      'Account Number': data.bankAccNumber || '',
+      IFSC: data.ifscCode || '',
+      Branch: data.bankBranchName || '',
+      SWIFT: data.swiftCode || '',
+    },
+    NARRATION: {
+      Notes: data.description || 'No additional notes.',
+    },
+  };
+};
+
+const LedgerInformationModal = ({visible, onClose, data}) => {
+  const info = React.useMemo(() => transformLedgerData(data), [data]);
+
   return (
-    <>
-      <Modal
-        visible={visible}
-        animationType="slide"
-        transparent
-        onRequestClose={onClose}>
-        <TouchableOpacity
-          activeOpacity={1}
-          style={styles.overlay}
-          onPress={onClose}>
-          <TouchableOpacity
-            activeOpacity={1}
-            style={styles.modalContent}
-            onPress={e => e.stopPropagation()}>
-            <View style={styles.headerRow}>
-              <MaterialIcons
-                name="info"
-                size={22}
-                color={Colors.primaryText}
-                style={{marginRight: 8}}
-              />
-              <Text style={styles.title}>Information</Text>
-              <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-                <MaterialIcons name="close" size={22} color={'#6F7C97'} />
-              </TouchableOpacity>
-            </View>
-            <ScrollView
-              style={{marginTop: 8}}
-              showsVerticalScrollIndicator={false}>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>GST</Text>
-                <Text style={styles.infoText}>GSTIN: 27ABCDE1234F2Z5</Text>
-                <Text style={styles.infoText}>GST Rate: 18 %</Text>
-                <Text style={styles.infoText}>HSN/SAC: 998313</Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>CONTACT</Text>
-                <Text style={styles.infoText}>
-                  Contact Person: Ashish Agarwal
-                </Text>
-                <Text style={styles.infoText}>Mobile: +91-9672222367</Text>
-                <Text style={styles.infoText}>Email: xyz@sample.com</Text>
-                <Text style={styles.infoText}>
-                  Address: Plot No. 11, Sitapura Industrial Area, Jaipur,
-                  Rajasthan - 302020 INDIA
-                </Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>BANK</Text>
-                <Text style={styles.infoText}>
-                  Beneficiary: ABC Traders Private Limited
-                </Text>
-                <Text style={styles.infoText}>Bank Name: ININI Bank</Text>
-                <Text style={styles.infoText}>Account Number: 123456789</Text>
-                <Text style={styles.infoText}>IFSC: HDFCO000123</Text>
-                <Text style={styles.infoText}>Branch: MI Road</Text>
-                <Text style={styles.infoText}>SWIFT: XYZ00099LM1</Text>
-              </View>
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>NARRATION</Text>
-                <Text style={styles.infoText}>
-                  Key distributor for Jaipur region and customers will make
-                  advance booking only. Also look at the transaction history and
-                  note that it is a sample data.
-                </Text>
-              </View>
-            </ScrollView>
-            <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Text style={styles.closeButtonText}>Close</Text>
-            </TouchableOpacity>
-          </TouchableOpacity>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      showCloseButton={false}
+      scrollable={true}>
+      {/* Custom Header with Icon */}
+      <View style={styles.headerRow}>
+        <Feather
+          name="info"
+          size={22}
+          color={Colors.primaryText}
+          style={{marginRight: 8}}
+        />
+        <Text style={styles.title}>Information</Text>
+        <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+          <Feather name="x" size={22} color={Colors.secondaryText} />
         </TouchableOpacity>
-      </Modal>
-    </>
+      </View>
+
+      {/* Content */}
+      <View style={{marginTop: 8}}>
+        {Object.entries(info).map(([section, details]) => (
+          <View key={section} style={styles.infoCard}>
+            <Text style={styles.infoTitle}>{section}</Text>
+
+            {section === 'NARRATION' ? (
+              <Text style={styles.infoText}>
+                {Object.values(details)[0]}
+              </Text>
+            ) : (
+              Object.entries(details).map(([label, value]) => (
+                <Text key={label} style={styles.infoText}>
+                  {label}: {value}
+                </Text>
+              ))
+            )}
+          </View>
+        ))}
+      </View>
+
+      {/* Close Button */}
+      <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+        <Text style={styles.closeButtonText}>Close</Text>
+      </TouchableOpacity>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.25)',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    maxHeight: '90%',
-    padding: 12,
-  },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -136,21 +119,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginBottom: 2,
   },
-  typeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  typeValue: {
-    fontWeight: 'bold',
-    fontSize: 13,
-    marginHorizontal: 2,
-  },
   closeButton: {
     backgroundColor: '#07624C',
     borderRadius: 8,
     paddingVertical: 12,
     alignItems: 'center',
+    marginTop: 10,
   },
   closeButtonText: {
     color: '#fff',

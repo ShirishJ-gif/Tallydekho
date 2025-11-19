@@ -22,7 +22,7 @@ export {default as CurrencyNumberFormat} from './Preferences/CurrencyNumberForma
 export {default as VoucherConfiguration} from './Preferences/VoucherConfiguration';
 
 // Integrations
-export {default as TallyERPSync} from './Integrations/TallyERPSync';
+export {default as TallyERPSync} from './Integrations/TallyPrimeSync';
 export {default as BankFeeds} from './Integrations/BankFeeds';
 export {default as EWayBill} from './Integrations/EWayBill';
 export {default as EInvoice} from './Integrations/EInvoice';

@@ -7,6 +7,7 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
+import {ActivityIndicator} from 'react-native';
 import Header from '../common/Header';
 import {useRoute, useNavigation} from '@react-navigation/native';
 import {PieChart} from 'react-native-svg-charts';
@@ -14,13 +15,69 @@ import Colors from '../../utils/Colors';
 import LedgerInformationModal from './LedgerInformationModal';
 import LedgerTilesList from './LedgerTilesList';
 import CustomCalendar from '../common/Calender';
-import { CustomBottomButton } from '../common';
+import {CustomBottomButton} from '../common';
+import apiService from '../../services/api/apiService';
+import {Logger} from '../../services/utils/logger';
+import {useAuth} from '../../hooks/useAuth';
+import {formatTallyDate, groupVouchersByMonth} from './helper';
 
 const LedgerDetails = () => {
   const route = useRoute();
   const navigation = useNavigation();
-  const {name, type, amount} = route.params || {};
+  const {ledger} = route.params || {};
   const [infoVisible, setInfoVisible] = React.useState(false);
+  const [ledgerData, setLedgerData] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const {selectedGuid, companies, selectedFY} = useAuth();
+
+  const fetchData = async () => {
+    const fromDate = formatTallyDate(selectedFY?.yearStart);
+    const toDate = formatTallyDate(selectedFY?.yearEnd);
+    
+
+    setLoading(true);
+    try {
+      const body = {
+        companyGuid: selectedGuid,
+        ledgerGuid: ledger?.guid,
+        fromDate,
+        toDate,
+      };
+
+      Logger.debug('Fetching ledger details', {
+        companyGuid: body.companyGuid,
+        ledgerGuid: body.ledgerGuid,
+      });
+
+      const response = await apiService.fetchLedgerDetails(body);
+
+      Logger.debug('Ledger details received', {
+        ledgerName: response?.data?.ledger?.name,
+        vouchersCount: response?.data?.ledger?.vouchers?.length,
+      });
+
+      // ✅ Correct Extraction
+      const ledgerObj = response?.data?.ledger;
+
+
+      setLedgerData(ledgerObj); 
+    } catch (err) {
+      Logger.error('Ledger details fetch error', err);
+      // Better error handling with new API service
+      if (err.isNetworkError) {
+        Logger.warn('Network error fetching ledger details');
+      } else if (err.isTimeout) {
+        Logger.warn('Request timed out');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    fetchData();
+  }, []);
 
   const pieData = [
     {
@@ -37,10 +94,20 @@ const LedgerDetails = () => {
     },
   ];
 
+  if (loading || !ledgerData) {
+    return (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
+  const grouped = ledgerData?.vouchers
+    ? groupVouchersByMonth(ledgerData.vouchers)
+    : [];
   return (
     <>
       <Header
-        title={name || 'Ledger Detail'}
+        title={ledger?.name || 'Ledger Detail'}
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
         onRightPress={() => setInfoVisible(true)}
@@ -59,29 +126,28 @@ const LedgerDetails = () => {
           <LedgerInformationModal
             visible={infoVisible}
             onClose={() => setInfoVisible(false)}
+            data={ledgerData}
           />
           <View style={styles.section}>
             <View style={styles.detailHeaderRow}>
-              <Text style={styles.detailTitle}>Detail</Text>
+              <Text style={styles.detailTitle}></Text>
               <TouchableOpacity style={styles.filterRow}>
                 <CustomCalendar label="Select Date Range" />
-                {/* <MaterialIcons
-                  name="filter-list"
-                  size={20}
-                  color={Colors.primaryText}
-                />
-                <Text style={styles.filterText}>Filter</Text> */}
               </TouchableOpacity>
             </View>
             <View style={styles.card}>
               <View style={styles.infoRowSingle}>
                 <Text style={styles.label}>Group</Text>
-                <Text style={styles.value}>{type}</Text>
+                <Text style={styles.value}>{ledgerData?.parent}</Text>
               </View>
+
               <View style={styles.infoRowSingle}>
                 <Text style={styles.label}>Closing Balance</Text>
-                <Text style={styles.amount}>{amount}</Text>
+                <Text style={styles.amount}>
+                  ₹ {Number(ledgerData?.closingBalance).toLocaleString('en-IN')}
+                </Text>
               </View>
+
               <PieChart
                 style={{height: 120, marginVertical: 10}}
                 data={pieData}
@@ -102,26 +168,37 @@ const LedgerDetails = () => {
             <View style={styles.statsCard}>
               <View style={styles.statsRowSingle}>
                 <Text style={styles.statsLabel}>Opening</Text>
-                <Text style={styles.statsValue}>50.4K</Text>
+                <Text style={styles.statsValue}>
+                  {ledgerData?.openingBalance}
+                </Text>
               </View>
               <View style={styles.statsRowSingle}>
                 <Text style={styles.statsLabel}>Closing</Text>
-                <Text style={styles.statsValue}>80.0k</Text>
+                <Text style={styles.statsValue}>
+                  ₹ {Number(ledgerData?.closingBalance).toLocaleString('en-IN')}
+                </Text>
               </View>
               <View style={styles.statsRowSingle}>
                 <Text style={styles.statsLabel}>Total Credit</Text>
-                <Text style={styles.statsValue}>87.7K</Text>
+                <Text style={styles.statsValue}>
+                  ₹ {Number(ledgerData?.totalCredit).toLocaleString('en-IN')}
+                </Text>
               </View>
               <View style={styles.statsRowSingle}>
                 <Text style={styles.statsLabel}>Total Debit</Text>
-                <Text style={styles.statsValue}>17.9K Dr</Text>
+                <Text style={styles.statsValue}>
+                  ₹ {Number(ledgerData?.totalDebit).toLocaleString('en-IN')}
+                </Text>
               </View>
               <View style={styles.statsRowSingle}>
                 <Text style={styles.statsLabel}>Vouchers</Text>
-                <Text style={styles.statsValue}>6</Text>
+                <Text style={styles.statsValue}>
+                  {ledgerData?.totalVouchers}
+                </Text>
               </View>
             </View>
-            <LedgerTilesList />
+
+            <LedgerTilesList tilesData={grouped} />
           </View>
         </ScrollView>
       </View>

@@ -7,16 +7,18 @@ import {
   Image,
   Animated,
   AppState,
+  Alert,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LinearGradient from 'react-native-linear-gradient';
 import {UIActivityIndicator} from 'react-native-indicators';
-import {BackHandler} from 'react-native';
 import BackgroundWrapper from '../components/common/Backgroundwrapper';
-import Logolight from '../components/common/LogoLight';
 import {globalStyles} from '../utils/Constants';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import {Logo} from '../components/common';
+import apiService from '../services/api/apiService';
+import {Logger} from '../services/utils/logger';
 
 const PairTallynew = ({navigation}) => {
   const progress = useRef(new Animated.Value(0)).current;
@@ -24,6 +26,118 @@ const PairTallynew = ({navigation}) => {
   const [loading, setLoading] = useState(false);
   const appState = useRef(AppState.currentState);
   const intervalRef = useRef(null);
+  const isSyncingRef = useRef(false);
+  const syncPromiseRef = useRef(null);
+
+  const syncPairingDetails = async () => {
+    if (isSyncingRef.current && syncPromiseRef.current) {
+      return syncPromiseRef.current;
+    }
+
+    isSyncingRef.current = true;
+    const syncPromise = (async () => {
+      try {
+        const localPairingStatus = await AsyncStorage.getItem('isPaired');
+        if (localPairingStatus !== 'true') {
+          await AsyncStorage.removeItem('pairedDevice');
+          return;
+        }
+
+        Logger.info('Syncing pairing details');
+
+        // Add timeout to prevent hanging
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Sync timeout')), 8000),
+        );
+
+        const response = await Promise.race([
+          apiService.fetchPairingDetails(),
+          timeoutPromise,
+        ]);
+
+        const device = response?.data?.device;
+
+        if (!device) {
+          Logger.warn('No device found in pairing response');
+          // Don't block navigation, just skip sync
+          return;
+        }
+
+        const syncTime = device?.lastSync ?? null;
+        const deviceCode = device?.code ?? null;
+
+        const stored = await AsyncStorage.getItem('pairedDevice');
+        const parsed = stored ? JSON.parse(stored) : {};
+
+        const updated = {
+          ...parsed,
+          ...(deviceCode ? {code: deviceCode} : {}),
+          lastSync: syncTime,
+        };
+
+        await AsyncStorage.setItem('pairedDevice', JSON.stringify(updated));
+        await AsyncStorage.setItem('isPaired', 'true');
+        Logger.info('Pairing details synced successfully', {
+          deviceCode,
+          syncTime,
+        });
+      } catch (error) {
+        Logger.error('Failed to sync pairing details', error);
+        // Don't block navigation on sync failure
+        if (error.message === 'Sync timeout') {
+          Logger.warn('Sync timed out - continuing anyway');
+        } else if (error.isNetworkError) {
+          Logger.warn('Network error during pairing sync - continuing anyway');
+        } else if (error.isUnauthorized || error.statusCode === 401) {
+          Logger.warn('Unauthorized - Device has been unpaired');
+          
+          // Clear pairing data
+          await AsyncStorage.removeItem('pairedDevice');
+          await AsyncStorage.setItem('isPaired', 'false');
+          await AsyncStorage.removeItem('authToken');
+          await AsyncStorage.removeItem('cachedCompanies');
+          await AsyncStorage.removeItem('hasFetchedCompanies');
+          
+          // Check if alert was already shown to prevent duplicates
+          const alertShown = await AsyncStorage.getItem('deviceUnpairedAlertShown');
+          
+          if (alertShown !== 'true') {
+            // Mark alert as shown
+            await AsyncStorage.setItem('deviceUnpairedAlertShown', 'true');
+            
+            // Show alert to user
+            Alert.alert(
+              'Device Unpaired',
+              'Your device has been unpaired. Please pair your device again to continue.',
+              [
+                {
+                  text: 'OK',
+                  onPress: () => {
+                    // Reset alert flag after delay
+                    setTimeout(async () => {
+                      await AsyncStorage.removeItem('deviceUnpairedAlertShown');
+                    }, 5000);
+                    Logger.info('Device unpaired - user acknowledged');
+                  },
+                },
+              ],
+              {cancelable: false},
+            );
+          }
+          
+          // Stop the progress and prevent navigation
+          throw error;
+        }
+        // Continue anyway - sync is not critical for navigation (except for 401)
+      } finally {
+        isSyncingRef.current = false;
+        syncPromiseRef.current = null;
+      }
+    })();
+
+    syncPromiseRef.current = syncPromise;
+    return syncPromise;
+  };
 
   // useEffect(() => {
   //     const backAction = () => {
@@ -50,8 +164,28 @@ const PairTallynew = ({navigation}) => {
             clearInterval(intervalRef.current);
             setLoading(true);
             setTimeout(async () => {
-              await AsyncStorage.setItem('onboardingDone', 'true');
-              navigation.replace('MainTabs');
+              Logger.info(
+                'Progress complete, syncing and navigating to MainTabs',
+              );
+              try {
+                await syncPairingDetails();
+                await AsyncStorage.setItem('onboardingDone', 'true');
+                Logger.info('Onboarding complete, navigating to MainTabs');
+                navigation.replace('MainTabs');
+              } catch (error) {
+                // If device was unpaired (401 error), don't navigate to MainTabs
+                if (error.isUnauthorized || error.statusCode === 401) {
+                  Logger.error('Cannot navigate - device was unpaired');
+                  // Alert is already shown in syncPairingDetails
+                  setLoading(false);
+                  // Don't navigate, user needs to pair again
+                } else {
+                  // For other errors, continue to MainTabs
+                  Logger.warn('Sync failed but continuing to MainTabs', error);
+                  await AsyncStorage.setItem('onboardingDone', 'true');
+                  navigation.replace('MainTabs');
+                }
+              }
             }, 2000);
             return 100;
           }
@@ -98,7 +232,7 @@ const PairTallynew = ({navigation}) => {
 
   return (
     <BackgroundWrapper>
-      <Logolight/>
+      <Logo marginTop={50} marginBottom={20} textColor="#fff" />
       <TextSemibold fontSize={36} color={Colors.white} style={styles.heading}>
         Pairing with Tally
       </TextSemibold>

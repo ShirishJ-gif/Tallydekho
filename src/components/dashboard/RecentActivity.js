@@ -59,11 +59,13 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.white,
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginTop: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   title: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
     color: '#111827',
     marginBottom: 16,

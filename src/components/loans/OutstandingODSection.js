@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import { Icons } from '../../utils/Icons';
 
 const OutstandingODSection = ({
   outstandingData = [],
@@ -13,7 +14,8 @@ const OutstandingODSection = ({
     <View key={item.month} style={styles.outstandingItem}>
       <View style={styles.itemLeft}>
         <View style={styles.itemIcon}>
-          <Feather name="dollar-sign" size={16} color="#666" />
+          {/* <Feather name="dollar-sign" size={16} color="#666" /> */}
+          <Icons.Payment/>
         </View>
         <View style={styles.itemInfo}>
           <Text style={styles.itemMonth}>{item.month}</Text>
@@ -46,7 +48,8 @@ const OutstandingODSection = ({
     <View key={item.id} style={styles.outstandingItem}>
       <View style={styles.itemLeft}>
         <View style={styles.itemIcon}>
-          <Feather name="settings" size={16} color="#666" />
+          {/* <Feather name="settings" size={16} color="#666" /> */}
+          <Icons.Like height={20} width={20} />
         </View>
         <View style={styles.itemInfo}>
           <Text style={styles.itemMonth}>{item.date}</Text>

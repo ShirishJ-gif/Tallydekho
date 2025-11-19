@@ -13,6 +13,7 @@ import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
 import TransferHistoryFilterModal from './TransferHistoryFilterModal';
 import Header from '../../../common/Header';
+import {Icons} from '../../../../utils/Icons';
 
 const TransferHistoryScreen = () => {
   const navigation = useNavigation();
@@ -428,7 +429,7 @@ const TransferHistoryScreen = () => {
               <View style={styles.routeRow}>
                 <View style={styles.routeSection}>
                   <View style={styles.routeIcon}>
-                    <Feather name="arrow-left" size={18} color="#8F939E" />
+                    <Icons.ArrowLeftRight />
                   </View>
                   <View style={styles.routeAndIdContainer}>
                     <Text style={styles.routeText}>

@@ -15,6 +15,7 @@ import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import Svg, {Circle, Path, Rect, Text as SvgText} from 'react-native-svg';
 import CustomBottomButton from '../../../common/BottomButton';
+import {SwipeableCards} from '../../../common';
 
 const ComplianceEWayBill = () => {
   const navigation = useNavigation();
@@ -84,6 +85,34 @@ const ComplianceEWayBill = () => {
     {action: '9 bills extended', time: '10 Jul 14:42'},
     {action: '1 bill cancelled', time: '10 Jul 14:42'},
   ];
+
+  const Cards = [
+    {
+      id: 'sales-today',
+      title: 'Pending Gen',
+      value: '33',
+    },
+    {
+      id: 'sales-week',
+      title: 'Errors',
+      value: '9',
+    },
+    {
+      id: 'sales-month',
+      title: 'Expiring',
+      value: '<24h 12',
+    },
+    {
+      id: 'sales-pending',
+      title: 'Generated',
+      value: '265',
+    },
+  ];
+
+  const handleCardPress = card => {
+    // Handle card press if needed
+    console.log('Card pressed:', card.title);
+  };
 
   const renderDonutChart = () => {
     const size = 120;
@@ -355,7 +384,7 @@ const ComplianceEWayBill = () => {
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
           {/* Filters */}
-          <View style={styles.filterContainer}>
+          {/* <View style={styles.filterContainer}>
             <View style={styles.filterItem}>
               <Text style={styles.filterLabel}>FY 2025-26</Text>
               <Ionicons name="chevron-down" size={16} color="#6B7280" />
@@ -364,13 +393,13 @@ const ComplianceEWayBill = () => {
               <Text style={styles.filterLabel}>Mode</Text>
               <Ionicons name="chevron-down" size={16} color="#6B7280" />
             </View>
-          </View>
+          </View> */}
 
           {/* Summary Cards */}
           <View
             style={{
               backgroundColor: '#fff',
-              padding: 12,
+              padding: 10,
               borderRadius: 12,
               borderWidth: 1,
               borderColor: Colors.border,
@@ -387,25 +416,27 @@ const ComplianceEWayBill = () => {
                 <Text style={styles.summaryValue}>{summaryData.errors}</Text>
               </View>
             </View>
-            <View style={{marginBottom: 16}}>
+            <View style={styles.summaryContainer}>
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryLabel}>Expiring</Text>
                 <Text style={styles.summaryValue}>{summaryData.expiring}</Text>
               </View>
-            </View>
-            {/* <View style={{marginBottom: 16}}>
+
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryLabel}>Generated</Text>
                 <Text style={styles.summaryValue}>{summaryData.generated}</Text>
               </View>
+            </View>
+            {/* <View style={{marginBottom: 10}}>
+              <SwipeableCards cards={Cards} onCardPress={handleCardPress} />
             </View> */}
 
             {/* Generated Button */}
-            <TouchableOpacity style={styles.generatedButton}>
+            {/* <TouchableOpacity style={styles.generatedButton}>
               <Text style={styles.generatedButtonText}>
-                Generated {summaryData.generated} {'>'}
+                Generated {summaryData.generated}
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Donut Chart */}
             <View style={styles.card}>{renderDonutChart()}</View>
@@ -440,6 +471,7 @@ const ComplianceEWayBill = () => {
       </View>
       <CustomBottomButton
         buttonText="View Details"
+        onPress={() => navigation.navigate('EWayBillList')}
         showSecondButton
         secondButtonText="Export"
         secondButtonColor="#F7F9FC"
@@ -455,7 +487,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    padding: 12,
+    padding: 10,
   },
   filterContainer: {
     flexDirection: 'row',
@@ -565,11 +597,12 @@ const styles = StyleSheet.create({
     maxHeight: 160,
   },
   scrollIndicator: {
-    marginTop: 8,
+    marginTop: 2,
     alignItems: 'center',
+    marginLeft: 20,
   },
   scrollTrack: {
-    width: 150,
+    width: 250,
     height: 4,
     backgroundColor: '#E5E7EB',
     borderRadius: 2,
@@ -626,13 +659,13 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   activityText: {
-    fontSize: 14,
-    color: '#1F2937',
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#667085',
+    fontWeight: '400',
   },
   activityTime: {
     fontSize: 12,
-    color: '#6B7280',
+    color: '#667085',
     fontWeight: '400',
   },
 });

@@ -3,67 +3,59 @@ import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
+import {Icons} from '../../../../utils/Icons';
+import Colors from '../../../../utils/Colors';
 
 const reports = [
   {
     id: '1',
     label: 'Stock Ledger',
-    icon: <Feather name="book" size={22} color="#6b7280" />,
+    icon: Icons.StockLedgerIcon,
     screen: 'stockLedger',
   },
   {
     id: '2',
     label: 'Valuation Summary',
-    icon: (
-      <MaterialCommunityIcons name="file-chart" size={22} color="#6b7280" />
-    ),
+    icon: Icons.ValuationSummaryIcon,
     screen: 'valuationSummary',
   },
   {
     id: '3',
     label: 'Expiry Schedule',
-    icon: <Feather name="calendar" size={22} color="#6b7280" />,
+    icon: Icons.ExpiryScheduleIcon,
     screen: 'expirySchedule',
   },
   {
     id: '4',
     label: 'Fast- vs Slow-Moving Analysis',
-    icon: (
-      <MaterialCommunityIcons name="speedometer" size={22} color="#6b7280" />
-    ),
+    icon: Icons.FastvsSlowIcon,
     screen: 'fastandSlowMoving',
   },
   {
     id: '5',
     label: 'Transfer History',
-    icon: (
-      <MaterialCommunityIcons name="truck-delivery" size={22} color="#6b7280" />
-    ),
+    icon: Icons.TransferHistoryIcon,
     screen: 'TransferHistoryScreen',
   },
   {
     id: '6',
     label: 'Stock Snapshot (as-of date)',
-    icon: <MaterialCommunityIcons name="camera" size={22} color="#6b7280" />,
+    icon: Icons.StockSnapshotIcon,
     screen: 'stockSnapshot',
   },
   {
     id: '7',
     label: 'Negative Stock Exceptions',
-    icon: (
-      <MaterialCommunityIcons
-        name="alert-circle-outline"
-        size={22}
-        color="#6b7280"
-      />
-    ),
+    icon: Icons.NegativeStockExceptionIcon,
     screen: 'negativeStockExceptions',
   },
 ];
 
-const ReportCard = ({label, icon, onPress}) => (
+const ReportCard = ({label, icon: Icon, onPress}) => (
   <TouchableOpacity style={styles.card} activeOpacity={0.8} onPress={onPress}>
-    <View style={styles.iconBox}>{icon}</View>
+    <View style={styles.iconCircle}>
+      <Icon width={20} height={20} />
+    </View>
     <Text style={styles.label}>{label}</Text>
     <Feather name="chevron-right" size={22} color="#9ca3af" />
   </TouchableOpacity>
@@ -105,23 +97,29 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 14,
+    paddingVertical: 12,
     paddingHorizontal: 10,
     backgroundColor: '#fff',
     borderRadius: 12,
-  },
-  iconBox: {
-    width: 28,
-    alignItems: 'center',
-    marginRight: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   label: {
     flex: 1,
     fontSize: 15,
     color: '#111827',
   },
+  iconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 21,
+    backgroundColor: '#ECEFF7',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
   separator: {
-    height: 12,
+    height: 8,
   },
 });
 

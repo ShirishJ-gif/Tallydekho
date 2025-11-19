@@ -1,13 +1,7 @@
 import React, {useState, useEffect} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  TextInput,
-} from 'react-native';
+import {View, Text, TouchableOpacity, TextInput} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import Colors from '../../../../utils/Colors';
+import StockSettingsStyles from './css/StockSettingsStyles';
 
 const AlertSettings = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -148,12 +142,12 @@ const AlertSettings = () => {
   ]);
 
   const renderChannelChips = (channels, channelType) => (
-    <View style={styles.chipContainer}>
+    <View style={StockSettingsStyles.chipContainer}>
       {channels.map((channel, index) => (
-        <View key={index} style={styles.chip}>
-          <Text style={styles.chipText}>{channel}</Text>
+        <View key={index} style={StockSettingsStyles.chipSmall}>
+          <Text style={StockSettingsStyles.chipText}>{channel}</Text>
           <TouchableOpacity
-            style={styles.chipRemove}
+            style={StockSettingsStyles.chipRemove}
             onPress={() => removeChannel(channel, channelType)}>
             <Feather name="x" size={12} color="#1A1A1A" />
           </TouchableOpacity>
@@ -164,16 +158,16 @@ const AlertSettings = () => {
 
   const renderCheckbox = (checkboxKey, label) => (
     <TouchableOpacity
-      style={styles.dropdownOption}
+      style={StockSettingsStyles.dropdownOptionNoBorder}
       onPress={() => toggleCheckbox(checkboxKey)}>
-      <View style={styles.checkboxRow}>
+      <View style={StockSettingsStyles.checkboxRow}>
         <View
           style={[
-            styles.checkbox,
+            StockSettingsStyles.checkbox,
             {
               backgroundColor: checkboxSelections[checkboxKey]
                 ? '#16C47F'
-                : Colors.white,
+                : '#FFFFFF',
               borderColor: checkboxSelections[checkboxKey]
                 ? '#16C47F'
                 : '#E0E0E0',
@@ -183,7 +177,7 @@ const AlertSettings = () => {
             <Feather name="check" size={16} color="#FFFFFF" />
           )}
         </View>
-        <Text style={styles.dropdownOptionText}>{label}</Text>
+        <Text style={StockSettingsStyles.dropdownOptionText}>{label}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -192,7 +186,7 @@ const AlertSettings = () => {
     if (!isOpen) return null;
 
     return (
-      <View style={styles.dropdownOptions}>
+      <View style={StockSettingsStyles.dropdownOptionsSmall}>
         {channelOptions.map(option => (
           <View key={`${prefix}-${option.key}`}>
             {renderCheckbox(`${prefix}${option.key}`, option.label)}
@@ -211,38 +205,38 @@ const AlertSettings = () => {
     prefix,
     showInput = false,
   ) => (
-    <View style={styles.alertSection}>
-      <Text style={styles.sectionTitle}>{title}</Text>
+    <View style={StockSettingsStyles.alertSection}>
+      <Text style={StockSettingsStyles.sectionTitle}>{title}</Text>
 
       {showInput && (
-        <View style={styles.inputRow}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Alert before</Text>
-            <View style={styles.combinedInput}>
+        <View style={StockSettingsStyles.inputRow}>
+          <View style={StockSettingsStyles.inputGroup}>
+            <Text style={StockSettingsStyles.label}>Alert before</Text>
+            <View style={StockSettingsStyles.combinedInput}>
               <TextInput
-                style={styles.numberInput}
+                style={StockSettingsStyles.numberInput}
                 value={expiryDays}
                 onChangeText={setExpiryDays}
                 keyboardType="numeric"
                 placeholder="30"
               />
-              <Text style={styles.unitText}>Days</Text>
+              <Text style={StockSettingsStyles.unitTextSimple}>Days</Text>
             </View>
           </View>
         </View>
       )}
 
-      <View style={styles.chipBox}>
-        <View style={styles.chipBoxHeader}>
-          <View style={styles.chipContainer}>
+      <View style={StockSettingsStyles.chipBox}>
+        <View style={StockSettingsStyles.chipBoxHeader}>
+          <View style={StockSettingsStyles.chipContainer}>
             {renderChannelChips(channels, channelType)}
           </View>
           <TouchableOpacity
-            style={styles.chevronButton}
+            style={StockSettingsStyles.chevronButtonSmall}
             onPress={() => setIsDropdownOpen(!isDropdownOpen)}>
             <Feather
               name={isDropdownOpen ? 'chevron-up' : 'chevron-down'}
-              size={16}
+              size={20}
               color="#8F939E"
             />
           </TouchableOpacity>
@@ -254,13 +248,15 @@ const AlertSettings = () => {
   );
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity style={styles.header} onPress={toggleExpanded}>
-        <View style={styles.headerLeft}>
-          <View style={styles.iconContainer}>
+    <View style={StockSettingsStyles.container}>
+      <TouchableOpacity
+        style={StockSettingsStyles.header}
+        onPress={toggleExpanded}>
+        <View style={StockSettingsStyles.headerLeft}>
+          <View style={StockSettingsStyles.iconContainer}>
             <Feather name="alert-circle" size={20} color="#6F7C97" />
           </View>
-          <Text style={styles.headerTitle}>Alert</Text>
+          <Text style={StockSettingsStyles.headerTitle}>Alert</Text>
         </View>
         <Feather
           name={isExpanded ? 'chevron-up' : 'chevron-down'}
@@ -270,7 +266,7 @@ const AlertSettings = () => {
       </TouchableOpacity>
 
       {isExpanded && (
-        <View style={styles.content}>
+        <View style={StockSettingsStyles.contentWithSmallPadding}>
           {renderAlertSection(
             'Expiry',
             expiryChannels,
@@ -303,161 +299,5 @@ const AlertSettings = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginBottom: 12,
-    overflow: 'hidden',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 12,
-    backgroundColor: '#fff',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1A1A1A',
-  },
-  content: {
-    padding: 12,
-    gap: 20,
-  },
-  alertSection: {
-    gap: 12,
-  },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#8F939E',
-  },
-  inputRow: {
-    flexDirection: 'row',
-    gap: 16,
-  },
-  inputGroup: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#8F939E',
-    marginBottom: 6,
-  },
-  combinedInput: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: '#FFFFFF',
-  },
-  numberInput: {
-    flex: 1,
-    fontSize: 14,
-    color: '#1A1A1A',
-    padding: 0,
-  },
-  unitText: {
-    fontSize: 14,
-    color: '#8F939E',
-    marginLeft: 8,
-  },
-  chipContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F0F4F9',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    gap: 6,
-  },
-  chipText: {
-    fontSize: 12,
-    color: '#1A1A1A',
-  },
-  chipRemove: {
-    padding: 2,
-  },
-
-  dropdownOptions: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    maxHeight: 250,
-    overflow: 'hidden',
-  },
-  dropdownOption: {
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-  },
-  dropdownOptionText: {
-    fontSize: 14,
-    color: '#1A1A1A',
-    marginLeft: 8,
-  },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
-    backgroundColor: Colors.white,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  chipBox: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    backgroundColor: '#FFFFFF',
-  },
-  chipBoxHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  chevronButton: {
-    padding: 4,
-    marginLeft: 8,
-  },
-});
 
 export default AlertSettings;

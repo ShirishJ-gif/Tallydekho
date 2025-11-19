@@ -28,14 +28,46 @@ const Header = ({
   rightIcon2Type = 'Feather',
   onRightPress2,
   rightIcon2Color = '#8F939E',
-  rightText = false, // 👈 new prop (default false)
-  rightTextStyle, // 👈 optional custom style for text
+  rightText = false,
+  rightTextStyle,
+
+  // 🔹 new size props with defaults
+  leftIconSize = 24,
+  rightIconSize = 24,
+  rightIcon2Size = 24,
+
+  showBackgroundContainer = false, // 🔹 default = false
 }) => {
   const navigation = useNavigation();
 
   const LeftIconComponent = iconSets[leftIconType] || Feather;
   const RightIconComponent = iconSets[rightIconType] || Feather;
   const RightIconComponent2 = iconSets[rightIcon2Type] || Feather;
+
+  // helper for rendering right icons (string = vector-icon, component = svg)
+  const renderRightIcon = (icon, IconComponent, color, onPress, size) => {
+    if (!icon) return null;
+
+    const iconElement =
+      typeof icon === 'string' ? (
+        <IconComponent name={icon} size={size} color={color} />
+      ) : (
+        (() => {
+          const SvgIcon = icon;
+          return <SvgIcon width={size} height={size} fill={color} />;
+        })()
+      );
+
+    return (
+      <TouchableOpacity onPress={onPress} style={styles.iconTouchable}>
+        {showBackgroundContainer ? (
+          <View style={[styles.iconBackground]}>{iconElement}</View>
+        ) : (
+          iconElement
+        )}
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <View
@@ -57,7 +89,11 @@ const Header = ({
                   }
                 }
           }>
-          <LeftIconComponent name={leftIcon} size={24} color={leftIconColor} />
+          <LeftIconComponent
+            name={leftIcon}
+            size={leftIconSize}
+            color={leftIconColor}
+          />
         </TouchableOpacity>
       </View>
 
@@ -74,25 +110,20 @@ const Header = ({
           <Text style={[styles.rightText, rightTextStyle]}>{rightText}</Text>
         ) : null}
 
-        {rightIcon && (
-          <TouchableOpacity
-            onPress={onRightPress}
-            style={{marginLeft: rightIcon2 ? 1 : 0}}>
-            <RightIconComponent
-              name={rightIcon}
-              size={24}
-              color={rightIconColor}
-            />
-          </TouchableOpacity>
+        {renderRightIcon(
+          rightIcon,
+          RightIconComponent,
+          rightIconColor,
+          onRightPress,
+          rightIconSize,
         )}
-        {rightIcon2 && (
-          <TouchableOpacity onPress={onRightPress2}>
-            <RightIconComponent2
-              name={rightIcon2}
-              size={24}
-              color={rightIcon2Color}
-            />
-          </TouchableOpacity>
+
+        {renderRightIcon(
+          rightIcon2,
+          RightIconComponent2,
+          rightIcon2Color,
+          onRightPress2,
+          rightIcon2Size,
         )}
       </View>
     </View>
@@ -105,8 +136,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.white,
-    paddingVertical: 20,
-    paddingHorizontal: 15,
+    paddingVertical: 16,
+    paddingHorizontal: 14,
   },
   headerBorder: {
     borderBottomWidth: 1,
@@ -115,6 +146,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     textAlign: 'center',
     flex: 1,
+    color:"#000"
   },
   rightIconContainer: {
     flexDirection: 'row',
@@ -128,8 +160,19 @@ const styles = StyleSheet.create({
     color: '#494D58',
   },
   leftIconContainer: {
-    minWidth: 54,
+    minWidth: 34,
     alignItems: 'flex-start',
+    justifyContent: 'center',
+  },
+  iconTouchable: {
+    marginLeft: 1, // 🔹 consistent space between icons
+  },
+  iconBackground: {
+    width: 32,
+    height: 32,
+    borderRadius: 18,
+    backgroundColor: '#F6F8FA', // or pass another prop if needed
+    alignItems: 'center',
     justifyContent: 'center',
   },
 });

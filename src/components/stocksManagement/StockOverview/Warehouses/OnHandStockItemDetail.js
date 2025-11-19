@@ -196,7 +196,7 @@ const OnHandStockItemDetail = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f6f8fa',
     paddingBottom: 12,
   },
   content: {

@@ -12,6 +12,7 @@ import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
+import {Checkbox} from '../../../Helper/HelperComponents';
 
 const DayBook = () => {
   const navigation = useNavigation();
@@ -247,6 +248,9 @@ const DayBook = () => {
             </TouchableOpacity>
             <Text style={styles.checkboxLabel}>Cr</Text>
           </View>
+
+          {/* <Checkbox label="DR" style={{marginBottom: 0, marginRight: 8}} />
+          <Checkbox label="CR" style={{marginBottom: 0}} /> */}
         </View>
 
         {/* View Selection */}
@@ -441,28 +445,28 @@ const styles = StyleSheet.create({
   },
   filtersContainer: {
     flexDirection: 'row',
-    gap: 12,
-    marginBottom: 12,
+    gap: 8,
+    marginBottom: 10,
     flexWrap: 'wrap',
   },
   filterItem: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.white,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
     borderRadius: 24,
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
-    minWidth: 110,
+    minWidth: 100,
     justifyContent: 'space-between',
   },
   filterItemContainer: {
     position: 'relative',
   },
   filterLabel: {
-    fontSize: 12,
+    fontSize: 10,
     color: '#6F7C97',
     fontWeight: '400',
   },
@@ -473,24 +477,15 @@ const styles = StyleSheet.create({
     right: 0,
     backgroundColor: Colors.white,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
     marginTop: 4,
     zIndex: 1000,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 5,
+    elevation: 3,
   },
   dropdownItem: {
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: Colors.border,
   },
   dropdownText: {
     fontSize: 12,
@@ -498,8 +493,9 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   dropdownTextSelected: {
-    color: '#10B981',
-    fontWeight: '600',
+    color: '#6F7C97',
+    fontWeight: '500',
+    fontSize: 12,
   },
   checkboxContainer: {
     flexDirection: 'row',
@@ -522,8 +518,8 @@ const styles = StyleSheet.create({
   viewSelectionContainer: {
     flexDirection: 'row',
     backgroundColor: '#F4F5FA',
-    borderRadius: 8,
-    padding: 8,
+    borderRadius: 22,
+    padding: 4,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -535,7 +531,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 12,
     paddingHorizontal: 12,
-    borderRadius: 6,
+    borderRadius: 20,
     gap: 8,
   },
   viewButtonActive: {
@@ -579,7 +575,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
+  
   },
   monthTitle: {
     fontSize: 14,

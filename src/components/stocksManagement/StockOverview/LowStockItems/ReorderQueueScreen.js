@@ -11,6 +11,7 @@ import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
+import {CustomBottomButton} from '../../../common';
 
 const ReorderQueueScreen = () => {
   const navigation = useNavigation();
@@ -185,52 +186,47 @@ const ReorderQueueScreen = () => {
   );
 
   return (
-    <View style={styles.container}>
-      {/* Custom Header */}
-      <Header
-        title="Reorder Queue"
-        leftIcon="chevron-left"
-        onLeftPress={() => navigation.goBack()}
-      />
+    <>
+      <View style={styles.container}>
+        {/* Custom Header */}
+        <Header
+          title="Reorder Queue"
+          leftIcon="chevron-left"
+          onLeftPress={() => navigation.goBack()}
+        />
 
-      {/* Reorder Items List */}
-      <FlatList
-        data={reorderItems}
-        renderItem={renderReorderItem}
-        keyExtractor={item => item.id}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.listContainer}
-        removeClippedSubviews={false}
-      />
-
-      {/* New Purchase Order Button */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity
-          style={styles.newPurchaseButton}
-          onPress={handleNewPurchaseOrder}
-          activeOpacity={0.8}>
-          <Text style={styles.buttonText}>New Purchase order</Text>
-        </TouchableOpacity>
+        {/* Reorder Items List */}
+        <FlatList
+          data={reorderItems}
+          renderItem={renderReorderItem}
+          keyExtractor={item => item.id}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.listContainer}
+          removeClippedSubviews={false}
+        />
       </View>
-    </View>
+      <CustomBottomButton
+        buttonText="New Purchase order"
+        onPress={handleNewPurchaseOrder}
+      />
+    </>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
+    backgroundColor: '#f6f8fa',
   },
   listContainer: {
     paddingHorizontal: 10,
     paddingTop: 12,
-    paddingBottom: 80, // Space for bottom button
   },
   itemCard: {
     backgroundColor: '#FFF',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: 12,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: Colors.border,
   },
@@ -321,28 +317,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#8F939E',
     fontWeight: '400',
-  },
-  buttonContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFF',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  newPurchaseButton: {
-    backgroundColor: '#07624C',
-    borderRadius: 8,
-    paddingVertical: 16,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });
 

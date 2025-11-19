@@ -7,7 +7,8 @@ import {
   FinancialMetricsSection,
   TransactionList,
 } from '../../components/financial';
-import {filterDataByStatusAndPeriod} from '../../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../../components/Helper/DateFilterHelper';
+import {Icons} from '../../utils/Icons';
 
 const Payables = () => {
   const navigation = useNavigation();
@@ -21,55 +22,45 @@ const Payables = () => {
       id: 1,
       title: 'Total Due',
       value: '₹1,25,000',
-      icon: 'file-text',
-      iconColor: '#3B82F6',
-      // screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹1,25,000',
+      icon: Icons.CashOnHand,
       change: '+18%',
     },
     {
       id: 2,
       title: '1-30d',
       value: '₹45,000',
-      icon: 'alert-circle',
-      iconColor: '#EF4444',
-      // screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹45,000',
+      icon: Icons.Calender,
       change: '+12%',
     },
     {
       id: 3,
       title: '31-60d',
       value: '₹65,000',
-      icon: 'calendar',
-      iconColor: '#10B981',
-      // screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹65,000',
+      icon: Icons.Calender,
       change: '+25%',
     },
     {
       id: 4,
       title: '61-90d',
       value: '₹55,000',
-      icon: 'clock',
-      iconColor: '#F59E0B',
-      // screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹55,000',
+      icon: Icons.Calender,
       change: '-8%',
     },
     {
       id: 5,
       title: '90+d',
       value: '₹1,85,000',
-      icon: 'trending-up',
-      iconColor: '#8B5CF6',
-      // screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹1,85,000',
+      icon: Icons.Calender,
       change: '+28%',
     },
   ];
@@ -193,10 +184,12 @@ const Payables = () => {
           selectedPeriod={selectedPeriod}
           setSelectedPeriod={setSelectedPeriod}
         />
-        <FinancialMetricsSection
-          cards={payablesCards}
-          onCardPress={handleCardPress}
-        />
+        <View style={{paddingBottom:10}}>
+          <FinancialMetricsSection
+            cards={payablesCards}
+            onCardPress={handleCardPress}
+          />
+        </View>
       </View>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={{padding: 12}}>

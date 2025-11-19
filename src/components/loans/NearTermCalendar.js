@@ -2,13 +2,15 @@ import React from 'react';
 import {View, StyleSheet, Text, ScrollView} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import {Icons} from '../../utils/Icons';
 
 const NearTermCalendar = ({calendarEvents = []}) => {
   const renderCalendarEvent = event => (
     <View key={event.id} style={styles.eventCard}>
       <View style={styles.eventLeft}>
         <View style={styles.eventIcon}>
-          <Feather name="github" size={16} color="#10B981" />
+          <Icons.BankGreen />
+          {/* <Feather name="github" size={16} color="#10B981" /> */}
         </View>
         <View style={styles.eventInfo}>
           <View style={{flexDirection: 'row', gap: 10}}>

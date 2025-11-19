@@ -7,7 +7,16 @@ import {
   Animated,
   Dimensions,
 } from 'react-native';
-import Svg, {Path, Line, Circle, Text as SvgText, Rect} from 'react-native-svg';
+import Svg, {
+  Path,
+  Line,
+  Circle,
+  Text as SvgText,
+  Rect,
+  Defs,
+  LinearGradient,
+  Stop,
+} from 'react-native-svg';
 import * as d3 from 'd3-shape';
 
 const {width: screenWidth} = Dimensions.get('window');
@@ -25,7 +34,7 @@ const DailyOutflowChart = ({
 
   // Memoize chart dimensions
   const chartDimensions = useMemo(() => {
-    const chartHeight = 120;
+    const chartHeight = 140;
     const chartWidth = screenWidth - 120;
     const maxY = Math.max(...data);
     const minY = Math.min(...data);
@@ -67,6 +76,20 @@ const DailyOutflowChart = ({
       .y(d => scales.yScale(d))
       .curve(d3.curveCatmullRom.alpha(0.5))(data);
   }, [data, scales]);
+
+  // Memoize area path for gradient fill
+  const areaPath = useMemo(() => {
+    if (data.length < 2) return '';
+
+    const area = d3
+      .area()
+      .x((d, i) => scales.xScale(i))
+      .y0(chartDimensions.chartHeight) // Bottom of chart
+      .y1(d => scales.yScale(d)) // Line data points
+      .curve(d3.curveCatmullRom.alpha(0.5));
+
+    return area(data);
+  }, [data, scales, chartDimensions.chartHeight]);
 
   // Memoize Y-axis labels
   const yAxisLabels = useMemo(() => {
@@ -268,8 +291,16 @@ const DailyOutflowChart = ({
 
       <View style={styles.chartContainer} {...panResponder.panHandlers}>
         <Svg
-          height={chartDimensions.chartHeight + 60}
+          height={chartDimensions.chartHeight + 50}
           width={chartDimensions.chartWidth + 80}>
+          {/* Gradient definition */}
+          <Defs>
+            <LinearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0%" stopColor="#10B981" stopOpacity="0.3" />
+              <Stop offset="100%" stopColor="#10B981" stopOpacity="0.05" />
+            </LinearGradient>
+          </Defs>
+
           {/* Grid lines */}
           {yAxisLabels.map((label, idx) => (
             <Line
@@ -296,6 +327,13 @@ const DailyOutflowChart = ({
               {label.label}
             </SvgText>
           ))}
+
+          {/* Area fill (gradient) */}
+          <Path
+            d={areaPath}
+            fill="url(#areaGradient)"
+            transform={`translate(40, 15)`}
+          />
 
           {/* Chart line */}
           <Path
@@ -395,10 +433,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   xAxisLabel: {
-    fontSize: 11,
-    color: '#777',
+    fontSize: 10,
+    color: '#8F939E',
     textAlign: 'center',
-    fontWeight: '500',
+    fontWeight: '400',
   },
   selectedXAxisLabel: {
     color: '#10B981',

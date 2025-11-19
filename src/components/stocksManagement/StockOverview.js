@@ -1,127 +1,185 @@
 import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
+import {Icons} from '../../utils/Icons';
+import apiService from '../../services/api/apiService';
+import {Logger} from '../../services/utils/logger';
+import {useAuth} from '../../hooks/useAuth';
 
-// Stock Metric Card Component
-const StockMetricCard = ({icon, title, data, onPress, isClickable = false}) => {
-  // Handle multi-line data by rendering each line
-  const renderData = () => {
-    if (Array.isArray(data)) {
-      return (
-        <View style={styles.dataRow}>
-          {data.map((line, index) => (
-            <Text key={index} style={styles.metricData}>
-              {line}
-            </Text>
-          ))}
-        </View>
-      );
-    }
-    return <Text style={styles.metricData}>{data}</Text>;
-  };
+const StockMetricCard = ({
+  IconComponent,
+  featherIcon,
+  title,
+  data,
+  onPress,
+  iconWidth = 28,
+  iconHeight = 28,
+}) => {
+  const renderData = () =>
+    Array.isArray(data) ? (
+      <View style={styles.dataRow}>
+        {data.map((line, idx) => (
+          <Text key={idx} style={styles.metricData}>
+            {line}
+          </Text>
+        ))}
+      </View>
+    ) : (
+      <Text style={styles.metricData}>{data}</Text>
+    );
 
-  const CardContent = () => (
-    <>
+  return (
+    <TouchableOpacity
+      style={styles.metricCard}
+      onPress={onPress}
+      activeOpacity={0.7}>
       <View style={styles.iconContainer}>
-        <Feather name={icon} size={24} color="#16C47F" />
+        {IconComponent ? (
+          <IconComponent width={iconWidth} height={iconHeight} />
+        ) : featherIcon ? (
+          <Feather name={featherIcon} size={iconWidth} color="#07624C" />
+        ) : null}
       </View>
       <View style={styles.metricContent}>
         <Text style={styles.metricTitle}>{title}</Text>
         {renderData()}
       </View>
-    </>
-  );
-
-  if (isClickable && onPress) {
-    return (
-      <TouchableOpacity
-        style={styles.metricCard}
-        onPress={onPress}
-        activeOpacity={0.7}>
-        <CardContent />
-      </TouchableOpacity>
-    );
-  }
-
-  return (
-    <View style={styles.metricCard}>
-      <CardContent />
-    </View>
+    </TouchableOpacity>
   );
 };
 
 const StockOverview = () => {
   const navigation = useNavigation();
+  const {selectedGuid} = useAuth();
 
-  const handleTotalStockPress = () => {
-    navigation.navigate('totalStock');
-  };
+  const [summary, setSummary] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const Shimmer = React.useMemo(() => createShimmerPlaceholder(LinearGradient), []);
 
-  const handleAgedInventoryPress = () => {
-    navigation.navigate('agingItems');
-  };
+  React.useEffect(() => {
+    if (!selectedGuid) return;
 
-  const handleLowStockItemsPress = () => {
-    navigation.navigate('reorderQueue');
-  };
+    const fetchSummary = async () => {
+      try {
+        console.log('Calling Stock Summary API with:', selectedGuid);
+        console.log(
+          'DEBUG FULL RESPONSE STRUCTURE:',
+          JSON.stringify(res, null, 2),
+        );
 
-  const handleFastMovingItemsPress = () => {
-    navigation.navigate('movementAnalytics');
-  };
+        const res = await apiService.fetchStockSummary(selectedGuid);
 
-  const handleWarehousesPress = () => {
-    navigation.navigate('warehousesList');
-  };
+        console.log('Stock Summary API Response:', res);
+        console.log('Warehouses:', res?.data?.summary?.warehouses);
+
+        setSummary(res?.data?.summary || null);
+      } catch (error) {
+        console.log('Stock Summary Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSummary();
+  }, [selectedGuid]);
+
+ if (loading) {
+   return (
+     <View style={styles.container}>
+       <View style={styles.metricsGrid}>
+         {Array.from({length: 5}).map((_, idx) => (
+           <View key={idx} style={styles.metricCard}>
+             <View style={styles.iconContainer}>
+               <Shimmer
+                 style={{width: 24, height: 24, borderRadius: 12}}
+                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+               />
+             </View>
+             <View style={styles.metricContent}>
+               <Shimmer
+                 style={{width: '45%', height: 12, borderRadius: 6, marginBottom: 8}}
+                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+               />
+               <Shimmer
+                 style={{width: '70%', height: 10, borderRadius: 6, marginBottom: 6}}
+                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+               />
+               <Shimmer
+                 style={{width: '55%', height: 10, borderRadius: 6}}
+                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+               />
+             </View>
+           </View>
+         ))}
+       </View>
+     </View>
+   );
+ }
+
+
+const metrics = [
+  {
+    Icon: Icons.Box,
+    title: 'Total Stock',
+    data: [
+      `QTY: ${summary?.actualQty ?? '--'}`,
+      `Value: ₹${summary?.amount ?? '--'}`,
+    ],
+    route: 'totalStock',
+  },
+  {
+    Icon: Icons.Home2,
+    title: 'Warehouses',
+    data: [`Total: ${summary?.warehouses?.length ?? '--'}`, `Utilization: --%`],
+    route: 'warehousesList',
+    iconWidth: 26,
+    iconHeight: 26,
+  },
+  {
+    Icon: Icons.LowStock,
+    title: 'Low-Stock Items',
+    data: summary?.lowStockCount ?? '--',
+    route: 'reorderQueue',
+  },
+  {
+    Icon: Icons.Inventory,
+    title: 'Aged Inventory',
+    data: ['--', '-- days'],
+    route: 'agingItems',
+  },
+  {
+    Icon: Icons.FastMoving,
+    title: 'Fast-Moving Items',
+    data: summary?.fastMovingCount ?? '--',
+    route: 'movementAnalytics',
+  },
+];
+
 
   return (
     <View style={styles.container}>
       <View style={styles.metricsGrid}>
-        {/* Total Stock Card */}
-        <StockMetricCard
-          icon="box"
-          title="Total Stock"
-          data={['QTY: 324.666', 'Value: ₹1300.00']}
-          onPress={handleTotalStockPress}
-          isClickable={true}
-        />
-
-        {/* Warehouses Card */}
-        <StockMetricCard
-          icon="home"
-          title="Warehouses"
-          data={['Total: 5', 'Utilization: 76%']}
-          onPress={handleWarehousesPress}
-          isClickable={true}
-        />
-
-        {/* Low Stock Items Card */}
-        <StockMetricCard
-          icon="trending-down"
-          title="Low-Stock Items"
-          data="12"
-          onPress={handleLowStockItemsPress}
-          isClickable={true}
-        />
-
-        {/* Aged Inventory Card */}
-        <StockMetricCard
-          icon="clock"
-          title="Aged Inventory"
-          data={['₹12500', '90 days']}
-          onPress={handleAgedInventoryPress}
-          isClickable={true}
-        />
-
-        {/* Fast Moving Items Card */}
-        <StockMetricCard
-          icon="repeat"
-          title="Fast-Moving Items"
-          data="130"
-          onPress={handleFastMovingItemsPress}
-          isClickable={true}
-        />
+        {metrics.map((m, idx) => (
+          <StockMetricCard
+            key={idx}
+            IconComponent={m.Icon}
+            title={m.title}
+            data={m.data}
+            iconWidth={m.iconWidth}
+            iconHeight={m.iconHeight}
+            onPress={m.route ? () => navigation.navigate(m.route) : null}
+          />
+        ))}
       </View>
     </View>
   );
@@ -134,9 +192,7 @@ const styles = StyleSheet.create({
     padding: 10,
     marginTop: 10,
   },
-  metricsGrid: {
-    gap: 8,
-  },
+  metricsGrid: {gap: 8},
   metricCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -154,30 +210,20 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 10,
     backgroundColor: Colors.white,
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  metricContent: {
-    flex: 1,
-  },
+  metricContent: {flex: 1},
   metricTitle: {
     fontSize: 14,
     fontWeight: '600',
     color: '#333',
     marginBottom: 2,
   },
-  metricData: {
-    fontSize: 12,
-    color: '#666',
-    lineHeight: 16,
-    marginBottom: 2,
-  },
-  dataRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
+  metricData: {fontSize: 12, color: '#666', lineHeight: 16, marginBottom: 2},
+  dataRow: {flexDirection: 'row', justifyContent: 'space-between'},
 });
 
 export default StockOverview;

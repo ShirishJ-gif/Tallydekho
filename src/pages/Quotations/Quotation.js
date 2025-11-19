@@ -1,6 +1,7 @@
 import React from 'react';
 import {StyleSheet, ScrollView} from 'react-native';
 import Header from '../../components/common/Header';
+<<<<<<< HEAD
 // import EntryType from '../../components/quotations/EntryType';
 // import QuotationsSummary from '../../components/quotations/Summary';
 // import TermsAndConditions from '../../components/quotations/Terms&Conditions';
@@ -10,6 +11,15 @@ import Colors from '../../utils/Colors';
 import EntryType from '../../components/Quotations/EntryType';
 import QuotationsSummary from '../../components/Quotations/Summary';
 import TermsAndConditions from '../../components/Quotations/Terms&Conditions';
+=======
+import EntryType from '../../components/Quotations/EntryType';
+import QuotationsSummary from '../../components/Quotations/Summary';
+import TermsAndConditions from '../../components/Quotations/Terms&Conditions';
+import AddLogisticsSection from '../../components/Quotations/AddLogistics';
+import BottomArea from '../../components/common/BottomArea';
+import Colors from '../../utils/Colors';
+import QuotationStyles from '../../components/Quotations/css/QuotationStyles';
+>>>>>>> invoices
 
 const Quotation = ({navigation}) => {
   return (
@@ -21,7 +31,7 @@ const Quotation = ({navigation}) => {
       />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={QuotationStyles.scrollContent}>
         <EntryType />
         <AddLogisticsSection />
         <QuotationsSummary />
@@ -36,11 +46,7 @@ const Quotation = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  scrollContent: {
-    padding: 8,
-    paddingBottom: 10,
-    backgroundColor: Colors.backgroundColorPrimary,
-  },
+  // All styles moved to QuotationStyles.js
 });
 
 export default Quotation;

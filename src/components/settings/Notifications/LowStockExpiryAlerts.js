@@ -17,7 +17,7 @@ import {
   Checkbox,
   RadioButton,
   NumberInput,
-} from '../../common/HelperComponents';
+} from '../../Helper/HelperComponents';
 import DatePicker from 'react-native-date-picker';
 
 const LowStockExpiryAlerts = () => {

@@ -11,7 +11,7 @@ import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
-import {Checkbox, NumberInput} from '../../common/HelperComponents';
+import {Checkbox, NumberInput} from '../../Helper/HelperComponents';
 
 const ComplianceReminders = () => {
   const navigation = useNavigation();

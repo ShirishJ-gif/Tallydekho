@@ -11,6 +11,7 @@ import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
+import RegisterStyles from './css/RegisterStyles';
 import RegisterComponent, {
   CommonCardRenderer,
   IconContainer,
@@ -173,9 +174,9 @@ const SalesRegister = () => {
         onLongPress={handleLongPress}
         statusConfig={statusConfig}
         iconConfig={iconConfig}>
-        <View style={styles.invoiceContent}>
+        <View style={RegisterStyles.content}>
           {/* Top row: Status + Reference */}
-          <View style={styles.invoiceHeader}>
+          <View style={RegisterStyles.header}>
             <StatusRow
               status={invoice.status}
               reference={invoice.reference}
@@ -184,17 +185,17 @@ const SalesRegister = () => {
           </View>
 
           {/* Second row: Icon + Customer + Amount */}
-          <View style={styles.invoiceMainRow}>
+          <View style={RegisterStyles.mainRow}>
             <IconContainer iconConfig={iconConfig}>
               <Feather name="arrow-down-left" size={16} color="#10B981" />
             </IconContainer>
-            <View style={styles.customerInfo}>
-              <Text style={styles.customerName}>{invoice.customer}</Text>
-              <Text style={styles.invoiceDate}>
+            <View style={RegisterStyles.info}>
+              <Text style={RegisterStyles.title}>{invoice.customer}</Text>
+              <Text style={RegisterStyles.date}>
                 {invoice.fullDate} | {invoice.time}
               </Text>
             </View>
-            <Text style={styles.invoiceAmount}>{invoice.amount}</Text>
+            <Text style={RegisterStyles.amount}>{invoice.amount}</Text>
           </View>
         </View>
       </CommonCardRenderer>
@@ -246,38 +247,6 @@ const SalesRegister = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  invoiceContent: {
-    flexDirection: 'column',
-    gap: 6,
-  },
-  invoiceMainRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  customerInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  customerName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: 4,
-  },
-  invoiceHeader: {
-    marginBottom: 4,
-  },
-  invoiceDate: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  invoiceAmount: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-  },
-});
+const styles = StyleSheet.create({});
 
 export default SalesRegister;

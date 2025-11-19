@@ -6,7 +6,7 @@ import Colors from '../../utils/Colors';
 const SyncScrollable = () => {
   const {width} = Dimensions.get('window');
   const BANNER_WIDTH = width * 0.92;
-  const BANNER_SPACING = 10;
+  const BANNER_SPACING = 18;
   const originalBanners = [1, 2, 3, 4]; // Original banner items
 
   const scrollViewRef = useRef(null);

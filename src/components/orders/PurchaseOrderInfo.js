@@ -14,6 +14,7 @@ import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import {peopleList} from '../../utils/Constants';
+import OrderStyles from './css/OrderStyles';
 
 const PurchaseOrderInfo = () => {
   const [poNumber, setPoNumber] = useState('');
@@ -40,9 +41,9 @@ const PurchaseOrderInfo = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.row}>
-        <View style={{marginLeft: 'auto', flexDirection: 'row', gap: 8}}>
+    <View style={OrderStyles.containerWithFlex}>
+      <View style={OrderStyles.row}>
+        <View style={[OrderStyles.marginLeftAuto, OrderStyles.flexRowGap8]}>
           <ToolTip label="Regular" />
           {/* <Text style={styles.label}>Regular</Text> */}
           <CustomSwitch />
@@ -50,57 +51,57 @@ const PurchaseOrderInfo = () => {
       </View>
 
       {/* PO Number */}
-      <View style={{marginTop: 0}}>
-        <Text style={styles.label}>PO Number</Text>
+      <View style={OrderStyles.marginTop0}>
+        <Text style={OrderStyles.label14}>PO Number</Text>
         <TextInput
           value={poNumber}
           onChangeText={setPoNumber}
           placeholder="Enter PO Number"
           placeholderTextColor={'#8F939E'}
-          style={styles.input}
+          style={OrderStyles.input}
         />
       </View>
 
       {/* PO Date & Due Date */}
-      <View style={styles.inputRow}>
-        <View style={styles.inputBox}>
-          <Text style={styles.label}>PO Date</Text>
+      <View style={OrderStyles.inputRowWithMargin}>
+        <View style={OrderStyles.inputBox}>
+          <Text style={OrderStyles.label14}>PO Date</Text>
           <TouchableOpacity
             onPress={() => handleDatePress('poDate')}
-            style={styles.iconInput}>
+            style={OrderStyles.iconInput}>
             <Icon name="calendar-outline" size={18} color="#8F939E" />
-            <Text style={styles.dateText}>
+            <Text style={OrderStyles.dateTextWithMargin}>
               {dateValues.poDate.toLocaleDateString('en-GB')}
             </Text>
             <Icon
               name="chevron-down-outline"
               size={20}
               color="#8F939E"
-              style={styles.chevronIcon}
+              style={OrderStyles.chevronIcon}
             />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.inputBox}>
-          <Text style={styles.label}>Due Date</Text>
+        <View style={OrderStyles.inputBox}>
+          <Text style={OrderStyles.label14}>Due Date</Text>
           <TouchableOpacity
             onPress={() => handleDatePress('dueDate')}
-            style={styles.iconInput}>
+            style={OrderStyles.iconInput}>
             <Icon name="calendar-outline" size={18} color="#8F939E" />
-            <Text style={styles.dateText}>
+            <Text style={OrderStyles.dateTextWithMargin}>
               {dateValues.dueDate.toLocaleDateString('en-GB')}
             </Text>
             <Icon
               name="chevron-down-outline"
               size={20}
               color="#8F939E"
-              style={styles.chevronIcon}
+              style={OrderStyles.chevronIcon}
             />
           </TouchableOpacity>
         </View>
       </View>
 
-      <View style={{marginTop: 2}}>
+      <View style={OrderStyles.marginTop2}>
         <SearchCustomer
           peopleList={peopleList}
           onCustomerSelect={customer => console.log('Selected:', customer)}
@@ -110,20 +111,20 @@ const PurchaseOrderInfo = () => {
       </View>
 
       {/* Expected Delivery Date */}
-      <View style={{marginTop: 12}}>
-        <Text style={styles.label}>Expected Delivery Date</Text>
+      <View style={OrderStyles.marginTop12}>
+        <Text style={OrderStyles.label14}>Expected Delivery Date</Text>
         <TouchableOpacity
           onPress={() => handleDatePress('expectedDate')}
-          style={styles.iconInput}>
+          style={OrderStyles.iconInput}>
           <Icon name="calendar-outline" size={18} color="#8F939E" />
-          <Text style={styles.dateText}>
+          <Text style={OrderStyles.dateTextWithMargin}>
             {dateValues.expectedDate.toLocaleDateString('en-GB')}
           </Text>
           <Icon
             name="chevron-down-outline"
             size={20}
             color="#8F939E"
-            style={styles.chevronIcon}
+            style={OrderStyles.chevronIcon}
           />
         </TouchableOpacity>
       </View>
@@ -150,58 +151,7 @@ const PurchaseOrderInfo = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 12,
-    marginTop: 2,
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-    flex: 1,
-    overflow: 'visible',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  label: {
-    marginBottom: 8,
-    fontSize: 14,
-    color: '#8F939E',
-  },
-  inputRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 8,
-  },
-  inputBox: {
-    width: '48%',
-  },
-  input: {
-    backgroundColor: Colors.white,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    borderColor: Colors.border,
-    borderWidth: 1,
-  },
-  iconInput: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderColor: Colors.border,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 10,
-  },
-  dateText: {
-    marginLeft: 10,
-    fontSize: 14,
-    color: '#000',
-  },
-  chevronIcon: {
-    marginLeft: 'auto',
-  },
+  // All styles moved to OrderStyles.js
 });
 
 export default PurchaseOrderInfo;

@@ -18,7 +18,10 @@ import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import TopSection from '../components/dashboard/common/TopSection';
 import MainContent from '../components/dashboard/common/MainContent';
-import {filterDataByStatusAndPeriod} from '../utils/DateFilterHelper';
+import {filterDataByStatusAndPeriod} from '../components/Helper/DateFilterHelper';
+import {Icons} from '../utils/Icons';
+import ScreenStyles from '../components/dashboard/css/ScreenStyles';
+import {FinancialMetricsSection} from '../components/financial';
 // import ErrorBoundary from '../common/ErrorBoundary';
 
 const ExpensesScreen = () => {
@@ -50,6 +53,7 @@ const ExpensesScreen = () => {
     }, [navigation]),
   );
 
+  
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -63,64 +67,33 @@ const ExpensesScreen = () => {
       id: 'expense-today',
       title: 'Today',
       value: '₹85.000',
-      iconColor: '#EF4444',
       change: '+15%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.Calender,
     },
     {
       id: 'expense-week',
-      title: 'This Week',
+      title: 'MTD',
       value: '₹245.500',
-      iconColor: '#F59E0B',
       change: '+8%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.CalenderDate,
     },
     {
       id: 'expense-month',
-      title: 'This Month',
+      title: 'YTD',
       value: '₹892.750',
-      iconColor: '#DC2626',
       change: '+12%',
       changeType: 'negative',
-      icon: 'calendar',
+      icon: Icons.CalenderYear,
     },
     {
       id: 'expense-pending',
-      title: 'Pending',
+      title: 'Cash Expenses',
       value: '₹45.200',
-      iconColor: '#F59E0B',
       change: '+3%',
       changeType: 'negative',
-      icon: 'clock',
-    },
-    {
-      id: 'expense-overdue',
-      title: 'Overdue',
-      value: '₹18.500',
-      iconColor: '#EF4444',
-      change: '+5%',
-      changeType: 'negative',
-      icon: 'alert-circle',
-    },
-    {
-      id: 'expense-total',
-      title: 'Total',
-      value: '₹1,286.950',
-      iconColor: '#DC2626',
-      change: '+11%',
-      changeType: 'negative',
-      icon: 'trending-down',
-    },
-    {
-      id: 'expense-average',
-      title: 'Average',
-      value: '₹95.850',
-      iconColor: '#F59E0B',
-      change: '+7%',
-      changeType: 'negative',
-      icon: 'bar-chart-2',
+      icon: Icons.Bill,
     },
   ];
 
@@ -292,200 +265,103 @@ const ExpensesScreen = () => {
   };
 
   const renderTransactionItem = item => (
-    <View style={styles.transactionCard}>
-      <View style={styles.transactionContent}>
-        <View style={styles.transactionLeft}>
-          <View style={styles.vendorIcon}>
+    <View style={ScreenStyles.transactionCard}>
+      <View style={ScreenStyles.transactionContent}>
+        <View style={ScreenStyles.transactionLeft}>
+          <View style={ScreenStyles.transactionIcon}>
             <Feather name="arrow-down-left" size={16} color="#10B981" />
           </View>
-          <View style={styles.vendorInfo}>
-            <View style={styles.vendorRow}>
-              <Text style={styles.vendorName}>{item.vendor}</Text>
-              <View style={styles.dotSeparator} />
-              <Text style={styles.referenceText}>{item.reference}</Text>
+          <View style={ScreenStyles.transactionInfo}>
+            <View style={ScreenStyles.transactionRow}>
+              <Text style={ScreenStyles.transactionName}>{item.vendor}</Text>
+              <View style={ScreenStyles.dotSeparator} />
+              <Text style={ScreenStyles.referenceText}>{item.reference}</Text>
             </View>
-            <Text style={styles.transactionDate}>
+            <Text style={ScreenStyles.transactionDate}>
               {item.fullDate} | {item.time}
             </Text>
           </View>
         </View>
-        <View style={styles.transactionRight}>
-          <Text style={styles.transactionAmount}>{item.amount}</Text>
+        <View style={ScreenStyles.transactionRight}>
+          <Text style={ScreenStyles.transactionAmount}>{item.amount}</Text>
         </View>
       </View>
     </View>
   );
 
   const renderCategoryItem = item => (
-    <View style={styles.categoryCard}>
-      <View style={styles.categoryLeft}>
-        <View style={[styles.categoryIcon, {backgroundColor: item.color}]}>
+    <View style={ScreenStyles.categoryCard}>
+      <View style={ScreenStyles.categoryLeft}>
+        <View
+          style={[ScreenStyles.categoryIcon, {backgroundColor: item.color}]}>
           <Feather name={item.icon} size={20} color="#fff" />
         </View>
-        <View style={styles.categoryInfo}>
-          <Text style={styles.categoryName}>{item.category}</Text>
+        <View style={ScreenStyles.categoryInfo}>
+          <Text style={ScreenStyles.categoryName}>{item.category}</Text>
         </View>
       </View>
-      <Text style={styles.categoryAmount}>{item.totalAmount}</Text>
+      <Text style={ScreenStyles.categoryAmount}>{item.totalAmount}</Text>
     </View>
   );
 
   return (
-    <ErrorBoundary>
-      <Header
-        title="Expense"
-        leftIcon="chevron-left"
-        rightIconType="Ionicons"
-        onLeftPress={() => {
-          if (navigation.canGoBack()) {
-            navigation.goBack();
-          } else {
-            navigation.navigate('MainTabs', {screen: 'dashboard'});
-          }
-        }}
-      />
-
-      {/* Top white section with filters and metrics */}
-      <TopSection
-        selectedPeriod={selectedPeriod}
-        setSelectedPeriod={setSelectedPeriod}
-        selectedStatus={selectedStatus}
-        setSelectedStatus={setSelectedStatus}
-        cards={expensesCards}
-        handleCardPress={handleCardPress}
-      />
-
-      {/* Main content section with white background */}
-      <ScrollView
-        style={styles.scrollView}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
-        <MainContent
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          recentData={filteredRecentExpenses}
-          topData={topCategories}
-          renderTransactionItem={renderTransactionItem}
-          renderTopItem={renderCategoryItem}
-          tab1Name="Recent Expenses"
-          tab2Name="Top Categories"
-          tab2Value="categories"
-          onViewAllRecent={() => navigation.navigate('expenseRegister')}
-          onViewAllTop={() =>
-            navigation.navigate('MainTabs', {screen: 'ledger'})
-          }
+    <View style={ScreenStyles.container}>
+      <ErrorBoundary>
+        <Header
+          title="Expense"
+          leftIcon="chevron-left"
+          rightIconType="Ionicons"
+          onLeftPress={() => {
+            if (navigation.canGoBack()) {
+              navigation.goBack();
+            } else {
+              navigation.navigate('MainTabs', {screen: 'dashboard'});
+            }
+          }}
         />
-      </ScrollView>
-    </ErrorBoundary>
+
+        {/* Top white section with filters and metrics */}
+        <View style={{zIndex: 1000}}>
+          <TopSection
+            selectedPeriod={selectedPeriod}
+            setSelectedPeriod={setSelectedPeriod}
+            selectedStatus={selectedStatus}
+            setSelectedStatus={setSelectedStatus}
+          />
+        </View>
+        <FinancialMetricsSection
+          cards={expensesCards}
+          onCardPress={handleCardPress}
+        />
+
+        {/* Main content section with white background */}
+        <ScrollView
+          style={ScreenStyles.scrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={ScreenStyles.scrollContent}>
+          <MainContent
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            recentData={filteredRecentExpenses}
+            topData={topCategories}
+            renderTransactionItem={renderTransactionItem}
+            renderTopItem={renderCategoryItem}
+            tab1Name="Recent Expenses"
+            tab2Name="Top Categories"
+            tab2Value="categories"
+            onViewAllRecent={() => navigation.navigate('expenseRegister')}
+            onViewAllTop={() =>
+              navigation.navigate('MainTabs', {screen: 'ledger'})
+            }
+          />
+        </ScrollView>
+      </ErrorBoundary>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 20,
-  },
-  transactionCard: {
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  referenceText: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#6B7280',
-  },
-  transactionContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  transactionLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  vendorIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F0F2F9',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  vendorInfo: {
-    flex: 1,
-  },
-  vendorRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  vendorName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-  },
-  dotSeparator: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: '#9CA3AF',
-    marginHorizontal: 8,
-  },
-  transactionDate: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  transactionRight: {
-    alignItems: 'flex-end',
-  },
-  transactionAmount: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-  },
-
-  categoryCard: {
-    borderRadius: 12,
-    padding: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  categoryLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  categoryIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  categoryInfo: {
-    flex: 1,
-  },
-  categoryName: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#111827',
-  },
-  categoryAmount: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#1F1F1F',
-  },
+  // All styles moved to ScreenStyles.js
 });
 
 export default ExpensesScreen;

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState , useEffect} from 'react';
 import {
   View,
   Text,
@@ -11,11 +11,29 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import Icon from 'react-native-vector-icons/Feather';
 import WhatsNewModal from './WhatsNewModal';
+import DeviceInfo from 'react-native-device-info';
 
 const AboutVersions = () => {
   const [blockScreenCapture, setBlockScreenCapture] = useState(false);
   const [shredTempFiles, setShredTempFiles] = useState(false);
   const [showWhatsNewModal, setShowWhatsNewModal] = useState(false);
+
+  const [deviceName, setDeviceName] = useState('');
+  const [applicationName, setApplicationName] = useState('');
+
+  useEffect(() => {
+    const fetchDeviceName = async () => {
+      const name = await DeviceInfo.getDeviceName();
+      setDeviceName(name);
+    };
+    fetchDeviceName();
+    const fetchAppName = async () => {
+      const appName = await DeviceInfo.getApplicationName();
+      setApplicationName(appName);
+    };
+    fetchAppName();
+  }, []);
+
 
   const handleCopyDiagnostics = () => {
     Alert.alert('Success', 'Diagnostics copied to clipboard');
@@ -46,11 +64,11 @@ const AboutVersions = () => {
               <Text style={styles.sectionTitle}>Environment</Text>
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Device:</Text>
-                <Text style={styles.infoValue}>iPhone 15 iOS 17.5</Text>
+                <Text style={styles.infoValue}>{deviceName}</Text>
               </View>
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>App ID:</Text>
-                <Text style={styles.infoValue}>9e:f1:71:...</Text>
+                <Text style={styles.infoValue}>{applicationName}</Text>
               </View>
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Current user:</Text>

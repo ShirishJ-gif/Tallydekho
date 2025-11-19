@@ -10,14 +10,17 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import ModalStyles from '../../../../utils/ModalStyles';
 
-const StockMovementModal = ({visible, onClose, item}) => {
+const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
   const [sourceRack, setSourceRack] = useState('');
   const [destinationRack, setDestinationRack] = useState('');
   const [onHandQty, setOnHandQty] = useState('');
   const [batchSerial, setBatchSerial] = useState('');
   const [transferQty, setTransferQty] = useState('');
   const [narration, setNarration] = useState('');
+  const [transferState, setTransferState] = useState('transfer'); // 'transfer', 'transferring', 'transferred'
 
   // Dropdown states
   const [showSourceRackDropdown, setShowSourceRackDropdown] = useState(false);
@@ -39,19 +42,38 @@ const StockMovementModal = ({visible, onClose, item}) => {
     'Regional Hub',
   ];
 
-  const handleTransfer = useCallback(() => {
-    // Handle transfer logic here
-    console.log('Transfer initiated:', {
-      item,
-      sourceRack,
-      destinationRack,
-      transferQty,
-      narration,
-    });
-    onClose();
-  }, [item, sourceRack, destinationRack, transferQty, narration, onClose]);
+  const handleTransfer = useCallback(async () => {
+    setTransferState('transferring');
+
+    // Simulate API call
+    setTimeout(() => {
+      setTransferState('transferred');
+      setTimeout(() => {
+        setTransferState('transfer');
+        console.log('Transfer initiated:', {
+          item,
+          sourceRack,
+          destinationRack,
+          transferQty,
+          narration,
+        });
+        onTransfer();
+        onClose();
+      }, 2000);
+    }, 1500);
+  }, [
+    item,
+    sourceRack,
+    destinationRack,
+    transferQty,
+    narration,
+    onTransfer,
+    onClose,
+  ]);
 
   const handleOutsidePress = useCallback(() => {
+    // Reset state when closing
+    setTransferState('transfer');
     onClose();
   }, [onClose]);
 
@@ -85,93 +107,98 @@ const StockMovementModal = ({visible, onClose, item}) => {
       statusBarTranslucent={true}
       hardwareAccelerated={true}>
       <TouchableOpacity
-        style={styles.modalOverlay}
+        style={ModalStyles.modalOverlay}
         activeOpacity={1}
         onPress={handleOutsidePress}>
         <TouchableOpacity
-          style={styles.modalContainer}
+          style={ModalStyles.modalContainer}
           activeOpacity={1}
           onPress={() => {}}>
           {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Stock Transfer</Text>
-            <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+          <View style={ModalStyles.header}>
+            <Text style={ModalStyles.headerTitle}>Stock Transfer</Text>
+            <TouchableOpacity style={ModalStyles.closeButton} onPress={onClose}>
               <Feather name="x" size={24} color="#666" />
             </TouchableOpacity>
           </View>
 
           <ScrollView
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
+            style={ModalStyles.content}
+            contentContainerStyle={ModalStyles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-            bounces={false}
-            scrollEventThrottle={16}>
+            bounces={true}
+            scrollEventThrottle={32}>
             {/* Item Information Card */}
-            <View style={styles.itemCard}>
-              <View style={styles.itemInfo}>
-                <View style={styles.itemIcon}>
+            <View style={ModalStyles.itemCard}>
+              <View style={ModalStyles.itemInfo}>
+                <View style={ModalStyles.itemIcon}>
                   <Feather name="box" size={20} color="#16C47F" />
                 </View>
-                <View style={styles.itemDetails}>
-                  <Text style={styles.itemName}>{item.name}</Text>
-                  <Text style={styles.itemId}>{item.productId}</Text>
+                <View style={ModalStyles.itemDetails}>
+                  <Text style={ModalStyles.itemName}>{item.name}</Text>
+                  <Text style={ModalStyles.itemId}>{item.productId}</Text>
                 </View>
               </View>
-              <View style={styles.itemStatus}>
-                <Text style={[styles.statusText, {color: item.statusColor}]}>
+              <View style={ModalStyles.itemStatus}>
+                <Text
+                  style={[ModalStyles.statusText, {color: item.statusColor}]}>
                   ▲ {item.status}
                 </Text>
-                <Text style={styles.stockQty}>12 Stock</Text>
+                <Text style={ModalStyles.stockQty}>12 Stock</Text>
               </View>
             </View>
 
             {/* Source Details */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Source Warehouse</Text>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Source Warehouse</Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() =>
                     setShowSourceWarehouseDropdown(!showSourceWarehouseDropdown)
                   }>
-                  <Feather
-                    name="home"
-                    size={16}
-                    color="#666"
-                    style={styles.fieldIcon}
-                  />
-                  <Text style={styles.selectedText}>
-                    Deltamas Logistics Center
-                  </Text>
+                  <View style={{flexDirection:'row'}}>
+                    <Feather
+                      name="home"
+                      size={16}
+                      color="#666"
+                      style={styles.fieldIcon}
+                    />
+                    <Text style={ModalStyles.dropdownText}>
+                      Deltamas Logistics Center
+                    </Text>
+                  </View>
                   <Feather name="chevron-down" size={16} color="#666" />
                 </TouchableOpacity>
 
                 {showSourceWarehouseDropdown && (
-                  <View style={styles.dropdownList}>
+                  <View style={ModalStyles.dropdownList}>
                     {warehouseOptions.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={styles.dropdownItem}
+                        style={ModalStyles.dropdownItem}
                         onPress={() => handleWarehouseSelect(warehouse, true)}>
-                        <Text style={styles.dropdownItemText}>{warehouse}</Text>
+                        <Text style={ModalStyles.dropdownItemText}>
+                          {warehouse}
+                        </Text>
                       </TouchableOpacity>
                     ))}
                   </View>
                 )}
               </View>
 
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Source Rack</Text>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>Source Rack</Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() =>
                     setShowSourceRackDropdown(!showSourceRackDropdown)
                   }>
                   <Text
                     style={[
-                      styles.dropdownText,
-                      !sourceRack && styles.placeholderText,
+                      ModalStyles.dropdownText,
+                      !sourceRack && ModalStyles.placeholderText,
                     ]}>
                     {sourceRack || 'Select rack'}
                   </Text>
@@ -179,24 +206,24 @@ const StockMovementModal = ({visible, onClose, item}) => {
                 </TouchableOpacity>
 
                 {showSourceRackDropdown && (
-                  <View style={styles.dropdownList}>
+                  <View style={ModalStyles.dropdownList}>
                     {rackOptions.map((rack, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={styles.dropdownItem}
+                        style={ModalStyles.dropdownItem}
                         onPress={() => handleRackSelect(rack, true)}>
-                        <Text style={styles.dropdownItemText}>{rack}</Text>
+                        <Text style={ModalStyles.dropdownItemText}>{rack}</Text>
                       </TouchableOpacity>
                     ))}
                   </View>
                 )}
               </View>
 
-              <View style={styles.rowGroup}>
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>On-hand Qty</Text>
+              <View style={ModalStyles.rowGroup}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>On-hand Qty</Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={onHandQty}
                     onChangeText={setOnHandQty}
                     keyboardType="numeric"
@@ -205,13 +232,15 @@ const StockMovementModal = ({visible, onClose, item}) => {
                   />
                 </View>
 
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>Batch / Serial Picker</Text>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>
+                    Batch / Serial Picker
+                  </Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={batchSerial}
                     onChangeText={setBatchSerial}
-                    placeholder="Enter batch number"
+                    placeholder="Enter batch no."
                     placeholderTextColor="#8F939E"
                   />
                 </View>
@@ -219,43 +248,45 @@ const StockMovementModal = ({visible, onClose, item}) => {
             </View>
 
             {/* Destination Details */}
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>
                   Destination Warehouse (required)
                 </Text>
                 <TouchableOpacity
-                  style={styles.dropdownField}
+                  style={ModalStyles.dropdownField}
                   onPress={() =>
                     setShowDestinationWarehouseDropdown(
                       !showDestinationWarehouseDropdown,
                     )
                   }>
-                  <Text style={styles.selectedText}>
+                  <Text style={ModalStyles.dropdownText}>
                     Deltamas Logistics Center
                   </Text>
                   <Feather name="chevron-down" size={16} color="#666" />
                 </TouchableOpacity>
 
                 {showDestinationWarehouseDropdown && (
-                  <View style={styles.dropdownList}>
+                  <View style={ModalStyles.dropdownList}>
                     {warehouseOptions.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={styles.dropdownItem}
+                        style={ModalStyles.dropdownItem}
                         onPress={() => handleWarehouseSelect(warehouse, false)}>
-                        <Text style={styles.dropdownItemText}>{warehouse}</Text>
+                        <Text style={ModalStyles.dropdownItemText}>
+                          {warehouse}
+                        </Text>
                       </TouchableOpacity>
                     ))}
                   </View>
                 )}
               </View>
 
-              <View style={styles.rowGroup}>
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>Destination Rack</Text>
+              <View style={ModalStyles.rowGroup}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>Destination Rack</Text>
                   <TouchableOpacity
-                    style={styles.dropdownField}
+                    style={ModalStyles.dropdownField}
                     onPress={() =>
                       setShowDestinationRackDropdown(
                         !showDestinationRackDropdown,
@@ -263,8 +294,8 @@ const StockMovementModal = ({visible, onClose, item}) => {
                     }>
                     <Text
                       style={[
-                        styles.dropdownText,
-                        !destinationRack && styles.placeholderText,
+                        ModalStyles.dropdownText,
+                        !destinationRack && ModalStyles.placeholderText,
                       ]}>
                       {destinationRack || 'Select rack'}
                     </Text>
@@ -272,29 +303,31 @@ const StockMovementModal = ({visible, onClose, item}) => {
                   </TouchableOpacity>
 
                   {showDestinationRackDropdown && (
-                    <View style={styles.dropdownList}>
+                    <View style={ModalStyles.dropdownList}>
                       {rackOptions.map((rack, index) => (
                         <TouchableOpacity
                           key={index}
-                          style={styles.dropdownItem}
+                          style={ModalStyles.dropdownItem}
                           onPress={() => handleRackSelect(rack, false)}>
-                          <Text style={styles.dropdownItemText}>{rack}</Text>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {rack}
+                          </Text>
                         </TouchableOpacity>
                       ))}
                     </View>
                   )}
                 </View>
 
-                <View style={styles.halfInputGroup}>
-                  <Text style={styles.inputLabel}>
+                <View style={ModalStyles.halfInputGroup}>
+                  <Text style={ModalStyles.inputLabel}>
                     Quantity to Transfer (required)
                   </Text>
                   <TextInput
-                    style={styles.textInput}
+                    style={ModalStyles.textInput}
                     value={transferQty}
                     onChangeText={setTransferQty}
                     keyboardType="numeric"
-                    placeholder="Enter transfer quantity"
+                    placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
                   />
                 </View>
@@ -302,10 +335,10 @@ const StockMovementModal = ({visible, onClose, item}) => {
             </View>
 
             {/* Narration */}
-            <View style={styles.section}>
-              <Text style={styles.inputLabel}>Narration</Text>
+            <View style={ModalStyles.section}>
+              <Text style={ModalStyles.inputLabel}>Narration</Text>
               <TextInput
-                style={[styles.textInput, styles.narrationInput]}
+                style={[ModalStyles.textInput, ModalStyles.narrationInput]}
                 value={narration}
                 onChangeText={setNarration}
                 multiline
@@ -317,19 +350,14 @@ const StockMovementModal = ({visible, onClose, item}) => {
           </ScrollView>
 
           {/* Transfer Button */}
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={styles.transferButton}
-              onPress={handleTransfer}>
-              <Feather
-                name="check"
-                size={20}
-                color="#FFF"
-                style={styles.buttonIcon}
-              />
-              <Text style={styles.transferButtonText}>Transferred</Text>
-            </TouchableOpacity>
-          </View>
+          <CustomBottomButtons
+            onSave={handleTransfer}
+            saveState={transferState}
+            saveButtonText="Transfer"
+            savingText="Transferring..."
+            savedText="Transferred"
+            showCancel={false}
+          />
         </TouchableOpacity>
       </TouchableOpacity>
     </Modal>
@@ -337,212 +365,8 @@ const StockMovementModal = ({visible, onClose, item}) => {
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%', // Reduced by 10% from 90%
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    marginTop: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
-  content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
-  },
-  scrollContent: {
-    paddingBottom: 10, // Add padding at the bottom for the button
-  },
-  itemCard: {
-    backgroundColor: '#FFF',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  itemInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  itemIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#16C47F',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  itemDetails: {
-    flex: 1,
-  },
-  itemName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 4,
-  },
-  itemId: {
-    fontSize: 12,
-    color: '#666',
-  },
-  itemStatus: {
-    alignItems: 'flex-end',
-  },
-  statusText: {
-    fontSize: 12,
-    fontWeight: '500',
-    marginBottom: 4,
-  },
-  stockQty: {
-    fontSize: 12,
-    color: '#666',
-  },
-  section: {
-    borderRadius: 12,
-  },
-  inputGroup: {
-    marginBottom: 12,
-  },
-  rowGroup: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-  },
-  halfInputGroup: {
-    flex: 0.48,
-  },
-  inputLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 8,
-  },
-  selectedField: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
   fieldIcon: {
     marginRight: 8,
-  },
-  selectedText: {
-    fontSize: 14,
-    color: '#333',
-    flex: 1,
-  },
-  dropdownField: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-    position: 'relative',
-  },
-  dropdownText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  placeholderText: {
-    color: '#8F939E',
-  },
-  textInput: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#111111',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    height: 50,
-  },
-  narrationInput: {
-    height: 130,
-    textAlignVertical: 'top',
-    marginBottom: 20,
-  },
-  buttonContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 14,
-    backgroundColor: '#FFF',
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  transferButton: {
-    backgroundColor: '#07624C',
-    borderRadius: 12,
-    paddingVertical: 16,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonIcon: {
-    marginRight: 8,
-  },
-  transferButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  dropdownList: {
-    position: 'absolute',
-    top: '100%',
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFF',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: 4,
-    maxHeight: 180,
-    zIndex: 1000,
-    elevation: 2,
-  },
-  dropdownItem: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  dropdownItemText: {
-    fontSize: 14,
-    color: '#111111',
   },
 });
 

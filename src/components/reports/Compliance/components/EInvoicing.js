@@ -396,19 +396,19 @@ const ComplianceEInvoicing = () => {
                 </Text>
               </View>
             </View>
-            {/* <View style={{marginBottom: 16}}>
+            <View style={{marginBottom: 16}}>
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryLabel}>Generated</Text>
                 <Text style={styles.summaryValue}>{summaryData.generated}</Text>
               </View>
-            </View> */}
+            </View>
 
             {/* Generated Button */}
-            <TouchableOpacity style={styles.generatedButton}>
+            {/* <TouchableOpacity style={styles.generatedButton}>
               <Text style={styles.generatedButtonText}>
-                Generated {summaryData.generated} {'>'}
+                Generated {summaryData.generated}
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* Donut Chart */}
             <View style={styles.card}>{renderDonutChart()}</View>
@@ -420,7 +420,12 @@ const ComplianceEInvoicing = () => {
             <View style={styles.card}>
               <Text style={styles.sectionTitle}>Error leaderboard</Text>
               {errorLeaderboard.map((item, index) => (
-                <View key={index} style={styles.errorItem}>
+                <View
+                  key={index}
+                  style={[
+                    styles.errorItem,
+                    index === errorLeaderboard.length - 1 && {marginBottom: 0},
+                  ]}>
                   <View style={styles.errorRank}>
                     <Text style={styles.errorText}>{item.rank}.</Text>
                     <Text style={styles.errorText}>{item.error}</Text>
@@ -437,7 +442,12 @@ const ComplianceEInvoicing = () => {
             <View style={styles.card}>
               <Text style={styles.sectionTitle}>Recent Activity</Text>
               {recentActivity.map((activity, index) => (
-                <View key={index} style={styles.activityItem}>
+                <View
+                  key={index}
+                  style={[
+                    styles.activityItem,
+                    index === recentActivity.length - 1 && {marginBottom: 0},
+                  ]}>
                   <Text style={styles.activityText}>{activity.action}</Text>
                   <Text style={styles.activityText}>{activity.time}</Text>
                 </View>
@@ -451,6 +461,8 @@ const ComplianceEInvoicing = () => {
       </View>
       <CustomBottomButton
         buttonText="View Details"
+        // onPress={() => navigation.navigate('eInvoices')}
+        onPress={() => navigation.navigate('EInvoicesList')}
         showSecondButton
         secondButtonText="Export"
         secondButtonColor="#F7F9FC"
@@ -534,7 +546,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginBottom: 12,
+    marginBottom: 10,
   },
   chartContainer: {
     alignItems: 'center',
@@ -602,7 +614,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
     marginBottom: 8,
     backgroundColor: '#fff',
     borderRadius: 8,
@@ -634,7 +646,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
     marginBottom: 8,
     backgroundColor: '#fff',
     borderRadius: 8,

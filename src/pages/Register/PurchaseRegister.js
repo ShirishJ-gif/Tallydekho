@@ -11,6 +11,7 @@ import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import ErrorBoundary from '../../components/common/ErrorBoundary';
+import RegisterStyles from './css/RegisterStyles';
 import RegisterComponent, {
   CommonCardRenderer,
   StatusRow,
@@ -173,9 +174,9 @@ const PurchaseRegister = () => {
         onLongPress={handleLongPress}
         statusConfig={statusConfig}
         iconConfig={iconConfig}>
-        <View style={styles.purchaseContent}>
+        <View style={RegisterStyles.content}>
           {/* Top row: Status + Reference */}
-          <View style={styles.purchaseHeader}>
+          <View style={RegisterStyles.header}>
             <StatusRow
               status={purchase.status}
               reference={purchase.reference}
@@ -184,17 +185,17 @@ const PurchaseRegister = () => {
           </View>
 
           {/* Second row: Icon + Vendor + Amount */}
-          <View style={styles.purchaseMainRow}>
+          <View style={RegisterStyles.mainRow}>
             <IconContainer iconConfig={iconConfig}>
               <Feather name="arrow-down-left" size={16} color="#10B981" />
             </IconContainer>
-            <View style={styles.vendorInfo}>
-              <Text style={styles.vendorName}>{purchase.vendor}</Text>
-              <Text style={styles.purchaseDate}>
+            <View style={RegisterStyles.info}>
+              <Text style={RegisterStyles.title}>{purchase.vendor}</Text>
+              <Text style={RegisterStyles.date}>
                 {purchase.fullDate} | {purchase.time}
               </Text>
             </View>
-            <Text style={styles.purchaseAmount}>{purchase.amount}</Text>
+            <Text style={RegisterStyles.amount}>{purchase.amount}</Text>
           </View>
         </View>
       </CommonCardRenderer>
@@ -246,38 +247,6 @@ const PurchaseRegister = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  purchaseContent: {
-    flexDirection: 'column',
-    gap: 6,
-  },
-  purchaseMainRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  vendorInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  vendorName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111827',
-    marginBottom: 4,
-  },
-  purchaseHeader: {
-    marginBottom: 4,
-  },
-  purchaseDate: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  purchaseAmount: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-  },
-});
+const styles = StyleSheet.create({});
 
 export default PurchaseRegister;

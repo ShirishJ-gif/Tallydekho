@@ -133,21 +133,6 @@ export const countries = [
   {code: '+505', name: 'Nicaragua', flag: '🇳🇮', language: 'Spanish'},
 ];
 
-export const categoryColors = {
-  Direct: '#3FA8D9',
-  Indirect: '#F56359',
-  'Online Sales': '#F9DC68',
-  'In-Store Sales': '#A757E9',
-  'B2B Orders': '#3FA8D9',
-  'Seasonal Promotions': '#F56359',
-  Purchases: '#FFC107',
-  'Raw Materials': '#F9DC68',
-  'Packaging Supplies': '#A757E9',
-  Others: '#F59B59',
-  'Inventory Restocking': '#3FA8D9',
-  'Vendor Services': '#F56359',
-};
-
 export const quickActions = [
   {
     id: '1',
@@ -179,7 +164,12 @@ export const quickActions = [
     icon: 'credit-card',
     iconBg: '#FF9900',
     iconBorderColor: '#B05400',
-    subOptions: ['Voucher'],
+    subOptions: [
+      'Payment Voucher',
+      'Receipt Voucher',
+      'Contra Voucher',
+      'Journal Voucher',
+    ],
   },
   {
     id: '5',
@@ -230,50 +220,6 @@ export const getStatusStyle = status => {
   }
 };
 
-export const financialMetrics = [
-  {
-    label: 'Receivables',
-    amount: '₹3,50,000',
-    change: '▲ +2% vs last month',
-    changeColor: '#11B996',
-  },
-  {
-    label: 'Payments',
-    amount: '₹3,50,000',
-    change: '▲ +2% vs last month',
-    changeColor: '#11B996',
-  },
-  {
-    label: 'Receipts',
-    amount: '₹4,50,000',
-    change: '▲ +2% vs last month',
-    changeColor: '#11B996',
-  },
-  {
-    label: 'Payables',
-    amount: '₹5,61,500',
-    change: '▼ -0.3% vs last month',
-    changeColor: '#F56359',
-  },
-  {
-    label: 'Bank Balances',
-    amount: '₹4,70,000',
-    change: '▲ +1% vs last month',
-    changeColor: '#11B996',
-  },
-  {
-    label: 'Cash in Hand',
-    amount: '₹130.00',
-    change: '▲ +3% vs last month',
-    changeColor: '#11B996',
-  },
-  {
-    label: 'Loans/ODs',
-    amount: '₹1,62,500',
-    change: '▼ -0.9% vs last month',
-    changeColor: '#F56359',
-  },
-];
 
 export const peopleList = [
   'Amit Sharma',

@@ -16,8 +16,6 @@ const TopSection = ({
   setSelectedPeriod,
   selectedStatus,
   setSelectedStatus,
-  cards,
-  handleCardPress,
 }) => {
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
 
@@ -45,7 +43,7 @@ const TopSection = ({
                 setSelectedPeriod(startDate);
               } else if (!startDate && !endDate) {
                 // Reset to default when both dates are null (cancel pressed)
-                setSelectedPeriod('June 25');
+                setSelectedPeriod('June 20');
               }
             }}
           />
@@ -80,9 +78,6 @@ const TopSection = ({
             )}
           </View>
         </View>
-
-        {/* Financial Metrics Section with Swipable Cards */}
-        <FinancialMetricsSection cards={cards} onCardPress={handleCardPress} />
       </View>
     </TouchableWithoutFeedback>
   );
@@ -92,13 +87,11 @@ const styles = StyleSheet.create({
   topSection: {
     backgroundColor: '#fff',
     padding: 12,
-    marginBottom: 10,
-    paddingBottom: 30,
+    marginBottom: 4,
   },
   filterSection: {
     flexDirection: 'row',
     gap: 12,
-    marginBottom: 12,
     paddingLeft: 0,
   },
   filterButton: {
@@ -108,7 +101,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F6F8FA',
     borderWidth: 1,
     borderColor: Colors.border,
     minWidth: 90,

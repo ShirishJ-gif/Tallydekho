@@ -9,6 +9,7 @@ import {
   DailyOutflowChart,
 } from '../../components/payments-receipts';
 import {FinancialMetricsSection} from '../../components/financial';
+import {Icons} from '../../utils/Icons';
 
 const Payments = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
@@ -20,9 +21,7 @@ const Payments = () => {
       id: 1,
       title: 'Today',
       value: '₹75,000',
-      icon: 'file-text',
-      iconColor: '#3B82F6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹75,000',
       change: '+12%',
@@ -31,9 +30,7 @@ const Payments = () => {
       id: 2,
       title: 'MTD',
       value: '₹25,000',
-      icon: 'alert-circle',
-      iconColor: '#EF4444',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹25,000',
       change: '+8%',
@@ -42,9 +39,7 @@ const Payments = () => {
       id: 3,
       title: 'YTD',
       value: '₹35,000',
-      icon: 'calendar',
-      iconColor: '#10B981',
-      // screen: 'CashDetailScreen',
+      icon: Icons.CalenderYear,
       label: 'Receivables',
       amount: '₹35,000',
       change: '+15%',
@@ -53,9 +48,7 @@ const Payments = () => {
       id: 4,
       title: 'Cash',
       value: '₹45,000',
-      icon: 'clock',
-      iconColor: '#F59E0B',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Calender,
       label: 'Receivables',
       amount: '₹45,000',
       change: '-5%',
@@ -64,9 +57,7 @@ const Payments = () => {
       id: 5,
       title: 'Bank',
       value: '₹95,000',
-      icon: 'trending-up',
-      iconColor: '#8B5CF6',
-      // screen: 'CashDetailScreen',
+      icon: Icons.Bank,
       label: 'Receivables',
       amount: '₹95,000',
       change: '+22%',
@@ -198,49 +189,60 @@ const Payments = () => {
   ];
 
   // Filter payments based on selected time filter
-  const getFilteredPayments = () => {
-    const today = new Date();
+const getFilteredPayments = () => {
+  const today = new Date();
 
-    return allRecentPayments.filter(payment => {
-      const paymentDate = new Date(payment.fullDate);
+  // Step 1: apply time filter
+  const timeFiltered = allRecentPayments.filter(payment => {
+    const paymentDate = new Date(payment.fullDate);
 
-      switch (selectedTimeFilter) {
-        case '7D':
-          // Last 7 days
-          const sevenDaysAgo = new Date(today);
-          sevenDaysAgo.setDate(today.getDate() - 7);
-          return paymentDate >= sevenDaysAgo && paymentDate <= today;
+    switch (selectedTimeFilter) {
+      case '7D':
+        const sevenDaysAgo = new Date(today);
+        sevenDaysAgo.setDate(today.getDate() - 7);
+        return paymentDate >= sevenDaysAgo && paymentDate <= today;
 
-        case '1M':
-          // Last 1 month - go back 1 month from today
-          const oneMonthAgo = new Date(today);
-          oneMonthAgo.setMonth(today.getMonth() - 1);
-          return paymentDate >= oneMonthAgo && paymentDate <= today;
+      case '1M':
+        const oneMonthAgo = new Date(today);
+        oneMonthAgo.setMonth(today.getMonth() - 1);
+        return paymentDate >= oneMonthAgo && paymentDate <= today;
 
-        case '3M':
-          // Last 3 months - go back 3 months from today
-          const threeMonthsAgo = new Date(today);
-          threeMonthsAgo.setMonth(today.getMonth() - 3);
-          return paymentDate >= threeMonthsAgo && paymentDate <= today;
+      case '3M':
+        const threeMonthsAgo = new Date(today);
+        threeMonthsAgo.setMonth(today.getMonth() - 3);
+        return paymentDate >= threeMonthsAgo && paymentDate <= today;
 
-        case '6M':
-          // Last 6 months - go back 6 months from today
-          const sixMonthsAgo = new Date(today);
-          sixMonthsAgo.setMonth(today.getMonth() - 6);
-          return paymentDate >= sixMonthsAgo && paymentDate <= today;
+      case '6M':
+        const sixMonthsAgo = new Date(today);
+        sixMonthsAgo.setMonth(today.getMonth() - 6);
+        return paymentDate >= sixMonthsAgo && paymentDate <= today;
 
-        default:
-          return true; // Show all if no filter selected
-      }
-    });
-  };
+      default:
+        return true;
+    }
+  });
+
+  // Step 2: apply category filter
+  if (selectedCategoryFilter === 'All') return timeFiltered;
+  return timeFiltered.filter(
+    payment => payment.method === selectedCategoryFilter,
+  );
+};
 
   const filteredPayments = getFilteredPayments();
 
+  const handleCardPress = card => {
+    // Handle card press if needed
+    console.log('Card pressed:', card.title);
+  };
+
   return (
     <>
-      <View style={{backgroundColor: '#fff', paddingTop: 16}}>
-        <FinancialMetricsSection cards={receivablesCards} />
+      <View style={{backgroundColor: '#fff', paddingTop: 10 , paddingBottom:10}}>
+        <FinancialMetricsSection
+          cards={receivablesCards}
+          onCardPress={handleCardPress}
+        />
       </View>
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -269,12 +271,10 @@ const Payments = () => {
               selectedFilter={selectedTimeFilter}
               setSelectedFilter={setSelectedTimeFilter}
             />
-
             <CategoryFilters
               selectedFilter={selectedCategoryFilter}
               setSelectedFilter={setSelectedCategoryFilter}
             />
-
             <TransactionList transactions={filteredPayments} type="payment" />
           </View>
         </View>
@@ -287,7 +287,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-    marginTop: 10,
   },
   recentPaymentSection: {
     backgroundColor: '#fff',

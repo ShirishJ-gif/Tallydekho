@@ -162,7 +162,7 @@ const WarehouseDetailScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f6f8fa',
   },
   scrollContent: {
     paddingBottom: 20,
@@ -191,14 +191,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   warehouseName: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '500',
     color: '#333',
     marginBottom: 4,
   },
   warehouseLocation: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 12,
+    color: '#667085',
+    fontWeight: '400',
   },
   stockCard: {
     backgroundColor: '#FFF',
@@ -211,16 +212,16 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   stockNumber: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 8,
+    marginBottom: 4,
   },
   stockTitle: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '400',
     color: '#667085',
-    marginBottom: 16,
+    marginBottom: 8,
   },
   stockDataRow: {
     flexDirection: 'row',
@@ -232,7 +233,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   stockDataValue: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 4,
@@ -252,9 +253,9 @@ const styles = StyleSheet.create({
   activitySection: {
     backgroundColor: '#FFF',
     borderRadius: 12,
-    margin: 12,
-    marginTop: 8,
     padding: 12,
+    marginHorizontal: 12,
+    marginBottom: 8,
     borderWidth: 1,
     borderColor: Colors.border,
   },
@@ -262,12 +263,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   activityTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: '#494D58',
   },
   activityItem: {
     flexDirection: 'row',
@@ -293,18 +294,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   activityType: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#333',
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#000000',
     marginBottom: 2,
   },
   activityReference: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
+    fontWeight: '400',
   },
   activityDate: {
     fontSize: 12,
-    color: '#666',
+    color: '#8F939E',
+    fontWeight: '500',
   },
 });
 

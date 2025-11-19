@@ -11,6 +11,7 @@ import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Svg, {Circle} from 'react-native-svg';
 import Header from '../../../common/Header';
+import Colors from '../../../../utils/Colors';
 
 const WarehousesListScreen = () => {
   const navigation = useNavigation();
@@ -207,7 +208,7 @@ const WarehousesListScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f6f8fa',
   },
   warehouseIconHeader: {
     alignItems: 'center',
@@ -264,6 +265,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   topRow: {
     flexDirection: 'row',
@@ -303,7 +306,7 @@ const styles = StyleSheet.create({
   },
   centerGraph: {
     alignItems: 'center',
-    marginTop:12,
+    marginTop: 12,
   },
   progressCircleContainer: {
     width: 100,

@@ -14,9 +14,6 @@ const StocksManagement = () => {
       <Header
         title="Stock Dashboard"
         leftIcon="chevron-left"
-        // rightIconType="Ionicons"
-        // rightIcon="filter"
-        onLeftPress={() => navigation.goBack()}
       />
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -36,8 +33,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     paddingHorizontal: 8,
-    paddingTop: 16,
-    paddingBottom: 20,
+    paddingTop: 10,
   },
 });
 

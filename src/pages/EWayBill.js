@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useMemo} from 'react';
 import {
   View,
   Text,
@@ -12,11 +12,16 @@ import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import CustomBottomButton from '../components/common/BottomButton';
+import {Icons} from '../utils/Icons';
+import {SwipeableCards} from '../components/common';
+import FilterRow from './Filterrow';
+import {FinancialMetricsSection} from '../components/financial';
 
-const EWayBill = ({navigation}) => {
+const EWayBillScreen = ({navigation}) => {
   const [selectedFY, setSelectedFY] = useState('FY 2025-26');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchText, setSearchText] = useState('');
+
   const [listData, setListData] = useState([
     {
       key: '1',
@@ -27,48 +32,88 @@ const EWayBill = ({navigation}) => {
       timestamp: '12 Jul 23:59',
       invoiceNumber: 'INV-30865',
       canExtend: true,
+      type: 'Paid',
     },
     {
       key: '2',
-      companyName: 'Maaruji Technologies Private Limited',
-      date: '10 Jul',
+      companyName: 'Tech Solutions Ltd',
+      date: '09 Jul',
       ewayBillNumber: 'EWB-10045679',
       status: 'Generated',
-      timestamp: '12 Jul 23:58',
+      timestamp: '11 Jul 22:30',
       invoiceNumber: 'INV-30866',
       canExtend: false,
+      type: 'Pending',
     },
     {
       key: '3',
-      companyName: 'Tech Solutions Ltd',
-      date: '09 Jul',
+      companyName: 'Digital Innovations Pvt Ltd',
+      date: '08 Jul',
       ewayBillNumber: 'EWB-10045680',
       status: 'Generated',
-      timestamp: '11 Jul 22:30',
+      timestamp: '10 Jul 20:45',
       invoiceNumber: 'INV-30867',
       canExtend: true,
+      type: 'Cancelled',
     },
     {
       key: '4',
-      companyName: 'Digital Innovations Pvt Ltd',
-      date: '09 Jul',
+      companyName: 'Maaruji Tech',
+      date: '07 Jul',
       ewayBillNumber: 'EWB-10045681',
       status: 'Generated',
-      timestamp: '11 Jul 21:15',
+      timestamp: '09 Jul 18:30',
       invoiceNumber: 'INV-30868',
       canExtend: false,
+      type: 'Paid',
     },
     {
       key: '5',
-      companyName: 'Maaruji Technologies Private Limited',
-      date: '08 Jul',
+      companyName: 'StartUp Pvt Ltd',
+      date: '06 Jul',
       ewayBillNumber: 'EWB-10045682',
       status: 'Generated',
-      timestamp: '10 Jul 20:45',
+      timestamp: '08 Jul 17:00',
       invoiceNumber: 'INV-30869',
       canExtend: true,
+      type: 'Pending',
     },
   ]);
+
+  // derived state based on filter
+  const filteredData = listData.filter(
+    item =>
+      (selectedFilter === 'All' || item.type === selectedFilter) &&
+      (item.companyName.toLowerCase().includes(searchText.toLowerCase()) ||
+        item.invoiceNumber.toLowerCase().includes(searchText.toLowerCase())),
+  );
+
+  const Cards = [
+    {
+      id: 'cards-amount',
+      title: 'Total Amount',
+      value: '₹4500',
+      change: '+18%',
+      changeType: 'positive',
+      icon: Icons.Calender,
+    },
+    {
+      id: 'cards-paid',
+      title: 'Paid',
+      value: '₹3500',
+      change: '+12%',
+      changeType: 'positive',
+      icon: Icons.CalenderDate,
+    },
+    {
+      id: 'cards-pending',
+      title: 'Pending',
+      value: '₹1,000',
+      change: '+22%',
+      changeType: 'positive',
+      icon: Icons.CalenderYear,
+    },
+  ];
 
   const handleExtendValidity = rowKey => {
     Alert.alert(
@@ -97,13 +142,17 @@ const EWayBill = ({navigation}) => {
           text: 'Yes, Cancel',
           style: 'destructive',
           onPress: () => {
-            // Handle cancel logic here
             const newData = listData.filter(item => item.key !== rowKey);
             setListData(newData);
           },
         },
       ],
     );
+  };
+
+  const CardPress = card => {
+    // Handle card press if needed
+    console.log('Card pressed:', card.title);
   };
 
   const renderItem = ({item}) => (
@@ -157,87 +206,48 @@ const EWayBill = ({navigation}) => {
     </View>
   );
 
-  const ListHeaderComponent = () => (
-    <>
-      {/* Filters Section */}
-      <View style={styles.filtersSection}>
-        <View style={styles.filterRow}>
-          <TouchableOpacity style={styles.filterButton}>
-            <Text style={styles.filterButtonText}>{selectedFY}</Text>
-            <Feather name="chevron-down" size={16} color="#6B7280" />
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.filterButton}>
-            <Text style={styles.filterButtonText}>{selectedFilter}</Text>
-            <Feather name="chevron-down" size={16} color="#6B7280" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Search Bar */}
-        <View style={styles.searchContainer}>
-          <Feather name="search" size={20} color="#9CA3AF" />
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search"
-            placeholderTextColor="#9CA3AF"
-            value={searchText}
-            onChangeText={setSearchText}
+  const ListHeaderComponent = useMemo(
+    () => (
+      <>
+        <View style={styles.filtersSection}>
+          <FilterRow
+            selectedFY={selectedFY}
+            selectedFilter={selectedFilter}
+            onFilterChange={setSelectedFilter}
+            onFYChange={setSelectedFY}
           />
-        </View>
 
-        {/* Status Overview */}
-        <View style={styles.statusSection}>
-          <View style={styles.statusRow}>
-            <View style={styles.statusItem}>
-              <View style={styles.statusBox}>
-                <Text style={styles.statusLabel}>Pending</Text>
-                <Text style={styles.statusCount}>17</Text>
-              </View>
-            </View>
-            <View style={styles.statusItem}>
-              <View style={styles.statusBox}>
-                <Text style={styles.statusLabel}>Cancelled</Text>
-                <Text style={styles.statusCount}>17</Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.buttonRow}>
-            <TouchableOpacity style={styles.generatedButton}>
-              <Text style={styles.generatedButtonText}>Generated 265</Text>
-              <Feather
-                name="chevron-right"
-                size={16}
-                color="#FFFFFF"
-                style={styles.arrowIcon}
-              />
-            </TouchableOpacity>
+          <View style={styles.searchContainer}>
+            <Feather name="search" size={20} color="#9CA3AF" />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search"
+              placeholderTextColor="#9CA3AF"
+              value={searchText}
+              onChangeText={setSearchText}
+            />
           </View>
         </View>
-      </View>
-    </>
+      </>
+    ),
+    [selectedFY, selectedFilter, searchText],
   );
 
   return (
     <>
       <View style={styles.container}>
-        <Header
-          title="E-Way Bill"
-          leftIcon="chevron-left"
-          onLeftPress={() => navigation.goBack()}
-        />
+        <Header title="E-Way Bill" leftIcon="chevron-left" />
+        {ListHeaderComponent}
+        <FinancialMetricsSection cards={Cards} onCardPress={CardPress} />
 
         <SwipeListView
           removeClippedSubviews={false}
-          data={listData}
+          data={filteredData} // 🔑 use filteredData instead of listData
+          keyExtractor={item => item.key}
           renderItem={renderItem}
           renderHiddenItem={renderHiddenItem}
-          ListHeaderComponent={ListHeaderComponent}
-          leftOpenValue={155}
-          rightOpenValue={-135}
-          previewRowKey={'0'}
-          previewOpenValue={-70}
-          previewOpenDelay={3000}
+          leftOpenValue={145}
+          rightOpenValue={-145}
           contentContainerStyle={styles.listContainer}
           showsVerticalScrollIndicator={false}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
@@ -257,29 +267,8 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   filtersSection: {
-    padding: 12,
-    marginBottom: 8,
-  },
-  filterRow: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 12,
-  },
-  filterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 8,
-  },
-  filterButtonText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#374151',
+    padding: 10,
+    zIndex: 10,
   },
   searchContainer: {
     flexDirection: 'row',
@@ -291,71 +280,12 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     gap: 6,
     backgroundColor: '#fff',
+    zIndex: 1,
   },
   searchInput: {
     flex: 1,
     fontSize: 16,
     color: '#111827',
-  },
-  statusSection: {
-    backgroundColor: '#FFFFFF',
-    padding: 12,
-    marginTop: 10,
-    borderRadius: 12,
-  },
-  statusRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-    gap: 12,
-  },
-  statusItem: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-  },
-  statusBox: {
-    backgroundColor: '#F3F4F6',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-    width: '100%',
-  },
-  buttonRow: {
-    alignItems: 'center',
-    width: '100%',
-  },
-  statusLabel: {
-    fontSize: 12,
-    color: '#8F939E',
-    fontWeight: '400',
-  },
-  statusCount: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111111',
-  },
-  generatedButton: {
-    backgroundColor: '#07624C',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  generatedButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  arrowIcon: {
-    marginLeft: 4,
   },
   billCard: {
     backgroundColor: '#FFFFFF',
@@ -364,6 +294,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 12,
     padding: 12,
+    marginTop: 8,
   },
   billLeft: {
     flexDirection: 'column',
@@ -418,7 +349,7 @@ const styles = StyleSheet.create({
     color: '#667085',
   },
   separator: {
-    height: 12,
+    height: 1,
   },
   rowBack: {
     alignItems: 'center',
@@ -466,4 +397,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default EWayBill;
+export default EWayBillScreen;

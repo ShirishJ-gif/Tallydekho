@@ -5,24 +5,24 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  StatusBar,
   Dimensions,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
-import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
+import {TextSemibold} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
+import ShareNew from '../../../../assets/icons/sharenew';
 
 const {width} = Dimensions.get('window');
 
-const GST = () => {
+const GSTScreen = () => {
   const navigation = useNavigation();
   const [selectedTab, setSelectedTab] = useState('GSTR-1');
+  const [selectedItems, setSelectedItems] = useState([]); // 👈 track selected cards
 
-  // Mock data
   const gstSummary = {
     gstCollected: '₹475 K',
     itcBalance: '₹392 K',
@@ -38,7 +38,7 @@ const GST = () => {
       companyName: 'Netaji Industries',
       date: '25 July 2025',
       amount: '₹360,000',
-      status: 'warning', // red triangle with exclamation
+      status: 'warning',
     },
     {
       id: 2,
@@ -47,7 +47,7 @@ const GST = () => {
       companyName: 'ABC Corporation',
       date: '24 July 2025',
       amount: '₹280,000',
-      status: 'success', // green checkmark
+      status: 'success',
     },
     {
       id: 3,
@@ -56,11 +56,26 @@ const GST = () => {
       companyName: 'XYZ Limited',
       date: '23 July 2025',
       amount: '₹195,000',
-      status: 'success', // green checkmark
+      status: 'success',
+    },
+    {
+      id: 4,
+      transactionId: 'XYD-0907C',
+      type: 'Sales',
+      companyName: 'XYZ Limited',
+      date: '23 July 2025',
+      amount: '₹195,000',
+      status: 'success',
     },
   ];
 
   const tabs = ['GSTR-1', 'GSTR-2A', 'GSTR-9', 'GSTR-4', 'GSTR-3B', 'GSTR-6'];
+
+  const toggleSelection = id => {
+    setSelectedItems(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id],
+    );
+  };
 
   const renderGSTSummary = () => (
     <View style={styles.gstSummaryCard}>
@@ -113,41 +128,51 @@ const GST = () => {
 
       {/* Transaction List */}
       <View style={styles.transactionsList}>
-        {gstTransactions.map(transaction => (
-          <View key={transaction.id} style={styles.transactionCard}>
-            {/* Top Header Section */}
-            <View style={styles.cardHeader}>
-              <Text style={styles.transactionId}>
-                {transaction.transactionId}
-              </Text>
-              <View style={styles.headerDot} />
-              <Text style={styles.transactionType}>{transaction.type}</Text>
-            </View>
-
-            {/* Main Content Section */}
-            <View style={styles.cardContent}>
-              {/* Left Icon */}
-              <View style={styles.iconContainer}>
-                {transaction.status === 'warning' ? (
-                  <Ionicons name="warning" size={16} color="#EF4444" />
-                ) : (
-                  <Ionicons name="checkmark" size={16} color="#6F7C97" />
-                )}
-              </View>
-
-              {/* Middle Text Block */}
-              <View style={styles.textBlock}>
-                <Text style={styles.companyName}>
-                  {transaction.companyName}
+        {gstTransactions.map(transaction => {
+          const isSelected = selectedItems.includes(transaction.id);
+          return (
+            <TouchableOpacity
+              key={transaction.id}
+              activeOpacity={0.9}
+              onPress={() => toggleSelection(transaction.id)}
+              onLongPress={() => toggleSelection(transaction.id)}
+              style={[
+                styles.transactionCard,
+                isSelected && {borderColor: '#16C47F', borderWidth: 1},
+              ]}>
+              {/* Top Header */}
+              <View style={styles.cardHeader}>
+                <Text style={styles.transactionId}>
+                  {transaction.transactionId}
                 </Text>
-                <Text style={styles.transactionDate}>{transaction.date}</Text>
+                <View style={styles.headerDot} />
+                <Text style={styles.transactionType}>{transaction.type}</Text>
               </View>
 
-              {/* Right Amount */}
-              <Text style={styles.transactionAmount}>{transaction.amount}</Text>
-            </View>
-          </View>
-        ))}
+              {/* Main Content */}
+              <View style={styles.cardContent}>
+                <View style={styles.iconContainer}>
+                  {transaction.status === 'warning' ? (
+                    <Ionicons name="warning" size={16} color="#EF4444" />
+                  ) : (
+                    <Ionicons name="checkmark" size={16} color="#6F7C97" />
+                  )}
+                </View>
+
+                <View style={styles.textBlock}>
+                  <Text style={styles.companyName}>
+                    {transaction.companyName}
+                  </Text>
+                  <Text style={styles.transactionDate}>{transaction.date}</Text>
+                </View>
+
+                <Text style={styles.transactionAmount}>
+                  {transaction.amount}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          );
+        })}
       </View>
     </View>
   );
@@ -157,12 +182,11 @@ const GST = () => {
       <Header
         title={'GST'}
         leftIcon={'chevron-left'}
-        onLeftPress={() => navigation.goBack()}
-        rightIcon={'share'}
-        onRightPress={() => {}}
+        rightIcon={ShareNew}
+        rightIconColor="#111"
       />
+
       <View style={styles.container}>
-        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
@@ -185,7 +209,11 @@ const GST = () => {
           {renderGSTLedger()}
         </ScrollView>
       </View>
-      <CustomBottomButton buttonText="Export" buttonColor="#07624C" />
+
+      {/* Bottom Buttons */}
+      {selectedItems.length > 0 && (
+        <CustomBottomButton buttonText="Share PDF / XLS" />
+      )}
     </>
   );
 };
@@ -209,16 +237,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Colors.white,
     paddingHorizontal: 12,
-    paddingVertical: 12,
-    borderRadius: 8,
+    paddingVertical: 8,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
   },
   filterText: {
-    fontSize: 14,
-    color: '#374151',
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#6F7C97',
+    fontWeight: '400',
   },
   gstSummaryCard: {
     backgroundColor: '#fff',
@@ -235,19 +263,18 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   summaryLabel: {
-    fontSize: 14,
-    color: '#6B7280',
+    fontSize: 12,
+    color: '#111',
     fontWeight: '500',
   },
   summaryValue: {
-    fontSize: 16,
-    color: '#111827',
+    fontSize: 12,
+    color: '#111',
     fontWeight: '600',
   },
   unmatchedButton: {
     backgroundColor: '#07624C',
     paddingVertical: 12,
-    paddingHorizontal: 12,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 8,
@@ -266,6 +293,7 @@ const styles = StyleSheet.create({
     color: '#111111',
     fontWeight: '500',
     marginBottom: 8,
+    marginLeft:2
   },
   tabsContainer: {
     marginBottom: 12,
@@ -293,6 +321,7 @@ const styles = StyleSheet.create({
   },
   transactionsList: {
     gap: 10,
+
   },
   transactionCard: {
     backgroundColor: '#fff',
@@ -357,4 +386,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default GST;
+export default GSTScreen;

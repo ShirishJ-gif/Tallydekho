@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
   },
   filterContainer: {
     flexDirection: 'row',
-    backgroundColor: '#F8F9FA',
+    backgroundColor: '#f4f5fa',
     borderRadius: 8,
     padding: 6,
     borderWidth: 1,

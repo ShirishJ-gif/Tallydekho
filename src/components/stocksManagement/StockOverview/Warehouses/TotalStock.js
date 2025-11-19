@@ -98,8 +98,9 @@ const TotalStock = () => {
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Summary Card */}
         <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>Total stock</Text>
           <Text style={styles.summaryNumber}>1042</Text>
+          <Text style={styles.summaryTitle}>Total stock</Text>
+
           <View style={styles.summaryRow}>
             <View style={styles.summaryItem}>
               <Text style={styles.summaryValue}>0.75</Text>
@@ -134,14 +135,6 @@ const TotalStock = () => {
 
         {/* Stock Items List */}
         <View style={styles.listContainer}>
-          {/* <View style={styles.listHeader}>
-            <Text style={styles.listTitle}>Stock Items</Text>
-            <TouchableOpacity style={styles.filterButton}>
-              <Feather name="filter" size={16} color="#666" />
-              <Text style={styles.filterText}>Filter</Text>
-            </TouchableOpacity>
-          </View> */}
-
           <FlatList
             data={filteredItems}
             removeClippedSubviews={false}
@@ -159,7 +152,7 @@ const TotalStock = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f6f8fa',
   },
   content: {
     flex: 1,
@@ -170,22 +163,22 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 12,
-    marginBottom: 16,
+    marginBottom: 10,
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
   },
   summaryTitle: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '400',
     color: '#667085',
     marginBottom: 8,
   },
   summaryNumber: {
-    fontSize: 32,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 16,
+    marginBottom: 4,
   },
   summaryRow: {
     flexDirection: 'row',
@@ -197,10 +190,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   summaryValue: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 4,
+    fontWeight: '600',
   },
   summaryLabel: {
     fontSize: 12,
@@ -232,33 +226,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333',
     marginLeft: 12,
-  },
-  listContainer: {
-    paddingBottom: 20,
-  },
-  listHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  listTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-  },
-  filterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    backgroundColor: '#F8F9FA',
-    borderRadius: 6,
-  },
-  filterText: {
-    fontSize: 12,
-    color: '#666',
-    marginLeft: 4,
   },
   stockItem: {
     flexDirection: 'row',
@@ -292,14 +259,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   itemName: {
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: '600',
     color: '#333',
     marginBottom: 2,
   },
   itemSku: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
     marginBottom: 2,
   },
   itemCategory: {
@@ -310,14 +277,15 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   itemValue: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: '#111111',
     marginBottom: 4,
   },
   itemQuantity: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 10,
+    color: '#667085',
+    fontWeight: '400',
   },
 });
 

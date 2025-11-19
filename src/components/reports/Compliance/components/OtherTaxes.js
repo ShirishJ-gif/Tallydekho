@@ -121,51 +121,49 @@ const OtherTaxes = () => {
     const isVAT = selectedTab === 'VAT';
 
     return (
-    
-        <View style={styles.financialGrid}>
-          {/* Row 1 */}
-          <View style={styles.financialRow}>
-            <View style={styles.financialItem}>
-              <Text style={styles.financialLabel}>{labels[0]}</Text>
-              <Text style={styles.financialValue}>
-                {financialData[labels[0]]}
-              </Text>
-            </View>
-            <View style={styles.financialItem}>
-              <Text style={styles.financialLabel}>{labels[1]}</Text>
-              <Text style={styles.financialValue}>
-                {financialData[labels[1]]}
-              </Text>
-            </View>
+      <View style={styles.financialGrid}>
+        {/* Row 1 */}
+        <View style={styles.financialRow}>
+          <View style={styles.financialItem}>
+            <Text style={styles.financialLabel}>{labels[0]}</Text>
+            <Text style={styles.financialValue}>
+              {financialData[labels[0]]}
+            </Text>
           </View>
-          {/* Row 2 */}
-          <View style={styles.financialRow}>
-            {!isVAT ? (
-              <>
-                <View style={styles.financialItem}>
-                  <Text style={styles.financialLabel}>{labels[2]}</Text>
-                  <Text style={styles.financialValue}>
-                    {financialData[labels[2]]}
-                  </Text>
-                </View>
-                <View style={styles.financialItem}>
-                  <Text style={styles.financialLabel}>{labels[3]}</Text>
-                  <Text style={styles.financialValue}>
-                    {financialData[labels[3]]}
-                  </Text>
-                </View>
-              </>
-            ) : (
-              <View style={styles.financialItemVAT}>
+          <View style={styles.financialItem}>
+            <Text style={styles.financialLabel}>{labels[1]}</Text>
+            <Text style={styles.financialValue}>
+              {financialData[labels[1]]}
+            </Text>
+          </View>
+        </View>
+        {/* Row 2 */}
+        <View style={styles.financialRow}>
+          {!isVAT ? (
+            <>
+              <View style={styles.financialItem}>
                 <Text style={styles.financialLabel}>{labels[2]}</Text>
                 <Text style={styles.financialValue}>
                   {financialData[labels[2]]}
                 </Text>
               </View>
-            )}
-          </View>
+              <View style={styles.financialItem}>
+                <Text style={styles.financialLabel}>{labels[3]}</Text>
+                <Text style={styles.financialValue}>
+                  {financialData[labels[3]]}
+                </Text>
+              </View>
+            </>
+          ) : (
+            <View style={styles.financialItemVAT}>
+              <Text style={styles.financialLabel}>{labels[2]}</Text>
+              <Text style={styles.financialValue}>
+                {financialData[labels[2]]}
+              </Text>
+            </View>
+          )}
         </View>
-     
+      </View>
     );
   };
 
@@ -293,11 +291,13 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   tab: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     marginRight: 4,
     borderRadius: 20,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#F6F8FA',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   selectedTab: {
     backgroundColor: Colors.white,
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     marginBottom: 12, // Added margin between rows
   },
   financialItem: {
-    width: (width - 64) / 2 - 6, // This width calculation is now relative to the row
+    width: (width - 50) / 2 - 6, // This width calculation is now relative to the row
     backgroundColor: '#F6F8FA',
     padding: 12,
     borderRadius: 8,
@@ -417,16 +417,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   activityTimestamp: {
-    fontSize: 12,
+    fontSize: 10,
     color: '#6B7280',
     fontWeight: '500',
   },
   sectionContainer: {
     marginBottom: 10,
-    borderWidth:1,
-    borderColor:Colors.border,
-    padding:12,
-    borderRadius:16
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 12,
+    borderRadius: 16,
   },
 });
 

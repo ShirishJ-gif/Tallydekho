@@ -311,7 +311,7 @@ const EWayBill = () => {
           saveState={saveState}
           saveButtonText="Verify"
           cancelButtonText="Cancel"
-          saveButtonColor="#10B981"
+          saveButtonColor="#07624C"
           cancelButtonColor="#F7F9FC"
           cancelTextColor="#374151"
           savingText="Verification..."

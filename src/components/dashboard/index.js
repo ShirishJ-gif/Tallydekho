@@ -1,7 +1,6 @@
 // Dashboard Components - Centralized Exports
 
 export {default as DashboardHeader} from './Header';
-export {default as OverviewCard} from './OverviewCard';
 export {default as NetCashCard} from './NetCashCard';
 export {default as DateRangeSelector} from './DateRangeSelector';
 export {default as SyncScrollable} from './SyncScrollable';

@@ -10,10 +10,11 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
+import {Icons} from '../../utils/Icons';
 
 const {width} = Dimensions.get('window');
-const CARD_WIDTH = width * 0.91;
-const CARD_SPACING =10;
+const CARD_WIDTH = width * 0.94;
+const CARD_SPACING = 12;
 
 const SwipeableCards = ({
   cards,
@@ -24,7 +25,7 @@ const SwipeableCards = ({
   autoScrollInterval = 3000,
   pauseOnTouch = true,
   loop = true,
-  showAutoScrollIndicator = false,
+  showIcon = true, // ✅ new prop for showing/hiding icons
 }) => {
   const navigation = useNavigation();
   const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
@@ -39,8 +40,7 @@ const SwipeableCards = ({
       id: 1,
       title: 'Receivables',
       value: '₹10,00,000',
-      icon: 'credit-card',
-      iconColor: '#8B5CF6',
+      icon: Icons.MoneyStack,
       screen: 'CashDetailScreen',
       label: 'Receivables',
       amount: '₹10,00,000',
@@ -50,8 +50,7 @@ const SwipeableCards = ({
       id: 2,
       title: 'Payments',
       value: '₹25,50,000',
-      icon: 'home',
-      iconColor: '#10B981',
+      icon: Icons.MoneyCard,
       screen: 'CashDetailScreen',
       label: 'Payments',
       amount: '₹25,50,000',
@@ -61,8 +60,7 @@ const SwipeableCards = ({
       id: 3,
       title: 'Receipts',
       value: '₹18,75,000',
-      icon: 'trending-up',
-      iconColor: '#F59E0B',
+      icon: Icons.Receipt, //
       screen: 'CashDetailScreen',
       label: 'Receipts',
       amount: '₹18,75,000',
@@ -72,8 +70,7 @@ const SwipeableCards = ({
       id: 4,
       title: 'Payables',
       value: '₹12,30,000',
-      icon: 'trending-down',
-      iconColor: '#EF4444',
+      icon: Icons.Payment, //
       screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹12,30,000',
@@ -83,8 +80,7 @@ const SwipeableCards = ({
       id: 5,
       title: 'Bank Balances',
       value: '₹45,20,000',
-      icon: 'package',
-      iconColor: '#06B6D4',
+      icon: Icons.CashStack, //
       screen: 'CashDetailScreen',
       label: 'Bank Balances',
       amount: '₹45,20,000',
@@ -94,8 +90,7 @@ const SwipeableCards = ({
       id: 6,
       title: 'Cash in Hand',
       value: '₹85,00,000',
-      icon: 'sunset',
-      iconColor: '#8B5CF6',
+      icon: Icons.Payment, //
       screen: 'CashDetailScreen',
       label: 'Cash in Hand',
       amount: '₹85,00,000',
@@ -105,8 +100,7 @@ const SwipeableCards = ({
       id: 7,
       title: 'Loans/ODs',
       value: '₹2,15,00,000',
-      icon: 'dollar-sign',
-      iconColor: '#10B981',
+      icon: Icons.MoneyFile,
       screen: 'CashDetailScreen',
       label: 'Loans/ODs',
       amount: '₹2,15,00,000',
@@ -260,7 +254,7 @@ const SwipeableCards = ({
       setTimeout(() => {
         setIsUserScrolling(false);
         setIsPaused(false);
-      }, 1500); // Increased delay to ensure smooth transition
+      }, 2100); // Increased delay to ensure smooth transition
     }
   }, [pauseOnTouch]);
 
@@ -334,10 +328,12 @@ const SwipeableCards = ({
             onPress={() => handleCardPress(card)}
             activeOpacity={0.8}>
             {/* Card Icon */}
-            <View
-              style={[styles.iconContainer, {backgroundColor: card.iconColor}]}>
-              <Feather name={card.icon} size={24} color={Colors.white} />
-            </View>
+            {showIcon && card.icon && (
+              <View
+                style={[styles.iconContainer, {backgroundColor: '#F4F5FA'}]}>
+                <card.icon {...(card.iconSize || {width: 20, height: 20})} />
+              </View>
+            )}
 
             {/* Card Content */}
             <View style={styles.cardContent}>
@@ -383,54 +379,6 @@ const SwipeableCards = ({
           </TouchableOpacity>
         ))}
       </ScrollView>
-
-      {/* Pagination Dots */}
-      <View style={styles.paginationContainer}>
-        {originalCards.map((card, index) => (
-          <TouchableOpacity
-            key={`pagination-${card.id || index}`}
-            style={[
-              styles.paginationDot,
-              index === realActiveIndex && styles.activePaginationDot,
-            ]}
-            onPress={() => {
-              // Stop current auto-scroll
-              stopAutoScroll();
-              setIsPaused(true);
-              setIsUserScrolling(true);
-
-              // Calculate the real index (accounting for clone at beginning)
-              const targetIndex =
-                loop && originalCards.length > 1 ? index + 1 : index;
-
-              // Scroll to selected index
-              scrollToIndex(targetIndex);
-              setActiveIndex(targetIndex);
-
-              // Resume auto-scroll after a longer delay
-              setTimeout(() => {
-                setIsUserScrolling(false);
-                setIsPaused(false);
-              }, 2500);
-            }}
-          />
-        ))}
-
-        {/* Auto-scroll indicator */}
-        {autoScroll && showAutoScrollIndicator && originalCards.length > 1 && (
-          <View style={styles.autoScrollIndicator}>
-            <View
-              style={[
-                styles.autoScrollDot,
-                (isPaused || isUserScrolling) && styles.pausedDot,
-              ]}
-            />
-            <Text style={styles.autoScrollText}>
-              {isPaused || isUserScrolling ? 'Paused' : 'Auto-scroll'}
-            </Text>
-          </View>
-        )}
-      </View>
     </View>
   );
 };
@@ -444,7 +392,7 @@ const styles = StyleSheet.create({
   },
   card: {
     width: CARD_WIDTH,
-    backgroundColor: Colors.white,
+    backgroundColor: '#fff',
     borderRadius: 16,
     padding: 12,
     marginRight: CARD_SPACING,
@@ -464,6 +412,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   cardContent: {
     flex: 1,
@@ -473,12 +423,12 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#494D58',
+    color: '#000',
   },
   cardValue: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#111827',
+    color: '#000',
   },
   valueSection: {
     flexDirection: 'row',

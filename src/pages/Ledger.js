@@ -6,10 +6,12 @@ import LedgerCreationModal from '../components/ledger/LedgerCreationModal';
 import LedgerFilterModal from '../components/ledger/LedgerFilterModal';
 import Colors from '../utils/Colors';
 
-const Ledger = ({navigation}) => {
+
+const Ledger = ({navigation, route}) => {
   const [showCreation, setShowCreation] = React.useState(false);
   const [showFilter, setShowFilter] = React.useState(false);
   const [filterData, setFilterData] = React.useState(null);
+  const initialFilterType = route?.params?.filterType || null;
 
   return (
     <>
@@ -19,12 +21,16 @@ const Ledger = ({navigation}) => {
         rightIcon={'add'}
         rightIcon2Type="Ionicons"
         rightIcon2={'filter'}
+        rightIcon2Size={18}
         onRightPress={() => setShowCreation(true)}
         onRightPress2={() => setShowFilter(true)}
+        showBackgroundContainer
       />
       <View style={styles.container}>
-        <LedgerBody filterData={filterData} />
+        <LedgerBody filterData={filterData} filterType={initialFilterType} />
       </View>
+
+    
       <LedgerCreationModal
         visible={showCreation}
         onClose={() => setShowCreation(false)}
@@ -41,7 +47,7 @@ const Ledger = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F8FA',
+    backgroundColor: Colors.backgroundColorPrimary,
     paddingTop: 10,
     paddingHorizontal: 8,
     paddingBottom: 6,

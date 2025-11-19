@@ -24,7 +24,10 @@ const CustomSwitchTwo = ({isOn = false, onToggle = () => {}}) => {
   });
 
   return (
-    <TouchableOpacity activeOpacity={1} onPress={onToggle}>
+    <TouchableOpacity
+      activeOpacity={1}
+      onPress={() => onToggle(!isOn)} // send the toggled value
+    >
       <Animated.View
         style={[
           styles.switchContainer,

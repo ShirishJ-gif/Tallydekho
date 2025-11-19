@@ -11,6 +11,8 @@ import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {navigateNext} from '../navigation/FlowController';
 
 const SettingsScreen = () => {
   const navigation = useNavigation();
@@ -34,6 +36,7 @@ const SettingsScreen = () => {
           name: 'License',
           icon: 'key',
           screen: 'license',
+          // screen: 'scanner',
         },
       ],
     },
@@ -100,7 +103,7 @@ const SettingsScreen = () => {
       subOptions: [
         {
           id: '13',
-          name: 'Tally ERP Sync',
+          name: 'Tally Prime Sync',
           icon: 'refresh-cw',
           screen: 'tallyerp',
         },
@@ -159,52 +162,22 @@ const SettingsScreen = () => {
     });
   };
 
-  const handleNavigation = screenName => {
-    if (screenName === 'profile') {
-      navigation.navigate('profile');
-    } else if (screenName === 'companyInformation') {
-      navigation.navigate('companyInformation');
-    } else if (screenName === 'license') {
-      navigation.navigate('license');
-    } else if (screenName === 'languageRegion') {
-      navigation.navigate('languageRegion');
-    } else if (screenName === 'currencyNumberFormat') {
-      navigation.navigate('currencyNumberFormat');
-    } else if (screenName === 'VoucherConfig') {
-      navigation.navigate('VoucherConfig');
-    } else if (screenName === 'NotificationChannels') {
-      navigation.navigate('NotificationChannels');
-    } else if (screenName === 'StockAlerts') {
-      navigation.navigate('StockAlerts');
-    } else if (screenName === 'ComplianceReminders') {
-      navigation.navigate('ComplianceReminders');
-    } else if (screenName === 'PaymentReminders') {
-      navigation.navigate('PaymentReminders');
-    } else if (screenName === 'tallyerp') {
-      navigation.navigate('tallyerp');
-    } else if (screenName === 'BankFeeds') {
-      navigation.navigate('BankFeeds');
-    } else if (screenName === 'eWayBill') {
-      navigation.navigate('eWayBill');
-    } else if (screenName === 'EInvoice') {
-      navigation.navigate('EInvoice');
-    } else if (screenName === 'AboutVersions') {
-      navigation.navigate('AboutVersions');
-    } else if (screenName === 'DataSecurity') {
-      navigation.navigate('DataSecurity');
-    } else if (screenName === 'Support') {
-      navigation.navigate('Support');
-    } else {
-      console.log(`Navigate to ${screenName}`);
-      // Handle other screen navigation here
-    }
-  };
+ const handleNavigation = screenName => {
+   if (screenName) {
+     navigation.navigate(screenName);
+   } else {
+     console.warn('No screen defined for this option');
+   }
+ };
 
-  const handleLogout = () => {
-    // Handle logout logic here
-    console.log('Logout pressed');
-    // You can add your logout logic here
-    // navigation.navigate('Login');
+  const handleLogout = async () => {
+    try {
+      // Keep authToken so paired APIs remain accessible after OTP login
+      await AsyncStorage.setItem('loggedOut', 'true');
+      await navigateNext(navigation, 'LOGOUT');
+    } catch (e) {
+      navigation.replace('login');
+    }
   };
 
   const renderSectionHeader = section => (
@@ -307,9 +280,8 @@ const SettingsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
-
   scrollView: {
     flex: 1,
   },

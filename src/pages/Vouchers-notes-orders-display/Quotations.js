@@ -3,37 +3,42 @@ import {View, Text, StyleSheet, ScrollView, TextInput} from 'react-native';
 import Header from '../../components/common/Header';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../../components/common/BottomButton';
+import VoucherDisplayStyles from './css/VoucherDisplayStyles';
 
 // Common Summary Component (same as Invoices)
 const CommonSummary = ({data, isSales}) => {
   return (
-    <View style={styles.summarySection}>
+    <View style={VoucherDisplayStyles.summarySection}>
       {/* Discount */}
-      <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Discount</Text>
-        <Text style={styles.summaryValue}>
-          {data.discount} <Text style={styles.divider}>|</Text>{' '}
+      <View style={VoucherDisplayStyles.summaryRow}>
+        <Text style={VoucherDisplayStyles.summaryLabel}>Discount</Text>
+        <Text style={VoucherDisplayStyles.summaryValue}>
+          {data.discount} <Text style={VoucherDisplayStyles.divider}>|</Text>{' '}
           {data.discountAmount}
         </Text>
       </View>
 
       {/* Shipping */}
-      <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Logistic - Shipping Charges</Text>
-        <Text style={styles.summaryValue}>{data.shipping}</Text>
+      <View style={VoucherDisplayStyles.summaryRow}>
+        <Text style={VoucherDisplayStyles.summaryLabel}>
+          Logistic - Shipping Charges
+        </Text>
+        <Text style={VoucherDisplayStyles.summaryValue}>{data.shipping}</Text>
       </View>
 
       {/* Taxes */}
-      <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Taxes</Text>
-        <Text style={styles.summaryValue}>
-          CGST 9% <Text style={styles.divider}>|</Text> {data.cgst}
+      <View style={VoucherDisplayStyles.summaryRow}>
+        <Text style={VoucherDisplayStyles.summaryLabel}>Taxes</Text>
+        <Text style={VoucherDisplayStyles.summaryValue}>
+          CGST 9% <Text style={VoucherDisplayStyles.divider}>|</Text>{' '}
+          {data.cgst}
         </Text>
       </View>
-      <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}></Text>
-        <Text style={styles.summaryValue}>
-          SGST 9% <Text style={styles.divider}>|</Text> {data.sgst}
+      <View style={VoucherDisplayStyles.summaryRow}>
+        <Text style={VoucherDisplayStyles.summaryLabel}></Text>
+        <Text style={VoucherDisplayStyles.summaryValue}>
+          SGST 9% <Text style={VoucherDisplayStyles.divider}>|</Text>{' '}
+          {data.sgst}
         </Text>
       </View>
 
@@ -43,17 +48,23 @@ const CommonSummary = ({data, isSales}) => {
           backgroundColor: '#fff',
           borderRadius: 12,
         }}>
-        <View style={styles.summaryRow}>
-          <Text style={styles.summaryLabel}>Sub-Total</Text>
-          <Text style={styles.summaryValue}>{data.subTotal}</Text>
+        <View style={VoucherDisplayStyles.summaryRow}>
+          <Text style={VoucherDisplayStyles.summaryLabel}>Sub-Total</Text>
+          <Text style={VoucherDisplayStyles.summaryValue}>{data.subTotal}</Text>
         </View>
-        <View style={styles.summaryRow}>
-          <Text style={styles.summaryLabel}>GST</Text>
-          <Text style={styles.summaryValue}>{data.gst}</Text>
+        <View style={VoucherDisplayStyles.summaryRow}>
+          <Text style={VoucherDisplayStyles.summaryLabel}>GST</Text>
+          <Text style={VoucherDisplayStyles.summaryValue}>{data.gst}</Text>
         </View>
-        <View style={[styles.summaryRow, styles.grandTotalRow]}>
-          <Text style={styles.grandTotalLabel}>Grand Total</Text>
-          <Text style={styles.summaryValue}>{data.grandTotal}</Text>
+        <View
+          style={[
+            VoucherDisplayStyles.summaryRow,
+            VoucherDisplayStyles.grandTotalRow,
+          ]}>
+          <Text style={VoucherDisplayStyles.grandTotalLabel}>Grand Total</Text>
+          <Text style={VoucherDisplayStyles.summaryValue}>
+            {data.grandTotal}
+          </Text>
         </View>
       </View>
     </View>
@@ -65,21 +76,25 @@ const CommonQuotationDetails = ({data}) => {
   return (
     <>
       {/* Customer Details */}
-      <View style={styles.detailRow}>
-        <Text style={styles.detailLabel}>Customer</Text>
-        <Text style={styles.detailValueNoBg}>{data.customer}</Text>
+      <View style={VoucherDisplayStyles.detailRow}>
+        <Text style={VoucherDisplayStyles.detailLabel}>Customer</Text>
+        <Text style={VoucherDisplayStyles.detailValueNoBg}>
+          {data.customer}
+        </Text>
       </View>
 
       {/* Date */}
-      <View style={styles.detailRow}>
-        <Text style={styles.detailLabel}>Date</Text>
-        <Text style={styles.detailValueNoBg}>{data.date}</Text>
+      <View style={VoucherDisplayStyles.detailRow}>
+        <Text style={VoucherDisplayStyles.detailLabel}>Date</Text>
+        <Text style={VoucherDisplayStyles.detailValueNoBg}>{data.date}</Text>
       </View>
 
       {/* Valid Till */}
-      <View style={styles.detailRow}>
-        <Text style={styles.detailLabel}>Valid Till</Text>
-        <Text style={styles.detailValueNoBg}>{data.validTill}</Text>
+      <View style={VoucherDisplayStyles.detailRow}>
+        <Text style={VoucherDisplayStyles.detailLabel}>Valid Till</Text>
+        <Text style={VoucherDisplayStyles.detailValueNoBg}>
+          {data.validTill}
+        </Text>
       </View>
 
       {/* Table Section */}
@@ -91,20 +106,20 @@ const CommonQuotationDetails = ({data}) => {
           borderTopRightRadius: 8,
           marginTop: 10,
         }}>
-        <View style={styles.tableHeader}>
-          <Text style={styles.headerCellId}>#</Text>
-          <Text style={styles.headerCellItem}>ITEM</Text>
-          <Text style={styles.headerCellQty}>QTY</Text>
-          <Text style={styles.headerCellPrice}>PRICE</Text>
+        <View style={VoucherDisplayStyles.tableHeader}>
+          <Text style={VoucherDisplayStyles.headerCellId}>#</Text>
+          <Text style={VoucherDisplayStyles.headerCellItem}>ITEM</Text>
+          <Text style={VoucherDisplayStyles.headerCellQty}>QTY</Text>
+          <Text style={VoucherDisplayStyles.headerCellPrice}>PRICE</Text>
         </View>
 
         {/* Table Rows */}
         {data.items.map((item, index) => (
-          <View key={index} style={styles.tableRow}>
-            <Text style={styles.cellId}>{item.srNo}</Text>
-            <Text style={styles.cellItem}>{item.name}</Text>
-            <Text style={styles.cellQty}>{item.quantity}</Text>
-            <Text style={styles.cellPrice}>{item.price}</Text>
+          <View key={index} style={VoucherDisplayStyles.tableRow}>
+            <Text style={VoucherDisplayStyles.cellId}>{item.srNo}</Text>
+            <Text style={VoucherDisplayStyles.cellItem}>{item.name}</Text>
+            <Text style={VoucherDisplayStyles.cellQty}>{item.quantity}</Text>
+            <Text style={VoucherDisplayStyles.cellPrice}>{item.price}</Text>
           </View>
         ))}
 
@@ -113,10 +128,10 @@ const CommonQuotationDetails = ({data}) => {
       </View>
 
       {/* Narration Section */}
-      <View style={styles.narrationSection}>
-        <Text style={styles.narrationLabel}>Narration</Text>
+      <View style={VoucherDisplayStyles.narrationSectionPadding}>
+        <Text style={VoucherDisplayStyles.narrationLabel14}>Narration</Text>
         <TextInput
-          style={styles.narrationInput}
+          style={VoucherDisplayStyles.narrationInput60}
           placeholder="-"
           placeholderTextColor="#9CA3AF"
           multiline
@@ -163,7 +178,7 @@ const Quotations = ({route, navigation}) => {
 
   return (
     <>
-      <View style={styles.mainContainer}>
+      <View style={VoucherDisplayStyles.mainContainer}>
         <Header
           title="Quotation"
           leftIcon="chevron-left"
@@ -171,20 +186,24 @@ const Quotations = ({route, navigation}) => {
         />
 
         <ScrollView
-          style={styles.container}
+          style={VoucherDisplayStyles.container}
           showsVerticalScrollIndicator={false}>
-          <View style={styles.card}>
+          <View style={VoucherDisplayStyles.card}>
             {/* Voucher Number and GSTIN - with background */}
-            <View style={styles.topRow}>
-              <View style={styles.fieldContainerWithBg}>
-                <Text style={styles.fieldLabel}>Voucher Number</Text>
-                <Text style={styles.fieldValue}>
+            <View style={VoucherDisplayStyles.topRow}>
+              <View style={VoucherDisplayStyles.fieldContainerWithBg}>
+                <Text style={VoucherDisplayStyles.fieldLabel}>
+                  Voucher Number
+                </Text>
+                <Text style={VoucherDisplayStyles.fieldValue}>
                   {quotationData.voucherNumber}
                 </Text>
               </View>
-              <View style={styles.fieldContainerWithBg}>
-                <Text style={styles.fieldLabel}>GSTIN</Text>
-                <Text style={styles.fieldValue}>{quotationData.gstin}</Text>
+              <View style={VoucherDisplayStyles.fieldContainerWithBg}>
+                <Text style={VoucherDisplayStyles.fieldLabel}>GSTIN</Text>
+                <Text style={VoucherDisplayStyles.fieldValue}>
+                  {quotationData.gstin}
+                </Text>
               </View>
             </View>
 
@@ -194,7 +213,7 @@ const Quotations = ({route, navigation}) => {
         </ScrollView>
 
         {/* Spacer between card and button */}
-        <View style={styles.bottomSpacer} />
+        <View style={VoucherDisplayStyles.bottomSpacer20} />
 
         {/* Action Buttons */}
         <CustomBottomButton
@@ -209,191 +228,7 @@ const Quotations = ({route, navigation}) => {
 };
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    backgroundColor: Colors.backgroundColorPrimary,
-  },
-  container: {
-    flex: 1,
-    padding: 12,
-    paddingBottom: 20,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-  },
-  topRow: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 12,
-  },
-  fieldContainerWithBg: {
-    flex: 1,
-    backgroundColor: '#F8F9FA',
-    borderRadius: 8,
-    padding: 12,
-  },
-  fieldLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    marginBottom: 4,
-  },
-  fieldValue: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111111',
-  },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 8,
-  },
-  detailLabel: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#8F939E',
-    flex: 1,
-  },
-  detailValueNoBg: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111',
-    flex: 2,
-    textAlign: 'right',
-    marginRight: 10,
-  },
-  tableHeader: {
-    flexDirection: 'row',
-    paddingBottom: 12,
-    paddingTop: 12,
-    paddingHorizontal: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-    backgroundColor: '#F8F9FA',
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-  },
-  // Individual column flex values
-  headerCellId: {
-    flex: 0.3, // Smaller width for # column
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    textAlign: 'center',
-  },
-  headerCellItem: {
-    flex: 1.5, // Larger width for ITEM column
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    textAlign: 'center',
-  },
-  headerCellQty: {
-    flex: 1.5, // Medium width for QTY column
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    textAlign: 'center',
-  },
-  headerCellPrice: {
-    flex: 0.8, // Medium width for PRICE column
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    textAlign: 'center',
-  },
-  tableRow: {
-    flexDirection: 'row',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  // Individual cell flex values matching header
-  cellId: {
-    flex: 0.3, // Smaller width for # column
-    fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center',
-  },
-  cellItem: {
-    flex: 1.5, // Larger width for ITEM column
-    fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center',
-  },
-  cellQty: {
-    flex: 1.5, // Medium width for QTY column
-    fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center',
-  },
-  cellPrice: {
-    flex: 0.8, // Medium width for PRICE column
-    fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center',
-  },
-  summarySection: {
-    backgroundColor: '#F8F9FA',
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 6,
-  },
-  summaryLabel: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#6B7280',
-  },
-  summaryValue: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#111827',
-  },
-  divider: {
-    color: '#8F939E',
-    marginHorizontal: 8,
-    fontWeight: '400',
-  },
-  grandTotalRow: {},
-  grandTotalLabel: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#8F939E',
-  },
-  narrationSection: {
-    paddingTop: 8,
-  },
-  narrationLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#374151',
-    marginBottom: 8,
-  },
-  narrationInput: {
-    fontSize: 14,
-    color: '#111827',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    padding: 12,
-    minHeight: 60,
-    textAlignVertical: 'top',
-    backgroundColor: '#FFFFFF',
-  },
-  bottomSpacer: {
-    height: 20,
-  },
+  // All styles moved to VoucherDisplayStyles.js
 });
 
 export default Quotations;

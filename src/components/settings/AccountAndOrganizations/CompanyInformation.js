@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
-import {Checkbox} from '../../common/HelperComponents';
+import {Checkbox} from '../../Helper/HelperComponents';
 
 const CompanyInformation = () => {
   const navigation = useNavigation();

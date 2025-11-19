@@ -197,6 +197,8 @@ import {globalStyles} from '../utils/Constants';
 import Logo from '../components/common/Logo';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {navigateNext} from '../navigation/FlowController';
 
 const OtpScreen = ({navigation}) => {
   const [otp, setOtp] = useState(['', '', '', '']);
@@ -229,12 +231,35 @@ const OtpScreen = ({navigation}) => {
     }, 1000);
   };
 
-  const handleContinueOTP = () => {
+  const handleContinueOTP = async () => {
     Keyboard.dismiss(); // Close the keyboard
     const enteredOtp = otp.join('');
     if (enteredOtp === CORRECT_OTP) {
       setErrorMessage(''); // Clear error message
-      navigation.navigate('getStarted');
+      // Determine paired status (backward-compatible):
+      // 1) explicit flag 'isPaired'
+      // 2) presence of cached companies or a saved GUID implies paired
+      let isPairedFromAPI = false;
+      const pairedFlag = await AsyncStorage.getItem('isPaired');
+      if (pairedFlag === 'true') {
+        isPairedFromAPI = true;
+      } else {
+        const cachedCompanies = await AsyncStorage.getItem('cachedCompanies');
+        const savedGuid = await AsyncStorage.getItem('SELECTED_GUID');
+        if ((cachedCompanies && cachedCompanies !== '[]') || savedGuid) {
+          isPairedFromAPI = true;
+          await AsyncStorage.setItem('isPaired', 'true');
+        }
+      }
+      // Clear loggedOut flag and ensure companies are available
+      await AsyncStorage.removeItem('loggedOut');
+      try {
+        // Lazy import to avoid circular deps
+        const {AuthContext} = require('../context/AuthContext');
+        const ReactCtx = require('react');
+        // We cannot use hooks here dynamically; instead rely on cached companies path
+      } catch (e) {}
+      await navigateNext(navigation, 'AFTER_OTP', {isPairedFromAPI});
     } else {
       setErrorMessage('OTP does not match');
     }

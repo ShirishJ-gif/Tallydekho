@@ -13,7 +13,8 @@ import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
-import { peopleList } from '../../utils/Constants';
+import {peopleList} from '../../utils/Constants';
+import OrderStyles from './css/OrderStyles';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -52,15 +53,15 @@ const SalesOrderInfo = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={OrderStyles.container}>
       {/* Header Row */}
-      <View style={styles.row}>
-        <Text style={styles.heading}>
+      <View style={OrderStyles.row}>
+        <Text style={OrderStyles.heading}>
           Party Information <Text style={{color: 'red'}}>*</Text>
           <Text style={{color: '#6F7C97', fontSize: 13}}> mandatory</Text>
         </Text>
 
-        <View style={{marginLeft: 'auto'}}>
+        <View style={OrderStyles.marginLeftAuto}>
           <CustomSwitch />
           {/* <Text style={styles.label1}>Regular</Text> */}
         </View>
@@ -68,21 +69,21 @@ const SalesOrderInfo = () => {
       <ToolTip />
 
       {/* Ledger Dropdown */}
-      <Text style={styles.label}>Ledger Selection</Text>
+      <Text style={OrderStyles.label}>Ledger Selection</Text>
       <View style={{marginBottom: 16}}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
-          style={styles.dropdownHeader}>
+          style={OrderStyles.dropdownHeader}>
           <Text>{ledger || 'Purchase'}</Text>
           <Icon name="chevron-down-outline" size={20} />
         </TouchableOpacity>
 
         {ledgerDropdownVisible && (
-          <View style={styles.dropdown}>
+          <View style={OrderStyles.dropdown}>
             {ledgerOptions.map((item, index) => (
               <TouchableOpacity
                 key={index}
-                style={styles.dropdownItem}
+                style={OrderStyles.dropdownItem}
                 onPress={() => {
                   setLedger(item);
                   setLedgerDropdownVisible(false);
@@ -96,30 +97,30 @@ const SalesOrderInfo = () => {
       </View>
 
       {/* Order Number + Order Date */}
-      <View style={styles.inputRow}>
-        <View style={styles.inputBox}>
-          <Text style={styles.label}>Order Number</Text>
+      <View style={OrderStyles.inputRow}>
+        <View style={OrderStyles.inputBox}>
+          <Text style={OrderStyles.label}>Order Number</Text>
           <TextInput
             value={invoiceNumber}
             onChangeText={setInvoiceNumber}
             placeholder="#122492429432"
             placeholderTextColor={'#8F939E'}
-            style={styles.input}
+            style={OrderStyles.input}
           />
         </View>
 
-        <View style={styles.inputBox}>
-          <Text style={styles.label}>Order Date</Text>
+        <View style={OrderStyles.inputBox}>
+          <Text style={OrderStyles.label}>Order Date</Text>
           <TouchableOpacity
             onPress={() => handleDatePress('order')}
-            style={styles.dateInputBox}>
+            style={OrderStyles.dateInputBox}>
             <Icon
               name="calendar-outline"
               size={18}
               color="#6F7C97"
-              style={styles.dateIcon}
+              style={OrderStyles.dateIcon}
             />
-            <Text style={styles.dateText}>
+            <Text style={OrderStyles.dateText}>
               {dateValues.order
                 ? dateValues.order.toLocaleDateString()
                 : todayPlaceholder}
@@ -137,20 +138,20 @@ const SalesOrderInfo = () => {
       />
 
       {/* Due Date + Validity Period */}
-      <View style={{marginTop: 10}}>
-        <View style={styles.inputRow}>
-          <View style={styles.inputBox}>
-            <Text style={styles.label}>Due Date</Text>
+      <View style={OrderStyles.marginTop10}>
+        <View style={OrderStyles.inputRow}>
+          <View style={OrderStyles.inputBox}>
+            <Text style={OrderStyles.label}>Due Date</Text>
             <TouchableOpacity
               onPress={() => handleDatePress('due')}
-              style={styles.dateInputBox}>
+              style={OrderStyles.dateInputBox}>
               <Icon
                 name="calendar-outline"
                 size={18}
                 color="#6F7C97"
-                style={styles.dateIcon}
+                style={OrderStyles.dateIcon}
               />
-              <Text style={styles.dateText}>
+              <Text style={OrderStyles.dateText}>
                 {dateValues.due
                   ? dateValues.due.toLocaleDateString()
                   : todayPlaceholder}
@@ -159,27 +160,25 @@ const SalesOrderInfo = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={styles.inputBox}>
-            <Text style={styles.label}>Validity Period</Text>
+          <View style={OrderStyles.inputBox}>
+            <Text style={OrderStyles.label}>Validity Period</Text>
             <TouchableOpacity
               onPress={() => handleDatePress('validity')}
-              style={styles.dateInputBox}>
+              style={OrderStyles.dateInputBox}>
               <Icon
                 name="calendar-outline"
                 size={18}
                 color="#6F7C97"
-                style={styles.dateIcon}
+                style={OrderStyles.dateIcon}
               />
-              <Text style={styles.dateText}>
+              <Text style={OrderStyles.dateText}>
                 {dateValues.validity
                   ? dateValues.validity.toLocaleDateString()
                   : todayPlaceholder}
               </Text>
               <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
             </TouchableOpacity>
-            <Text style={{fontSize: 12, color: '#6F7C97', marginTop: 4}}>
-              Valid for 30 days
-            </Text>
+            <Text style={OrderStyles.additionalText}>Valid for 30 days</Text>
           </View>
         </View>
       </View>
@@ -209,82 +208,7 @@ const SalesOrderInfo = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 12,
-    marginTop: 2,
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  heading: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  label: {
-    marginBottom: 8,
-    fontSize: 13,
-    color: '#8F939E',
-  },
-  dropdownHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: Colors.white,
-    padding: 12,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  dropdown: {
-    marginTop: 4,
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  dropdownItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
-    // borderBottomColor: Colors.border,
-    // borderBottomWidth: 1,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  inputBox: {
-    width: '48%',
-  },
-  input: {
-    backgroundColor: Colors.white,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    borderColor: Colors.border,
-    borderWidth: 1,
-  },
-  dateInputBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
-    borderColor: Colors.border,
-    borderWidth: 1,
-    justifyContent: 'space-between',
-  },
-  dateIcon: {
-    marginRight: 8,
-  },
-  dateText: {
-    flex: 1,
-    color: '#000',
-  },
+  // All styles moved to OrderStyles.js
 });
 
 export default SalesOrderInfo;

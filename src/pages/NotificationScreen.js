@@ -239,6 +239,38 @@ const notifications = [
     time: 'Jan 20, 2025',
     category: 'All',
   },
+  {
+    id: '4',
+    title: 'Goal Progress Update',
+    description:
+      "Great News! 🎉 You're 75% closer to your savings goal for this month. Keep up the momentum!",
+    time: 'Jan 20, 2025',
+    category: 'All',
+  },
+  {
+    id: '5',
+    title: 'Goal Progress Update',
+    description:
+      "Great News! 🎉 You're 75% closer to your savings goal for this month. Keep up the momentum!",
+    time: 'Jan 20, 2025',
+    category: 'All',
+  },
+  {
+    id: '6',
+    title: 'Goal Progress Update',
+    description:
+      "Great News! 🎉 You're 75% closer to your savings goal for this month. Keep up the momentum!",
+    time: 'Jan 20, 2025',
+    category: 'All',
+  },
+  {
+    id: '7',
+    title: 'Goal Progress Update',
+    description:
+      "Great News! 🎉 You're 75% closer to your savings goal for this month. Keep up the momentum!",
+    time: 'Jan 20, 2025',
+    category: 'All',
+  },
 ];
 
 const badge = [
@@ -328,6 +360,7 @@ const NotificationsScreen = () => {
           keyExtractor={item => item.id}
           renderItem={({item}) => <NotificationItem item={item} />}
           removeClippedSubviews={false}
+          showsVerticalScrollIndicator={false}
         />
       </View>
     </>
@@ -340,11 +373,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundColorPrimary,
     paddingHorizontal: 12,
   },
-
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginBottom: 10,
     paddingBottom: 5,
     backgroundColor: Colors.white,
   },
@@ -363,7 +394,7 @@ const styles = StyleSheet.create({
   actionButton: {
     borderWidth: 1,
     backgroundColor: '#07624C',
-    borderColor: '#E8EBE8',
+    borderColor: Colors.border,
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderRadius: 5,
@@ -379,6 +410,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 10,
+    marginTop: 10,
   },
   /* Notification Styling */
   notificationContainer: {
