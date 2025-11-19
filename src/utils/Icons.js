@@ -4,7 +4,7 @@ import Budget from '../assets/icons/budget.svg';
 import Cash from '../assets/icons/cash.svg';
 import Cheque from '../assets/icons/cheque.svg';
 import CalenderDate from '../assets/icons/jan1.svg';
-import Calender1 from '../assets/icons/calender1.svg';
+// import Calender1 from '../assets/icons/calender1.svg';
 import Checklist from '../assets/icons/list.svg';
 import Medal from '../assets/icons/medal.svg';
 import MoneyInHand from '../assets/icons/moneyinhand.svg';
@@ -87,7 +87,7 @@ export const Icons = {
   Cash,
   Cheque,
   CalenderDate,
-  Calender1,
+  // Calender1,
   Checklist,
   Medal,
   MoneyInHand,
