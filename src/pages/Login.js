@@ -15,11 +15,14 @@ import Logo from '../components/common/Logo';
 import {TextMedium, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
 import {navigateNext} from '../navigation/FlowController';
+import apiService from '../services/api/apiService';
+import {Logger} from '../services/utils/logger';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [showButton, setShowButton] = useState(true);
   const [countryCode, setCountryCode] = useState('+91');
+  const [sendingOtp, setSendingOtp] = useState(false);
 
   const handleSendOTP = async () => {
     if (!phoneNumber || phoneNumber.length < 10) {
@@ -29,7 +32,35 @@ const LoginScreen = ({navigation}) => {
       );
       return;
     }
-    await navigateNext(navigation, 'AFTER_LOGIN', {phoneNumber, countryCode});
+    if (sendingOtp) {
+      return;
+    }
+    setSendingOtp(true);
+    try {
+      Logger.info('Login: sending OTP', {mobileNumber: phoneNumber});
+      const response = await apiService.sendOtp({mobileNumber: phoneNumber});
+      if (response?.status) {
+        Logger.info('Login: OTP sent', {status: response.status, message: response?.message});
+        Alert.alert('Success', response?.message || 'Otp sent successfully', [
+          {
+            text: 'OK',
+            onPress: () =>
+              navigateNext(navigation, 'AFTER_LOGIN', {
+                phoneNumber,
+                countryCode,
+              }),
+          },
+        ]);
+      } else {
+        Logger.warn('Login: OTP request failed', {message: response?.message});
+        Alert.alert('Error', response?.message || 'Failed to send OTP');
+      }
+    } catch (error) {
+      Logger.error('Login: OTP request error', error);
+      Alert.alert('Error', error.message || 'Failed to send OTP');
+    } finally {
+      setSendingOtp(false);
+    }
   };
 
   const handleCountrySelect = country => {
@@ -67,9 +98,12 @@ const LoginScreen = ({navigation}) => {
         />
         {/* OTP Button */}
         {showButton && (
-          <TouchableOpacity style={styles.button} onPress={handleSendOTP}>
+          <TouchableOpacity
+            style={[styles.button, sendingOtp && styles.buttonDisabled]}
+            onPress={handleSendOTP}
+            disabled={sendingOtp}>
             <TextMedium fontSize={18} color={Colors.white}>
-              Send OTP
+              {sendingOtp ? 'Sending...' : 'Send OTP'}
             </TextMedium>
           </TouchableOpacity>
         )}
@@ -104,6 +138,9 @@ const styles = StyleSheet.create({
     marginTop: 16,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.7,
   },
   buttonText: {
     textAlign: 'center',

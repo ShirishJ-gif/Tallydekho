@@ -18,6 +18,8 @@ import TermsModal from './getstarted/TermsModal';
 import PrivacyPolicyModal from './getstarted/PrivacyPolicyModal';
 import CustomTextInput2 from '../components/common/CustomTextInput2'; // ✅ keep this separate
 import {navigateNext} from '../navigation/FlowController';
+import apiService from '../services/api/apiService';
+import {Logger} from '../services/utils/logger';
 
 const CustomTextInput = ({placeholder, value, onChangeText, leftIcon}) => {
   return (
@@ -55,11 +57,20 @@ const Getstarted = ({navigation}) => {
   const [fullName, setFullName] = useState('');
   const [language, setLanguage] = useState('');
   const [checked, setChecked] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const [isTermsModalVisible, setIsTermsModalVisible] = useState(false);
   const [isPrivacyModalVisible, setIsPrivacyModalVisible] = useState(false);
 
   const handleLogin = async () => {
+    if (!fullName.trim()) {
+      Alert.alert('Missing info', 'Please enter your full name.');
+      return;
+    }
+    if (!language.trim()) {
+      Alert.alert('Missing info', 'Please choose a language.');
+      return;
+    }
     if (!checked) {
       Alert.alert(
         'Agreement Required',
@@ -67,7 +78,42 @@ const Getstarted = ({navigation}) => {
       );
       return;
     }
-    await navigateNext(navigation, 'AFTER_GET_STARTED');
+    if (submitting) {
+      return;
+    }
+    setSubmitting(true);
+
+    try {
+      Logger.info('Onboarding: submitting details', {
+        name: fullName.trim(),
+        language: language.trim(),
+      });
+      const response = await apiService.submitOnboarding({
+        name: fullName.trim(),
+        language: language.trim(),
+      });
+      if (response?.status) {
+        Logger.info('Onboarding: submission success', {message: response?.message});
+        Alert.alert(
+          'Success',
+          response?.message || 'Details saved successfully',
+          [
+            {
+              text: 'Continue',
+              onPress: () => navigateNext(navigation, 'AFTER_GET_STARTED'),
+            },
+          ],
+        );
+      } else {
+        Logger.warn('Onboarding: submission failed', {message: response?.message});
+        Alert.alert('Error', response?.message || 'Failed to submit details');
+      }
+    } catch (error) {
+      Logger.error('Onboarding: submission error', error);
+      Alert.alert('Error', error.message || 'Failed to submit details');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -134,12 +180,15 @@ const Getstarted = ({navigation}) => {
         </View>
 
         {/* Login Button */}
-        <TouchableOpacity style={styles.button} onPress={handleLogin}>
+        <TouchableOpacity
+          style={[styles.button, submitting && styles.buttonDisabled]}
+          onPress={handleLogin}
+          disabled={submitting}>
           <TextRegular
             fontSize={18}
             color={Colors.white}
             style={styles.buttonText}>
-            Login
+            {submitting ? 'Submitting...' : 'Login'}
           </TextRegular>
         </TouchableOpacity>
       </View>
@@ -190,6 +239,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 10,
+  },
+  buttonDisabled: {
+    opacity: 0.7,
   },
   buttonText: {textAlign: 'center'},
 });

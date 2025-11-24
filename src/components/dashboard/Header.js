@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingVertical: 5,
     zIndex: 10,
-    elevation: 5,
+    elevation: 2,
   },
   dropdownItem: {
     paddingVertical: 10,

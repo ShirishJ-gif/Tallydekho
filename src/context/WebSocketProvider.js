@@ -21,19 +21,37 @@ export const WebSocketProvider = ({children}) => {
   // Initialize WebSocket on mount
   useEffect(() => {
     const initWebSocket = async () => {
-      const isPaired = await AsyncStorage.getItem('isPaired');
-      if (isPaired === 'true') {
-        Logger.info('[WS Provider] Device paired - connecting WebSocket');
-        wsService.connect();
+      const authToken = await AsyncStorage.getItem('authToken');
+      const loggedOut = await AsyncStorage.getItem('loggedOut');
+      
+      console.log('[WS Provider] Initializing...', {
+        hasToken: !!authToken,
+        loggedOut: loggedOut === 'true',
+      });
+      
+      if (authToken && loggedOut !== 'true') {
+        Logger.info('[WS Provider] Auth token found - connecting WebSocket');
+        console.log('[WS Provider] Connecting WebSocket...');
+        wsService.connect().catch(error => {
+          console.log('[WS Provider] Connection error:', error);
+          Logger.error('[WS Provider] Connection error', error);
+        });
       } else {
-        Logger.debug('[WS Provider] Device not paired - skipping WebSocket');
+        Logger.debug('[WS Provider] No auth token or logged out - skipping WebSocket', {
+          hasToken: !!authToken,
+          loggedOut: loggedOut === 'true',
+        });
       }
     };
 
-    initWebSocket();
+    // Small delay to ensure app is fully initialized
+    const timer = setTimeout(() => {
+      initWebSocket();
+    }, 500);
 
     // Cleanup on unmount
     return () => {
+      clearTimeout(timer);
       Logger.info('[WS Provider] Unmounting - disconnecting WebSocket');
       wsService.disconnect();
     };
@@ -52,8 +70,8 @@ export const WebSocketProvider = ({children}) => {
         appState.current.match(/inactive|background/) &&
         nextAppState === 'active'
       ) {
-        const isPaired = await AsyncStorage.getItem('isPaired');
-        if (isPaired === 'true' && !wsService.isConnected()) {
+        const authToken = await AsyncStorage.getItem('authToken');
+        if (authToken && !wsService.isConnected()) {
           Logger.info('[WS Provider] App active - reconnecting WebSocket');
           wsService.connect();
         }
@@ -70,24 +88,25 @@ export const WebSocketProvider = ({children}) => {
     return () => subscription.remove();
   }, []);
 
-  // Monitor pairing status changes
+  // Monitor auth token changes
   useEffect(() => {
-    const checkPairingStatus = setInterval(async () => {
-      const isPaired = await AsyncStorage.getItem('isPaired');
+    const checkAuthStatus = setInterval(async () => {
+      const authToken = await AsyncStorage.getItem('authToken');
+      const loggedOut = await AsyncStorage.getItem('loggedOut');
       
-      // Connect if paired and not connected
-      if (isPaired === 'true' && !wsService.isConnected() && AppState.currentState === 'active') {
-        Logger.info('[WS Provider] Device paired - connecting WebSocket');
+      // Connect if token exists and not logged out
+      if (authToken && loggedOut !== 'true' && !wsService.isConnected() && AppState.currentState === 'active') {
+        Logger.info('[WS Provider] Auth token found - connecting WebSocket');
         wsService.connect();
       }
-      // Disconnect if not paired
-      else if (isPaired !== 'true' && wsService.isConnected()) {
-        Logger.info('[WS Provider] Device unpaired - disconnecting WebSocket');
+      // Disconnect if no token or logged out
+      else if ((!authToken || loggedOut === 'true') && wsService.isConnected()) {
+        Logger.info('[WS Provider] No auth token or logged out - disconnecting WebSocket');
         wsService.disconnect();
       }
     }, 5000); // Check every 5 seconds
 
-    return () => clearInterval(checkPairingStatus);
+    return () => clearInterval(checkAuthStatus);
   }, []);
 
   return (

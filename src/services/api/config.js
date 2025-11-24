@@ -46,6 +46,9 @@ export const API_ENDPOINTS = {
   VERIFY: '/verify',
   PAIRING_DEVICE: '/pairing-device',
   PAIRED_DEVICE: '/paired-device',
+  SEND_OTP: '/send-otp',
+  VERIFY_OTP: '/verify-otp',
+  ONBOARDING: '/onboarding',
 
   // Companies
   COMPANIES: '/companies',

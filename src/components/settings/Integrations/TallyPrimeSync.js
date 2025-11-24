@@ -24,6 +24,7 @@ import {API_ENDPOINTS} from '../../../services/api/config';
 import {Logger} from '../../../services/utils/logger';
 import {AuthContext} from '../../../context/AuthContext';
 import {useAuth} from '../../../hooks/useAuth';
+import {getDeviceDetails} from '../../../utils/devicedetails';
 
 const TallyERPSync = () => {
   const navigation = useNavigation();
@@ -119,135 +120,15 @@ const TallyERPSync = () => {
     }
   };
 
-  // Continuously check pairing status when screen is focused
-  // Poll every 1 second to detect unpairing from desktop app immediately
+  // Fetch pairing details when screen is focused
+  // No need for polling anymore - WebSocket handles unpair events in real-time via 'unpaired' event
   useFocusEffect(
     React.useCallback(() => {
-      let intervalId = null;
-      let isChecking = false;
-
-      // Clear any stale alert flags when screen is focused to ensure alerts can show
-      AsyncStorage.removeItem('deviceUnpairedAlertShown').catch(err => {
-        Logger.error('Failed to clear deviceUnpairedAlertShown flag', err);
+      // Fetch pairing details when screen is focused
+      fetchPairing().catch(err => {
+        Logger.error('Failed to fetch pairing on focus', err);
       });
-
-      const checkPairedDeviceStatus = async () => {
-        // Prevent multiple simultaneous checks
-        if (isChecking) {
-          Logger.debug('Pairing check already in progress, skipping');
-          return;
-        }
-
-        try {
-          isChecking = true;
-          const isPaired = await AsyncStorage.getItem('isPaired');
-          if (isPaired !== 'true') {
-            isChecking = false;
-            // Stop polling if not paired
-            if (intervalId) {
-              clearInterval(intervalId);
-              intervalId = null;
-            }
-            return;
-          }
-
-          // Check if we just paired (skip check for a few seconds after pairing)
-          const lastPairTime = await AsyncStorage.getItem('lastPairTime');
-          if (lastPairTime) {
-            const timeSincePair = Date.now() - parseInt(lastPairTime, 10);
-            if (timeSincePair < 10000) {
-              // Skip check if paired less than 10 seconds ago
-              Logger.debug('Skipping pairing check - just paired recently');
-              isChecking = false;
-              return;
-            }
-          }
-
-          Logger.info('Checking pairing status from TallyPrimeSync (polling) - calling GET /pairing-device');
-          // Use GET API to check if device is still paired (NOT DELETE!)
-          // DELETE would actually unpair the device - we just want to CHECK status
-          // This will return 401 if device was unpaired from desktop
-          const response = await apiService.fetchPairingDetails();
-
-          // Log what we get
-          console.log('✅ Pairing check successful - device is still paired');
-          Logger.info('Pairing status check response (GET /pairing-device)', {response});
-          isChecking = false;
-        } catch (error) {
-          isChecking = false;
-          // Log what we get
-          console.log('❌ Pairing status check error:', JSON.stringify(error, null, 2));
-          console.log('❌ Error details - statusCode:', error.statusCode, 'isUnauthorized:', error.isUnauthorized);
-          Logger.error('Pairing status check error', error);
-
-          // Handle 401 response - device was unpaired on server
-          if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
-            console.log('🚨 401 DETECTED - Device was unpaired from desktop!');
-            Logger.warn('Received 401 - Device was unpaired on server');
-
-            // Stop polling once we detect unpair
-            if (intervalId) {
-              clearInterval(intervalId);
-              intervalId = null;
-            }
-
-            // Always show alert on TallyPrimeSync screen - this is where users expect to see it
-            // Clear any existing flag first to ensure alert shows
-            await AsyncStorage.removeItem('deviceUnpairedAlertShown');
-            
-            // Show alert immediately
-            console.log('🚨 Showing "Device Unpaired" alert now...');
-            Alert.alert(
-              'Device Unpaired',
-              'Your device has been unpaired from the desktop. You will need to pair again to continue.',
-              [
-                {
-                  text: 'OK',
-                  onPress: async () => {
-                    console.log('✅ User acknowledged unpair alert');
-                    // Unpair the device
-                    await unpairDevice();
-                    // Clear companies to show "no company found"
-                    if (fetchCompaniesData) {
-                      // Force clear companies
-                      await AsyncStorage.removeItem('cachedCompanies');
-                      await AsyncStorage.removeItem('hasFetchedCompanies');
-                    }
-                    Logger.info('Device unpaired after user acknowledged alert');
-                  },
-                },
-              ],
-              {cancelable: false},
-            );
-          } else {
-            // Log other types of errors
-            console.log('⚠️ Non-401 error during pairing check:', error.message);
-            Logger.debug('Non-401 error during pairing check', {
-              message: error.message,
-              isNetworkError: error.isNetworkError,
-            });
-          }
-        }
-      };
-
-      // Check immediately when screen is focused
-      console.log('🔄 TallyPrimeSync screen focused - starting pairing status polling');
-      checkPairedDeviceStatus();
-
-      // Then poll every 1 second to catch unpairing quickly
-      intervalId = setInterval(() => {
-        checkPairedDeviceStatus();
-      }, 1000);
-
-      // Cleanup interval when screen loses focus
-      return () => {
-        console.log('🛑 TallyPrimeSync screen unfocused - stopping pairing status polling');
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
-      };
-    }, [fetchCompaniesData, unpairDevice]),
+    }, []),
   );
 
   useEffect(() => {
@@ -451,21 +332,51 @@ const TallyERPSync = () => {
       setIsPairing(true);
 
       // Get device info for pairing request
+      let deviceData = null;
       const storedInfo = await AsyncStorage.getItem('deviceInfo');
       console.log('🚀 Device info from storage:', storedInfo ? 'Found' : 'Not found');
       
-      let requestBody = {pairingCode: fullCode};
-      
       if (storedInfo) {
-        const deviceData = JSON.parse(storedInfo);
-        requestBody = {
-          pairingCode: fullCode,
-          manufacturer: deviceData.manufacturer,
-          model: deviceData.model,
-          isAndroid: deviceData.isAndroid,
-          appVersion: deviceData.appVersion,
-        };
+        deviceData = JSON.parse(storedInfo);
+        console.log('📱 Using stored device info:', deviceData);
+      } else {
+        // Fetch device info if not in storage
+        console.log('📱 Device info not found, fetching...');
+        Logger.info('TallyPrimeSync: Fetching device info');
+        deviceData = await getDeviceDetails();
+        // Save for future use
+        await AsyncStorage.setItem('deviceInfo', JSON.stringify(deviceData));
+        console.log('💾 Device info saved:', deviceData);
+        Logger.info('TallyPrimeSync: Device info saved', deviceData);
       }
+      
+      // Validate device data
+      if (!deviceData.manufacturer || !deviceData.model || deviceData.isAndroid === undefined || !deviceData.appVersion) {
+        console.log('❌ Invalid device data:', deviceData);
+        Logger.error('TallyPrimeSync: Invalid device data', deviceData);
+        Alert.alert('Error', 'Device information is incomplete. Please try again.');
+        setIsPairing(false);
+        return;
+      }
+      
+      // Build request body with device info
+      // Backend expects: manufacturer, model, IsAndroid (capital I, lowercase s), appVersion
+      const requestBody = {
+        pairingCode: fullCode,
+        manufacturer: deviceData.manufacturer,
+        model: deviceData.model,
+        IsAndroid: deviceData.isAndroid, // Backend expects "IsAndroid" (capital I, lowercase s)
+        appVersion: deviceData.appVersion,
+      };
+      
+      console.log('📤 Request body with device info:', {
+        pairingCode: requestBody.pairingCode,
+        manufacturer: requestBody.manufacturer,
+        model: requestBody.model,
+        IsAndroid: requestBody.IsAndroid,
+        appVersion: requestBody.appVersion,
+      });
+      Logger.info('TallyPrimeSync: Pair request body', requestBody);
 
       // Log the request being sent
       console.log('🔵 ========== PAIR REQUEST ==========');
@@ -486,12 +397,18 @@ const TallyERPSync = () => {
       console.log('🟢 ====================================');
       Logger.info('Pair API Response', {status: response?.status, response});
 
-      if (response?.status === true && response?.data?.token) {
-        console.log('✅ Pairing successful! Token received:', response.data.token.substring(0, 20) + '...');
+      if (response?.status === true) {
+        if (response?.data?.token) {
+          const preview =
+            response.data.token.length > 20
+              ? `${response.data.token.substring(0, 20)}...`
+              : response.data.token;
+          console.log('✅ Pairing successful! Token received:', preview);
+          await AsyncStorage.setItem('authToken', response.data.token);
+        } else {
+          console.log('✅ Pairing successful! (no token in response)');
+        }
         console.log('📱 Device info from response:', JSON.stringify(response?.data?.device, null, 2));
-        
-        // Save Token
-        await AsyncStorage.setItem('authToken', response.data.token);
 
         //  Prefer backend sync time if available
         const syncTime = response?.data?.device?.lastSync ?? null;
@@ -506,9 +423,6 @@ const TallyERPSync = () => {
         );
 
         await AsyncStorage.setItem('isPaired', 'true');
-        
-        // Set lastPairTime to prevent polling from immediately checking and triggering false unpair alert
-        await AsyncStorage.setItem('lastPairTime', Date.now().toString());
 
         console.log('💾 Saved pairing details - Code:', fullCode, 'LastSync:', syncTime);
 

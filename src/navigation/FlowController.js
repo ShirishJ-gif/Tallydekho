@@ -30,13 +30,17 @@ export const navigateNext = async (navigation, step, extra = {}) => {
       await AsyncStorage.setItem('splashShownOnce', 'true');
       const authTokenAfterSplash = await AsyncStorage.getItem('authToken');
       const loggedOutAfterSplash = await AsyncStorage.getItem('loggedOut');
-      if (loggedOutAfterSplash === 'true') {
+      const onboardingAfterSplash = await AsyncStorage.getItem('onboardingDone');
+
+      if (loggedOutAfterSplash === 'true' || !authTokenAfterSplash) {
         return navigation.replace('login');
       }
-      if (onboardingDone === 'true' && authTokenAfterSplash) {
+
+      if (onboardingAfterSplash === 'true') {
         return navigation.replace('MainTabs');
       }
-      return navigation.replace('login');
+
+      return navigation.replace('getStarted');
     }
 
     case 'AFTER_LOGIN':

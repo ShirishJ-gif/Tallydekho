@@ -33,6 +33,7 @@ import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
 import {Alert} from 'react-native';
 import SearchVoiceField from '../components/common/VoiceFeature';
+import {verifySessionToken} from '../utils/sessionManager';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -67,6 +68,40 @@ const Dashboard = ({navigation}) => {
       );
 
       return () => backHandler.remove(); // Correct cleanup
+    }, [navigation]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+
+      const verifyOnFocus = async () => {
+        const token = await AsyncStorage.getItem('authToken');
+        if (!token || !isActive) {
+          return;
+        }
+
+        const session = await verifySessionToken(token);
+        if (!session?.valid && isActive) {
+          Alert.alert(
+            'Session expired',
+            'Please login again.',
+            [
+              {
+                text: 'OK',
+                onPress: () => navigation.replace('login'),
+              },
+            ],
+            {cancelable: false},
+          );
+        }
+      };
+
+      verifyOnFocus();
+
+      return () => {
+        isActive = false;
+      };
     }, [navigation]),
   );
 
@@ -359,7 +394,7 @@ const Dashboard = ({navigation}) => {
               </View> */}
 
               <DateRangeSelector onRangeChange={setSelectedRange} />
-              <SearchVoiceField/>
+              {/* <SearchVoiceField/> */}
 
               <FinancialMetricsCards selectedRange={selectedRange} />
               <NetCashCard />

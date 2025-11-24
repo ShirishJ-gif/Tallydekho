@@ -104,12 +104,13 @@
 
 // export {AuthProvider, AuthContext};
 
-
 import {createContext, useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
 import {Alert} from 'react-native';
+import wsService from '../services/websocket/websocketService';
+import {navigateNext} from '../navigation/FlowController';
 
 const defaultValues = {
   companies: [],
@@ -153,21 +154,18 @@ const AuthProvider = ({children}) => {
       const authToken = await AsyncStorage.getItem('authToken');
 
       if (authToken) {
-        await loadCachedCompanies();
-        // ✅ If no cached companies → fetch from server
-        const hasFetched = await AsyncStorage.getItem('hasFetchedCompanies');
-        if (!hasFetched) {
-          Logger.info('AuthContext: Fetching companies on initialization');
-          // Fetch in background, don't block initialization
-          fetchCompaniesData().catch(err => {
-            Logger.error('AuthContext: Failed to fetch companies on init', err);
-          });
-        }
+        // Always fetch fresh data - WebSocket synced event will handle real-time updates
+        Logger.info(
+          'AuthContext: Fetching companies on initialization (real-time, no cache)',
+        );
+        // Fetch in background, don't block initialization
+        fetchCompaniesData().catch(err => {
+          Logger.error('AuthContext: Failed to fetch companies on init', err);
+        });
       }
     };
     initialize();
   }, []);
-
 
   useEffect(() => {
     if (companies.length > 0 && selectedGuid) {
@@ -185,30 +183,6 @@ const AuthProvider = ({children}) => {
       }
     } catch (err) {
       Logger.error('Failed to load saved GUID', err);
-    }
-  };
-
-  const loadCachedCompanies = async () => {
-    try {
-      // ✅ Check if device is paired before loading cache
-      const isPaired = await AsyncStorage.getItem('isPaired');
-      if (isPaired !== 'true') {
-        Logger.debug('Device not paired - skipping cache load');
-        setCompanies([]);
-        return;
-      }
-
-      Logger.debug('Loading companies from cache');
-      const cachedCompanies = await AsyncStorage.getItem('cachedCompanies');
-      if (cachedCompanies) {
-        const parsed = JSON.parse(cachedCompanies);
-        Logger.info('Cached companies loaded', {count: parsed.length});
-        setCompanies(parsed);
-      } else {
-        Logger.debug('No cached companies found');
-      }
-    } catch (err) {
-      Logger.error('Failed to load cached companies', err);
     }
   };
 
@@ -241,29 +215,13 @@ const AuthProvider = ({children}) => {
     const {force = false} = normalizedOptions;
 
     try {
-      // ✅ Check if device is paired before using cache
-      const isPaired = await AsyncStorage.getItem('isPaired');
-      if (isPaired !== 'true') {
-        Logger.debug('Device not paired - clearing companies and skipping fetch');
-        setCompanies([]);
-        setError('No companies found');
-        await AsyncStorage.removeItem('cachedCompanies');
-        await AsyncStorage.removeItem('hasFetchedCompanies');
-        return;
-      }
-
-      // ✅ Prevent duplicate fetching unless forced
-      const hasFetched = await AsyncStorage.getItem('hasFetchedCompanies');
-      if (!force && hasFetched === 'true' && companies.length > 0) {
-        Logger.debug('Companies already fetched, using cache');
-        return;
-      }
-
       setLoading(true);
       setError(null);
 
-      Logger.info('Fetching companies from API', {force});
-      const data = await apiService.fetchCompanies({forceRefresh: force});
+      // Always fetch from API - no cache, no skipping
+      // If unpaired, API will return demo company
+      Logger.info('Fetching companies from API (real-time, no cache)', {force});
+      const data = await apiService.fetchCompanies({forceRefresh: true}); // Always force refresh
 
       if (data?.status && data?.data?.companies) {
         const formattedCompanies = data.data.companies.map(company => ({
@@ -274,32 +232,70 @@ const AuthProvider = ({children}) => {
 
         setCompanies(formattedCompanies);
 
-        await AsyncStorage.setItem(
-          'cachedCompanies',
-          JSON.stringify(formattedCompanies),
-        );
-
-        // ✅ Save flag
-        await AsyncStorage.setItem('hasFetchedCompanies', 'true');
-
-        Logger.info('Companies fetched and cached successfully', {
+        Logger.info('Companies fetched successfully (real-time)', {
           count: formattedCompanies.length,
+          isPaired: await AsyncStorage.getItem('isPaired'),
         });
       } else {
         setError('No companies found');
+        setCompanies([]);
       }
     } catch (err) {
       Logger.error('Failed to fetch companies', err);
       // Better error handling with new API service
-      const errorMessage = err.isNetworkError 
+      const errorMessage = err.isNetworkError
         ? 'Network connection failed. Please check your internet.'
         : err.message || 'Failed to load companies';
       Alert.alert('Error', errorMessage);
       setError(err.message);
+      setCompanies([]);
     } finally {
       setLoading(false);
     }
   };
+
+  // WebSocket event listeners
+  useEffect(() => {
+    // Handle 'synced' event - refresh companies when desktop syncs (add/remove companies)
+    const handleSynced = async payload => {
+      Logger.info(
+        '[AuthContext] Synced event received - desktop synced, refreshing companies',
+        payload,
+      );
+      // Always fetch fresh data when desktop syncs (companies added/removed)
+      await fetchCompaniesData({force: true});
+    };
+
+    // Handle 'unpaired' event - fetch companies to get demo company
+    // Navigation to pairing screen is handled in WebSocket service
+    const handleUnpaired = async payload => {
+      Logger.warn(
+        '[AuthContext] Unpaired event received, fetching companies for demo',
+        payload,
+      );
+      // Fetch companies - API will return demo company when unpaired
+      await fetchCompaniesData({force: true});
+    };
+
+    // Handle 'logout' event - clear everything when user logs in on another device
+    const handleLogout = async payload => {
+      Logger.warn('[AuthContext] Logout event received', payload);
+      setCompanies([]);
+      // Navigation will be handled by the WebSocket service alert
+    };
+
+    // Register event listeners
+    wsService.on('synced', handleSynced);
+    wsService.on('unpaired', handleUnpaired);
+    wsService.on('logout', handleLogout);
+
+    // Cleanup listeners on unmount
+    return () => {
+      wsService.off('synced', handleSynced);
+      wsService.off('unpaired', handleUnpaired);
+      wsService.off('logout', handleLogout);
+    };
+  }, [fetchCompaniesData]);
 
   const values = {
     companies,

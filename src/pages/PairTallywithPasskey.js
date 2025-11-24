@@ -245,47 +245,33 @@ const PairTallywithPasskey = ({navigation}) => {
         pairingCode: enteredKey,
         manufacturer: deviceData.manufacturer,
         model: deviceData.model,
-        isAndroid: deviceData.isAndroid,
+        IsAndroid: deviceData.isAndroid,
         appVersion: deviceData.appVersion,
       };
 
       Logger.info('Pairing device with code', {code: enteredKey});
       const response = await apiService.pairDevice(requestBody);
-      const token = response?.data?.token;
+      Logger.info('Pairing response', {
+        status: response?.status,
+        message: response?.message,
+      });
 
-      if (!token) {
-        Logger.warn('No token received from pairing');
-        setError(true);
-        setLoading(false);
-        return;
-      }
-
-      await AsyncStorage.setItem('authToken', token);
-      Logger.info('Auth token saved');
-
-      // Verifying token (logged in apiService)
-      const verifyResponse = await apiService.verifyToken(token);
-      const responseData = verifyResponse?.data || verifyResponse;
-
-      if (responseData?.status === true) {
+      if (response?.status === true) {
         setError(false);
-        Logger.info('Token verified successfully');
-
-        // ✅ Mark device as paired for future flow decisions
         await AsyncStorage.setItem('isPaired', 'true');
 
-        // ✅ FETCH COMPANIES IN BACKGROUND (don't block navigation)
+        // Prefetch companies but don't block UI
         fetchCompaniesData().catch(err => {
           Logger.error('Failed to prefetch companies', err);
-          // Continue anyway - companies will be fetched later
         });
 
         setLoading(false);
         Logger.info('Navigating to pairNew screen');
         navigation.replace('pairNew');
       } else {
-        Logger.warn('Token verification failed');
+        Logger.warn('Pairing failed', {message: response?.message});
         setError(true);
+        alert(response?.message || 'Pairing failed. Please try again.');
         setLoading(false);
       }
     } catch (err) {

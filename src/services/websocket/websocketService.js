@@ -1,31 +1,30 @@
 /**
- * WebSocket Service for Real-Time Communication
+ * WebSocket Service for Real-Time Communication using Socket.IO
  * Handles real-time notifications from server including device unpair events
  */
 
 import {Alert} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {io} from 'socket.io-client';
 import {API_CONFIG} from '../api/config';
 import {Logger} from '../utils/logger';
 
 class WebSocketService {
   constructor() {
-    this.ws = null;
+    this.socket = null;
     this.reconnectAttempts = 0;
     this.maxReconnectAttempts = 5;
-    this.reconnectDelay = 3000; // 3 seconds
     this.isConnecting = false;
     this.isIntentionallyClosed = false;
-    this.heartbeatInterval = null;
     this.eventHandlers = new Map();
   }
 
   /**
-   * Connect to WebSocket server
+   * Connect to Socket.IO server
    */
   async connect() {
-    if (this.ws?.readyState === WebSocket.OPEN || this.isConnecting) {
-      Logger.debug('[WebSocket] Already connected or connecting');
+    if (this.socket?.connected || this.isConnecting) {
+      Logger.debug('[Socket.IO] Already connected or connecting');
       return;
     }
 
@@ -36,156 +35,154 @@ class WebSocketService {
       // Get auth token for authentication
       const authToken = await AsyncStorage.getItem('authToken');
       if (!authToken) {
-        Logger.warn('[WebSocket] No auth token - not connecting');
+        Logger.warn('[Socket.IO] No auth token - not connecting');
         this.isConnecting = false;
         return;
       }
 
-      // Check if device is paired
-      const isPaired = await AsyncStorage.getItem('isPaired');
-      if (isPaired !== 'true') {
-        Logger.debug('[WebSocket] Device not paired - not connecting');
-        this.isConnecting = false;
-        return;
-      }
-
-      // Build WebSocket URL with auth token
-      const wsUrl = `${API_CONFIG.WS_URL}/mobile?token=${authToken}`;
+      // Build Socket.IO URL (use https:// not wss://)
+      const socketUrl = API_CONFIG.WS_URL.replace('wss://', 'https://').replace('ws://', 'http://');
       
-      console.log('🔌 [WebSocket] Connecting to:', API_CONFIG.WS_URL);
-      Logger.info('[WebSocket] Connecting...', {url: API_CONFIG.WS_URL});
+      console.log('🔌 [Socket.IO] Connecting to:', socketUrl);
+      console.log('🔌 [Socket.IO] Base URL:', API_CONFIG.WS_URL);
+      console.log('🔌 [Socket.IO] Token exists:', !!authToken);
+      Logger.info('[Socket.IO] Connecting...', {
+        baseUrl: socketUrl,
+        hasToken: !!authToken,
+      });
 
-      this.ws = new WebSocket(wsUrl);
+      // Create Socket.IO connection
+      this.socket = io(socketUrl, {
+        transports: ['websocket', 'polling'],
+        reconnection: true,
+        reconnectionAttempts: this.maxReconnectAttempts,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+      });
 
       // Connection opened
-      this.ws.onopen = () => {
-        console.log('✅ [WebSocket] Connected successfully!');
-        Logger.info('[WebSocket] Connected');
+      this.socket.on('connect', () => {
+        console.log('✅ [Socket.IO] Connected successfully!', this.socket.id);
+        Logger.info('[Socket.IO] Connected', {socketId: this.socket.id});
         this.reconnectAttempts = 0;
         this.isConnecting = false;
         
-        // Send authentication message
-        this.send({
-          type: 'AUTH',
+        // Emit 'register' event after connection with token
+        this.socket.emit('register', {
+          type: 'mobile',
           token: authToken,
         });
-
-        // Start heartbeat to keep connection alive
-        this.startHeartbeat();
-        
-        // Trigger connected event
-        this.emit('connected');
-      };
-
-      // Message received
-      this.ws.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          console.log('📩 [WebSocket] Message received:', data);
-          Logger.debug('[WebSocket] Message', data);
-          
-          this.handleMessage(data);
-        } catch (error) {
-          Logger.error('[WebSocket] Failed to parse message', error);
-        }
-      };
+        console.log('📤 [Socket.IO] Register event emitted');
+        Logger.info('[Socket.IO] Register event emitted', {type: 'mobile'});
+      });
 
       // Connection error
-      this.ws.onerror = (error) => {
-        console.log('❌ [WebSocket] Error:', error);
-        Logger.error('[WebSocket] Error', error);
-        this.isConnecting = false;
-      };
-
-      // Connection closed
-      this.ws.onclose = (event) => {
-        console.log('🔌 [WebSocket] Disconnected:', event.code, event.reason);
-        Logger.warn('[WebSocket] Disconnected', {
-          code: event.code,
-          reason: event.reason,
+      this.socket.on('connect_error', (error) => {
+        console.log('❌ [Socket.IO] Connection Error:', error);
+        Logger.error('[Socket.IO] Connection Error', {
+          error: error.message || error,
+          connected: this.socket?.connected,
         });
+        this.isConnecting = false;
+      });
+
+      // Disconnected
+      this.socket.on('disconnect', (reason) => {
+        console.log('🔌 [Socket.IO] Disconnected:', reason);
+        Logger.warn('[Socket.IO] Disconnected', {reason});
         
         this.isConnecting = false;
-        this.stopHeartbeat();
         
         // Trigger disconnected event
         this.emit('disconnected');
 
         // Auto-reconnect if not intentionally closed
-        if (!this.isIntentionallyClosed) {
+        if (!this.isIntentionallyClosed && reason !== 'io client disconnect') {
           this.reconnect();
         }
-      };
+      });
+
+      // Listen for 'synced' event
+      this.socket.on('synced', (data) => {
+        console.log('🔄 [Socket.IO] SYNCED event received:', data);
+        Logger.info('[Socket.IO] Synced event received', data);
+        this.handleSynced(data);
+      });
+
+      // Listen for 'unpaired' event
+      this.socket.on('unpaired', (data) => {
+        console.log('🚨 [Socket.IO] UNPAIRED event received:', data);
+        Logger.warn('[Socket.IO] Unpaired event received', data);
+        this.handleUnpaired(data);
+      });
+
+      // Listen for 'logout' event
+      this.socket.on('logout', (data) => {
+        console.log('🚪 [Socket.IO] LOGOUT event received:', data);
+        Logger.warn('[Socket.IO] Logout event received', data);
+        this.handleLogout(data);
+      });
+
+      // Reconnection attempt
+      this.socket.on('reconnect_attempt', (attemptNumber) => {
+        console.log(`🔄 [Socket.IO] Reconnection attempt ${attemptNumber}`);
+        Logger.info('[Socket.IO] Reconnection attempt', {attempt: attemptNumber});
+        this.reconnectAttempts = attemptNumber;
+      });
+
+      // Reconnected
+      this.socket.on('reconnect', (attemptNumber) => {
+        console.log(`✅ [Socket.IO] Reconnected after ${attemptNumber} attempts`);
+        Logger.info('[Socket.IO] Reconnected', {attempts: attemptNumber});
+        this.reconnectAttempts = 0;
+        
+        // Re-register after reconnection
+        const token = authToken;
+        if (token) {
+          this.socket.emit('register', {
+            type: 'mobile',
+            token: token,
+          });
+          Logger.info('[Socket.IO] Re-registered after reconnection');
+        }
+      });
+
     } catch (error) {
-      console.log('❌ [WebSocket] Connection failed:', error);
-      Logger.error('[WebSocket] Connection failed', error);
+      console.log('❌ [Socket.IO] Connection failed:', error);
+      Logger.error('[Socket.IO] Connection failed', error);
       this.isConnecting = false;
       this.reconnect();
     }
   }
 
   /**
-   * Handle incoming WebSocket messages
+   * Handle synced event - when user syncs from desktop app
    */
-  handleMessage(data) {
-    const {type, payload} = data;
+  async handleSynced(payload) {
+    console.log('🔄 [Socket.IO] Handling SYNCED event');
+    Logger.info('[Socket.IO] Synced event received', payload);
 
-    switch (type) {
-      case 'DEVICE_UNPAIRED':
-        this.handleDeviceUnpaired(payload);
-        break;
-
-      case 'AUTH_SUCCESS':
-        console.log('✅ [WebSocket] Authentication successful');
-        Logger.info('[WebSocket] Authenticated');
-        break;
-
-      case 'AUTH_FAILED':
-        console.log('❌ [WebSocket] Authentication failed');
-        Logger.warn('[WebSocket] Auth failed');
-        this.disconnect();
-        break;
-
-      case 'PONG':
-        // Heartbeat response
-        Logger.debug('[WebSocket] Heartbeat received');
-        break;
-
-      case 'COMPANY_UPDATED':
-        // Company data changed
-        this.emit('companyUpdated', payload);
-        break;
-
-      case 'DATA_SYNCED':
-        // Data sync completed from desktop
-        this.emit('dataSynced', payload);
-        break;
-
-      default:
-        // Emit custom event for other message types
-        this.emit(type.toLowerCase(), payload);
-        break;
-    }
+    // Emit event for app to handle (e.g., refresh companies)
+    this.emit('synced', payload);
   }
 
   /**
-   * Handle device unpaired notification
+   * Handle unpaired event - when user unpairs from desktop app
    */
-  async handleDeviceUnpaired(payload) {
-    console.log('🚨 [WebSocket] DEVICE UNPAIRED notification received!');
-    Logger.warn('[WebSocket] Device unpaired from desktop', payload);
+  async handleUnpaired(payload) {
+    console.log('🚨 [Socket.IO] Handling UNPAIRED event');
+    Logger.warn('[Socket.IO] Unpaired event received', payload);
 
     // Clear all pairing data immediately
     await AsyncStorage.removeItem('pairedDevice');
     await AsyncStorage.setItem('isPaired', 'false');
-    await AsyncStorage.removeItem('authToken');
     await AsyncStorage.removeItem('cachedCompanies');
     await AsyncStorage.removeItem('hasFetchedCompanies');
 
-    // Disconnect WebSocket
+    // Disconnect Socket.IO
     this.disconnect();
 
-    // Show alert to user
+    // Show alert to user and navigate to pairing screen
     Alert.alert(
       'Device Unpaired',
       'Your device has been unpaired from the desktop. You will need to pair again to continue using the app.',
@@ -193,9 +190,93 @@ class WebSocketService {
         {
           text: 'OK',
           onPress: () => {
-            Logger.info('[WebSocket] User acknowledged unpair alert');
+            Logger.info('[Socket.IO] User acknowledged unpair alert, navigating to PairTallywithPasskey');
+            // Emit event for app to handle (e.g., clear companies)
+            this.emit('unpaired', payload);
+            
+            // Navigate to PairTallywithPasskey screen
+            // Use navigation ref if available
+            if (this.navigationRef && this.navigationRef.current) {
+              try {
+                this.navigationRef.current.navigate('pairWithPassKey');
+                Logger.info('[Socket.IO] Navigated to PairTallywithPasskey via navigation ref');
+              } catch (navError) {
+                Logger.error('[Socket.IO] Navigation error', navError);
+                // Fallback: try using reset to ensure navigation works
+                try {
+                  this.navigationRef.current.reset({
+                    index: 0,
+                    routes: [{name: 'pairWithPassKey'}],
+                  });
+                  Logger.info('[Socket.IO] Navigated to PairTallywithPasskey via reset');
+                } catch (resetError) {
+                  Logger.error('[Socket.IO] Reset navigation error', resetError);
+                }
+              }
+            } else {
+              Logger.warn('[Socket.IO] Navigation ref not available, cannot navigate');
+            }
+          },
+        },
+      ],
+      {cancelable: false},
+    );
+  }
+
+  /**
+   * Set navigation ref for programmatic navigation
+   * @param {Object} navigationRef - React Navigation ref
+   */
+  setNavigationRef(navigationRef) {
+    this.navigationRef = navigationRef;
+  }
+
+  /**
+   * Handle logout event - when user logs in on another device
+   * This is triggered by the server when a new login is detected on another device
+   */
+  async handleLogout(payload) {
+    console.log('🚪 [Socket.IO] Handling LOGOUT event - user logged in on another device');
+    Logger.warn('[Socket.IO] Logout event received - user logged in on another device', payload);
+
+    // Clear session and disconnect
+    await AsyncStorage.removeItem('authToken');
+    await AsyncStorage.removeItem('pairedDevice');
+    await AsyncStorage.setItem('isPaired', 'false');
+    await AsyncStorage.setItem('loggedOut', 'true');
+    await AsyncStorage.removeItem('cachedCompanies');
+    await AsyncStorage.removeItem('hasFetchedCompanies');
+    await AsyncStorage.removeItem('onboardingDone');
+
+    // Disconnect Socket.IO (don't emit disconnect event - this is automatic logout from server)
+    this.isIntentionallyClosed = true;
+    if (this.socket) {
+      this.socket.disconnect();
+      this.socket = null;
+    }
+    Logger.info('[Socket.IO] Disconnected due to logout from another device');
+
+    // Show alert to user
+    Alert.alert(
+      'Logged Out',
+      'You have been logged out because you logged in on another device. Only one device can be logged in at a time.',
+      [
+        {
+          text: 'OK',
+          onPress: () => {
+            Logger.info('[Socket.IO] User acknowledged logout alert');
             // Emit event for app to handle (e.g., navigate to login)
-            this.emit('deviceUnpaired');
+            this.emit('logout', payload);
+            
+            // Navigate to login screen
+            if (this.navigationRef && this.navigationRef.current) {
+              try {
+                this.navigationRef.current.navigate('login');
+                Logger.info('[Socket.IO] Navigated to login screen after logout');
+              } catch (navError) {
+                Logger.error('[Socket.IO] Navigation error after logout', navError);
+              }
+            }
           },
         },
       ],
@@ -207,28 +288,47 @@ class WebSocketService {
    * Send message to server
    */
   send(data) {
-    if (this.ws?.readyState === WebSocket.OPEN) {
-      this.ws.send(JSON.stringify(data));
-      Logger.debug('[WebSocket] Message sent', data);
+    if (this.socket?.connected) {
+      this.socket.emit(data.type || 'message', data);
+      Logger.debug('[Socket.IO] Message sent', data);
     } else {
-      Logger.warn('[WebSocket] Cannot send - not connected');
+      Logger.warn('[Socket.IO] Cannot send - not connected');
     }
   }
 
   /**
-   * Disconnect from WebSocket
+   * Emit custom event to server
+   */
+  emitToServer(event, data) {
+    if (this.socket?.connected) {
+      this.socket.emit(event, data);
+      Logger.debug('[Socket.IO] Event emitted to server', {event, data});
+    } else {
+      Logger.warn('[Socket.IO] Cannot emit - not connected', {event});
+    }
+  }
+
+  /**
+   * Disconnect from Socket.IO
+   * This is called when user manually logs out from settings
    */
   disconnect() {
-    console.log('🔌 [WebSocket] Disconnecting...');
+    console.log('🔌 [Socket.IO] Disconnecting (manual logout)...');
     this.isIntentionallyClosed = true;
-    this.stopHeartbeat();
     
-    if (this.ws) {
-      this.ws.close();
-      this.ws = null;
+    // Emit custom 'disconnect' event to server before closing (to notify server of manual logout)
+    // Note: We use a custom event name 'user-disconnect' since 'disconnect' is reserved
+    if (this.socket?.connected) {
+      this.emitToServer('user-disconnect');
+      Logger.info('[Socket.IO] User disconnect event emitted (manual logout)');
     }
     
-    Logger.info('[WebSocket] Disconnected');
+    if (this.socket) {
+      this.socket.disconnect();
+      this.socket = null;
+    }
+    
+    Logger.info('[Socket.IO] Disconnected (manual logout)');
   }
 
   /**
@@ -242,47 +342,24 @@ class WebSocketService {
     this.reconnectAttempts++;
 
     if (this.reconnectAttempts > this.maxReconnectAttempts) {
-      console.log('❌ [WebSocket] Max reconnect attempts reached');
-      Logger.warn('[WebSocket] Max reconnect attempts reached');
+      console.log('❌ [Socket.IO] Max reconnect attempts reached');
+      Logger.warn('[Socket.IO] Max reconnect attempts reached');
       return;
     }
 
-    const delay = this.reconnectDelay * Math.pow(2, this.reconnectAttempts - 1);
+    const delay = 1000 * Math.pow(2, this.reconnectAttempts - 1);
     console.log(
-      `🔄 [WebSocket] Reconnecting in ${delay / 1000}s (attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts})`,
+      `🔄 [Socket.IO] Reconnecting in ${delay / 1000}s (attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts})`,
     );
 
     setTimeout(() => {
-      console.log('🔄 [WebSocket] Attempting to reconnect...');
+      console.log('🔄 [Socket.IO] Attempting to reconnect...');
       this.connect();
     }, delay);
   }
 
   /**
-   * Start heartbeat to keep connection alive
-   */
-  startHeartbeat() {
-    this.stopHeartbeat();
-    
-    this.heartbeatInterval = setInterval(() => {
-      if (this.ws?.readyState === WebSocket.OPEN) {
-        this.send({type: 'PING'});
-      }
-    }, 30000); // Send ping every 30 seconds
-  }
-
-  /**
-   * Stop heartbeat
-   */
-  stopHeartbeat() {
-    if (this.heartbeatInterval) {
-      clearInterval(this.heartbeatInterval);
-      this.heartbeatInterval = null;
-    }
-  }
-
-  /**
-   * Register event handler
+   * Register event handler (for internal event system)
    */
   on(event, handler) {
     if (!this.eventHandlers.has(event)) {
@@ -305,7 +382,7 @@ class WebSocketService {
   }
 
   /**
-   * Emit event to all registered handlers
+   * Emit event to all registered handlers (internal event system)
    */
   emit(event, data) {
     if (this.eventHandlers.has(event)) {
@@ -313,7 +390,7 @@ class WebSocketService {
         try {
           handler(data);
         } catch (error) {
-          Logger.error('[WebSocket] Event handler error', error);
+          Logger.error('[Socket.IO] Event handler error', error);
         }
       });
     }
@@ -323,7 +400,16 @@ class WebSocketService {
    * Check if connected
    */
   isConnected() {
-    return this.ws?.readyState === WebSocket.OPEN;
+    const connected = this.socket?.connected === true;
+    if (connected) {
+      Logger.debug('[Socket.IO] Connection status: CONNECTED', {socketId: this.socket.id});
+    } else {
+      Logger.debug('[Socket.IO] Connection status: NOT CONNECTED', {
+        connected: this.socket?.connected,
+        disconnected: this.socket?.disconnected,
+      });
+    }
+    return connected;
   }
 }
 

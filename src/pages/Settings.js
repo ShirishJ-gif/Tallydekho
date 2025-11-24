@@ -13,6 +13,9 @@ import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {navigateNext} from '../navigation/FlowController';
+import wsService from '../services/websocket/websocketService';
+import {clearSession} from '../utils/sessionManager';
+
 
 const SettingsScreen = () => {
   const navigation = useNavigation();
@@ -172,7 +175,18 @@ const SettingsScreen = () => {
 
   const handleLogout = async () => {
     try {
-      // Keep authToken so paired APIs remain accessible after OTP login
+      // Emit user-disconnect event before clearing session (manual logout from settings)
+      // This notifies the server that the user is manually logging out
+      if (wsService.isConnected()) {
+        wsService.emitToServer('user-disconnect');
+        Logger.info('[Settings] User disconnect event emitted before manual logout');
+      }
+      
+      // Disconnect WebSocket
+      wsService.disconnect();
+      
+      // Clear session
+      await clearSession();
       await AsyncStorage.setItem('loggedOut', 'true');
       await navigateNext(navigation, 'LOGOUT');
     } catch (e) {

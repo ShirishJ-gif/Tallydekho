@@ -1,7 +1,14 @@
 // API Service
 // Centralized API service with all endpoint methods
 
-import {apiGet, apiPost, apiPut, apiDelete, clearCache, clearCacheEntry} from './apiClient';
+import {
+  apiGet,
+  apiPost,
+  apiPut,
+  apiDelete,
+  clearCache,
+  clearCacheEntry,
+} from './apiClient';
 import {API_ENDPOINTS, REQUEST_CONFIG} from './config';
 import {Logger} from '../utils/logger';
 
@@ -19,18 +26,54 @@ class ApiService {
   async pairDevice(body) {
     try {
       Logger.info('Pairing device', {pairingCode: body?.pairingCode});
-      const response = await apiPost(
-        API_ENDPOINTS.PAIRING,
-        body,
-        {
-          ...REQUEST_CONFIG.NO_AUTH,
-          deduplicate: false, // Don't deduplicate pairing requests - each is unique
-          retryAttempts: 1, // Only retry once for pairing
-        },
-      );
+      const response = await apiPost(API_ENDPOINTS.PAIRING, body, {
+        deduplicate: false, // Don't deduplicate pairing requests - each is unique
+        retryAttempts: 1, // Only retry once for pairing
+      });
       return response;
     } catch (error) {
       Logger.apiError('pairDevice', error, {pairingCode: body?.pairingCode});
+      throw error;
+    }
+  }
+
+  /**
+   * Send OTP to mobile number
+   * @param {Object} body - { mobileNumber }
+   * @returns {Promise<Object>}
+   */
+  async sendOtp(body) {
+    try {
+      const masked = body?.mobileNumber
+        ? body.mobileNumber.replace(/.(?=.{4})/g, '*')
+        : undefined;
+      Logger.info('Sending OTP', {mobileNumber: masked});
+      return await apiPost(API_ENDPOINTS.SEND_OTP, body, {
+        ...REQUEST_CONFIG.NO_AUTH,
+        retryAttempts: 0,
+        deduplicate: false,
+      });
+    } catch (error) {
+      Logger.apiError('sendOtp', error, {mobileNumber: body?.mobileNumber});
+      throw error;
+    }
+  }
+
+  /**
+   * Verify OTP and obtain auth token
+   * @param {Object} body - { mobileNumber, otp }
+   * @returns {Promise<Object>}
+   */
+  async verifyOtp(body) {
+    try {
+      Logger.info('Verifying OTP', {mobileNumber: body?.mobileNumber});
+      return await apiPost(API_ENDPOINTS.VERIFY_OTP, body, {
+        ...REQUEST_CONFIG.NO_AUTH,
+        retryAttempts: 0,
+        deduplicate: false,
+      });
+    } catch (error) {
+      Logger.apiError('verifyOtp', error, {mobileNumber: body?.mobileNumber});
       throw error;
     }
   }
@@ -66,18 +109,31 @@ class ApiService {
   async fetchPairingDetails() {
     try {
       Logger.info('Fetching pairing details');
-      const response = await apiGet(
-        API_ENDPOINTS.PAIRING_DEVICE,
-        null,
-        {
-          ...REQUEST_CONFIG.SHORT_CACHE,
-          deduplicate: false, // Don't deduplicate - each call needs its own response
-          timeout: 10000, // 10 second timeout
-        },
-      );
+      const response = await apiGet(API_ENDPOINTS.PAIRING_DEVICE, null, {
+        ...REQUEST_CONFIG.SHORT_CACHE,
+        deduplicate: false, // Don't deduplicate - each call needs its own response
+        timeout: 10000, // 10 second timeout
+      });
       return response;
     } catch (error) {
       Logger.apiError('fetchPairingDetails', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Submit onboarding details
+   * @param {Object} body - { name, language }
+   * @returns {Promise<Object>}
+   */
+  async submitOnboarding(body) {
+    try {
+      Logger.info('Submitting onboarding details');
+      return await apiPost(API_ENDPOINTS.ONBOARDING, body, {
+        deduplicate: false,
+      });
+    } catch (error) {
+      Logger.apiError('submitOnboarding', error);
       throw error;
     }
   }
@@ -91,30 +147,25 @@ class ApiService {
    */
   async fetchCompanies(options = {}) {
     const {forceRefresh = false} = options;
-    
-    try {
-      Logger.info('Fetching companies', {forceRefresh});
-      
-      // Clear cache if force refresh
-      if (forceRefresh) {
-        const cacheKey = 'get:/companies:null';
-        clearCacheEntry(cacheKey);
-      }
 
-      const response = await apiGet(
-        API_ENDPOINTS.COMPANIES,
-        null,
-        {
-          ...REQUEST_CONFIG.MEDIUM_CACHE,
-          deduplicate: false, // Disable deduplication temporarily to debug
-          timeout: 15000, // Increase timeout to 15 seconds for slow connections
-        },
-      );
-      
-      Logger.info('Companies fetched successfully', {
+    try {
+      Logger.info('Fetching companies (real-time, no cache)', {forceRefresh});
+
+      // Always clear cache for real-time data
+      const cacheKey = 'get:/companies:null';
+      clearCacheEntry(cacheKey);
+
+      // Always fetch fresh - no cache, no deduplication
+      const response = await apiGet(API_ENDPOINTS.COMPANIES, null, {
+        cache: false, // No cache - always fetch fresh
+        deduplicate: false,
+        timeout: 15000,
+      });
+
+      Logger.info('Companies fetched successfully (real-time)', {
         count: response?.data?.companies?.length,
       });
-      
+
       return response;
     } catch (error) {
       Logger.apiError('fetchCompanies', error);
@@ -132,7 +183,7 @@ class ApiService {
   async fetchLedgers(body) {
     try {
       const {companyGuid, page = 1, searchText = ''} = body;
-      
+
       Logger.debug('Fetching ledgers', {
         companyGuid,
         page,
@@ -142,12 +193,12 @@ class ApiService {
       const response = await apiPost(API_ENDPOINTS.LEDGERS, body, {
         deduplicate: page === 1, // Only deduplicate first page
       });
-      
+
       Logger.debug('Ledgers fetched', {
         count: response?.data?.ledgers?.length,
         page,
       });
-      
+
       return response;
     } catch (error) {
       Logger.apiError('fetchLedgers', error, body);
@@ -169,7 +220,7 @@ class ApiService {
         cache: true,
         cacheTTL: 60000, // 1 minute cache
       });
-      
+
       return response;
     } catch (error) {
       Logger.apiError('fetchLedgerDetails', error, body);
@@ -187,13 +238,13 @@ class ApiService {
   async fetchStockSummary(companyGuid) {
     try {
       Logger.debug('Fetching stock summary', {companyGuid});
-      
+
       const response = await apiPost(
         API_ENDPOINTS.STOCK_DASHBOARD,
         {companyGuid},
         REQUEST_CONFIG.SHORT_CACHE,
       );
-      
+
       return response;
     } catch (error) {
       Logger.apiError('fetchStockSummary', error, {companyGuid});
@@ -209,13 +260,13 @@ class ApiService {
   async fetchStockFilters(companyGuid) {
     try {
       Logger.debug('Fetching stock filters', {companyGuid});
-      
+
       const response = await apiPost(
         API_ENDPOINTS.STOCK_FILTERS,
         {companyGuid},
         REQUEST_CONFIG.MEDIUM_CACHE,
       );
-      
+
       return response;
     } catch (error) {
       Logger.apiError('fetchStockFilters', error, {companyGuid});
@@ -232,7 +283,7 @@ class ApiService {
   async fetchStocks(body, signal = null) {
     try {
       const {companyGuid, page = 1, searchText = ''} = body;
-      
+
       Logger.debug('Fetching stocks', {
         companyGuid,
         page,
@@ -242,19 +293,19 @@ class ApiService {
       const config = {
         deduplicate: page === 1, // Only deduplicate first page
       };
-      
+
       if (signal) {
         config.signal = signal;
       }
 
       const response = await apiPost(API_ENDPOINTS.STOCKS, body, config);
-      
+
       Logger.debug('Stocks fetched', {
         count: response?.data?.stocks?.length,
         total: response?.data?.totalStocks,
         page,
       });
-      
+
       return response;
     } catch (error) {
       // Don't log cancelled requests as errors
@@ -262,7 +313,7 @@ class ApiService {
         Logger.debug('Stock fetch cancelled', {page: body.page});
         throw error;
       }
-      
+
       Logger.apiError('fetchStocks', error, body);
       throw error;
     }
@@ -285,7 +336,9 @@ class ApiService {
    * @param {Object} params - Request parameters
    */
   clearSpecificCache(method, endpoint, params) {
-    const cacheKey = `${method}:${endpoint}:${params ? JSON.stringify(params) : 'null'}`;
+    const cacheKey = `${method}:${endpoint}:${
+      params ? JSON.stringify(params) : 'null'
+    }`;
     Logger.debug('Clearing specific cache', {cacheKey});
     clearCacheEntry(cacheKey);
   }
@@ -296,14 +349,14 @@ class ApiService {
    */
   async prefetchCommonData(companyGuid) {
     Logger.info('Prefetching common data', {companyGuid});
-    
+
     try {
       // Fetch in parallel
       await Promise.allSettled([
         this.fetchStockFilters(companyGuid),
         this.fetchStockSummary(companyGuid),
       ]);
-      
+
       Logger.info('Prefetch completed');
     } catch (error) {
       // Silently fail prefetch
@@ -318,19 +371,17 @@ class ApiService {
    */
   async batchRequests(apiCalls) {
     Logger.info('Executing batch requests', {count: apiCalls.length});
-    
+
     try {
-      const results = await Promise.allSettled(
-        apiCalls.map(call => call()),
-      );
-      
+      const results = await Promise.allSettled(apiCalls.map(call => call()));
+
       const successful = results.filter(r => r.status === 'fulfilled').length;
       Logger.info('Batch requests completed', {
         total: results.length,
         successful,
         failed: results.length - successful,
       });
-      
+
       return results;
     } catch (error) {
       Logger.error('Batch requests failed', error);
@@ -361,4 +412,3 @@ export default apiService;
 
 // Export class for testing
 export {ApiService};
-
