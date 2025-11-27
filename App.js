@@ -3,6 +3,7 @@ import {NavigationContainer} from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
 import {AuthProvider} from './src/context/AuthContext';
 import NoInternetOverlay from './src/utils/NoInternet';
@@ -62,16 +63,27 @@ export default function App() {
 
   if (isConnected === false) return <NoInternetOverlay />;
 
-  if (!initialRoute) return null;
+  if (isConnected === false) {
+    return <NoInternetOverlay onRetry={handleRetry} />;
+  }
+
+  if (!initialRoute) {
+    return null;
+  }
 
   return (
     <AuthProvider>
-      <WebSocketProvider>
+      {/* <WebSocketProvider> */}
+      <SafeAreaProvider>
+    
+          <WebSocketProvider>
         <NavigationContainer ref={navigationRef}>
           <AppNavigator initialRoute={initialRoute} />
         </NavigationContainer>
         <Toast />
-      </WebSocketProvider>
+        </WebSocketProvider>
+      </SafeAreaProvider>
+      {/* </WebSocketProvider> */}
     </AuthProvider>
   );
 }

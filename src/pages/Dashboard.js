@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect, useRef} from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,11 +11,11 @@ import {
   RefreshControl,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {BackHandler} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native';
+import { BackHandler } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetCashCard from '../components/dashboard/NetCashCard';
-import {allItems} from '../utils/Constants';
+import { allItems } from '../utils/Constants';
 import Feather from 'react-native-vector-icons/Feather';
 import DateRangeSelector from '../components/dashboard/DateRangeSelector';
 import DashboardHeader from '../components/dashboard/Header';
@@ -28,19 +28,19 @@ import FinancialMetricsCards from '../components/common/FinancialMetricsCards';
 import RecentActivity from '../components/dashboard/RecentActivity';
 import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
 import Banner from '../components/dashboard/banner';
-import {useAuth} from '../hooks/useAuth';
+import { useAuth } from '../hooks/useAuth';
 import apiService from '../services/api/apiService';
-import {Logger} from '../services/utils/logger';
-import {Alert} from 'react-native';
+import { Logger } from '../services/utils/logger';
+import { Alert } from 'react-native';
 import SearchVoiceField from '../components/common/VoiceFeature';
 import {verifySessionToken} from '../utils/sessionManager';
 
-const Dashboard = ({navigation}) => {
+const Dashboard = ({ navigation }) => {
   const [selectedRange, setSelectedRange] = useState('7D');
   const [bannerVisible, setBannerVisible] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const refreshTimeoutRef = useRef(null);
-  const {fetchCompaniesData, setCompanies} = useAuth();
+  const { fetchCompaniesData, setCompanies } = useAuth();
 
   useEffect(() => {
     const checkBannerStatus = async () => {
@@ -110,9 +110,18 @@ const Dashboard = ({navigation}) => {
 
   const filteredItems = searchQuery
     ? allItems.filter(item =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
+      item.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    )
     : [];
+
+  const handleVoiceSearch = useCallback(
+    text => {
+      setSearchQuery(text);
+      const normalized = text.trim();
+      setIsSearching(normalized.length > 2);
+    },
+    [],
+  );
 
   const refreshPairingDetails = useCallback(async () => {
     try {
@@ -140,27 +149,27 @@ const Dashboard = ({navigation}) => {
 
       const updated = {
         ...parsed,
-        ...(deviceCode ? {code: deviceCode} : {}),
+        ...(deviceCode ? { code: deviceCode } : {}),
         lastSync: syncTime,
       };
 
       await AsyncStorage.setItem('pairedDevice', JSON.stringify(updated));
       await AsyncStorage.setItem('isPaired', 'true');
-      Logger.debug('Dashboard pairing details refreshed', {deviceCode, syncTime});
+      Logger.debug('Dashboard pairing details refreshed', { deviceCode, syncTime });
     } catch (error) {
       Logger.error('Dashboard pairing refresh error', error);
-      
+
       // Handle 401 - Session expired, unpair device and clear companies
       if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
         Logger.warn('Received 401 - Session expired, unpairing device and clearing companies');
-        
+
         // Check if alert was already shown (stored in AsyncStorage to prevent duplicates across components)
         const alertShown = await AsyncStorage.getItem('sessionExpiredAlertShown');
-        
+
         if (alertShown !== 'true') {
           // Mark alert as shown
           await AsyncStorage.setItem('sessionExpiredAlertShown', 'true');
-          
+
           // Show alert
           Alert.alert(
             'Session Expired',
@@ -175,22 +184,22 @@ const Dashboard = ({navigation}) => {
                   await AsyncStorage.removeItem('authToken');
                   await AsyncStorage.removeItem('cachedCompanies');
                   await AsyncStorage.removeItem('hasFetchedCompanies');
-                  
+
                   // Clear companies from context
                   if (setCompanies) {
                     setCompanies([]);
                   }
-                  
+
                   // Reset alert flag after delay
                   setTimeout(async () => {
                     await AsyncStorage.removeItem('sessionExpiredAlertShown');
                   }, 5000);
-                  
+
                   Logger.info('Device unpaired and companies cleared due to 401');
                 },
               },
             ],
-            {cancelable: false},
+            { cancelable: false },
           );
         } else {
           // Alert already shown, just unpair silently
@@ -199,7 +208,7 @@ const Dashboard = ({navigation}) => {
           await AsyncStorage.removeItem('authToken');
           await AsyncStorage.removeItem('cachedCompanies');
           await AsyncStorage.removeItem('hasFetchedCompanies');
-          
+
           if (setCompanies) {
             setCompanies([]);
           }
@@ -225,12 +234,12 @@ const Dashboard = ({navigation}) => {
     try {
       // Check if device is paired before refreshing companies
       const isPaired = await AsyncStorage.getItem('isPaired');
-      
+
       const tasks = [];
-      
+
       // Only fetch companies if device is paired
       if (isPaired === 'true') {
-        tasks.push(fetchCompaniesData?.({force: true}));
+        tasks.push(fetchCompaniesData?.({ force: true }));
         tasks.push(refreshPairingDetails());
       } else {
         // If not paired, clear companies and skip fetch
@@ -259,13 +268,13 @@ const Dashboard = ({navigation}) => {
       hideBottomBorder
       title="Search"
       leftIcon="chevron-left"
-      style={{paddingVertical: 4}}
+      style={{ paddingVertical: 4 }}
       onLeftPress={() => {
         if (isSearching) {
           setIsSearching(false); // Exit search mode
           setSearchQuery(''); // Clear the search query
         } else {
-          navigation.navigate('MainTabs', {screen: 'dashboard'});
+          navigation.navigate('MainTabs', { screen: 'dashboard' });
         }
       }}
     />
@@ -290,33 +299,34 @@ const Dashboard = ({navigation}) => {
 
   return (
     <>
-      <View
-        style={{backgroundColor: Colors.white, padding: 10, paddingTop: 20}}>
-        {isSearching ? <SearchHeader /> : <DashboardHeader />}
 
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search"
-            size={20}
-            color="#999"
-            style={styles.searchIcon}
-          />
-          <TextInput
-            placeholder="Search for recent transactions..."
-            style={styles.searchInput}
-            placeholderTextColor="#8F939E"
-            value={searchQuery}
-            // onFocus={() => setIsSearching(true)}
-            onFocus={() => {}} // Prevent setting isSearching to true on focus
-            onBlur={() => !searchQuery && setIsSearching(false)}
-            onChangeText={text => {
-              setSearchQuery(text);
-              setIsSearching(text.length > 2);
-            }}
-          />
-          {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
+        <View style={styles.headerContainer}>
+          {isSearching ? <SearchHeader /> : <DashboardHeader />}
+
+          <View style={styles.searchContainer}>
+            <Icon
+              name="search"
+              size={20}
+              color="#999"
+              style={styles.searchIcon}
+            />
+            <TextInput
+              placeholder="Search for recent transactions..."
+              style={styles.searchInput}
+              placeholderTextColor="#8F939E"
+              value={searchQuery}
+              // onFocus={() => setIsSearching(true)}
+              onFocus={() => { }} // Prevent setting isSearching to true on focus
+              onBlur={() => !searchQuery && setIsSearching(false)}
+              onChangeText={text => {
+                setSearchQuery(text);
+                setIsSearching(text.length > 2);
+              }}
+            />
+            {/* <Icon name="mic" size={20} color="#898E9A" style={styles.micIcon} /> */}
+          </View>
         </View>
-      </View>
+      
       <ScrollView
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled={false}
@@ -339,7 +349,7 @@ const Dashboard = ({navigation}) => {
               scrollEnabled={false}
               keyExtractor={item => item.id.toString()}
               style={styles.dropdown}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <View style={styles.dropdownItem}>
                   <Text style={styles.dropdownText}>{item.name}</Text>
                   <TouchableOpacity
@@ -352,7 +362,7 @@ const Dashboard = ({navigation}) => {
             />
           ) : (
             <>
-              <View style={{marginRight: 0, marginBottom: 6}}>
+              <View style={{ marginRight: 0, marginBottom: 6 }}>
                 <FinancialYearDropdown />
               </View>
               {/* <SyncScrollable /> */}
@@ -367,7 +377,7 @@ const Dashboard = ({navigation}) => {
               <View
                 style={[
                   styles.swipeableCardsContainer,
-                  bannerVisible && {marginTop: 8}, // add margin only when banner visible
+                  bannerVisible && { marginTop: 8 }, // add margin only when banner visible
                 ]}>
                 <SwipeableCards
                   showPercentage={false}
@@ -394,7 +404,10 @@ const Dashboard = ({navigation}) => {
               </View> */}
 
               <DateRangeSelector onRangeChange={setSelectedRange} />
-              {/* <SearchVoiceField/> */}
+              {/* <SearchVoiceField
+                onSearch={handleVoiceSearch}
+                placeholder="Search anything with your voice"
+              /> */}
 
               <FinancialMetricsCards selectedRange={selectedRange} />
               <NetCashCard />
@@ -410,12 +423,20 @@ const Dashboard = ({navigation}) => {
 };
 
 const styles = StyleSheet.create({
+  safeArea: {
+    backgroundColor: Colors.white,
+  },
+  headerContainer: {
+    backgroundColor: Colors.white,
+    padding: 10,
+    paddingTop: 20,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
     padding: 5,
   },
-  searchingcontainer: {flex: 1, backgroundColor: Colors.white, padding: 12},
+  searchingcontainer: { flex: 1, backgroundColor: Colors.white, padding: 12 },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -426,9 +447,9 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     marginTop: 14,
   },
-  searchIcon: {marginRight: 8},
-  searchInput: {flex: 1, color: Colors.black},
-  micIcon: {marginLeft: 16},
+  searchIcon: { marginRight: 8 },
+  searchInput: { flex: 1, color: Colors.black },
+  micIcon: { marginLeft: 16 },
   dropdown: {
     position: 'absolute',
     top: 1,

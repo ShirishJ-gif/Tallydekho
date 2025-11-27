@@ -3,6 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {TextSemibold} from '../../utils/CustomText';
 import Colors from '../../utils/Colors';
 
@@ -39,6 +40,7 @@ const Header = ({
   showBackgroundContainer = false, // 🔹 default = false
 }) => {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
 
   const LeftIconComponent = iconSets[leftIconType] || Feather;
   const RightIconComponent = iconSets[rightIconType] || Feather;
@@ -71,7 +73,12 @@ const Header = ({
 
   return (
     <View
-      style={[styles.header, !hideBottomBorder && styles.headerBorder, style]}>
+      style={[
+        styles.header,
+        {paddingTop: Math.max(insets.top, 16)},
+        !hideBottomBorder && styles.headerBorder,
+        style,
+      ]}>
       <View style={styles.leftIconContainer}>
         <TouchableOpacity
           onPress={

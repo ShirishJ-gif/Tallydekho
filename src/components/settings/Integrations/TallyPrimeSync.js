@@ -360,12 +360,12 @@ const TallyERPSync = () => {
       }
       
       // Build request body with device info
-      // Backend expects: manufacturer, model, IsAndroid (capital I, lowercase s), appVersion
+      // Backend expects: manufacturer, model, isAndroid (capital I, lowercase s), appVersion
       const requestBody = {
         pairingCode: fullCode,
         manufacturer: deviceData.manufacturer,
         model: deviceData.model,
-        IsAndroid: deviceData.isAndroid, // Backend expects "IsAndroid" (capital I, lowercase s)
+        isAndroid: deviceData.isAndroid, // Backend expects "isAndroid" (capital I, lowercase s)
         appVersion: deviceData.appVersion,
       };
       

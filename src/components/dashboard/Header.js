@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import Colors from '../../utils/Colors';
 import {useAuth} from '../../hooks/useAuth';
 import apiService from '../../services/api/apiService';
@@ -28,6 +30,7 @@ const DashboardHeader = () => {
 
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (companies.length > 0 && !selectedCompany) {
@@ -135,7 +138,7 @@ const DashboardHeader = () => {
   };
 
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, {paddingTop: Math.max(insets.top, 5)}]}>
       {/* Company Selector (Left Side) */}
       <View style={styles.logoContainer}>
         {loading ? (
