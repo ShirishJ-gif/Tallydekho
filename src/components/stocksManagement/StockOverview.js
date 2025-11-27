@@ -64,27 +64,31 @@ const StockOverview = () => {
 
   const [summary, setSummary] = React.useState(null);
   const [loading, setLoading] = React.useState(true);
-  const Shimmer = React.useMemo(() => createShimmerPlaceholder(LinearGradient), []);
+  const Shimmer = React.useMemo(
+    () => createShimmerPlaceholder(LinearGradient),
+    [],
+  );
 
   React.useEffect(() => {
-    if (!selectedGuid) return;
+    if (!selectedGuid) {
+      setSummary(null);
+      setLoading(false);
+      return;
+    }
 
     const fetchSummary = async () => {
       try {
+        setLoading(true);
+        setSummary(null);
         console.log('Calling Stock Summary API with:', selectedGuid);
-        console.log(
-          'DEBUG FULL RESPONSE STRUCTURE:',
-          JSON.stringify(res, null, 2),
-        );
-
         const res = await apiService.fetchStockSummary(selectedGuid);
-
         console.log('Stock Summary API Response:', res);
         console.log('Warehouses:', res?.data?.summary?.warehouses);
 
         setSummary(res?.data?.summary || null);
       } catch (error) {
         console.log('Stock Summary Error:', error);
+        setSummary(null);
       } finally {
         setLoading(false);
       }
@@ -93,78 +97,92 @@ const StockOverview = () => {
     fetchSummary();
   }, [selectedGuid]);
 
- if (loading) {
-   return (
-     <View style={styles.container}>
-       <View style={styles.metricsGrid}>
-         {Array.from({length: 5}).map((_, idx) => (
-           <View key={idx} style={styles.metricCard}>
-             <View style={styles.iconContainer}>
-               <Shimmer
-                 style={{width: 24, height: 24, borderRadius: 12}}
-                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
-               />
-             </View>
-             <View style={styles.metricContent}>
-               <Shimmer
-                 style={{width: '45%', height: 12, borderRadius: 6, marginBottom: 8}}
-                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
-               />
-               <Shimmer
-                 style={{width: '70%', height: 10, borderRadius: 6, marginBottom: 6}}
-                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
-               />
-               <Shimmer
-                 style={{width: '55%', height: 10, borderRadius: 6}}
-                 shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
-               />
-             </View>
-           </View>
-         ))}
-       </View>
-     </View>
-   );
- }
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.metricsGrid}>
+          {Array.from({length: 5}).map((_, idx) => (
+            <View key={idx} style={styles.metricCard}>
+              <View style={styles.iconContainer}>
+                <Shimmer
+                  style={{width: 24, height: 24, borderRadius: 12}}
+                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+                />
+              </View>
+              <View style={styles.metricContent}>
+                <Shimmer
+                  style={{
+                    width: '45%',
+                    height: 12,
+                    borderRadius: 6,
+                    marginBottom: 8,
+                  }}
+                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+                />
+                <Shimmer
+                  style={{
+                    width: '70%',
+                    height: 10,
+                    borderRadius: 6,
+                    marginBottom: 6,
+                  }}
+                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+                />
+                <Shimmer
+                  style={{width: '55%', height: 10, borderRadius: 6}}
+                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+                />
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+    );
+  }
 
-
-const metrics = [
-  {
-    Icon: Icons.Box,
-    title: 'Total Stock',
-    data: [
-      `QTY: ${summary?.actualQty ?? '--'}`,
-      `Value: ₹${summary?.amount ?? '--'}`,
-    ],
-    route: 'totalStock',
-  },
-  {
-    Icon: Icons.Home2,
-    title: 'Warehouses',
-    data: [`Total: ${summary?.warehouses?.length ?? '--'}`, `Utilization: --%`],
-    route: 'warehousesList',
-    iconWidth: 26,
-    iconHeight: 26,
-  },
-  {
-    Icon: Icons.LowStock,
-    title: 'Low-Stock Items',
-    data: summary?.lowStockCount ?? '--',
-    route: 'reorderQueue',
-  },
-  {
-    Icon: Icons.Inventory,
-    title: 'Aged Inventory',
-    data: ['--', '-- days'],
-    route: 'agingItems',
-  },
-  {
-    Icon: Icons.FastMoving,
-    title: 'Fast-Moving Items',
-    data: summary?.fastMovingCount ?? '--',
-    route: 'movementAnalytics',
-  },
-];
-
+  const metrics = [
+    {
+      Icon: Icons.Box,
+      title: 'Total Stock',
+      data: [
+        `QTY: ${summary?.actualQty ?? '--'}`,
+        `Value: ₹${summary?.amount ?? '--'}`,
+      ],
+      route: 'totalStock',
+    },
+    {
+      Icon: Icons.Home2,
+      title: 'Warehouses',
+      data: [
+        `Total: ${summary?.warehouses?.length ?? '--'}`,
+        `Utilization: --%`,
+      ],
+      onPress: () =>
+        navigation.navigate('warehousesList', {
+          totalWarehouses: summary?.warehouses?.length ?? undefined,
+        }),
+      iconWidth: 26,
+      iconHeight: 26,
+    },
+    {
+      Icon: Icons.LowStock,
+      title: 'Low-Stock Items',
+      data: summary?.lowStockCount ?? '--',
+      route: 'reorderQueue',
+    },
+    {
+      Icon: Icons.Inventory,
+      title: 'Aged Inventory',
+      data: ['--', '-- days'],
+      route: 'agingItems',
+    },
+    {
+      Icon: Icons.FastMoving,
+      title: 'Fast-Moving Items',
+      data: summary?.fastMovingCount ?? '--',
+      route: 'movementAnalytics',
+    },
+  ];
 
   return (
     <View style={styles.container}>
@@ -177,7 +195,13 @@ const metrics = [
             data={m.data}
             iconWidth={m.iconWidth}
             iconHeight={m.iconHeight}
-            onPress={m.route ? () => navigation.navigate(m.route) : null}
+            onPress={
+              m.onPress
+                ? m.onPress
+                : m.route
+                ? () => navigation.navigate(m.route)
+                : null
+            }
           />
         ))}
       </View>

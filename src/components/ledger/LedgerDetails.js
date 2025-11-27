@@ -6,8 +6,8 @@ import {
   TouchableOpacity,
   TextInput,
   ScrollView,
+  Animated,
 } from 'react-native';
-import {ActivityIndicator} from 'react-native';
 import Header from '../common/Header';
 import {useRoute, useNavigation} from '@react-navigation/native';
 import {PieChart} from 'react-native-svg-charts';
@@ -34,7 +34,6 @@ const LedgerDetails = () => {
   const fetchData = async () => {
     const fromDate = formatTallyDate(selectedFY?.yearStart);
     const toDate = formatTallyDate(selectedFY?.yearEnd);
-    
 
     setLoading(true);
     try {
@@ -60,8 +59,10 @@ const LedgerDetails = () => {
       // ✅ Correct Extraction
       const ledgerObj = response?.data?.ledger;
 
+      // Wait 1 second before showing data
+      await new Promise(resolve => setTimeout(resolve, 10));
 
-      setLedgerData(ledgerObj); 
+      setLedgerData(ledgerObj);
     } catch (err) {
       Logger.error('Ledger details fetch error', err);
       // Better error handling with new API service
@@ -94,16 +95,26 @@ const LedgerDetails = () => {
     },
   ];
 
+  // Show loading state
   if (loading || !ledgerData) {
     return (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <ActivityIndicator size="large" color={Colors.primary} />
-      </View>
+      <>
+        <Header
+          title={ledger?.name || 'Ledger Detail'}
+          leftIcon="chevron-left"
+          onLeftPress={() => navigation.goBack()}
+          onRightPress={() => setInfoVisible(true)}
+          rightIcon="info"
+          rightIconType="Feather"
+        />
+      </>
     );
   }
+
   const grouped = ledgerData?.vouchers
     ? groupVouchersByMonth(ledgerData.vouchers)
     : [];
+
   return (
     <>
       <Header

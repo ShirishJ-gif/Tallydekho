@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {
   View,
   Text,
@@ -6,13 +6,16 @@ import {
   TouchableOpacity,
   ScrollView,
   FlatList,
+  ActivityIndicator,
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
-// import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
+import apiService from '../../../../services/api/apiService';
+import {Logger} from '../../../../services/utils/logger';
+import {useAuth} from '../../../../hooks/useAuth';
 
 const ItemDetailScreen = () => {
   const navigation = useNavigation();
@@ -20,72 +23,138 @@ const ItemDetailScreen = () => {
   const {item} = route.params || {};
   const [activeTab, setActiveTab] = useState('All');
   const [warehouseModalVisible, setWarehouseModalVisible] = useState(false);
+  const [stockDetails, setStockDetails] = useState(null);
+  const [transactions, setTransactions] = useState([]);
+  const [loadingDetails, setLoadingDetails] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const {selectedGuid} = useAuth();
 
-  // Debug modal state
-  console.log('Warehouse modal visible:', warehouseModalVisible);
+  useEffect(() => {
+    if (!selectedGuid || !item?.guid) {
+      setErrorMessage('Missing company or stock identifier');
+      return;
+    }
 
-  // Dummy transaction data
-  const transactions = [
-    {
-      id: '1',
-      type: 'Sales Revenue',
-      date: 'Jan 20, 2025',
-      amount: '₹500,000',
-      icon: 'file-text',
-    },
-    {
-      id: '2',
-      type: 'Vendor Payments',
-      date: 'Jan 18, 2025',
-      amount: '₹125,000',
-      icon: 'credit-card',
-    },
-    {
-      id: '3',
-      type: 'Sales Revenue',
-      date: 'Jan 20, 2025',
-      amount: '₹500,000',
-      icon: 'file-text',
-    },
-    {
-      id: '4',
-      type: 'Vendor Payments',
-      date: 'Jan 18, 2025',
-      amount: '₹125,000',
-      icon: 'credit-card',
-    },
-    {
-      id: '5',
-      type: 'Marketing Expenses',
-      date: 'Jan 10, 2025',
-      amount: '₹50.00',
-      icon: 'trending-up',
-    },
-    {
-      id: '6',
-      type: 'Marketing Expenses',
-      date: 'Jan 10, 2025',
-      amount: '₹50.00',
-      icon: 'trending-up',
-    },
-  ];
+    let isMounted = true;
+    const fetchDetails = async () => {
+      try {
+        setLoadingDetails(true);
+        setErrorMessage(null);
+        Logger.info('ItemDetailScreen: Fetching stock details', {
+          companyGuid: selectedGuid,
+          stockGuid: item.guid,
+        });
+        const response = await apiService.fetchStockDetails({
+          companyGuid: selectedGuid,
+          stockGuid: item.guid,
+        });
+        Logger.info('ItemDetailScreen: stock details response', response);
+        const stock = response?.data?.stock;
+        if (isMounted) {
+          setStockDetails(stock || null);
+          setTransactions(stock?.transactions || []);
+        }
+      } catch (error) {
+        Logger.apiError('ItemDetailScreen: fetchStockDetails', error, {
+          companyGuid: selectedGuid,
+          stockGuid: item?.guid,
+        });
+        if (isMounted) {
+          setErrorMessage(
+            error?.message || 'Failed to load stock details. Please try again.',
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoadingDetails(false);
+        }
+      }
+    };
+
+    fetchDetails();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedGuid, item?.guid]);
+
+  const formatCurrency = value => {
+    if (typeof value !== 'number') {
+      return '₹ --';
+    }
+    return `₹ ${Number(value).toLocaleString('en-IN')}`;
+  };
+
+  const formatDate = value => {
+    if (!value) {
+      return '--';
+    }
+    const dateObj = new Date(value);
+    if (Number.isNaN(dateObj.getTime())) {
+      return value;
+    }
+    return dateObj.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  };
+
+  const displayStock = stockDetails || item || {};
+  const displayQuantity =
+    stockDetails?.currentQuantity ??
+    item?.currentQuantity ??
+    item?.actualQty ??
+    '--';
+  const displayAmount =
+    stockDetails?.amount ?? item?.amount ?? item?.value ?? '--';
+  const unitLabel = stockDetails?.unit || item?.unit || '';
+
+  const filteredTransactions = useMemo(() => {
+    if (!transactions?.length) {
+      return [];
+    }
+    switch (activeTab) {
+      case 'Sales':
+        return transactions.filter(tr => tr.isPurchase === false);
+      case 'Purchase':
+        return transactions.filter(tr => tr.isPurchase === true);
+      default:
+        return transactions;
+    }
+  }, [transactions, activeTab]);
 
   const renderTransaction = ({item: transaction, index}) => (
     <View
       style={[
         styles.transactionItem,
-        index === transactions.length - 1 && styles.lastTransactionItem,
+        index === filteredTransactions.length - 1 && styles.lastTransactionItem,
       ]}>
       <View style={styles.transactionLeft}>
         <View style={styles.transactionIcon}>
-          <Feather name={transaction.icon} size={16} color="#666" />
+          <Feather name={'file'} size={16} color="#666" />
         </View>
         <View style={styles.transactionInfo}>
-          <Text style={styles.transactionType}>{transaction.type}</Text>
-          <Text style={styles.transactionDate}>{transaction.date}</Text>
+          <Text style={styles.transactionType}>
+            {transaction?.partyName || 'Unknown party'}
+          </Text>
+          <Text style={styles.transactionDate}>
+            {formatDate(transaction?.date)}
+          </Text>
         </View>
       </View>
-      <Text style={styles.transactionAmount}>{transaction.amount}</Text>
+      <View style={{alignItems: 'flex-end'}}>
+        <Text
+          style={[
+            styles.transactionAmount,
+            transaction?.isPurchase ? styles.purchaseText : styles.saleText,
+          ]}>
+          {formatCurrency(transaction?.amount)}
+        </Text>
+        <Text style={styles.transactionQty}>
+          {transaction?.actualQty ?? '--'} {unitLabel}
+        </Text>
+      </View>
     </View>
   );
 
@@ -120,13 +189,14 @@ const ItemDetailScreen = () => {
             </View>
 
             <View style={styles.itemInfo}>
-              <Text style={styles.itemName}>{item?.name || 'Black JBL'}</Text>
-              <Text style={styles.itemId}>
-                {item?.productId || 'PRD-1002-ABC'}
+              <Text style={styles.itemName}>
+                {displayStock?.name || 'Item'}
               </Text>
+              {/* <Text style={styles.itemId}>
+                {displayStock?.guid || '---'}
+              </Text> */}
             </View>
 
-            {/* Barcode placeholder */}
             <View style={styles.barcodeContainer}>
               <View style={styles.barcode}>
                 <Text style={styles.barcodeText}>
@@ -137,10 +207,7 @@ const ItemDetailScreen = () => {
 
             <TouchableOpacity
               style={styles.warehouseButton}
-              onPress={() => {
-                console.log('Warehouse button pressed!');
-                setWarehouseModalVisible(true);
-              }}
+              onPress={() => setWarehouseModalVisible(true)}
               activeOpacity={0.7}>
               <Text style={styles.warehouseButtonText}>
                 Warehouse Availability
@@ -148,17 +215,32 @@ const ItemDetailScreen = () => {
             </TouchableOpacity>
           </View>
 
+          {loadingDetails && (
+            <View style={styles.loadingContainer}>
+              {/* <ActivityIndicator size="small" color={Colors.primary} />
+              <Text style={styles.loadingText}>Fetching latest data…</Text> */}
+            </View>
+          )}
+
+          {errorMessage && (
+            <View style={styles.errorContainer}>
+              <Text style={styles.errorText}>{errorMessage}</Text>
+            </View>
+          )}
+
           <View style={styles.card}>
             <View style={styles.sectionRow}>
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Total Quantity</Text>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>On-Hand:</Text>
-                  <Text style={styles.dataValue}>67</Text>
+                  <Text style={styles.dataValue}>
+                    {displayQuantity} {unitLabel}
+                  </Text>
                 </View>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>Available:</Text>
-                  <Text style={styles.dataValue}>92</Text>
+                  <Text style={styles.dataValue}>--</Text>
                 </View>
               </View>
 
@@ -166,11 +248,11 @@ const ItemDetailScreen = () => {
                 <Text style={styles.sectionTitle}></Text>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>Committed</Text>
-                  <Text style={styles.dataValue}>34</Text>
+                  <Text style={styles.dataValue}>--</Text>
                 </View>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>Reserved</Text>
-                  <Text style={styles.dataValue}>23</Text>
+                  <Text style={styles.dataValue}>--</Text>
                 </View>
               </View>
             </View>
@@ -182,7 +264,9 @@ const ItemDetailScreen = () => {
                 <Text style={styles.sectionTitle}>Valuation</Text>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>Total INR</Text>
-                  <Text style={styles.dataValue}>₹ 34000.00</Text>
+                  <Text style={styles.dataValue}>
+                    {formatCurrency(displayAmount)}
+                  </Text>
                 </View>
               </View>
 
@@ -190,7 +274,9 @@ const ItemDetailScreen = () => {
                 <Text style={styles.sectionTitle}></Text>
                 <View style={styles.dataRow}>
                   <Text style={styles.dataLabel}>Quantity</Text>
-                  <Text style={styles.dataValue}>1200</Text>
+                  <Text style={styles.dataValue}>
+                    {displayQuantity} {unitLabel}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -237,14 +323,14 @@ const ItemDetailScreen = () => {
           </View>
 
           {/* Narration Card */}
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>Narration</Text>
-            <Text style={styles.narrationText}>
-              This is a sample narration text for the item. It can contain
-              additional information about the product, its specifications, or
-              any other relevant details that need to be displayed to the user.
-            </Text>
-          </View>
+          {displayStock?.narration ? (
+            <View style={styles.card}>
+              <Text style={styles.sectionTitle}>Narration</Text>
+              <Text style={styles.narrationText}>
+                {displayStock?.narration}
+              </Text>
+            </View>
+          ) : null}
 
           {/* Recent Transactions Card */}
           <View style={styles.card}>
@@ -268,16 +354,25 @@ const ItemDetailScreen = () => {
               ))}
             </View>
 
-            {/* Transactions List */}
-            <FlatList
-              data={transactions}
-              removeClippedSubviews={false}
-              renderItem={renderTransaction}
-              keyExtractor={item => item.id}
-              scrollEnabled={false}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={styles.transactionsListContainer}
-            />
+            {filteredTransactions.length === 0 ? (
+              <Text style={styles.emptyStateText}>
+                No transactions available for this item.
+              </Text>
+            ) : (
+              <FlatList
+                data={filteredTransactions}
+                removeClippedSubviews={false}
+                renderItem={renderTransaction}
+                keyExtractor={(transaction, index) =>
+                  transaction?.guid
+                    ? `${transaction.guid}-${index}`
+                    : `${transaction?.id || 'txn'}-${index}`
+                }
+                scrollEnabled={false}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.transactionsListContainer}
+              />
+            )}
           </View>
         </ScrollView>
       </View>
@@ -476,6 +571,43 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#333',
+  },
+  saleText: {
+    color: '#1F1F1F',
+  },
+  purchaseText: {
+    color: '#1F1F1F',
+  },
+  transactionQty: {
+    fontSize: 12,
+    color: '#666',
+  },
+  loadingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 1,
+    marginBottom: 1,
+  },
+  loadingText: {
+    marginLeft: 8,
+    color: '#666',
+    fontSize: 13,
+  },
+  errorContainer: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: '#FDECEA',
+    borderRadius: 8,
+    marginBottom: 16,
+  },
+  errorText: {
+    color: '#C0392B',
+    fontSize: 13,
+  },
+  emptyStateText: {
+    textAlign: 'center',
+    color: '#777',
+    paddingVertical: 12,
   },
 });
 

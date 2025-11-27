@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     position: 'absolute',
-    top: 45,
+    top: 40,
     left: 0,
     right: 0,
     backgroundColor: Colors.white,

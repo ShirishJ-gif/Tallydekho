@@ -61,6 +61,7 @@ export const API_ENDPOINTS = {
   STOCK_DASHBOARD: '/stock-dashboard',
   STOCK_FILTERS: '/stock-filters',
   STOCKS: '/stocks',
+  STOCK: '/stock',
 };
 
 // HTTP Status Codes

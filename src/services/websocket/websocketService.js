@@ -178,9 +178,17 @@ class WebSocketService {
     await AsyncStorage.setItem('isPaired', 'false');
     await AsyncStorage.removeItem('cachedCompanies');
     await AsyncStorage.removeItem('hasFetchedCompanies');
+    await AsyncStorage.removeItem('SELECTED_GUID');
 
-    // Disconnect Socket.IO
-    this.disconnect();
+    // Disconnect Socket.IO (but allow reconnection since token still exists)
+    // Don't use disconnect() as it marks as intentionally closed
+    if (this.socket) {
+      this.socket.disconnect();
+      this.socket = null;
+    }
+    this.isConnected = false;
+    this.isConnecting = false;
+    // Don't set isIntentionallyClosed = true, so WebSocketProvider can reconnect
 
     // Show alert to user and navigate to pairing screen
     Alert.alert(
@@ -247,6 +255,7 @@ class WebSocketService {
     await AsyncStorage.removeItem('cachedCompanies');
     await AsyncStorage.removeItem('hasFetchedCompanies');
     await AsyncStorage.removeItem('onboardingDone');
+    await AsyncStorage.removeItem('SELECTED_GUID');
 
     // Disconnect Socket.IO (don't emit disconnect event - this is automatic logout from server)
     this.isIntentionallyClosed = true;
@@ -310,25 +319,26 @@ class WebSocketService {
 
   /**
    * Disconnect from Socket.IO
-   * This is called when user manually logs out from settings
+   * @param {Object} options
+   * @param {'manual'|'auto'} options.reason - reason for disconnect
    */
-  disconnect() {
-    console.log('🔌 [Socket.IO] Disconnecting (manual logout)...');
+  disconnect(options = {}) {
+    const reason = options.reason || 'auto';
+    console.log(`🔌 [Socket.IO] Disconnecting (${reason})...`);
     this.isIntentionallyClosed = true;
-    
-    // Emit custom 'disconnect' event to server before closing (to notify server of manual logout)
-    // Note: We use a custom event name 'user-disconnect' since 'disconnect' is reserved
-    if (this.socket?.connected) {
-      this.emitToServer('user-disconnect');
-      Logger.info('[Socket.IO] User disconnect event emitted (manual logout)');
+
+    const shouldNotifyServer = reason === 'manual';
+    if (shouldNotifyServer && this.socket?.connected) {
+      this.emitToServer('client-disconnect');
+      Logger.info('[Socket.IO] client-disconnect event emitted before manual logout');
     }
-    
+
     if (this.socket) {
       this.socket.disconnect();
       this.socket = null;
     }
-    
-    Logger.info('[Socket.IO] Disconnected (manual logout)');
+
+    Logger.info(`[Socket.IO] Disconnected (${reason})`);
   }
 
   /**

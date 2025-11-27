@@ -203,6 +203,8 @@ import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
 import wsService from '../services/websocket/websocketService';
 import {verifySessionToken} from '../utils/sessionManager';
+import {getDeviceDetails} from '../utils/devicedetails';
+import {useAuth} from '../hooks/useAuth';
 
 const OtpScreen = ({navigation}) => {
   const [otp, setOtp] = useState(['', '', '', '']);
@@ -215,6 +217,7 @@ const OtpScreen = ({navigation}) => {
   const phoneNumber = route.params?.phoneNumber || '';
   const countryCode = route.params?.countryCode || '+91-';
   const inputRefs = useRef([...Array(4)].map(() => React.createRef()));
+  const {fetchCompaniesData} = useAuth();
 
   /** OTP Resend Timer */
   const handleResendOTP = async () => {
@@ -265,7 +268,7 @@ const OtpScreen = ({navigation}) => {
         if (!token) {
           throw new Error('Token missing in verification response');
         }
-        
+
         // Step 1: Save token
         await AsyncStorage.setItem('authToken', token);
         const preview = token.length > 6 ? `${token.slice(0, 6)}...` : token;
@@ -281,7 +284,7 @@ const OtpScreen = ({navigation}) => {
         const verifyResponse = await apiService.verifyToken(token);
         console.log('📋 [OTP] Verify API response:', verifyResponse);
         Logger.info('OTP: Verify API response', verifyResponse);
-        
+
         if (!verifyResponse?.status) {
           throw new Error('Token verification failed');
         }
@@ -290,23 +293,24 @@ const OtpScreen = ({navigation}) => {
         const verifyData = verifyResponse?.data || {};
         const nameValue = verifyData?.name;
         const isPairedFromAPI = verifyData?.isPaired === true;
-        
+
         // Check if name exists and is not null/empty
         const hasProfileName =
           nameValue !== null &&
           nameValue !== undefined &&
           typeof nameValue === 'string' &&
           nameValue.trim().length > 0;
-        
+
         console.log('🔍 [OTP] Profile name check from verify API:', {
           nameValue,
           nameType: typeof nameValue,
           isNull: nameValue === null,
           isUndefined: nameValue === undefined,
-          trimmedLength: typeof nameValue === 'string' ? nameValue.trim().length : 'N/A',
+          trimmedLength:
+            typeof nameValue === 'string' ? nameValue.trim().length : 'N/A',
           hasProfileName,
         });
-        
+
         // Clear onboardingDone first, then set only if name exists
         await AsyncStorage.removeItem('onboardingDone');
         if (hasProfileName) {
@@ -317,12 +321,50 @@ const OtpScreen = ({navigation}) => {
           await AsyncStorage.removeItem('userName');
           console.log('❌ [OTP] Onboarding NOT done (no name)');
         }
-        
-        // Set pairing status
-        await AsyncStorage.setItem('isPaired', isPairedFromAPI ? 'true' : 'false');
 
-        // Step 4: Connect WebSocket (don't block navigation)
-        console.log('🔌 [OTP] Step 4: Connecting WebSocket...');
+        // Set pairing status
+        await AsyncStorage.setItem(
+          'isPaired',
+          isPairedFromAPI ? 'true' : 'false',
+        );
+
+        // Step 4: Update pairing details (PUT /pairing) with device info
+        try {
+          let devicePayload = null;
+          const storedDeviceInfo = await AsyncStorage.getItem('deviceInfo');
+          if (storedDeviceInfo) {
+            devicePayload = JSON.parse(storedDeviceInfo);
+          } else {
+            devicePayload = await getDeviceDetails();
+            await AsyncStorage.setItem(
+              'deviceInfo',
+              JSON.stringify(devicePayload),
+            );
+          }
+          if (devicePayload) {
+            Logger.info(
+              'OTP: Updating pairing details after login',
+              devicePayload,
+            );
+            await apiService.updatePairing({
+              manufacturer: devicePayload.manufacturer,
+              model: devicePayload.model,
+              isAndroid: devicePayload.isAndroid,
+              appVersion: devicePayload.appVersion,
+            });
+          } else {
+            Logger.warn('OTP: No device info available for updatePairing');
+          }
+        } catch (pairingUpdateError) {
+          console.log('❌ [OTP] updatePairing error:', pairingUpdateError);
+          Logger.error(
+            'OTP: Failed to update pairing details',
+            pairingUpdateError,
+          );
+        }
+
+        // Step 5: Connect WebSocket (don't block navigation)
+        console.log('🔌 [OTP] Step 5: Connecting WebSocket...');
         Logger.info('OTP: Connecting WebSocket after token verification');
         wsService.connect().catch(wsError => {
           console.log('❌ [OTP] WebSocket connection error:', wsError);
@@ -330,8 +372,22 @@ const OtpScreen = ({navigation}) => {
           // Don't block navigation if WebSocket fails
         });
 
-        // Step 5: Navigate based on profile name
+        // Step 6: Fetch companies so Dashboard shows the latest list (without manual refresh)
+        if (typeof fetchCompaniesData === 'function') {
+          try {
+            Logger.info('OTP: Fetching companies immediately after login');
+            await fetchCompaniesData({force: true});
+          } catch (companiesError) {
+            Logger.error(
+              'OTP: Failed to fetch companies after login',
+              companiesError,
+            );
+          }
+        }
+
+        // Step 7: Navigate based on profile name
         const nextScreen = hasProfileName ? 'MainTabs' : 'getStarted';
+
         Logger.info('OTP: verification success - navigating', {
           isPairedFromAPI,
           message: response?.message,
@@ -339,22 +395,10 @@ const OtpScreen = ({navigation}) => {
           hasProfileName,
           nextScreen,
         });
-        
+
         console.log('🚀 [OTP] Step 5: Navigating to:', nextScreen);
 
-        Alert.alert(
-          'Success',
-          response?.message || 'User logged in successfully',
-          [
-            {
-              text: 'Continue',
-              onPress: () => {
-                console.log('✅ [OTP] User pressed Continue, navigating to:', nextScreen);
-                navigation.replace(nextScreen);
-              },
-            },
-          ],
-        );
+        navigation.replace(nextScreen);
       } else {
         setErrorMessage(response?.message || 'OTP does not match');
       }
@@ -365,29 +409,29 @@ const OtpScreen = ({navigation}) => {
     }
   };
 
-  const determinePairedStatus = async serverFlag => {
-    if (serverFlag === true) {
-      await AsyncStorage.setItem('isPaired', 'true');
-      Logger.info('OTP: server indicates paired');
-      return true;
-    }
+  // const determinePairedStatus = async serverFlag => {
+  //   if (serverFlag === true) {
+  //     await AsyncStorage.setItem('isPaired', 'true');
+  //     Logger.info('OTP: server indicates paired');
+  //     return true;
+  //   }
 
-    let isPairedFromAPI = false;
-    const pairedFlag = await AsyncStorage.getItem('isPaired');
-    if (pairedFlag === 'true') {
-      isPairedFromAPI = true;
-    } else {
-      const cachedCompanies = await AsyncStorage.getItem('cachedCompanies');
-      const savedGuid = await AsyncStorage.getItem('SELECTED_GUID');
-      if ((cachedCompanies && cachedCompanies !== '[]') || savedGuid) {
-        isPairedFromAPI = true;
-        await AsyncStorage.setItem('isPaired', 'true');
-      }
-    }
+  //   let isPairedFromAPI = false;
+  //   const pairedFlag = await AsyncStorage.getItem('isPaired');
+  //   if (pairedFlag === 'true') {
+  //     isPairedFromAPI = true;
+  //   } else {
+  //     const cachedCompanies = await AsyncStorage.getItem('cachedCompanies');
+  //     const savedGuid = await AsyncStorage.getItem('SELECTED_GUID');
+  //     if ((cachedCompanies && cachedCompanies !== '[]') || savedGuid) {
+  //       isPairedFromAPI = true;
+  //       await AsyncStorage.setItem('isPaired', 'true');
+  //     }
+  //   }
 
-    Logger.info('OTP: derived pairing status', {isPairedFromAPI});
-    return isPairedFromAPI;
-  };
+  //   Logger.info('OTP: derived pairing status', {isPairedFromAPI});
+  //   return isPairedFromAPI;
+  // };
 
   const handleOtpChange = (value, index) => {
     const newOtp = [...otp];
@@ -488,7 +532,7 @@ const OtpScreen = ({navigation}) => {
               fontSize={18}
               color={Colors.white}
               style={styles.buttonText}>
-              {verifying ? 'Verifying...' : 'Continue'}
+              Continue
             </TextRegular>
           </TouchableOpacity>
 
@@ -500,11 +544,7 @@ const OtpScreen = ({navigation}) => {
               fontSize={18}
               color={'#76777b'}
               style={styles.resendButtonText}>
-              {isResendDisabled
-                ? `Resend in (${timer}s)`
-                : resending
-                ? 'Resending...'
-                : 'Resend OTP'}
+              Resend
             </TextRegular>
           </TouchableOpacity>
         </View>

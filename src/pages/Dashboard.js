@@ -37,19 +37,10 @@ import {verifySessionToken} from '../utils/sessionManager';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
-  const [bannerVisible, setBannerVisible] = useState(false);
+  const [isBannerVisible, setBannerVisible] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const refreshTimeoutRef = useRef(null);
-  const {fetchCompaniesData, setCompanies} = useAuth();
-
-  useEffect(() => {
-    const checkBannerStatus = async () => {
-      const flag = await AsyncStorage.getItem('showBannerAfterSkip');
-      setBannerVisible(flag === 'true'); // Show only if Skip was pressed
-    };
-
-    checkBannerStatus();
-  }, []);
+  const {fetchCompaniesData, setCompanies, selectedCompany} = useAuth();
 
   useFocusEffect(
     useCallback(() => {
@@ -358,16 +349,17 @@ const Dashboard = ({navigation}) => {
               {/* <SyncScrollable /> */}
 
               {/* <View style={{marginTop: 10}}> */}
-              {bannerVisible && (
-                <Banner onVisibilityChange={setBannerVisible} />
-              )}
+              <Banner
+                onVisibilityChange={setBannerVisible}
+                selectedCompany={selectedCompany}
+              />
 
               {/* </View> */}
 
               <View
                 style={[
                   styles.swipeableCardsContainer,
-                  bannerVisible && {marginTop: 8}, // add margin only when banner visible
+                  isBannerVisible && {marginTop: 8},
                 ]}>
                 <SwipeableCards
                   showPercentage={false}

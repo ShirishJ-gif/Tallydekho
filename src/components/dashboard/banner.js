@@ -1,40 +1,54 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import Colors from '../../utils/Colors';
-import {Icons} from '../../utils/Icons';
 import {useNavigation, useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Banner.js
-const Banner = ({onVisibilityChange}) => {
+const Banner = ({onVisibilityChange, selectedCompany}) => {
   const navigation = useNavigation();
   const isFocused = useIsFocused();
-  const [isPaired, setIsPaired] = useState(false);
+  const [shouldShow, setShouldShow] = useState(false);
+
+  const isDemoCompany = useMemo(() => {
+    const name = selectedCompany?.name?.trim().toLowerCase();
+    if (!name) return false;
+    return name === 'abc enterprises' || name === 'demo company';
+  }, [selectedCompany?.name]);
 
   useEffect(() => {
+    let isMounted = true;
     const checkPairedState = async () => {
       const stored = await AsyncStorage.getItem('pairedDevice');
-      setIsPaired(!!stored);
-      onVisibilityChange && onVisibilityChange(!stored); // notify parent
+      const isPaired = !!stored;
+      const visible = !isPaired || isDemoCompany;
+      if (isMounted) {
+        setShouldShow(visible);
+        onVisibilityChange && onVisibilityChange(visible);
+      }
     };
+
+    checkPairedState();
+
     if (isFocused) {
       checkPairedState();
     }
-  }, [isFocused]);
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isFocused, isDemoCompany, onVisibilityChange]);
 
   const handlePress = () => {
     navigation.navigate('tallyerp');
   };
 
-  if (isPaired) return null;
+  if (!shouldShow) return null;
 
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.syncBanner} onPress={handlePress}>
         <Image source={require('../../assets/logo.png')} style={styles.logo} />
         <Text style={styles.syncText}>Connect Tally Prime to sync data</Text>
-        {/* <Icons.TallyPrime height={32} width={32} style={styles.icon} /> */}
-       
       </TouchableOpacity>
     </View>
   );

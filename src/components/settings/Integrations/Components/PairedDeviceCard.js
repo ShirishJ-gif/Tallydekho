@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {
   View,
   Text,
@@ -7,8 +7,81 @@ import {
   Pressable,
 } from 'react-native';
 import Colors from '../../../../utils/Colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import apiService from '../../../../services/api/apiService';
+import {Logger} from '../../../../services/utils/logger';
+import {formatDate} from '../utils/pairingHelpers';
 
-const PairedDeviceCard = ({lastSync, companies, onUnpair}) => {
+const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
+  const [syncedAt, setSyncedAt] = useState(lastSync || null);
+  const [loadingSync, setLoadingSync] = useState(!lastSync);
+
+  useEffect(() => {
+    if (lastSync) {
+      setSyncedAt(lastSync);
+      setLoadingSync(false);
+    }
+  }, [lastSync]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const hydrateFromStorage = async () => {
+      try {
+        const stored = await AsyncStorage.getItem('pairedDevice');
+        if (!stored) {
+          return;
+        }
+        const parsed = JSON.parse(stored);
+        if (parsed?.lastSync && isMounted) {
+          setSyncedAt(parsed.lastSync);
+          setLoadingSync(false);
+        }
+      } catch (error) {
+        Logger.warn('PairedDeviceCard: Failed to read stored lastSync', error);
+      }
+    };
+
+    const fetchLatestSync = async () => {
+      try {
+        const response = await apiService.fetchPairingDetails();
+        const syncTime = response?.data?.device?.lastSync ?? null;
+
+        if (syncTime && isMounted) {
+          setSyncedAt(syncTime);
+          await AsyncStorage.mergeItem(
+            'pairedDevice',
+            JSON.stringify({lastSync: syncTime}),
+          ).catch(err => {
+            Logger.warn('PairedDeviceCard: Failed to cache last sync', err);
+          });
+        }
+      } catch (error) {
+        Logger.error('PairedDeviceCard: Failed to fetch last sync', error);
+      } finally {
+        if (isMounted) {
+          setLoadingSync(false);
+        }
+      }
+    };
+
+    hydrateFromStorage().finally(fetchLatestSync);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const lastSyncLabel = useMemo(() => {
+    if (loadingSync) {
+      return 'Updating...';
+    }
+    if (!syncedAt) {
+      return 'Not synced yet';
+    }
+    return formatDate(syncedAt);
+  }, [loadingSync, syncedAt]);
+
   return (
     <View style={styles.card}>
       <Text style={styles.title}>Paired Device</Text>
@@ -19,7 +92,7 @@ const PairedDeviceCard = ({lastSync, companies, onUnpair}) => {
 
       <View style={styles.infoContainer}>
         <Text style={styles.lastSyncText}>
-          Last sync: <Text style={styles.bold}>{lastSync}</Text>
+          Last sync: <Text style={styles.bold}>{lastSyncLabel}</Text>
         </Text>
 
         <Text style={styles.sectionTitle}>Synced Companies</Text>

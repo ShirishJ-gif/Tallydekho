@@ -173,7 +173,7 @@ const modalStyles = StyleSheet.create({
   subOptionText: {fontSize: 14, color: Colors.secondaryText},
   closeButton: {
     alignSelf: 'center',
-    marginTop: 15,
+    marginTop: 5,
     backgroundColor: '#07624C',
     borderWidth: 1,
     borderColor: '#00503D',

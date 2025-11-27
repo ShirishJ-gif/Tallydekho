@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useEffect, useMemo} from 'react';
 import {
   View,
   Text,
@@ -7,82 +7,70 @@ import {
   TouchableOpacity,
   TextInput,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Svg, {Circle} from 'react-native-svg';
+import LinearGradient from 'react-native-linear-gradient';
+import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
+import {useAuth} from '../../../../hooks/useAuth';
+import apiService from '../../../../services/api/apiService';
+import {Logger} from '../../../../services/utils/logger';
 
 const WarehousesListScreen = () => {
   const navigation = useNavigation();
+  const {selectedGuid} = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
+  const [warehouses, setWarehouses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const Shimmer = useMemo(() => createShimmerPlaceholder(LinearGradient), []);
+  const route = useRoute();
+  const expectedWarehouses = route?.params?.totalWarehouses;
 
-  // Dummy data for warehouses
-  const warehouses = [
-    {
-      id: '1',
-      name: 'Alpha Centauri Warehouse',
-      location: 'New Delhi, India',
-      racks: '18C',
-      utilization: 67,
-    },
-    {
-      id: '2',
-      name: 'Beta Orion Warehouse',
-      location: 'Mumbai, India',
-      racks: '24A',
-      utilization: 82,
-    },
-    {
-      id: '3',
-      name: 'Gamma Pegasus Warehouse',
-      location: 'Bangalore, India',
-      racks: '15B',
-      utilization: 45,
-    },
-    {
-      id: '4',
-      name: 'Delta Andromeda Warehouse',
-      location: 'Chennai, India',
-      racks: '22D',
-      utilization: 91,
-    },
-    {
-      id: '5',
-      name: 'Epsilon Cassiopeia Warehouse',
-      location: 'Hyderabad, India',
-      racks: '19E',
-      utilization: 73,
-    },
-    {
-      id: '6',
-      name: 'Zeta Perseus Warehouse',
-      location: 'Kolkata, India',
-      racks: '16F',
-      utilization: 58,
-    },
-    {
-      id: '7',
-      name: 'Eta Hercules Warehouse',
-      location: 'Pune, India',
-      racks: '21G',
-      utilization: 89,
-    },
-    {
-      id: '8',
-      name: 'Theta Centaurus Warehouse',
-      location: 'Ahmedabad, India',
-      racks: '17H',
-      utilization: 64,
-    },
-  ];
+  useEffect(() => {
+    const fetchWarehouses = async () => {
+      if (!selectedGuid) {
+        setWarehouses([]);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const res = await apiService.fetchStockFilters(selectedGuid);
+        const payload = res?.data || res;
+        const list =
+          payload?.warehouses ||
+          payload?.data?.warehouses ||
+          payload?.warehousesList ||
+          [];
+        if (Array.isArray(list)) {
+          setWarehouses(list);
+        } else {
+          setWarehouses([]);
+        }
+      } catch (error) {
+        Logger.error('Failed to fetch warehouses', error);
+        setWarehouses([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWarehouses();
+  }, [selectedGuid]);
 
   // Filter warehouses based on search query
-  const filteredWarehouses = warehouses.filter(
-    warehouse =>
-      warehouse.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      warehouse.location.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const filteredWarehouses = warehouses.filter(warehouse => {
+    const name = warehouse.name || warehouse.displayName || '';
+    const location =
+      warehouse.location || warehouse.address || warehouse.city || '';
+    return (
+      name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      location.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  });
 
   // Circular progress component
   const CircularProgress = ({percentage, size = 100, strokeWidth = 10}) => {
@@ -132,22 +120,99 @@ const WarehousesListScreen = () => {
           <Feather name="home" size={20} color="#FFF" />
         </View>
         <View style={styles.warehouseInfo}>
-          <Text style={styles.warehouseName}>{item.name}</Text>
-          <Text style={styles.warehouseLocation}>{item.location}</Text>
+          <Text style={styles.warehouseName}>
+            {item.name || item.displayName || 'Unnamed Warehouse'}
+          </Text>
+          <Text style={styles.warehouseLocation}>
+            {item.location ||
+              item.address ||
+              item.city ||
+              item.state ||
+              'Location unavailable'}
+          </Text>
         </View>
-        <Text style={styles.racksText}>#Racks - {item.racks}</Text>
+        <Text style={styles.racksText}>
+          #Racks - {item.racks || item.rackCount || '--'}
+        </Text>
       </View>
 
       {/* Center Circular Graph */}
       <View style={styles.centerGraph}>
         <View style={styles.progressCircleContainer}>
-          <CircularProgress percentage={item.utilization} />
-          <Text style={styles.utilizationPercentage}>{item.utilization}%</Text>
+          <CircularProgress percentage={item.utilization ?? 0} />
+          <Text style={styles.utilizationPercentage}>
+            {item.utilization ?? 0}%
+          </Text>
           <Text style={styles.utilizationLabel}>Utilisation</Text>
         </View>
       </View>
     </TouchableOpacity>
   ));
+
+  const renderEmptyState = () => (
+    <View style={styles.emptyStateContainer}>
+      <Text style={styles.emptyStateText}>No warehouses available.</Text>
+    </View>
+  );
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <Header
+          title="Warehouses List"
+          leftIcon="chevron-left"
+          onLeftPress={() => navigation.goBack()}
+        />
+        <View style={styles.searchContainer}>
+          <View style={styles.searchBar}>
+            <Feather
+              name="search"
+              size={20}
+              color="#666"
+              style={styles.searchIcon}
+            />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search"
+              placeholderTextColor="#999"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              editable={false}
+            />
+          </View>
+        </View>
+
+        <View style={styles.shimmerList}>
+          {Array.from({
+            length:
+              typeof expectedWarehouses === 'number'
+                ? Math.max(Math.min(expectedWarehouses, 3), 0)
+                : 3,
+          }).map((_, idx) => (
+            <View key={idx} style={styles.warehouseCard}>
+              <View style={styles.topRow}>
+                <View style={styles.warehouseIcon}>
+                  <Shimmer style={{width: 24, height: 24, borderRadius: 12}} />
+                </View>
+                <View style={{flex: 1, gap: 6}}>
+                  <Shimmer
+                    style={{width: '70%', height: 14, borderRadius: 7}}
+                  />
+                  <Shimmer
+                    style={{width: '40%', height: 12, borderRadius: 6}}
+                  />
+                </View>
+                <Shimmer style={{width: 60, height: 12, borderRadius: 6}} />
+              </View>
+              <View style={styles.centerGraph}>
+                <Shimmer style={{width: 100, height: 100, borderRadius: 50}} />
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -200,6 +265,7 @@ const WarehousesListScreen = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContainer}
         removeClippedSubviews={false}
+        ListEmptyComponent={renderEmptyState}
       />
     </View>
   );
@@ -214,6 +280,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 20,
     paddingHorizontal: 16,
+  },
+  loadingContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyStateContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  emptyStateText: {
+    fontSize: 16,
+    color: Colors.secondaryText,
+    textAlign: 'center',
   },
   warehouseIconContainer: {
     width: 64,

@@ -175,15 +175,8 @@ const SettingsScreen = () => {
 
   const handleLogout = async () => {
     try {
-      // Emit user-disconnect event before clearing session (manual logout from settings)
-      // This notifies the server that the user is manually logging out
-      if (wsService.isConnected()) {
-        wsService.emitToServer('user-disconnect');
-        Logger.info('[Settings] User disconnect event emitted before manual logout');
-      }
-      
-      // Disconnect WebSocket
-      wsService.disconnect();
+      // Disconnect WebSocket and notify server that this was a manual logout
+      wsService.disconnect({reason: 'manual'});
       
       // Clear session
       await clearSession();

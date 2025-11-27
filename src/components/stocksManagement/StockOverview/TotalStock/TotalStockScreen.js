@@ -1093,9 +1093,12 @@ const TotalStockScreen = () => {
           <View style={styles.filterContainer}>
             <TouchableOpacity
               style={styles.filterButton}
-              onPress={() => setOpenDropdown(prev => (prev === 'warehouse' ? null : 'warehouse'))}
-              disabled={!stockFilters}
-            >
+              onPress={() =>
+                setOpenDropdown(prev =>
+                  prev === 'warehouse' ? null : 'warehouse',
+                )
+              }
+              disabled={!stockFilters}>
               <Text style={styles.filterText}>
                 {selectedWarehouse?.name || 'Warehouse'}
               </Text>
@@ -1104,9 +1107,12 @@ const TotalStockScreen = () => {
 
             <TouchableOpacity
               style={styles.filterButton}
-              onPress={() => setOpenDropdown(prev => (prev === 'category' ? null : 'category'))}
-              disabled={!stockFilters}
-            >
+              onPress={() =>
+                setOpenDropdown(prev =>
+                  prev === 'category' ? null : 'category',
+                )
+              }
+              disabled={!stockFilters}>
               <Text style={styles.filterText}>
                 {selectedCategory?.name || 'Category'}
               </Text>
@@ -1115,9 +1121,10 @@ const TotalStockScreen = () => {
 
             <TouchableOpacity
               style={styles.filterButton}
-              onPress={() => setOpenDropdown(prev => (prev === 'group' ? null : 'group'))}
-              disabled={!stockFilters}
-            >
+              onPress={() =>
+                setOpenDropdown(prev => (prev === 'group' ? null : 'group'))
+              }
+              disabled={!stockFilters}>
               <Text style={styles.filterText}>
                 {selectedGroup?.name || 'Item Group'}
               </Text>
@@ -1128,16 +1135,34 @@ const TotalStockScreen = () => {
           {openDropdown === 'warehouse' && (
             <View style={styles.dropdownPanel}>
               <FlatList
-                data={stockFilters?.warehouses || stockFilters?.data?.warehouses || []}
-                keyExtractor={(item, idx) => item.guid?.toString?.() || item.id?.toString?.() || idx.toString()}
+                removeClippedSubviews={false}
+                data={
+                  stockFilters?.warehouses ||
+                  stockFilters?.data?.warehouses ||
+                  []
+                }
+                keyExtractor={(item, idx) =>
+                  item.guid?.toString?.() ||
+                  item.id?.toString?.() ||
+                  idx.toString()
+                }
                 renderItem={({item}) => (
-                  <TouchableOpacity style={styles.dropdownItem} onPress={() => handleSelectWarehouse(item)}>
+                  <TouchableOpacity
+                    style={styles.dropdownItem}
+                    onPress={() => handleSelectWarehouse(item)}>
                     <Text style={styles.dropdownText}>{item.name}</Text>
                   </TouchableOpacity>
                 )}
                 ListFooterComponent={
-                  <TouchableOpacity style={[styles.dropdownItem, {borderTopWidth: 1, borderTopColor: '#eee'}]} onPress={() => handleSelectWarehouse(null)}>
-                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>Clear</Text>
+                  <TouchableOpacity
+                    style={[
+                      styles.dropdownItem,
+                      {borderTopWidth: 1, borderTopColor: '#eee'},
+                    ]}
+                    onPress={() => handleSelectWarehouse(null)}>
+                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
+                      Clear
+                    </Text>
                   </TouchableOpacity>
                 }
               />
@@ -1146,16 +1171,34 @@ const TotalStockScreen = () => {
           {openDropdown === 'category' && (
             <View style={styles.dropdownPanel}>
               <FlatList
-                data={stockFilters?.categories || stockFilters?.data?.categories || []}
-                keyExtractor={(item, idx) => item.guid?.toString?.() || item.id?.toString?.() || idx.toString()}
+                removeClippedSubviews={false}
+                data={
+                  stockFilters?.categories ||
+                  stockFilters?.data?.categories ||
+                  []
+                }
+                keyExtractor={(item, idx) =>
+                  item.guid?.toString?.() ||
+                  item.id?.toString?.() ||
+                  idx.toString()
+                }
                 renderItem={({item}) => (
-                  <TouchableOpacity style={styles.dropdownItem} onPress={() => handleSelectCategory(item)}>
+                  <TouchableOpacity
+                    style={styles.dropdownItem}
+                    onPress={() => handleSelectCategory(item)}>
                     <Text style={styles.dropdownText}>{item.name}</Text>
                   </TouchableOpacity>
                 )}
                 ListFooterComponent={
-                  <TouchableOpacity style={[styles.dropdownItem, {borderTopWidth: 1, borderTopColor: '#eee'}]} onPress={() => handleSelectCategory(null)}>
-                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>Clear</Text>
+                  <TouchableOpacity
+                    style={[
+                      styles.dropdownItem,
+                      {borderTopWidth: 1, borderTopColor: '#eee'},
+                    ]}
+                    onPress={() => handleSelectCategory(null)}>
+                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
+                      Clear
+                    </Text>
                   </TouchableOpacity>
                 }
               />
@@ -1164,16 +1207,35 @@ const TotalStockScreen = () => {
           {openDropdown === 'group' && (
             <View style={styles.dropdownPanel}>
               <FlatList
-                data={stockFilters?.groups || stockFilters?.itemGroups || stockFilters?.data?.groups || []}
-                keyExtractor={(item, idx) => item.guid?.toString?.() || item.id?.toString?.() || idx.toString()}
+                data={
+                  stockFilters?.groups ||
+                  stockFilters?.itemGroups ||
+                  stockFilters?.data?.groups ||
+                  []
+                }
+                removeClippedSubviews={false}
+                keyExtractor={(item, idx) =>
+                  item.guid?.toString?.() ||
+                  item.id?.toString?.() ||
+                  idx.toString()
+                }
                 renderItem={({item}) => (
-                  <TouchableOpacity style={styles.dropdownItem} onPress={() => handleSelectGroup(item)}>
+                  <TouchableOpacity
+                    style={styles.dropdownItem}
+                    onPress={() => handleSelectGroup(item)}>
                     <Text style={styles.dropdownText}>{item.name}</Text>
                   </TouchableOpacity>
                 )}
                 ListFooterComponent={
-                  <TouchableOpacity style={[styles.dropdownItem, {borderTopWidth: 1, borderTopColor: '#eee'}]} onPress={() => handleSelectGroup(null)}>
-                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>Clear</Text>
+                  <TouchableOpacity
+                    style={[
+                      styles.dropdownItem,
+                      {borderTopWidth: 1, borderTopColor: '#eee'},
+                    ]}
+                    onPress={() => handleSelectGroup(null)}>
+                    <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
+                      Clear
+                    </Text>
                   </TouchableOpacity>
                 }
               />
@@ -1188,7 +1250,9 @@ const TotalStockScreen = () => {
             </View>
           ) : loading ? (
             <View style={{paddingHorizontal: 8, paddingTop: 12}}>
-              {Array.from({length: 10}).map((_, i) => renderShimmerRow(`init-${i}`))}
+              {Array.from({length: 10}).map((_, i) =>
+                renderShimmerRow(`init-${i}`),
+              )}
             </View>
           ) : (
             <FlatList

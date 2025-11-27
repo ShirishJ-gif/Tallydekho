@@ -306,16 +306,15 @@ const StockBarcode = () => {
           style={styles.productList}
           showsVerticalScrollIndicator={false}
         />
-      </View>
 
-      {/* Print Queue Button Section */}
-      <View style={styles.printQueueSection}>
-        <TouchableOpacity
-          style={styles.printQueueButton}
-          onPress={handleAddToPrintQueue}
-          activeOpacity={0.8}>
-          <Text style={styles.printQueueButtonText}>Add to Print Queue</Text>
-        </TouchableOpacity>
+        <View style={styles.printQueueSection}>
+          <TouchableOpacity
+            style={styles.printQueueButton}
+            onPress={handleAddToPrintQueue}
+            activeOpacity={0.8}>
+            <Text style={styles.printQueueButtonText}>Add to Print Queue</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </>
   );
@@ -453,9 +452,10 @@ const styles = StyleSheet.create({
   // Print Queue Button Section
   printQueueSection: {
     backgroundColor: Colors.white,
-    marginTop: 10,
-    borderRadius: 12,
-    padding: 16,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    padding: 12,
+    marginTop: 8,
   },
 
   // Print Queue Button

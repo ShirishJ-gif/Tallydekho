@@ -134,6 +134,30 @@ const AuthProvider = ({children}) => {
   const [selectedGuid, setSelectedGuid] = useState(null);
   const [selectedCompany, setSelectedCompany] = useState(null);
   const [selectedFY, setSelectedFY] = useState(null);
+  // Ensure selected FY stays in sync with selected company years
+  useEffect(() => {
+    if (!selectedCompany?.years?.length) {
+      if (selectedFY !== null) {
+        setSelectedFY(null);
+      }
+      return;
+    }
+
+    const hasSelectedFY =
+      selectedFY &&
+      selectedCompany.years.some(year => year.uniqueId === selectedFY.uniqueId);
+
+    if (!hasSelectedFY) {
+      const defaultFY =
+        selectedCompany.years[selectedCompany.years.length - 1] ||
+        selectedCompany.years[0];
+      Logger.info('AuthContext: Defaulting FY for selected company', {
+        guid: selectedCompany.id,
+        fy: defaultFY?.name,
+      });
+      setSelectedFY(defaultFY || null);
+    }
+  }, [selectedCompany, selectedFY]);
 
   // useEffect(() => {
   //   const initialize = async () => {
@@ -168,9 +192,30 @@ const AuthProvider = ({children}) => {
   }, []);
 
   useEffect(() => {
-    if (companies.length > 0 && selectedGuid) {
+    if (companies.length === 0) {
+      setSelectedCompany(null);
+      return;
+    }
+
+    if (selectedGuid) {
       const found = companies.find(c => c.id === selectedGuid);
-      if (found) setSelectedCompany(found);
+      if (found) {
+        setSelectedCompany(found);
+        return;
+      }
+    }
+
+    const fallbackCompany = companies[0];
+    if (fallbackCompany) {
+      Logger.info(
+        'AuthContext: No selected company found, defaulting to first company',
+        {guid: fallbackCompany.id},
+      );
+      setSelectedCompany(fallbackCompany);
+      setSelectedGuid(fallbackCompany.id);
+      AsyncStorage.setItem('SELECTED_GUID', fallbackCompany.id).catch(err => {
+        Logger.error('Failed to persist default company GUID', err);
+      });
     }
   }, [companies, selectedGuid]);
 
@@ -270,10 +315,14 @@ const AuthProvider = ({children}) => {
     // Navigation to pairing screen is handled in WebSocket service
     const handleUnpaired = async payload => {
       Logger.warn(
-        '[AuthContext] Unpaired event received, fetching companies for demo',
+        '[AuthContext] Unpaired event received, clearing selection and fetching demo company',
         payload,
       );
-      // Fetch companies - API will return demo company when unpaired
+      setCompanies([]);
+      setSelectedCompany(null);
+      setSelectedGuid(null);
+      setSelectedFY(null);
+      await AsyncStorage.removeItem('SELECTED_GUID');
       await fetchCompaniesData({force: true});
     };
 
@@ -281,6 +330,10 @@ const AuthProvider = ({children}) => {
     const handleLogout = async payload => {
       Logger.warn('[AuthContext] Logout event received', payload);
       setCompanies([]);
+      setSelectedCompany(null);
+      setSelectedGuid(null);
+      setSelectedFY(null);
+      await AsyncStorage.removeItem('SELECTED_GUID');
       // Navigation will be handled by the WebSocket service alert
     };
 

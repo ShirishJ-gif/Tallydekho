@@ -245,7 +245,7 @@ const PairTallywithPasskey = ({navigation}) => {
         pairingCode: enteredKey,
         manufacturer: deviceData.manufacturer,
         model: deviceData.model,
-        IsAndroid: deviceData.isAndroid,
+        isAndroid: deviceData.isAndroid,
         appVersion: deviceData.appVersion,
       };
 

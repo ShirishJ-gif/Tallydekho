@@ -34,17 +34,37 @@ const useDebounce = (value, delay = 1000) => {
 };
 
 // ✅ Ledger Row Component
+
+const LEDGER_COLORS = ['#0EA371', '#007E7D', '#00394F', '#00263D'];
+
 const LedgerRow = React.memo(
   ({item, index, rowRefs, openRowKey, setOpenRowKey, navigation}) => {
-    const colors = ['#0EA371', '#007E7D', '#00394F', '#00263D'];
+    // ---- MEMOIZED HANDLERS ----
+    const onCall = useCallback(() => makePhoneCall(item.phone), [item.phone]);
 
+    const onWhatsApp = useCallback(
+      () => openWhatsAppChat(item.phone),
+      [item.phone],
+    );
+
+    const onOpenLedger = useCallback(
+      () => navigation.navigate('ledgerDetails', {ledger: item}),
+      [navigation, item],
+    );
+
+    const setRowRef = useCallback(
+      ref => {
+        if (ref) rowRefs.current[item.id] = ref;
+      },
+      [item.id, rowRefs],
+    );
+
+    // ---- THE RETURN UI ----
     return (
       <SwipeRow
         rightOpenValue={-110}
         disableRightSwipe
-        ref={ref => {
-          if (ref) rowRefs.current[item.id] = ref;
-        }}
+        ref={setRowRef}
         onRowOpen={() => {
           if (
             openRowKey &&
@@ -58,39 +78,42 @@ const LedgerRow = React.memo(
         onRowClose={() => {
           if (openRowKey === item.id) setOpenRowKey(null);
         }}>
-        {/* Hidden Actions */}
+        {/* Hidden Buttons */}
         <View style={styles.rowBack}>
           <TouchableOpacity
             style={[styles.actionButton, {backgroundColor: '#fff'}]}
-            onPress={() => makePhoneCall(item.phone)}>
+            onPress={onCall}>
             <MaterialIcons name="phone" size={22} color="#6F7C97" />
           </TouchableOpacity>
+
           <TouchableOpacity
             style={[styles.actionButton, {backgroundColor: '#fff'}]}
-            onPress={() => openWhatsAppChat(item.phone)}>
+            onPress={onWhatsApp}>
             <FontAwesome name="whatsapp" size={22} color="#25D366" />
           </TouchableOpacity>
         </View>
 
-        {/* Visible Ledger */}
-        <TouchableWithoutFeedback
-          onPress={() => navigation.navigate('ledgerDetails', {ledger: item})}>
+        {/* Visible Ledger Row */}
+        <TouchableWithoutFeedback onPress={onOpenLedger}>
           <View style={styles.card}>
             <View
               style={[
                 styles.iconCircle,
-                {backgroundColor: colors[index % colors.length]},
+                {backgroundColor: LEDGER_COLORS[index % LEDGER_COLORS.length]},
               ]}>
               <FontAwesome name="database" size={18} color="#fff" />
             </View>
+
             <View style={styles.ledgerInfo}>
               <Text style={styles.ledgerName}>{item.name}</Text>
               <Text style={styles.ledgerType}>{item.parent}</Text>
             </View>
+
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <Text style={styles.amount}>
                 ₹ {Math.abs(item.closingBalance).toLocaleString()}
               </Text>
+
               {item.closingBalance !== 0 && (
                 <Text
                   style={[styles.crdr, item.isCredit ? styles.cr : styles.dr]}>
@@ -123,21 +146,11 @@ const LedgerBody = ({filterData, filterType}) => {
   const navigation = useNavigation();
   const debouncedSearchText = useDebounce(searchText, 1000);
   const rowRefs = useRef({});
-  const cacheRef = useRef({}); // ✅ Cache storage
   const requestInProgress = useRef(false); // ✅ Prevent duplicate requests
   const previousFYRef = useRef(null);
   const Shimmer = useMemo(() => createShimmerPlaceholder(LinearGradient), []);
 
   const selectedCompany = companies.find(c => c.id === selectedGuid);
-
-  // ✅ Helper: Cache key generator
-  const cacheKey = useMemo(
-    () =>
-      `${selectedGuid}_${selectedFY?.id || ''}_${filterType || ''}_${
-        filterData?.hideZero ? 'hideZero' : 'showAll'
-      }`,
-    [selectedGuid, selectedFY, filterData, filterType],
-  );
 
   const fetchLedgerData = useCallback(
     async pageNum => {
@@ -185,10 +198,6 @@ const LedgerBody = ({filterData, filterType}) => {
 
           if (isFirstPage) {
             setLedgerList(newLedgers);
-            // ✅ Cache first batch only when not searching
-            if (!debouncedSearchText && !selectedType) {
-              cacheRef.current[cacheKey] = newLedgers;
-            }
           } else {
             setLedgerList(prev => [...prev, ...newLedgers]);
           }
@@ -224,30 +233,30 @@ const LedgerBody = ({filterData, filterType}) => {
       sortValue,
       filterData,
       hasMore,
-      cacheKey,
     ],
   );
 
-  // ✅ Smart fetch with cache usage
+  // ✅ Fetch whenever inputs change
   useEffect(() => {
-    if (!selectedCompany || !selectedFY) return;
+    const isFYValid =
+      selectedCompany &&
+      selectedFY &&
+      selectedCompany?.years?.some(
+        year => year.uniqueId === selectedFY?.uniqueId,
+      );
 
-    if (
-      !debouncedSearchText &&
-      !selectedType &&
-      cacheRef.current[cacheKey] &&
-      selectedFY === previousFYRef.current // Only use cache if FY is same
-    ) {
-      setLedgerList(cacheRef.current[cacheKey]);
+    if (!selectedCompany || !isFYValid) {
+      setLedgerList([]);
       setHasMore(true);
       setPage(1);
-
-      previousFYRef.current = selectedFY; // ✅ update ref before returning
+      setIsLoading(false);
+      setIsLoadingMore(false);
       return;
     }
 
     setLedgerList([]);
     setPage(1);
+    requestInProgress.current = false;
     fetchLedgerData(1);
 
     previousFYRef.current = selectedFY; // ✅ update ref after fetching
@@ -261,6 +270,14 @@ const LedgerBody = ({filterData, filterType}) => {
     filterType,
     filterData?.hideZero,
   ]);
+
+  // Reset state when selected company changes (e.g., unpaired)
+  useEffect(() => {
+    previousFYRef.current = null;
+    setLedgerList([]);
+    setHasMore(true);
+    setPage(1);
+  }, [selectedGuid]);
 
   useFocusEffect(
     useCallback(() => {
@@ -293,6 +310,20 @@ const LedgerBody = ({filterData, filterType}) => {
     }
   };
 
+  // const renderItem = useCallback(
+  //   ({item, index}) => (
+  //     <LedgerRow
+  //       item={item}
+  //       index={index}
+  //       rowRefs={rowRefs}
+  //       openRowKey={openRowKey}
+  //       setOpenRowKey={setOpenRowKey}
+  //       navigation={navigation}
+  //     />
+  //   ),
+  //   [openRowKey, navigation],
+  // );
+
   const renderItem = useCallback(
     ({item, index}) => (
       <LedgerRow
@@ -304,33 +335,33 @@ const LedgerBody = ({filterData, filterType}) => {
         navigation={navigation}
       />
     ),
-    [openRowKey, navigation],
+    [rowRefs, setOpenRowKey],
   );
 
-  const renderShimmerRow = (key) => (
+  const renderShimmerRow = key => (
     <View key={key} style={styles.card}>
       <Shimmer
         style={{width: 40, height: 40, borderRadius: 20}}
-        shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+        shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
       />
       <View style={[styles.ledgerInfo, {marginLeft: 12}]}>
         <Shimmer
           style={{width: '60%', height: 12, borderRadius: 6, marginBottom: 6}}
-          shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+          shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
         <Shimmer
           style={{width: '40%', height: 10, borderRadius: 6}}
-          shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+          shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
       </View>
       <View style={{marginLeft: 'auto', alignItems: 'flex-end'}}>
         <Shimmer
           style={{width: 80, height: 12, borderRadius: 6, marginBottom: 6}}
-          shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+          shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
         <Shimmer
           style={{width: 30, height: 10, borderRadius: 6}}
-          shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
+          shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
       </View>
     </View>
@@ -447,7 +478,9 @@ const LedgerBody = ({filterData, filterType}) => {
         ListFooterComponent={
           isLoadingMore && (
             <View style={{paddingVertical: 8}}>
-              {Array.from({length: 3}).map((_, i) => renderShimmerRow(`footer-${i}`))}
+              {Array.from({length: 3}).map((_, i) =>
+                renderShimmerRow(`footer-${i}`),
+              )}
             </View>
           )
         }

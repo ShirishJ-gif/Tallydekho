@@ -24,44 +24,37 @@ const LoginScreen = ({navigation}) => {
   const [countryCode, setCountryCode] = useState('+91');
   const [sendingOtp, setSendingOtp] = useState(false);
 
-  const handleSendOTP = async () => {
-    if (!phoneNumber || phoneNumber.length < 10) {
-      Alert.alert(
-        'Invalid Phone Number',
-        'Please enter a valid 10-digit phone number.',
-      );
-      return;
-    }
-    if (sendingOtp) {
-      return;
-    }
-    setSendingOtp(true);
-    try {
-      Logger.info('Login: sending OTP', {mobileNumber: phoneNumber});
-      const response = await apiService.sendOtp({mobileNumber: phoneNumber});
-      if (response?.status) {
-        Logger.info('Login: OTP sent', {status: response.status, message: response?.message});
-        Alert.alert('Success', response?.message || 'Otp sent successfully', [
-          {
-            text: 'OK',
-            onPress: () =>
-              navigateNext(navigation, 'AFTER_LOGIN', {
-                phoneNumber,
-                countryCode,
-              }),
-          },
-        ]);
-      } else {
-        Logger.warn('Login: OTP request failed', {message: response?.message});
-        Alert.alert('Error', response?.message || 'Failed to send OTP');
-      }
-    } catch (error) {
-      Logger.error('Login: OTP request error', error);
-      Alert.alert('Error', error.message || 'Failed to send OTP');
-    } finally {
-      setSendingOtp(false);
-    }
-  };
+ const handleSendOTP = async () => {
+   if (!phoneNumber || phoneNumber.length < 10) {
+     return; // or you can show a toast if needed
+   }
+
+   if (sendingOtp) return;
+
+   setSendingOtp(true);
+
+   try {
+     Logger.info('Login: sending OTP', {mobileNumber: phoneNumber});
+     const response = await apiService.sendOtp({mobileNumber: phoneNumber});
+
+     if (response?.status) {
+       Logger.info('Login: OTP sent', {status: response.status});
+
+       // ⭐ DIRECT NAVIGATION — NO ALERT ⭐
+       navigateNext(navigation, 'AFTER_LOGIN', {
+         phoneNumber,
+         countryCode,
+       });
+     } else {
+       Logger.warn('Login: OTP failed', {message: response?.message});
+     }
+   } catch (error) {
+     Logger.error('Login: OTP request error', error);
+   } finally {
+     setSendingOtp(false);
+   }
+ };
+
 
   const handleCountrySelect = country => {
     console.log('Selected Country:', country);
@@ -99,11 +92,11 @@ const LoginScreen = ({navigation}) => {
         {/* OTP Button */}
         {showButton && (
           <TouchableOpacity
-            style={[styles.button, sendingOtp && styles.buttonDisabled]}
+            style={styles.button}
             onPress={handleSendOTP}
             disabled={sendingOtp}>
             <TextMedium fontSize={18} color={Colors.white}>
-              {sendingOtp ? 'Sending...' : 'Send OTP'}
+              Send OTP
             </TextMedium>
           </TouchableOpacity>
         )}

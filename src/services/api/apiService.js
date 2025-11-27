@@ -173,6 +173,24 @@ class ApiService {
     }
   }
 
+  /**
+   * Update pairing details (PUT /pairing)
+   * @param {Object} body - Pairing update payload
+   * @returns {Promise<Object>}
+   */
+  async updatePairing(body) {
+    try {
+      Logger.info('Updating pairing details', body);
+      const response = await apiPut(API_ENDPOINTS.PAIRING, body, {
+        deduplicate: false,
+      });
+      return response;
+    } catch (error) {
+      Logger.apiError('updatePairing', error, body);
+      throw error;
+    }
+  }
+
   // ==================== Ledger APIs ====================
 
   /**
@@ -315,6 +333,28 @@ class ApiService {
       }
 
       Logger.apiError('fetchStocks', error, body);
+      throw error;
+    }
+  }
+
+  /**
+   * Fetch single stock details
+   * @param {Object} body - {companyGuid, stockGuid}
+   * @returns {Promise<Object>}
+   */
+  async fetchStockDetails(body) {
+    try {
+      const {companyGuid, stockGuid} = body || {};
+      Logger.debug('Fetching stock details', {companyGuid, stockGuid});
+
+      const response = await apiPost(API_ENDPOINTS.STOCK, body, {
+        cache: true,
+        cacheTTL: 60000,
+      });
+
+      return response;
+    } catch (error) {
+      Logger.apiError('fetchStockDetails', error, body);
       throw error;
     }
   }

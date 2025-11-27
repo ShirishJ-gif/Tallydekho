@@ -340,7 +340,7 @@ const AgingItemsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f8fa',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   filterContainer: {
     flexDirection: 'row',
