@@ -286,7 +286,7 @@ const FastVsSlowMovingScreen = () => {
         onRightPress={handleFilterPress}
       />
       <View style={styles.container}>
-        <ScrollView style={styles.content}>
+        <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
           {renderChart()}
 
           <View style={styles.toggleContainer}>
@@ -353,7 +353,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F8F9FA',
-    marginTop: 10,
     padding: 12,
   },
   content: {

@@ -82,7 +82,7 @@ const ItemDetailScreen = () => {
     if (typeof value !== 'number') {
       return '₹ --';
     }
-    return `₹ ${Number(value).toLocaleString('en-IN')}`;
+    return `₹${Number(value).toLocaleString('en-IN')}`;
   };
 
   const formatDate = value => {
@@ -333,46 +333,48 @@ const ItemDetailScreen = () => {
           ) : null}
 
           {/* Recent Transactions Card */}
-          <View style={styles.card}>
-            <Text style={styles.transactionsTitle}>Recent Transactions</Text>
+          <View style={{marginBottom: 10}}>
+            <View style={styles.card}>
+              <Text style={styles.transactionsTitle}>Recent Transactions</Text>
 
-            {/* Tab Navigation */}
-            <View style={styles.tabContainer}>
-              {tabs.map(tab => (
-                <TouchableOpacity
-                  key={tab}
-                  style={[styles.tab, activeTab === tab && styles.activeTab]}
-                  onPress={() => setActiveTab(tab)}>
-                  <Text
-                    style={[
-                      styles.tabText,
-                      activeTab === tab && styles.activeTabText,
-                    ]}>
-                    {tab}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+              {/* Tab Navigation */}
+              <View style={styles.tabContainer}>
+                {tabs.map(tab => (
+                  <TouchableOpacity
+                    key={tab}
+                    style={[styles.tab, activeTab === tab && styles.activeTab]}
+                    onPress={() => setActiveTab(tab)}>
+                    <Text
+                      style={[
+                        styles.tabText,
+                        activeTab === tab && styles.activeTabText,
+                      ]}>
+                      {tab}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              {filteredTransactions.length === 0 ? (
+                <Text style={styles.emptyStateText}>
+                  No transactions available for this item.
+                </Text>
+              ) : (
+                <FlatList
+                  data={filteredTransactions}
+                  removeClippedSubviews={false}
+                  renderItem={renderTransaction}
+                  keyExtractor={(transaction, index) =>
+                    transaction?.guid
+                      ? `${transaction.guid}-${index}`
+                      : `${transaction?.id || 'txn'}-${index}`
+                  }
+                  scrollEnabled={false}
+                  showsVerticalScrollIndicator={false}
+                  contentContainerStyle={styles.transactionsListContainer}
+                />
+              )}
             </View>
-
-            {filteredTransactions.length === 0 ? (
-              <Text style={styles.emptyStateText}>
-                No transactions available for this item.
-              </Text>
-            ) : (
-              <FlatList
-                data={filteredTransactions}
-                removeClippedSubviews={false}
-                renderItem={renderTransaction}
-                keyExtractor={(transaction, index) =>
-                  transaction?.guid
-                    ? `${transaction.guid}-${index}`
-                    : `${transaction?.id || 'txn'}-${index}`
-                }
-                scrollEnabled={false}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.transactionsListContainer}
-              />
-            )}
           </View>
         </ScrollView>
       </View>
@@ -400,7 +402,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 12,
-    marginBottom: 20,
+    marginBottom: 10,
   },
   itemHeader: {
     alignItems: 'center',
@@ -465,7 +467,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   section: {
-    flex: 0.48,
+    flex: 0.49,
   },
   sectionTitle: {
     fontSize: 16,
@@ -480,12 +482,13 @@ const styles = StyleSheet.create({
   },
   dataLabel: {
     fontSize: 14,
-    color: '#666',
+    color: '#8F939E',
+    fontWeight: '400',
   },
   dataValue: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#333',
+    color: '#494D58',
   },
 
   narrationText: {

@@ -326,10 +326,12 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   contentCard: {
+    // flex: 1,
     backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 12,
     alignItems: 'center',
+    // justifyContent: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
   },

@@ -21,12 +21,13 @@ const MainContent = ({
   tab2Value,
   onViewAllRecent,
   onViewAllTop,
+  minHeight = '83%', // Default to 83% for Sales, can be overridden
 }) => {
   const isRecentEmpty = activeTab === 'recent' && recentData.length === 0;
   const isTopEmpty = activeTab === tab2Value && topData.length === 0;
 
   return (
-    <View style={styles.mainContentSection}>
+    <View style={[styles.mainContentSection, {minHeight}]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContentContainer}
@@ -130,7 +131,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingTop: 12,
     paddingHorizontal: 12,
-    minHeight: '83%'
   },
   scrollContainer: {},
   scrollContentContainer: {
@@ -172,7 +172,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 10,
-   minHeight:'80%'
+   minHeight:'80%',
+  //  backgroundColor:'red'
   },
   emptyText: {
     fontSize: 16,

@@ -382,6 +382,7 @@ const PurchasesScreen = () => {
             tab1Name="Recent Purchases"
             tab2Name="Top Vendors"
             tab2Value="vendors"
+            minHeight="96%"
             // onViewAllRecent={() => navigation.navigate('dummyscreen')}
             onViewAllRecent={() => navigation.navigate('purchaseRegister')}
             onViewAllTop={() =>

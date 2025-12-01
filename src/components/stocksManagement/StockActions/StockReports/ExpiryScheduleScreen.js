@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
+import {View, Text, StyleSheet, FlatList, TouchableOpacity, Alert} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
@@ -13,10 +13,26 @@ const ExpiryScheduleScreen = ({navigation}) => {
   ]);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
   const [selectedItemGroup, setSelectedItemGroup] = useState(null);
+  
+  // Separate selection states for each day range filter
+  const [selected0_30, setSelected0_30] = useState([]);
+  const [selected31_60, setSelected31_60] = useState([]);
+  const [selected60Plus, setSelected60Plus] = useState([]);
+  const [selectedExpired, setSelectedExpired] = useState([]);
+
+  // Get current selection based on active day range filter
+  const getSelectedItems = () => {
+    if (selectedDayRange === '0-30') return selected0_30;
+    if (selectedDayRange === '31-60') return selected31_60;
+    if (selectedDayRange === '60+') return selected60Plus;
+    return selectedExpired;
+  };
+
+  const selectedItems = getSelectedItems();
 
   const dayRangeFilters = [
-    {id: '0-30', label: '0 - 30 Day'},
-    {id: '31-60', label: '31 - 60 Day'},
+    {id: '0-30', label: '0-30 Day'},
+    {id: '31-60', label: '31-60 Day'},
     {id: '60+', label: '>60 Day'},
     {id: 'expired', label: 'Expired'},
   ];
@@ -525,6 +541,67 @@ const ExpiryScheduleScreen = ({navigation}) => {
     console.log('Filters applied:', {warehouses, selectedItemGroup});
   };
 
+  // Handle item selection
+  const toggleItemSelection = itemId => {
+    if (selectedDayRange === '0-30') {
+      setSelected0_30(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    } else if (selectedDayRange === '31-60') {
+      setSelected31_60(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    } else if (selectedDayRange === '60+') {
+      setSelected60Plus(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    } else {
+      setSelectedExpired(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    }
+  };
+
+  // Handle long press selection
+  const handleLongPress = itemId => {
+    if (!selectedItems.includes(itemId)) {
+      toggleItemSelection(itemId);
+    }
+  };
+
+  // Handle tap selection
+  const handleTap = itemId => {
+    if (selectedItems.length > 0) {
+      // If in selection mode, toggle selection
+      toggleItemSelection(itemId);
+    }
+  };
+
+  // Share selected items
+  const handleShare = () => {
+    if (selectedItems.length > 0) {
+      Alert.alert('Share', `Share ${selectedItems.length} selected item(s)`);
+    } else {
+      Alert.alert('Share', 'Share functionality will be implemented here');
+    }
+  };
+
   // Filter data based on selected day range and warehouses
   const getFilteredData = () => {
     return expiryData.filter(item => {
@@ -602,8 +679,15 @@ const ExpiryScheduleScreen = ({navigation}) => {
     </View>
   );
 
-  const renderExpiryItem = ({item}) => (
-    <View style={styles.expiryCard}>
+  const renderExpiryItem = ({item}) => {
+    const isSelected = selectedItems.includes(item.id);
+    
+    return (
+    <TouchableOpacity
+      style={[styles.expiryCard, isSelected && styles.selectedCard]}
+      onPress={() => handleTap(item.id)}
+      onLongPress={() => handleLongPress(item.id)}
+      activeOpacity={0.8}>
       {/* Storage Tag */}
       <View style={styles.storageTag}>
         <Feather name="home" size={16} color="#8F939E" />
@@ -656,8 +740,9 @@ const ExpiryScheduleScreen = ({navigation}) => {
           </View>
         </View>
       </View>
-    </View>
-  );
+    </TouchableOpacity>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -689,8 +774,12 @@ const ExpiryScheduleScreen = ({navigation}) => {
 
       {/* Share Button */}
       <View style={styles.shareButtonContainer}>
-        <TouchableOpacity style={styles.shareButton}>
-          <Text style={styles.shareButtonText}>Share</Text>
+        <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
+          <Text style={styles.shareButtonText}>
+            {selectedItems.length > 0
+              ? `Share ${selectedItems.length} Item(s)`
+              : 'Share'}
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -753,10 +842,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#f4f5fa',
     borderRadius: 8,
-    padding: 6,
+    paddingHorizontal: 6,
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
+    paddingVertical: 6,
   },
   filterButton: {
     flex: 1,
@@ -797,6 +887,10 @@ const styles = StyleSheet.create({
     padding: 12,
     gap: 8,
     marginTop: 10,
+  },
+  selectedCard: {
+    borderColor: '#10B981',
+    borderWidth: 1,
   },
   storageTag: {
     flexDirection: 'row',

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
 import StockLedgerFilterModal from './StockLedgerFilterModal';
@@ -20,6 +21,18 @@ const StockLedgerScreen = () => {
   const [expandedByItem, setExpandedByItem] = useState(new Set());
   const [expandedByDocument, setExpandedByDocument] = useState(new Set());
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
+  const [selectedChronological, setSelectedChronological] = useState([]);
+  const [selectedByItem, setSelectedByItem] = useState([]);
+  const [selectedByDocument, setSelectedByDocument] = useState([]);
+
+  // Get current selection based on active filter
+  const getSelectedItems = () => {
+    if (activeFilter === 'chronological') return selectedChronological;
+    if (activeFilter === 'byItem') return selectedByItem;
+    return selectedByDocument;
+  };
+
+  const selectedItems = getSelectedItems();
 
   const filterOptions = [
     {
@@ -234,8 +247,56 @@ const StockLedgerScreen = () => {
   };
 
   const handleShare = () => {
-    Alert.alert('Share', 'Share functionality will be implemented here');
+    if (selectedItems.length > 0) {
+      Alert.alert('Share', `Share ${selectedItems.length} selected item(s)`);
+    } else {
+      Alert.alert('Share', 'Share functionality will be implemented here');
+    }
   };
+
+  const toggleItemSelection = itemId => {
+    if (activeFilter === 'chronological') {
+      setSelectedChronological(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    } else if (activeFilter === 'byItem') {
+      setSelectedByItem(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    } else {
+      setSelectedByDocument(prev => {
+        if (prev.includes(itemId)) {
+          return prev.filter(id => id !== itemId);
+        } else {
+          return [...prev, itemId];
+        }
+      });
+    }
+  };
+
+  // Handle long press selection
+  const handleLongPress = itemId => {
+    if (!selectedItems.includes(itemId)) {
+      toggleItemSelection(itemId);
+    }
+  };
+
+  // Handle tap selection
+  const handleTap = itemId => {
+    if (selectedItems.length > 0) {
+      // If in selection mode, toggle selection
+      toggleItemSelection(itemId);
+    }
+  };
+
 
   const renderFilterButton = filter => {
     const isActive = activeFilter === filter.id;
@@ -261,9 +322,20 @@ const StockLedgerScreen = () => {
   const renderChronologicalItem = ({item}) => {
     const isExpanded = expandedChronological.has(item.id);
     const isPositive = item.value.startsWith('+');
+    const isSelected = selectedItems.includes(item.id);
 
     return (
-      <View style={styles.ledgerCard}>
+      <TouchableOpacity
+        style={[styles.ledgerCard, isSelected && styles.selectedCard]}
+        onPress={() => {
+          if (selectedItems.length > 0) {
+            handleTap(item.id);
+          } else {
+            toggleChronological(item.id);
+          }
+        }}
+        onLongPress={() => handleLongPress(item.id)}
+        activeOpacity={0.8}>
         {/* Main Entry Row */}
         <View style={styles.entryRow}>
           <View style={styles.leftSection}>
@@ -284,11 +356,13 @@ const StockLedgerScreen = () => {
               ]}>
               {item.value}
             </Text>
-            <TouchableOpacity
-              style={styles.expandButton}
-              onPress={() => toggleChronological(item.id)}>
-              <Feather name="chevron-down" size={20} color="#8F939E" />
-            </TouchableOpacity>
+            {selectedItems.length === 0 && (
+              <TouchableOpacity
+                style={styles.expandButton}
+                onPress={() => toggleChronological(item.id)}>
+                <Feather name="chevron-down" size={20} color="#8F939E" />
+              </TouchableOpacity>
+            )}
           </View>
         </View>
 
@@ -327,16 +401,27 @@ const StockLedgerScreen = () => {
             </View>
           </View>
         )}
-      </View>
+      </TouchableOpacity>
     );
   };
 
   // Render function for By Item view
   const renderByItemItem = ({item}) => {
     const isExpanded = expandedByItem.has(item.id);
+    const isSelected = selectedItems.includes(item.id);
 
     return (
-      <View style={styles.ledgerCard}>
+      <TouchableOpacity
+        style={[styles.ledgerCard, isSelected && styles.selectedCard]}
+        onPress={() => {
+          if (selectedItems.length > 0) {
+            handleTap(item.id);
+          } else {
+            toggleByItem(item.id);
+          }
+        }}
+        onLongPress={() => handleLongPress(item.id)}
+        activeOpacity={0.8}>
         {/* Main Entry Row */}
         <View style={styles.entryRow}>
           <View style={styles.leftSection}>
@@ -351,11 +436,13 @@ const StockLedgerScreen = () => {
 
           <View style={styles.rightSection}>
             <Text style={styles.balance}>{item.balance}</Text>
-            <TouchableOpacity
-              style={styles.expandButton}
-              onPress={() => toggleByItem(item.id)}>
-              <Feather name="chevron-down" size={20} color="#8F939E" />
-            </TouchableOpacity>
+            {selectedItems.length === 0 && (
+              <TouchableOpacity
+                style={styles.expandButton}
+                onPress={() => toggleByItem(item.id)}>
+                <Feather name="chevron-down" size={20} color="#8F939E" />
+              </TouchableOpacity>
+            )}
           </View>
         </View>
 
@@ -390,16 +477,27 @@ const StockLedgerScreen = () => {
             </View>
           </View>
         )}
-      </View>
+      </TouchableOpacity>
     );
   };
 
   // Render function for By Document view
   const renderByDocumentItem = ({item}) => {
     const isExpanded = expandedByDocument.has(item.id);
+    const isSelected = selectedItems.includes(item.id);
 
     return (
-      <View style={styles.ledgerCard}>
+      <TouchableOpacity
+        style={[styles.ledgerCard, isSelected && styles.selectedCard]}
+        onPress={() => {
+          if (selectedItems.length > 0) {
+            handleTap(item.id);
+          } else {
+            toggleByDocument(item.id);
+          }
+        }}
+        onLongPress={() => handleLongPress(item.id)}
+        activeOpacity={0.8}>
         {/* Document Header Section */}
         <View style={styles.documentHeader}>
           <View style={styles.documentTypeTag}>
@@ -424,11 +522,13 @@ const StockLedgerScreen = () => {
 
           <View style={styles.rightSection}>
             <Text style={styles.amount}>{item.amount}</Text>
-            <TouchableOpacity
-              style={styles.expandButton}
-              onPress={() => toggleByDocument(item.id)}>
-              <Feather name="chevron-down" size={20} color="#8F939E" />
-            </TouchableOpacity>
+            {selectedItems.length === 0 && (
+              <TouchableOpacity
+                style={styles.expandButton}
+                onPress={() => toggleByDocument(item.id)}>
+                <Feather name="chevron-down" size={20} color="#8F939E" />
+              </TouchableOpacity>
+            )}
           </View>
         </View>
 
@@ -467,9 +567,10 @@ const StockLedgerScreen = () => {
             </View>
           </View>
         )}
-      </View>
+      </TouchableOpacity>
     );
   };
+
 
   return (
     <View style={styles.container}>
@@ -513,8 +614,14 @@ const StockLedgerScreen = () => {
 
       {/* Share Button */}
       <View style={styles.bottomButtonContainer}>
-        <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
-          <Text style={styles.shareButtonText}>Share</Text>
+        <TouchableOpacity
+          style={styles.shareButton}
+          onPress={handleShare}>
+          <Text style={styles.shareButtonText}>
+            {selectedItems.length > 0
+              ? `Share ${selectedItems.length} Item(s)`
+              : 'Share'}
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -533,12 +640,24 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
   },
+  selectButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#07624C',
+  },
+  selectButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '500',
+  },
   filterContainer: {
     flexDirection: 'row',
     marginLeft: 10,
     marginRight: 6,
     paddingVertical: 12,
     gap: 4,
+    alignItems: 'center',
   },
   filterButton: {
     flexDirection: 'row',
@@ -753,6 +872,11 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  // Selection mode styles
+  selectedCard: {
+    borderColor: '#10B981',
+    borderWidth: 1,
   },
 });
 

@@ -118,8 +118,7 @@ const Dashboard = ({navigation}) => {
       const device = response?.data?.device;
 
       if (!device) {
-        Logger.warn('No device in pairing response');
-        await AsyncStorage.setItem('isPaired', 'false');
+        Logger.warn('No device in pairing response, preserving previous pairing state');
         return;
       }
 

@@ -17,6 +17,7 @@ import Colors from '../../../../utils/Colors';
 import {useAuth} from '../../../../hooks/useAuth';
 import apiService from '../../../../services/api/apiService';
 import {Logger} from '../../../../services/utils/logger';
+import { Icons } from '../../../../utils/Icons';
 
 const WarehousesListScreen = () => {
   const navigation = useNavigation();
@@ -117,7 +118,8 @@ const WarehousesListScreen = () => {
       {/* Top Row - Icon, Name, and Racks */}
       <View style={styles.topRow}>
         <View style={styles.warehouseIcon}>
-          <Feather name="home" size={20} color="#FFF" />
+        <Icons.Home2 height={26} width={26}/>
+          {/* <Feather name="home" size={20} color="#FFF" /> */}
         </View>
         <View style={styles.warehouseInfo}>
           <Text style={styles.warehouseName}>
@@ -358,7 +360,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#16C47F',
+    backgroundColor: '#f4f5f7',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,

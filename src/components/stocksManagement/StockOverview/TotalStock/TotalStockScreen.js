@@ -981,7 +981,7 @@ const TotalStockScreen = () => {
           <View style={styles.cardContent}>
             <View style={styles.leftSection}>
               <View style={styles.iconContainer}>
-                <Feather name="box" size={20} color="#fff" />
+                <Feather name="box" size={20} color="#13A76D" />
               </View>
               <View style={styles.productInfo}>
                 <Text style={styles.productName}>{item.name}</Text>
@@ -1380,7 +1380,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#13A76D',
+    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#16C47F',
     justifyContent: 'center',

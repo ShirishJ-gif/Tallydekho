@@ -13,8 +13,8 @@ import {Logger} from '../../../../services/utils/logger';
 import {formatDate} from '../utils/pairingHelpers';
 
 const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
-  const [syncedAt, setSyncedAt] = useState(lastSync || null);
-  const [loadingSync, setLoadingSync] = useState(!lastSync);
+  const [syncedAt, setSyncedAt] = useState(lastSync ?? null);
+  const [loadingSync, setLoadingSync] = useState(false);
 
   useEffect(() => {
     if (lastSync) {
@@ -30,15 +30,13 @@ const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
       try {
         const stored = await AsyncStorage.getItem('pairedDevice');
         if (!stored) {
-          return;
+          return null;
         }
         const parsed = JSON.parse(stored);
-        if (parsed?.lastSync && isMounted) {
-          setSyncedAt(parsed.lastSync);
-          setLoadingSync(false);
-        }
+        return parsed?.lastSync || null;
       } catch (error) {
         Logger.warn('PairedDeviceCard: Failed to read stored lastSync', error);
+        return null;
       }
     };
 
@@ -47,7 +45,7 @@ const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
         const response = await apiService.fetchPairingDetails();
         const syncTime = response?.data?.device?.lastSync ?? null;
 
-        if (syncTime && isMounted) {
+        if (isMounted && syncTime) {
           setSyncedAt(syncTime);
           await AsyncStorage.mergeItem(
             'pairedDevice',
@@ -65,7 +63,16 @@ const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
       }
     };
 
-    hydrateFromStorage().finally(fetchLatestSync);
+    const loadSyncInfo = async () => {
+      setLoadingSync(true);
+      const cached = await hydrateFromStorage();
+      if (isMounted && cached) {
+        setSyncedAt(cached);
+      }
+      await fetchLatestSync();
+    };
+
+    loadSyncInfo();
 
     return () => {
       isMounted = false;

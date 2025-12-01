@@ -79,6 +79,7 @@ import FastMoving from '../assets/icons/fastmoving.svg';
 import Box from '../assets/icons/box.svg';
 import Home2 from '../assets/icons/home2.svg';
 import ShareGreen from '../assets/icons/sharegreen.svg';
+import LedgerIconnew from '../assets/icons/ledgericon.svg';
 
 export const Icons = {
   BankNote,
@@ -162,4 +163,5 @@ export const Icons = {
   Box,
   Home2,
   ShareGreen,
+  LedgerIconnew
 };

@@ -35,7 +35,7 @@ const useDebounce = (value, delay = 1000) => {
 
 // ✅ Ledger Row Component
 
-const LEDGER_COLORS = ['#0EA371', '#007E7D', '#00394F', '#00263D'];
+const LEDGER_COLORS = ['#f4f5f7'];
 
 const LedgerRow = React.memo(
   ({item, index, rowRefs, openRowKey, setOpenRowKey, navigation}) => {
@@ -101,7 +101,9 @@ const LedgerRow = React.memo(
                 styles.iconCircle,
                 {backgroundColor: LEDGER_COLORS[index % LEDGER_COLORS.length]},
               ]}>
-              <FontAwesome name="database" size={18} color="#fff" />
+              {/* <FontAwesome name="database" size={18} color="#fff" /> */}
+              {/* <Icons.LedgerIconnew height={27} width={27}/> */}
+              <FontAwesome name="database" size={18} color="#07624c" />
             </View>
 
             <View style={styles.ledgerInfo}>

@@ -349,6 +349,7 @@ const ExpensesScreen = () => {
             tab1Name="Recent Expenses"
             tab2Name="Top Categories"
             tab2Value="categories"
+            minHeight="96%"
             onViewAllRecent={() => navigation.navigate('expenseRegister')}
             onViewAllTop={() =>
               navigation.navigate('MainTabs', {screen: 'ledger'})

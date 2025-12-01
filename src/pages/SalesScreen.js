@@ -380,6 +380,7 @@ const SalesScreen = () => {
             tab1Name="Recent Sales"
             tab2Name="Top Parties"
             tab2Value="parties"
+            minHeight="83%"
             onViewAllRecent={() => navigation.navigate('salesRegister')}
             onViewAllTop={() =>
               navigation.navigate('MainTabs', {

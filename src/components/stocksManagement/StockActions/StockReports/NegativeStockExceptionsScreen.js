@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   TextInput,
+  Alert,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -13,6 +14,7 @@ import Header from '../../../common/Header';
 
 const NegativeStockExceptionsScreen = ({navigation}) => {
   const [searchText, setSearchText] = useState('');
+  const [selectedItems, setSelectedItems] = useState([]);
 
   const negativeStockData = [
     {
@@ -50,8 +52,50 @@ const NegativeStockExceptionsScreen = ({navigation}) => {
       item.productId.toLowerCase().includes(searchText.toLowerCase()),
   );
 
-  const renderStockItem = ({item}) => (
-    <View style={styles.stockCard}>
+  // Handle item selection
+  const toggleItemSelection = itemId => {
+    setSelectedItems(prev => {
+      if (prev.includes(itemId)) {
+        return prev.filter(id => id !== itemId);
+      } else {
+        return [...prev, itemId];
+      }
+    });
+  };
+
+  // Handle long press selection
+  const handleLongPress = itemId => {
+    if (!selectedItems.includes(itemId)) {
+      toggleItemSelection(itemId);
+    }
+  };
+
+  // Handle tap selection
+  const handleTap = itemId => {
+    if (selectedItems.length > 0) {
+      // If in selection mode, toggle selection
+      toggleItemSelection(itemId);
+    }
+  };
+
+  // Share selected items
+  const handleShare = () => {
+    if (selectedItems.length > 0) {
+      Alert.alert('Share', `Share ${selectedItems.length} selected item(s)`);
+    } else {
+      Alert.alert('Share', 'Share functionality will be implemented here');
+    }
+  };
+
+  const renderStockItem = ({item}) => {
+    const isSelected = selectedItems.includes(item.id);
+    
+    return (
+    <TouchableOpacity
+      style={[styles.stockCard, isSelected && styles.selectedCard]}
+      onPress={() => handleTap(item.id)}
+      onLongPress={() => handleLongPress(item.id)}
+      activeOpacity={0.8}>
       <View style={styles.topSection}>
         <View style={styles.iconContainer}>
           <Feather name="box" size={20} color="#FFFFFF" />
@@ -83,8 +127,9 @@ const NegativeStockExceptionsScreen = ({navigation}) => {
           </View>
         </View>
       </View>
-    </View>
-  );
+    </TouchableOpacity>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -115,8 +160,12 @@ const NegativeStockExceptionsScreen = ({navigation}) => {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
       <View style={styles.shareButtonContainer}>
-        <TouchableOpacity style={styles.shareButton}>
-          <Text style={styles.shareButtonText}>Share</Text>
+        <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
+          <Text style={styles.shareButtonText}>
+            {selectedItems.length > 0
+              ? `Share ${selectedItems.length} Item(s)`
+              : 'Share'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -160,6 +209,10 @@ const styles = StyleSheet.create({
     padding: 12,
     flexDirection: 'column',
     gap: 1,
+  },
+  selectedCard: {
+    borderColor: '#10B981',
+    borderWidth: 1,
   },
   topSection: {
     flexDirection: 'row',
