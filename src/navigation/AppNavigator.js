@@ -1,40 +1,40 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import TabNavigator from './TabNavigator';
-import {SplashScreen} from '../components/SplashSceen';
-import LoginScreen from '../pages/Login';
-import OtpScreen from '../pages/OtpScreen';
-import Getstarted from '../pages/GetStartedScreen';
-import SyncTally from '../pages/SyncTally';
-import PairTallywithPasskey from '../pages/PairTallywithPasskey';
-import PairTallynew from '../pages/Pairtallynew';
-import SalesScreen from '../pages/SalesScreen';
-import ExpensesScreen from '../pages/ExpensesScreen';
-import PurchasesScreen from '../pages/PurchasesScreen';
-import InvoiceScreen from '../pages/InvoiceScreen';
-import InvoiceScreen2 from '../pages/InvoiceScreen2';
-import Quotation from '../pages/Quotations/Quotation';
-import CreditNote from '../pages/Notes/CreditNote';
-import DebitNote from '../pages/Notes/DebitNote';
-import DeliveryNote from '../pages/Notes/DeliveryNote';
-import Voucher from '../pages/Vouchers/Voucher';
-import PaymentVoucher from '../pages/Vouchers/PaymentVoucher';
-import ReceiptVoucher from '../pages/Vouchers/ReceiptVoucher';
-import ContraVoucher from '../pages/Vouchers/ContraVoucher';
-import JournalVoucher from '../pages/Vouchers/JournalVoucher';
-import SaleOrders from '../pages/Order/SalesOrders';
-import PurchaseOrders from '../pages/Order/PurchaseOrders';
+import {SplashScreen} from '../components/splash';
+import LoginScreen from '../screens/auth/Login';
+import OtpScreen from '../screens/auth/OtpScreen';
+import Getstarted from '../screens/auth/GetStartedScreen';
+import SyncTally from '../screens/SyncTally';
+import PairTallywithPasskey from '../screens/PairTallywithPasskey';
+import PairTallyNew from '../screens/PairTallyNew';
+import SalesScreen from '../screens/SalesScreen';
+import ExpensesScreen from '../screens/ExpensesScreen';
+import PurchasesScreen from '../screens/PurchasesScreen';
+import InvoiceScreen from '../screens/invoices/InvoiceScreen';
+import InvoiceScreen2 from '../screens/invoices/InvoiceScreen2';
+import Quotation from '../screens/Quotations/Quotation';
+import CreditNote from '../screens/Notes/CreditNote';
+import DebitNote from '../screens/Notes/DebitNote';
+import DeliveryNote from '../screens/Notes/DeliveryNote';
+import Voucher from '../screens/Vouchers/Voucher';
+import PaymentVoucher from '../screens/Vouchers/PaymentVoucher';
+import ReceiptVoucher from '../screens/Vouchers/ReceiptVoucher';
+import ContraVoucher from '../screens/Vouchers/ContraVoucher';
+import JournalVoucher from '../screens/Vouchers/JournalVoucher';
+import SaleOrders from '../screens/Order/SalesOrders';
+import PurchaseOrders from '../screens/Order/PurchaseOrders';
 import {LedgerDetails} from '../components/ledger';
-import Receivables from '../pages/SwipableCardsScreens/Receivables';
-import Payables from '../pages/SwipableCardsScreens/Payables';
-import Payments from '../pages/SwipableCardsScreens/Payments';
-import Receipts from '../pages/SwipableCardsScreens/Receipts';
-import LoansODs from '../pages/SwipableCardsScreens/LoansODs';
-import CashInHand from '../pages/SwipableCardsScreens/CashInHand';
-import CashRegister from '../pages/Register/CashRegister';
-import SalesRegister from '../pages/Register/SalesRegister';
-import ExpenseRegister from '../pages/Register/ExpenseRegister';
-import PurchaseRegister from '../pages/Register/PurchaseRegister';
+import Receivables from '../screens/SwipableCardsScreens/Receivables';
+import Payables from '../screens/SwipableCardsScreens/Payables';
+import Payments from '../screens/SwipableCardsScreens/Payments';
+import Receipts from '../screens/SwipableCardsScreens/Receipts';
+import LoansODs from '../screens/SwipableCardsScreens/LoansODs';
+import CashInHand from '../screens/SwipableCardsScreens/CashInHand';
+import CashRegister from '../screens/Register/CashRegister';
+import SalesRegister from '../screens/Register/SalesRegister';
+import ExpenseRegister from '../screens/Register/ExpenseRegister';
+import PurchaseRegister from '../screens/Register/PurchaseRegister';
 import {
   AgingItemsScreen,
   ExpiryScheduleScreen,
@@ -70,7 +70,7 @@ import {
   OtherTaxes,
   UnmatchedList,
 } from '../components/reports';
-import SettingsScreen from '../pages/Settings';
+import SettingsScreen from '../screens/Settings';
 import {
   AboutVersions,
   BankFeeds,
@@ -90,21 +90,21 @@ import {
   TallyERPSync,
   VoucherConfiguration,
 } from '../components/settings';
-import Quotations from '../pages/Vouchers-notes-orders-display/Quotations';
-import Orders from '../pages/Vouchers-notes-orders-display/Orders';
-import Notes from '../pages/Vouchers-notes-orders-display/Notes';
-import Vouchers from '../pages/Vouchers-notes-orders-display/Vouchers';
-import Invoices from '../pages/Vouchers-notes-orders-display/Invoices';
-import ScannerScreen from '../pages/Scanner';
-import NotificationsScreen from '../pages/NotificationScreen';
-import EInvoicesList from '../pages/EInvoiceList';
-import EInvoices from '../pages/EInvoice';
-import EWayBillList from '../pages/EWayBillList';
-import EWayBillScreen from '../pages/EWayBill';
-import PurchaseInvoice from '../pages/Invoice/PurchaseInvoice';
-import CashDetailScreen from '../pages/CashDetailScreen';
-import SalesInvoiceScreen from '../pages/Invoice/SalesInvoice';
-import Dummy from '../pages/Vouchers-notes-orders-display/Dummy';
+import Quotations from '../screens/shared/VouchersNotesOrdersDisplay/Quotations';
+import Orders from '../screens/shared/VouchersNotesOrdersDisplay/Orders';
+import Notes from '../screens/shared/VouchersNotesOrdersDisplay/Notes';
+import Vouchers from '../screens/shared/VouchersNotesOrdersDisplay/Vouchers';
+import Invoices from '../screens/shared/VouchersNotesOrdersDisplay/Invoices';
+import ScannerScreen from '../screens/Scanner';
+import NotificationsScreen from '../screens/NotificationScreen';
+import EInvoicesList from '../screens/invoices/EInvoiceList';
+import EInvoices from '../screens/invoices/EInvoice';
+import EWayBillList from '../screens/invoices/EWayBillList';
+import EWayBillScreen from '../screens/invoices/EWayBill';
+import PurchaseInvoice from '../screens/invoices/Invoice/PurchaseInvoice';
+import CashDetailScreen from '../screens/CashDetailScreen';
+import SalesInvoiceScreen from '../screens/invoices/Invoice/SalesInvoice';
+import Dummy from '../screens/shared/VouchersNotesOrdersDisplay/Dummy';
 import GSTScreen from '../components/reports/Compliance/components/GST';
 import TallyDekhoWebView from '../components/common/Webview';
 
@@ -121,7 +121,7 @@ export default function AppNavigator({initialRoute}) {
       <Stack.Screen name="getStarted" component={Getstarted} />
       <Stack.Screen name="sync" component={SyncTally} />
       <Stack.Screen name="pairWithPassKey" component={PairTallywithPasskey} />
-      <Stack.Screen name="pairNew" component={PairTallynew} />
+      <Stack.Screen name="pairNew" component={PairTallyNew} />
       <Stack.Screen name="MainTabs" component={TabNavigator} />
 
       {/* ===== MAIN BUSINESS SCREENS ===== */}

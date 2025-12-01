@@ -11,8 +11,8 @@ import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import {useAuth} from '../../hooks/useAuth';
-import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import apiService from '../../services';
+import {Logger} from '../../services';
 import ShimmerPlaceholder from '../common/ShimmerPlaceholder';
 
 const DashboardHeader = () => {

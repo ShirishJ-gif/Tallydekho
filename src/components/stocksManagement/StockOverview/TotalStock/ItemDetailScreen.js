@@ -11,6 +11,7 @@ import {
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import {EmptyState} from '../../../../components/common';
 import Header from '../../../common/Header';
 import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
 import apiService from '../../../../services/api/apiService';
@@ -356,9 +357,7 @@ const ItemDetailScreen = () => {
               </View>
 
               {filteredTransactions.length === 0 ? (
-                <Text style={styles.emptyStateText}>
-                  No transactions available for this item.
-                </Text>
+                <EmptyState message="No transactions available for this item" />
               ) : (
                 <FlatList
                   data={filteredTransactions}

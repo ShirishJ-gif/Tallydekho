@@ -15,7 +15,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButton from '../../common/BottomButton';
 import PairedDeviceCard from './Components/PairedDeviceCard';
-import {Logger} from '../../../services/utils/logger';
+import {Logger} from '../../../services';
 import {AuthContext} from '../../../context/AuthContext';
 import {useAuth} from '../../../hooks/useAuth';
 import {

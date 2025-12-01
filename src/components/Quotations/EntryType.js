@@ -9,10 +9,10 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import CustomDatePicker from '../Sales-purchaseInvoice/CustomDatePicker';
+import CustomDatePicker from '../salesPurchaseInvoice/CustomDatePicker';
 import AddProductSection from './AddProduct';
-import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
-import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import AddVendorModal from '../salesPurchaseInvoice/VendorModal';
+import ToolTip from '../salesPurchaseInvoice/ToolTip';
 import QuotationStyles from './css/QuotationStyles';
 
 const peopleList = [

@@ -9,11 +9,11 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
-import CustomCalendarnew from '../orders/Calender';
+import AddVendorModal from '../salesPurchaseInvoice/VendorModal';
+import CustomCalendarnew from '../orders/Calendar';
 import AddProductSection from '../Quotations/AddProduct';
 import {peopleList, referenceInvoice} from '../../utils/Constants';
-import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import ToolTip from '../salesPurchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import SearchReferenceDropdown from './ReferenceSearch';
 

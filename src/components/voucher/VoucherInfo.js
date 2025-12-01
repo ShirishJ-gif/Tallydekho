@@ -9,8 +9,8 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import CustomCalendarnew from '../orders/Calender';
-import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import CustomCalendarnew from '../orders/Calendar';
+import ToolTip from '../salesPurchaseInvoice/ToolTip';
 
 const VoucherInfo = () => {
   const [voucherNumber, setVoucherNumber] = useState('');
@@ -159,8 +159,8 @@ export default VoucherInfo;
 // import Icon from 'react-native-vector-icons/Ionicons';
 // import CustomSwitch from '../common/CustomSwitch';
 // import Colors from '../../utils/Colors';
-// import CustomCalendarnew from '../orders/Calender';
-// import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+// import CustomCalendarnew from '../orders/Calendar';
+// import ToolTip from '../salesPurchaseInvoice/ToolTip';
 
 // const VoucherInfo = ({data, onChange}) => {
 //   const [selectedDateField, setSelectedDateField] = useState(null);

@@ -9,9 +9,9 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
-import CustomCalendarnew from './Calender';
-import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import AddVendorModal from '../salesPurchaseInvoice/VendorModal';
+import CustomCalendarnew from './Calendar';
+import ToolTip from '../salesPurchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import {peopleList} from '../../utils/Constants';
 import OrderStyles from './css/OrderStyles';

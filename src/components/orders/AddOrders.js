@@ -2,8 +2,8 @@ import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/Ionicons';
-import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
-import AddLogisticModal from '../Sales-purchaseInvoice/LogisticModal';
+import AddProductModal from '../salesPurchaseInvoice/ProductModal';
+import AddLogisticModal from '../salesPurchaseInvoice/LogisticModal';
 
 const AddOrderSection = ({
   stockHeading = 'Stocks/Product',

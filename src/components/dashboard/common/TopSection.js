@@ -9,7 +9,7 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import {FinancialMetricsSection} from '../../financial';
 import Colors from '../../../utils/Colors';
-import CustomCalendar from '../../common/Calender';
+import CustomCalendar from '../../common/Calendar';
 
 const TopSection = ({
   selectedPeriod,

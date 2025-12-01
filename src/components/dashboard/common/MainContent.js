@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
+import EmptyState from '../../common/EmptyState';
 
 const MainContent = ({
   activeTab,
@@ -66,7 +67,7 @@ const MainContent = ({
           <>
             {isRecentEmpty ? (
               <View style={styles.emptyContainer}>
-                <Text style={styles.emptyText}>No vouchers found</Text>
+                <EmptyState message="No vouchers found" />
                 <TouchableOpacity
                   style={styles.viewAllButton}
                   onPress={onViewAllRecent}>

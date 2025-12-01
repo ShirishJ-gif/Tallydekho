@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import CustomCalendar from '../common/Calender';
+import CustomCalendar from '../common/Calendar';
 import Colors from '../../utils/Colors';
 
 const FilterBar = ({

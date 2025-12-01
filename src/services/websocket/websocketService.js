@@ -43,11 +43,9 @@ class WebSocketService {
       // Build Socket.IO URL (use https:// not wss://)
       const socketUrl = API_CONFIG.WS_URL.replace('wss://', 'https://').replace('ws://', 'http://');
       
-      console.log('🔌 [Socket.IO] Connecting to:', socketUrl);
-      console.log('🔌 [Socket.IO] Base URL:', API_CONFIG.WS_URL);
-      console.log('🔌 [Socket.IO] Token exists:', !!authToken);
       Logger.info('[Socket.IO] Connecting...', {
         baseUrl: socketUrl,
+        originalUrl: API_CONFIG.WS_URL,
         hasToken: !!authToken,
       });
 
@@ -62,7 +60,6 @@ class WebSocketService {
 
       // Connection opened
       this.socket.on('connect', () => {
-        console.log('✅ [Socket.IO] Connected successfully!', this.socket.id);
         Logger.info('[Socket.IO] Connected', {socketId: this.socket.id});
         this.reconnectAttempts = 0;
         this.isConnecting = false;
@@ -72,13 +69,11 @@ class WebSocketService {
           type: 'mobile',
           token: authToken,
         });
-        console.log('📤 [Socket.IO] Register event emitted');
         Logger.info('[Socket.IO] Register event emitted', {type: 'mobile'});
       });
 
       // Connection error
       this.socket.on('connect_error', (error) => {
-        console.log('❌ [Socket.IO] Connection Error:', error);
         Logger.error('[Socket.IO] Connection Error', {
           error: error.message || error,
           connected: this.socket?.connected,
@@ -88,7 +83,6 @@ class WebSocketService {
 
       // Disconnected
       this.socket.on('disconnect', (reason) => {
-        console.log('🔌 [Socket.IO] Disconnected:', reason);
         Logger.warn('[Socket.IO] Disconnected', {reason});
         
         this.isConnecting = false;
@@ -104,35 +98,30 @@ class WebSocketService {
 
       // Listen for 'synced' event
       this.socket.on('synced', (data) => {
-        console.log('🔄 [Socket.IO] SYNCED event received:', data);
         Logger.info('[Socket.IO] Synced event received', data);
         this.handleSynced(data);
       });
 
       // Listen for 'unpaired' event
       this.socket.on('unpaired', (data) => {
-        console.log('🚨 [Socket.IO] UNPAIRED event received:', data);
         Logger.warn('[Socket.IO] Unpaired event received', data);
         this.handleUnpaired(data);
       });
 
       // Listen for 'logout' event
       this.socket.on('logout', (data) => {
-        console.log('🚪 [Socket.IO] LOGOUT event received:', data);
         Logger.warn('[Socket.IO] Logout event received', data);
         this.handleLogout(data);
       });
 
       // Reconnection attempt
       this.socket.on('reconnect_attempt', (attemptNumber) => {
-        console.log(`🔄 [Socket.IO] Reconnection attempt ${attemptNumber}`);
         Logger.info('[Socket.IO] Reconnection attempt', {attempt: attemptNumber});
         this.reconnectAttempts = attemptNumber;
       });
 
       // Reconnected
       this.socket.on('reconnect', (attemptNumber) => {
-        console.log(`✅ [Socket.IO] Reconnected after ${attemptNumber} attempts`);
         Logger.info('[Socket.IO] Reconnected', {attempts: attemptNumber});
         this.reconnectAttempts = 0;
         
@@ -148,7 +137,6 @@ class WebSocketService {
       });
 
     } catch (error) {
-      console.log('❌ [Socket.IO] Connection failed:', error);
       Logger.error('[Socket.IO] Connection failed', error);
       this.isConnecting = false;
       this.reconnect();
@@ -159,7 +147,6 @@ class WebSocketService {
    * Handle synced event - when user syncs from desktop app
    */
   async handleSynced(payload) {
-    console.log('🔄 [Socket.IO] Handling SYNCED event');
     Logger.info('[Socket.IO] Synced event received', payload);
 
     // Emit event for app to handle (e.g., refresh companies)
@@ -170,7 +157,6 @@ class WebSocketService {
    * Handle unpaired event - when user unpairs from desktop app
    */
   async handleUnpaired(payload) {
-    console.log('🚨 [Socket.IO] Handling UNPAIRED event');
     Logger.warn('[Socket.IO] Unpaired event received', payload);
 
     // Clear all pairing data immediately
@@ -244,7 +230,6 @@ class WebSocketService {
    * This is triggered by the server when a new login is detected on another device
    */
   async handleLogout(payload) {
-    console.log('🚪 [Socket.IO] Handling LOGOUT event - user logged in on another device');
     Logger.warn('[Socket.IO] Logout event received - user logged in on another device', payload);
 
     // Clear session and disconnect
@@ -324,7 +309,7 @@ class WebSocketService {
    */
   disconnect(options = {}) {
     const reason = options.reason || 'auto';
-    console.log(`🔌 [Socket.IO] Disconnecting (${reason})...`);
+    Logger.info(`[Socket.IO] Disconnecting (${reason})...`);
     this.isIntentionallyClosed = true;
 
     const shouldNotifyServer = reason === 'manual';
@@ -352,18 +337,17 @@ class WebSocketService {
     this.reconnectAttempts++;
 
     if (this.reconnectAttempts > this.maxReconnectAttempts) {
-      console.log('❌ [Socket.IO] Max reconnect attempts reached');
       Logger.warn('[Socket.IO] Max reconnect attempts reached');
       return;
     }
 
     const delay = 1000 * Math.pow(2, this.reconnectAttempts - 1);
-    console.log(
-      `🔄 [Socket.IO] Reconnecting in ${delay / 1000}s (attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts})`,
+    Logger.info(
+      `[Socket.IO] Reconnecting in ${delay / 1000}s (attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts})`,
     );
 
     setTimeout(() => {
-      console.log('🔄 [Socket.IO] Attempting to reconnect...');
+      Logger.info('[Socket.IO] Attempting to reconnect...');
       this.connect();
     }, delay);
   }

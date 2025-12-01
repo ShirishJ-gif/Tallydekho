@@ -3,7 +3,7 @@ import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/Ionicons';
 // import AddProductSection from './AddProduct';
-import AddLogisticModal from '../Sales-purchaseInvoice/LogisticModal';
+import AddLogisticModal from '../salesPurchaseInvoice/LogisticModal';
 import QuotationStyles from './css/QuotationStyles';
 
 const AddLogisticsSection = ({

@@ -1,10 +1,10 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {BottomNav} from '../components/common';
-import Dashboard from '../pages/Dashboard';
-import Reports from '../pages/Reports';
-import StocksManagement from '../pages/StocksDashboard';
-import Ledger from '../pages/Ledger';
+import Dashboard from '../screens/Dashboard';
+import Reports from '../screens/Reports';
+import StocksManagement from '../screens/StocksDashboard';
+import Ledger from '../screens/Ledger';
 
 const Tab = createBottomTabNavigator();
 

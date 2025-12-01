@@ -5,10 +5,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
 import AppNavigator from './src/navigation/AppNavigator';
 import {AuthProvider} from './src/context/AuthContext';
-import NoInternetOverlay from './src/utils/NoInternet';
+
 import {WebSocketProvider} from './src/context/WebSocketProvider';
 import {verifySessionToken} from './src/utils/sessionManager';
 import wsService from './src/services/websocket/websocketService';
+import NoInternetOverlay from './src/components/common/NoInternet';
 
 export default function App() {
   const [initialRoute, setInitialRoute] = useState(null);

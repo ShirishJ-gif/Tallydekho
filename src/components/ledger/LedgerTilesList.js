@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
+import {EmptyState} from '../common';
 
 const LedgerTilesList = ({tilesData}) => {
   const [search, setSearch] = useState('');
@@ -89,9 +90,7 @@ const LedgerTilesList = ({tilesData}) => {
         ))}
       </View>
       {filteredData.length === 0 && (
-        <View style={styles.noVouchersContainer}>
-          <Text style={styles.noVouchersText}>No vouchers found</Text>
-        </View>
+        <EmptyState message="No vouchers found" />
       )}
       {filteredData.map(monthData => {
         const isMonthOpen = openMonths.includes(monthData.month);

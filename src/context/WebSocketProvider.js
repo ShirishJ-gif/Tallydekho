@@ -7,8 +7,8 @@
 import React, {createContext, useEffect, useContext} from 'react';
 import {AppState} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import wsService from '../services/websocket/websocketService';
-import {Logger} from '../services/utils/logger';
+import {websocketService as wsService} from '../services';
+import {Logger} from '../services';
 
 export const WebSocketContext = createContext({
   ws: wsService,

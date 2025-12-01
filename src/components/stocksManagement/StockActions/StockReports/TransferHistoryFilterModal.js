@@ -12,7 +12,7 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import {CustomBottomButton} from '../../../common';
-import CustomCalendar from '../../../common/Calender';
+import CustomCalendar from '../../../common/Calendar';
 import {Calendar} from 'react-native-calendars';
 
 const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {

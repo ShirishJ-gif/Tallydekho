@@ -14,10 +14,10 @@ import {PieChart} from 'react-native-svg-charts';
 import Colors from '../../utils/Colors';
 import LedgerInformationModal from './LedgerInformationModal';
 import LedgerTilesList from './LedgerTilesList';
-import CustomCalendar from '../common/Calender';
+import CustomCalendar from '../common/Calendar';
 import {CustomBottomButton} from '../common';
-import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import apiService from '../../services';
+import {Logger} from '../../services';
 import {useAuth} from '../../hooks/useAuth';
 import {formatTallyDate, groupVouchersByMonth} from './helper';
 

@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
-import AddProductModal from '../Sales-purchaseInvoice/ProductModal';
+import AddProductModal from '../salesPurchaseInvoice/ProductModal';
 import QuotationStyles from './css/QuotationStyles';
 
 const AddProductSection = ({stockButtonText = 'Add Quote Items ＋'}) => {

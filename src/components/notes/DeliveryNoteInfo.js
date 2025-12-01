@@ -9,12 +9,12 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
-import CustomCalendarnew from '../orders/Calender';
+import AddVendorModal from '../salesPurchaseInvoice/VendorModal';
+import CustomCalendarnew from '../orders/Calendar';
 import {peopleList} from '../../utils/Constants';
 import DispatchInfo from './VehicleAndDispatch';
 import AddDispatchSection from './AddDispatchSection';
-import ToolTip from '../Sales-purchaseInvoice/ToolTip';
+import ToolTip from '../salesPurchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 
 const DeliveryNoteInfo = () => {

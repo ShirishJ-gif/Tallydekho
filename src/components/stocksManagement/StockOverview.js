@@ -12,8 +12,8 @@ import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
 import {Icons} from '../../utils/Icons';
-import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import apiService from '../../services';
+import {Logger} from '../../services';
 import {useAuth} from '../../hooks/useAuth';
 
 const StockMetricCard = ({
@@ -80,14 +80,14 @@ const StockOverview = () => {
       try {
         setLoading(true);
         setSummary(null);
-        console.log('Calling Stock Summary API with:', selectedGuid);
+        Logger.debug('Calling Stock Summary API', {selectedGuid});
         const res = await apiService.fetchStockSummary(selectedGuid);
-        console.log('Stock Summary API Response:', res);
-        console.log('Warehouses:', res?.data?.summary?.warehouses);
+        Logger.debug('Stock Summary API Response', {response: res});
+        Logger.debug('Warehouses', {warehouses: res?.data?.summary?.warehouses});
 
         setSummary(res?.data?.summary || null);
       } catch (error) {
-        console.log('Stock Summary Error:', error);
+        Logger.error('Stock Summary Error', error);
         setSummary(null);
       } finally {
         setLoading(false);

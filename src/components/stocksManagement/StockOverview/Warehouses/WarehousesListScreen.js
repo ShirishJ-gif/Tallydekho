@@ -18,6 +18,7 @@ import {useAuth} from '../../../../hooks/useAuth';
 import apiService from '../../../../services/api/apiService';
 import {Logger} from '../../../../services/utils/logger';
 import { Icons } from '../../../../utils/Icons';
+import {EmptyState} from '../../../../components/common';
 
 const WarehousesListScreen = () => {
   const navigation = useNavigation();
@@ -152,9 +153,7 @@ const WarehousesListScreen = () => {
   ));
 
   const renderEmptyState = () => (
-    <View style={styles.emptyStateContainer}>
-      <Text style={styles.emptyStateText}>No warehouses available.</Text>
-    </View>
+    <EmptyState message="No warehouses available" />
   );
 
   if (loading) {

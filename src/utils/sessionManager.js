@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import apiService from '../services/api/apiService';
-import {Logger} from '../services/utils/logger';
+import apiService from '../services';
+import {Logger} from '../services';
 
 const PROFILE_NAME_KEY = 'onboardingDone';
 

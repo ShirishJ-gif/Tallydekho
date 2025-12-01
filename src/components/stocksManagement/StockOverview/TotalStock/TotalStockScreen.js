@@ -894,16 +894,16 @@ const TotalStockScreen = () => {
         // Expecting shape like { data: { warehouses: [], categories: [], groups: [] }, status: true }
         const payload = res?.data || res;
         setStockFilters(payload);
-        console.log('📦 Stock Filters:', JSON.stringify(payload, null, 2));
+        Logger.debug('Stock Filters', {payload});
       } catch (e) {
-        console.log('❌ Stock Filters Fetch Error:', e?.message || e);
+        Logger.error('Stock Filters Fetch Error', e);
       }
     };
     fetchFilters();
   }, [selectedGuid]);
 
   const handleSelectWarehouse = item => {
-    console.log('🔽 Selected Warehouse:', item ? JSON.stringify(item) : 'CLEARED');
+    Logger.debug('Selected Warehouse', {item: item || 'CLEARED'});
     setSelectedWarehouse(item);
     setOpenDropdown(null);
     setPage(1);
@@ -911,7 +911,7 @@ const TotalStockScreen = () => {
   };
 
   const handleSelectCategory = item => {
-    console.log('🔽 Selected Category:', item ? JSON.stringify(item) : 'CLEARED');
+    Logger.debug('Selected Category', {item: item || 'CLEARED'});
     setSelectedCategory(item);
     setOpenDropdown(null);
     setPage(1);
@@ -919,7 +919,7 @@ const TotalStockScreen = () => {
   };
 
   const handleSelectGroup = item => {
-    console.log('🔽 Selected Item Group:', item ? JSON.stringify(item) : 'CLEARED');
+    Logger.debug('Selected Item Group', {item: item || 'CLEARED'});
     setSelectedGroup(item);
     setOpenDropdown(null);
     setPage(1);
@@ -1245,9 +1245,7 @@ const TotalStockScreen = () => {
 
         <View style={styles.section}>
           {stockItems.length === 0 && !loading ? (
-            <View style={{paddingTop: 40, alignItems: 'center'}}>
-              <Text style={{fontSize: 16, color: '#666'}}>No Stocks Found</Text>
-            </View>
+            <EmptyState message="No Stocks Found" />
           ) : loading ? (
             <View style={{paddingHorizontal: 8, paddingTop: 12}}>
               {Array.from({length: 10}).map((_, i) =>

@@ -9,8 +9,8 @@ import apiService from '../../../../services/api/apiService';
 import {apiDelete} from '../../../../services/api/apiClient';
 import {API_ENDPOINTS} from '../../../../services/api/config';
 import {Logger} from '../../../../services/utils/logger';
-import {getDeviceDetails} from '../../../../utils/devicedetails';
-import wsService from '../../../../services/websocket/websocketService';
+import {getDeviceDetails} from '../../../../utils/helpers/deviceDetails';
+import {websocketService as wsService} from '../../../../services';
 
 /**
  * Unpair device locally (preserves authToken)

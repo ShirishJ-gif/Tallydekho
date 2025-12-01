@@ -18,20 +18,14 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import Colors from '../../utils/Colors';
 import {Icons} from '../../utils/Icons';
-import {makePhoneCall, openWhatsAppChat} from '../Helper/CommunicationUtils';
+import {makePhoneCall, openWhatsAppChat} from '../../utils/helpers/communicationUtils';
 import {useAuth} from '../../hooks/useAuth';
-import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import apiService from '../../services';
+import {Logger} from '../../services';
+import EmptyState from '../common/EmptyState';
 
-// ✅ Debounce Hook
-const useDebounce = (value, delay = 1000) => {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedValue(value), delay);
-    return () => clearTimeout(timeout);
-  }, [value, delay]);
-  return debouncedValue;
-};
+// Import debounce hook from common hooks
+import {useDebounce} from '../../hooks/common';
 
 // ✅ Ledger Row Component
 
@@ -471,10 +465,7 @@ const LedgerBody = ({filterData, filterType}) => {
         onEndReachedThreshold={0.5}
         ListEmptyComponent={
           !isLoading && (
-            <Text
-              style={{textAlign: 'center', marginTop: 20, color: Colors.gray}}>
-              No ledgers found
-            </Text>
+            <EmptyState message="No ledgers found" style={{marginTop: 20}} />
           )
         }
         ListFooterComponent={

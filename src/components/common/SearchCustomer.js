@@ -8,7 +8,7 @@ import {
   Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
+import AddVendorModal from '../salesPurchaseInvoice/VendorModal';
 import Colors from '../../utils/Colors';
 
 const SearchCustomer = ({
