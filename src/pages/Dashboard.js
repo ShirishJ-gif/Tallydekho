@@ -26,7 +26,6 @@ import Colors from '../utils/Colors';
 import SwipeableCards from '../components/common/SwipeableCards';
 import FinancialMetricsCards from '../components/common/FinancialMetricsCards';
 import RecentActivity from '../components/dashboard/RecentActivity';
-import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
 import Banner from '../components/dashboard/banner';
 import {useAuth} from '../hooks/useAuth';
 import apiService from '../services/api/apiService';
@@ -34,6 +33,7 @@ import {Logger} from '../services/utils/logger';
 import {Alert} from 'react-native';
 import SearchVoiceField from '../components/common/VoiceFeature';
 import {verifySessionToken} from '../utils/sessionManager';
+import FinancialYearDropdown from '../components/dashboard/common/FinancialYearDropdown';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -118,7 +118,9 @@ const Dashboard = ({navigation}) => {
       const device = response?.data?.device;
 
       if (!device) {
-        Logger.warn('No device in pairing response, preserving previous pairing state');
+        Logger.warn(
+          'No device in pairing response, preserving previous pairing state',
+        );
         return;
       }
 
@@ -136,21 +138,32 @@ const Dashboard = ({navigation}) => {
 
       await AsyncStorage.setItem('pairedDevice', JSON.stringify(updated));
       await AsyncStorage.setItem('isPaired', 'true');
-      Logger.debug('Dashboard pairing details refreshed', {deviceCode, syncTime});
+      Logger.debug('Dashboard pairing details refreshed', {
+        deviceCode,
+        syncTime,
+      });
     } catch (error) {
       Logger.error('Dashboard pairing refresh error', error);
-      
+
       // Handle 401 - Session expired, unpair device and clear companies
-      if (error.isUnauthorized || error.statusCode === 401 || error.message?.includes('Session expired')) {
-        Logger.warn('Received 401 - Session expired, unpairing device and clearing companies');
-        
+      if (
+        error.isUnauthorized ||
+        error.statusCode === 401 ||
+        error.message?.includes('Session expired')
+      ) {
+        Logger.warn(
+          'Received 401 - Session expired, unpairing device and clearing companies',
+        );
+
         // Check if alert was already shown (stored in AsyncStorage to prevent duplicates across components)
-        const alertShown = await AsyncStorage.getItem('sessionExpiredAlertShown');
-        
+        const alertShown = await AsyncStorage.getItem(
+          'sessionExpiredAlertShown',
+        );
+
         if (alertShown !== 'true') {
           // Mark alert as shown
           await AsyncStorage.setItem('sessionExpiredAlertShown', 'true');
-          
+
           // Show alert
           Alert.alert(
             'Session Expired',
@@ -165,18 +178,20 @@ const Dashboard = ({navigation}) => {
                   await AsyncStorage.removeItem('authToken');
                   await AsyncStorage.removeItem('cachedCompanies');
                   await AsyncStorage.removeItem('hasFetchedCompanies');
-                  
+
                   // Clear companies from context
                   if (setCompanies) {
                     setCompanies([]);
                   }
-                  
+
                   // Reset alert flag after delay
                   setTimeout(async () => {
                     await AsyncStorage.removeItem('sessionExpiredAlertShown');
                   }, 5000);
-                  
-                  Logger.info('Device unpaired and companies cleared due to 401');
+
+                  Logger.info(
+                    'Device unpaired and companies cleared due to 401',
+                  );
                 },
               },
             ],
@@ -189,7 +204,7 @@ const Dashboard = ({navigation}) => {
           await AsyncStorage.removeItem('authToken');
           await AsyncStorage.removeItem('cachedCompanies');
           await AsyncStorage.removeItem('hasFetchedCompanies');
-          
+
           if (setCompanies) {
             setCompanies([]);
           }
@@ -215,9 +230,9 @@ const Dashboard = ({navigation}) => {
     try {
       // Check if device is paired before refreshing companies
       const isPaired = await AsyncStorage.getItem('isPaired');
-      
+
       const tasks = [];
-      
+
       // Only fetch companies if device is paired
       if (isPaired === 'true') {
         tasks.push(fetchCompaniesData?.({force: true}));
@@ -452,7 +467,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   swipeableCardsContainer: {
-    paddingHorizontal: 6, // Match Dashboard's container padding
+    paddingHorizontal: 6,
   },
 });
 

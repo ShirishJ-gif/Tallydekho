@@ -1,10 +1,9 @@
 import React , {useEffect }from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
-import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
-import {Logo} from '../components/common';
+import {BackgroundWrapper, Logo} from '../components/common';
 import { getDeviceDetails } from '../utils/devicedetails';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {navigateNext} from '../navigation/FlowController';

@@ -4,7 +4,7 @@
 export {default as BottomNav} from './NavBar';
 export {default as Header} from './Header';
 export {default as BottomArea} from './BottomArea';
-export {default as BackgroundWrapper} from './Backgroundwrapper';
+export {default as BackgroundWrapper} from './BackgroundWrapper';
 
 // UI Components
 export {default as CustomBottomButton} from './BottomButton';
@@ -22,7 +22,7 @@ export {default as Logo} from './Logo';
 
 // Search & Input
 export {default as SearchCustomer} from './SearchCustomer';
-export {default as CountryPicker} from './Countrypicker';
+export {default as CountryPicker} from './CountryPicker';
 
 // Date & Calendar
 export {default as Calender} from './Calender';

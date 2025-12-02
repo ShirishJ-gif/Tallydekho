@@ -9,14 +9,13 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {globalStyles, Icons} from '../utils/Constants';
-
-import CountryPickernew from '../components/common/Countrypicker';
 import Logo from '../components/common/Logo';
 import {TextMedium, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
 import {navigateNext} from '../navigation/FlowController';
 import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
+import CountryPickernew from '../components/common/CountryPicker';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');

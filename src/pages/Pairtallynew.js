@@ -12,7 +12,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LinearGradient from 'react-native-linear-gradient';
 import {UIActivityIndicator} from 'react-native-indicators';
-import BackgroundWrapper from '../components/common/Backgroundwrapper';
+import {BackgroundWrapper} from '../components/common';
 import {globalStyles} from '../utils/Constants';
 import {TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';

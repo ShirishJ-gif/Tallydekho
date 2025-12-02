@@ -77,7 +77,7 @@ const CashDetailScreen = () => {
         onLeftPress={() => navigation.goBack()}
       />
       {needsScrollView ? (
-        <ScrollView style={styles.container}>{content}</ScrollView>
+        <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>{content}</ScrollView>
       ) : (
         <View style={styles.container}>{content}</View>
       )}

@@ -153,7 +153,6 @@ import {
   TextInput,
   Keyboard,
 } from 'react-native';
-import BackgroundWrapper from '../components/common/Backgroundwrapper';
 import {globalStyles, Icons} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
@@ -161,6 +160,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
 import {AuthContext} from '../context/AuthContext';
+import { BackgroundWrapper } from '../components/common';
 
 const PairTallywithPasskey = ({navigation}) => {
   const [pairKey, setPairKey] = useState(['', '', '', '']);

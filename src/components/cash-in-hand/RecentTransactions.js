@@ -54,8 +54,14 @@ const RecentTransactions = ({transactions = []}) => {
       </View>
 
       <View style={styles.transactionsList}>
-        {transactions.map((transaction, index) =>
-          renderTransactionItem(transaction, index),
+        {transactions && transactions.length > 0 ? (
+          transactions.map((transaction, index) =>
+            renderTransactionItem(transaction, index),
+          )
+        ) : (
+          <View style={styles.noDataContainer}>
+            <Text style={styles.noDataText}>No data found</Text>
+          </View>
         )}
       </View>
 
@@ -146,6 +152,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#494D58',
+  },
+  noDataContainer: {
+    paddingVertical: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noDataText: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#6B7280',
   },
 });
 
