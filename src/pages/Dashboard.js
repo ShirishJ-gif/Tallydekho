@@ -33,7 +33,7 @@ import {Logger} from '../services/utils/logger';
 import {Alert} from 'react-native';
 import SearchVoiceField from '../components/common/VoiceFeature';
 import {verifySessionToken} from '../utils/sessionManager';
-import FinancialYearDropdown from '../components/dashboard/common/FinancialYearDropdown';
+import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');

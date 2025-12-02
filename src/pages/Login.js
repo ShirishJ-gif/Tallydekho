@@ -15,7 +15,7 @@ import Colors from '../utils/Colors';
 import {navigateNext} from '../navigation/FlowController';
 import apiService from '../services/api/apiService';
 import {Logger} from '../services/utils/logger';
-import CountryPickernew from '../components/common/CountryPicker';
+import CountryPickernew from '../components/common/Countrypicker';
 
 const LoginScreen = ({navigation}) => {
   const [phoneNumber, setPhoneNumber] = useState('');

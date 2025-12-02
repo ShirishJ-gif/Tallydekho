@@ -17,7 +17,7 @@ import {
   CustomTextInput,
   PartyInput,
   TwoColumnRow,
-} from './ledgerModalHelper';
+} from './ledgerModalhelper';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
 
 const natureOptions = ['Assets', 'Liabilities', 'Income', 'Expense'];

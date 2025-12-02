@@ -10,7 +10,7 @@ import {
 import Icon from 'react-native-vector-icons/Feather';
 import OTPModal, {Dialpad} from './OTPModal';
 import Colors from '../../../../utils/Colors';
-import CountryPickernew from '../../../common/CountryPicker';
+import CountryPickernew from '../../../common/Countrypicker';
 import {Icons} from '../../../../utils/Constants';
 
 const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
