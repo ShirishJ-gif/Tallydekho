@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, Platform} from 'react-native';
 import Colors from './Colors';
 
 // Shared modal styles for all sales-purchaseinvoice modals
@@ -73,8 +73,11 @@ export const InvoicesModalStyles = StyleSheet.create({
   },
   input1: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#000',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+    }),
   },
 
   // Layout Styles
@@ -140,8 +143,9 @@ export const InvoicesModalStyles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 10,
     backgroundColor: '#fff',
-    paddingVertical: 6,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 6,
     paddingLeft: 20,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
     position: 'relative',
   },
 

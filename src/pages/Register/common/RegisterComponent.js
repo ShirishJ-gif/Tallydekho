@@ -7,6 +7,7 @@ import {
   ScrollView,
   TextInput,
   Pressable,
+  Platform,
 } from 'react-native';
 import Colors from '../../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
@@ -526,17 +527,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#F7F9FC',
     borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 2,
+    paddingVertical: Platform.OS === 'ios' ? 10 : 14, // Increased padding for iOS
+    minHeight: Platform.OS === 'ios' ? 44 : undefined, // Min height for iOS touch target
     borderWidth: 1,
     borderColor: Colors.border,
+    marginTop:4
   },
   searchIcon: {
     marginRight: 12,
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: Platform.OS === 'ios' ? 16 : 16, // Increased font size for iOS to prevent auto-zoom
     color: '#111827',
+    paddingVertical: Platform.OS === 'ios' ? 8 : 0, // Added vertical padding for iOS
   },
   summaryCardsContainer: {
     flexDirection: 'row',

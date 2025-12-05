@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   },
   bankCard: {
     width: CARD_WIDTH,
-    height: 130,
+    height: 145,
     borderRadius: 16,
     padding: 12,
     justifyContent: 'space-between',

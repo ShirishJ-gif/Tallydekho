@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
   TouchableOpacity,
   TextInput,
   ScrollView,
@@ -11,7 +10,7 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import {CustomBottomButton} from '../../../common';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const {width} = Dimensions.get('window');
 
@@ -94,25 +93,14 @@ const FastVsSlowMovingFilterModal = ({
     selectedWarehouses.includes(warehouseId);
 
   return (
-    <>
-      <Modal
-        visible={visible}
-        transparent
-        animationType="slide"
-        onRequestClose={onClose}>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContainer}>
-            {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.headerTitle}>Filter</Text>
-              <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                <Feather name="x" size={24} color="#333" />
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView
-              style={styles.content}
-              showsVerticalScrollIndicator={false}>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      title="Filter"
+      scrollable={true}
+      maxHeight="85%"
+    >
+      <View style={styles.content}>
               {/* Period Selector Section */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Period selector</Text>
@@ -279,44 +267,19 @@ const FastVsSlowMovingFilterModal = ({
                   </View>
                 )}
               </View>
-            </ScrollView>
-          </View>
-        </View>
-        <CustomBottomButton buttonText="Save" onPress={handleSave} />
-      </Modal>
-    </>
+      </View>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+          <Text style={styles.saveButtonText}>Save</Text>
+        </TouchableOpacity>
+      </View>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '90%',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
   content: {
-    paddingHorizontal: 12,
+    paddingBottom: 10,
   },
   section: {
     marginBottom: 8,
@@ -506,6 +469,21 @@ const styles = StyleSheet.create({
   radioLabel: {
     fontSize: 14,
     color: '#333',
+  },
+  buttonContainer: {
+    paddingBottom: 10,
+  },
+  saveButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

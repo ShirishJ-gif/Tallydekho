@@ -131,7 +131,11 @@ const AIInsightsCard = ({onPress}) => {
           touchY <= graphHeight + topPadding;
         return isInBounds;
       },
-      onMoveShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (evt, gestureState) => {
+        // Only capture if movement is primarily horizontal (prevents vertical scrolling on iOS)
+        const {dx, dy} = gestureState;
+        return Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 5;
+      },
       onPanResponderGrant: evt => {
         const touchX = evt.nativeEvent.locationX;
         const touchY = evt.nativeEvent.locationY;

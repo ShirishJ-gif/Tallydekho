@@ -7,6 +7,7 @@ import {
   TextInput,
   Alert,
   ScrollView,
+  Platform,
 } from 'react-native';
 import {SwipeRow} from 'react-native-swipe-list-view';
 import Header from '../components/common/Header';
@@ -306,14 +307,16 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 14, // Increased padding for iOS
+    minHeight: Platform.OS === 'ios' ? 44 : undefined, // Min height for iOS touch target
     gap: 6,
     backgroundColor: '#fff',
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: Platform.OS === 'ios' ? 16 : 16, // Increased font size for iOS to prevent auto-zoom
     color: '#111827',
+    paddingVertical: Platform.OS === 'ios' ? 8 : 0, // Added vertical padding for iOS
   },
   scrollView: {
     flex: 1,

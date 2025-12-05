@@ -49,6 +49,7 @@ const TopSection = ({
           />
 
           <View style={styles.statusFilterContainer}>
+            <View style={{marginTop:2}}></View>
             <TouchableOpacity
               style={styles.filterButton}
               onPress={() => setShowStatusDropdown(!showStatusDropdown)}>
@@ -86,18 +87,17 @@ const TopSection = ({
 const styles = StyleSheet.create({
   topSection: {
     backgroundColor: '#fff',
-    padding: 12,
+    paddingVertical:12,
+    paddingHorizontal:4,
     marginBottom: 4,
   },
   filterSection: {
     flexDirection: 'row',
     gap: 12,
-    paddingLeft: 0,
   },
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 20,
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   },
   dropdownItem: {
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     borderBottomWidth: 1,
     borderBottomColor: '#F3F4F6',
   },

@@ -12,6 +12,7 @@ import {
   FlatList,
   Keyboard,
 } from 'react-native';
+import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomSwitch from '../common/CustomSwitch';
@@ -26,7 +27,10 @@ const AddProductModal = ({
   showBarcodeBelow = false,
   onSave,
   label1 = 'Warehouse',
+  editingItem = null,
+  editingIndex = null,
 }) => {
+  const navigation = useNavigation();
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
@@ -115,6 +119,66 @@ const AddProductModal = ({
     setFilteredProducts([]);
     setIsFlatDiscount(false); // If you're toggling between flat/% discount
   };
+
+  // Listen for scanned barcode when returning from scanner
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      // Check route params for scanned barcode
+      const state = navigation.getState();
+      const currentRoute = state?.routes[state.index];
+      if (currentRoute?.params?.scannedBarcode) {
+        const scannedCode = currentRoute.params.scannedBarcode;
+        setProductSearch(scannedCode);
+        // Clear the param
+        navigation.setParams({scannedBarcode: undefined});
+      }
+    });
+    return unsubscribe;
+  }, [navigation, visible]);
+
+  // Populate fields when editing
+  useEffect(() => {
+    if (visible && editingItem) {
+      // Set product name
+      setProductSearch(editingItem.productName || '');
+      
+      // Set logistics center
+      setSelectedWarehouse(editingItem.logisticsCenter || '');
+      
+      // Parse qty and unit from "10KG" format
+      const qtyString = editingItem.qty || '';
+      const unitMatch = qtyString.match(/(KG|Litre|Box)$/i);
+      if (unitMatch) {
+        const extractedUnit = unitMatch[0].toUpperCase();
+        const extractedQty = qtyString.replace(/(KG|Litre|Box)$/i, '').trim();
+        setQty(extractedQty);
+        setUnit(extractedUnit === 'LITRE' ? 'Litre' : extractedUnit);
+      } else {
+        setQty(qtyString);
+        setUnit('KG');
+      }
+      
+      // Parse discount (can be "10%" or "10" or flat amount)
+      const discountStr = (editingItem.discount || '').toString();
+      if (discountStr.includes('%')) {
+        setIsFlatDiscount(false);
+        setDiscount(discountStr.replace('%', '').trim());
+      } else if (discountStr) {
+        setIsFlatDiscount(true);
+        setDiscount(discountStr);
+      } else {
+        setDiscount('');
+        setIsFlatDiscount(false);
+      }
+      
+      // Set tax and unit price
+      setTaxAmount(editingItem.tax || '');
+      setUnitPrice(editingItem.unitPrice || '');
+    } else if (!visible) {
+      // Reset when modal closes
+      resetFields();
+    }
+  }, [editingItem, visible]);
 
   // const calculateSubtotal = () => {
   //   const qtyNum = parseFloat(qty) || 0;
@@ -271,7 +335,15 @@ const AddProductModal = ({
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled">
               {showBarcodeAbove && (
-                <TouchableOpacity style={styles.barcodeBtn}>
+                <TouchableOpacity
+                  style={styles.barcodeBtn}
+                  onPress={() => {
+                    navigation.navigate('scanner', {
+                      onScanComplete: (scannedCode) => {
+                        setProductSearch(scannedCode);
+                      },
+                    });
+                  }}>
                   <Text style={styles.scanText}>Scan Barcode</Text>
                   <Icon name="scan" size={20} />
                 </TouchableOpacity>
@@ -444,7 +516,15 @@ const AddProductModal = ({
               </View>
 
               {showBarcodeBelow && (
-                <TouchableOpacity style={styles.barcodeBtn}>
+                <TouchableOpacity
+                  style={styles.barcodeBtn}
+                  onPress={() => {
+                    navigation.navigate('scanner', {
+                      onScanComplete: (scannedCode) => {
+                        setProductSearch(scannedCode);
+                      },
+                    });
+                  }}>
                   <Text style={styles.scanText}>Scan Barcode</Text>
                   <Icon name="scan" size={20} />
                 </TouchableOpacity>
@@ -463,11 +543,11 @@ const AddProductModal = ({
                     unitPrice: unitPrice,
                   };
 
-                  onSave(productData); // ✅ Call the parent
+                  onSave(productData, editingIndex); // ✅ Call the parent with editing index
                   resetFields();
                   onClose(); // ✅ Close the modal
                 }}
-                buttonText="Save"
+                buttonText={editingItem ? 'Update' : 'Save'}
                 buttonColor="#07624C"
                 textColor="#FFFFFF"
               />

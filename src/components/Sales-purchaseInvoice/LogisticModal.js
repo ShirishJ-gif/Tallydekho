@@ -16,7 +16,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomBottomButton from '../common/BottomButton';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
-
+ 
 const logisticTypes = ['Courier', 'Transport', 'Freight', 'Custom'];
 const taxOptions = [
   'Single Tax Rate',
@@ -24,11 +24,11 @@ const taxOptions = [
   'Excluded from Logistics',
   'Included in Total Amount',
 ];
-
+ 
 const AddLogisticModal = ({visible, onClose, onSave}) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
-
+ 
   const [selectedLogisticType, setSelectedLogisticType] = useState('Purchase');
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [amount, setAmount] = useState('');
@@ -36,7 +36,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
   const [remarks, setRemarks] = useState('');
   const [selectedTax, setSelectedTax] = useState('');
   const [showTaxDropdown, setShowTaxDropdown] = useState(false);
-
+ 
   // Keyboard event listeners
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
@@ -51,13 +51,13 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
         setIsKeyboardVisible(false);
       },
     );
-
+ 
     return () => {
       keyboardDidHideListener?.remove();
       keyboardDidShowListener?.remove();
     };
   }, []);
-
+ 
   const handleSave = () => {
     const logisticsData = {
       logisticsCenter: selectedLogisticType,
@@ -66,11 +66,11 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
       taxRate: selectedTax,
       remarks,
     };
-
+ 
     if (onSave) {
       onSave(logisticsData);
     }
-
+ 
     // Reset form
     setAmount('');
     setTrackingNumber('');
@@ -79,7 +79,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
     setSelectedTax('');
     onClose();
   };
-
+ 
   return (
     <>
       <Modal visible={visible} transparent animationType="slide">
@@ -92,7 +92,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
               InvoicesModalStyles.modalContainer,
               {
                 flex: 1,
-                maxHeight: showTaxDropdown ? '95%' : '74%',
+                maxHeight: showTaxDropdown ? '87%' : '66%',
               },
             ]}>
             <TouchableOpacity
@@ -112,11 +112,11 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                     <Icon name="close" color={'#6F7C97'} size={26} />
                   </TouchableOpacity>
                 </View>
-
+ 
                 <Text style={InvoicesModalStyles.subtext}>
                   Fill The Form For Information
                 </Text>
-
+ 
                 <ScrollView
                   style={[InvoicesModalStyles.content, {marginTop: 4}]}
                   contentContainerStyle={InvoicesModalStyles.scrollContent}
@@ -155,7 +155,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                       ))}
                     </View>
                   )}
-
+ 
                   {/* Amount and Tracking */}
                   <View style={InvoicesModalStyles.row}>
                     <View style={{flex: 1}}>
@@ -184,7 +184,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                       />
                     </View>
                   </View>
-
+ 
                   {/* Remarks */}
                   <Text style={InvoicesModalStyles.label}>
                     Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
@@ -197,7 +197,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                     multiline
                     onChangeText={setRemarks}
                   />
-
+ 
                   <Text style={InvoicesModalStyles.label}>
                     Tax on Logistics
                   </Text>
@@ -209,7 +209,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                     </Text>
                     <Icon name="chevron-down" size={20} color="#888" />
                   </TouchableOpacity>
-
+ 
                   {showTaxDropdown && (
                     <View style={InvoicesModalStyles.dropdownList}>
                       {taxOptions.map((item, index) => (
@@ -251,9 +251,11 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
     </>
   );
 };
-
+ 
 const styles = StyleSheet.create({
   // All styles moved to InvoicesModalStyles.js
 });
-
+ 
 export default AddLogisticModal;
+ 
+ 

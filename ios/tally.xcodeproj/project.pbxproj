@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0489D8CC34444FEFB903AB38 /* s.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5DC40CF95CD44C0A9812D55E /* s.otf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-tally.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-tally.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		319EF7E154DD4E19B0F950C7 /* SF-Pro-Display-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = E8B72FBB6F654BEDB575D98E /* SF-Pro-Display-Black.otf */; };
@@ -14,7 +15,6 @@
 		3C9F33E5E77A4678B0DBD89F /* SF-Pro-Display-RegularItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2EA53A70A5274B3A8E88DE21 /* SF-Pro-Display-RegularItalic.otf */; };
 		5669714BAC294AB1AE463C8A /* SF-Pro-Display-ThinItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0DA21FA2ED60468880BF7E2F /* SF-Pro-Display-ThinItalic.otf */; };
 		5C6EAC6A151C4EB28DCAB17C /* SF-Pro-Display-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 500DA241ED144252A3AD05F7 /* SF-Pro-Display-Medium.otf */; };
-		61A558DEB67A49D7AAF9553C /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = DA6FDDD483A34E0DACCA1F99 /* SF-Pro-Display-Semibold.otf */; };
 		622E63F7F2D849328AC994C5 /* SF-Pro-Display-Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5776728D1B6C4DFBB0DF9C06 /* SF-Pro-Display-Light.otf */; };
 		6A12E5E2C50744779E047F5C /* SF-Pro-Display-Ultralight.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2BEB1DBEA0C4480AB8DDA3E6 /* SF-Pro-Display-Ultralight.otf */; };
 		6A6AF3621F88429C9D448DD1 /* SF-Pro-Display-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 127DD8E1A88F443EB6A5F201 /* SF-Pro-Display-Regular.otf */; };
@@ -30,6 +30,7 @@
 		C1E03D2F1C624FF5A3ADB9DC /* SF-Pro-Display-Heavy.otf in Resources */ = {isa = PBXBuildFile; fileRef = 55CCEFED318942069423FD82 /* SF-Pro-Display-Heavy.otf */; };
 		C237B0F1E6D94DF3AD6FECCB /* SF-Pro-Display-UltralightItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = E5C409C048E7456AA379D439 /* SF-Pro-Display-UltralightItalic.otf */; };
 		D14C791A52BA4B25AA6A3F51 /* SF-Pro-Display-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 81302D5989914ACD9A366F02 /* SF-Pro-Display-Bold.otf */; };
+		E3BB56F04A6847EDA3E1F0A4 /* SF-Pro-Display-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8C6090029B99435EBF04C73D /* SF-Pro-Display-Semibold.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,13 +51,14 @@
 		55CCEFED318942069423FD82 /* SF-Pro-Display-Heavy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Heavy.otf"; path = "../src/assets/fonts/SF-Pro-Display-Heavy.otf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-tally.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tally.release.xcconfig"; path = "Target Support Files/Pods-tally/Pods-tally.release.xcconfig"; sourceTree = "<group>"; };
 		5776728D1B6C4DFBB0DF9C06 /* SF-Pro-Display-Light.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Light.otf"; path = "../src/assets/fonts/SF-Pro-Display-Light.otf"; sourceTree = "<group>"; };
+		5DC40CF95CD44C0A9812D55E /* s.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = s.otf; path = ../src/assets/fonts/s.otf; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-tally.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tally.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		617E29E329BD4258844D4081 /* SF-Pro-Display-MediumItalic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-MediumItalic.otf"; path = "../src/assets/fonts/SF-Pro-Display-MediumItalic.otf"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = tally/AppDelegate.swift; sourceTree = "<group>"; };
 		81302D5989914ACD9A366F02 /* SF-Pro-Display-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Bold.otf"; path = "../src/assets/fonts/SF-Pro-Display-Bold.otf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = tally/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8C6090029B99435EBF04C73D /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Semibold.otf"; path = "../src/assets/fonts/SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
 		98ED97471B694BA1BF17F9B2 /* SF-Pro-Display-Thin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Thin.otf"; path = "../src/assets/fonts/SF-Pro-Display-Thin.otf"; sourceTree = "<group>"; };
-		DA6FDDD483A34E0DACCA1F99 /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Semibold.otf"; path = "../src/assets/fonts/SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
 		E5C409C048E7456AA379D439 /* SF-Pro-Display-UltralightItalic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-UltralightItalic.otf"; path = "../src/assets/fonts/SF-Pro-Display-UltralightItalic.otf"; sourceTree = "<group>"; };
 		E8B72FBB6F654BEDB575D98E /* SF-Pro-Display-Black.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Black.otf"; path = "../src/assets/fonts/SF-Pro-Display-Black.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -141,12 +143,13 @@
 				617E29E329BD4258844D4081 /* SF-Pro-Display-MediumItalic.otf */,
 				127DD8E1A88F443EB6A5F201 /* SF-Pro-Display-Regular.otf */,
 				2EA53A70A5274B3A8E88DE21 /* SF-Pro-Display-RegularItalic.otf */,
-				DA6FDDD483A34E0DACCA1F99 /* SF-Pro-Display-Semibold.otf */,
 				3CCEF48F502B4B2198B1DCC4 /* SF-Pro-Display-SemiboldItalic.otf */,
 				98ED97471B694BA1BF17F9B2 /* SF-Pro-Display-Thin.otf */,
 				0DA21FA2ED60468880BF7E2F /* SF-Pro-Display-ThinItalic.otf */,
 				2BEB1DBEA0C4480AB8DDA3E6 /* SF-Pro-Display-Ultralight.otf */,
 				E5C409C048E7456AA379D439 /* SF-Pro-Display-UltralightItalic.otf */,
+				8C6090029B99435EBF04C73D /* SF-Pro-Display-Semibold.otf */,
+				5DC40CF95CD44C0A9812D55E /* s.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -234,13 +237,14 @@
 				77D1143DCDE545B48DC88B04 /* SF-Pro-Display-MediumItalic.otf in Resources */,
 				6A6AF3621F88429C9D448DD1 /* SF-Pro-Display-Regular.otf in Resources */,
 				3C9F33E5E77A4678B0DBD89F /* SF-Pro-Display-RegularItalic.otf in Resources */,
-				61A558DEB67A49D7AAF9553C /* SF-Pro-Display-Semibold.otf in Resources */,
 				9BDE7A0A5771461AB8822FC8 /* SF-Pro-Display-SemiboldItalic.otf in Resources */,
 				AB9EABE6C3E644C29949508F /* SF-Pro-Display-Thin.otf in Resources */,
 				5669714BAC294AB1AE463C8A /* SF-Pro-Display-ThinItalic.otf in Resources */,
 				6A12E5E2C50744779E047F5C /* SF-Pro-Display-Ultralight.otf in Resources */,
 				C237B0F1E6D94DF3AD6FECCB /* SF-Pro-Display-UltralightItalic.otf in Resources */,
 				9E62EC60BC25D6BE3CB90955 /* PrivacyInfo.xcprivacy in Resources */,
+				E3BB56F04A6847EDA3E1F0A4 /* SF-Pro-Display-Semibold.otf in Resources */,
+				0489D8CC34444FEFB903AB38 /* s.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,13 +275,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-tally/Pods-tally-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-tally/Pods-tally-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -314,13 +314,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-tally/Pods-tally-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-tally/Pods-tally-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -468,7 +464,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -537,7 +536,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

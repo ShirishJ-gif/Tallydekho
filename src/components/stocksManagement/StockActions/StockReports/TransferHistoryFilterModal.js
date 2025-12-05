@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import {CustomBottomButton} from '../../../common';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import CustomCalendar from '../../../common/Calender';
 import {Calendar} from 'react-native-calendars';
 
@@ -120,29 +120,14 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
 
   return (
     <>
-      <Modal
+      <CustomAnimatedModal
         visible={visible}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={handleClose}
-        statusBarTranslucent={true}>
-        <TouchableWithoutFeedback onPress={handleClose}>
-          <View style={styles.overlay}>
-            <TouchableWithoutFeedback onPress={() => {}}>
-              <View style={styles.modalContainer}>
-                <View style={styles.header}>
-                  <Text style={styles.headerTitle}>Filter</Text>
-                  <TouchableOpacity
-                    style={styles.closeButton}
-                    onPress={handleClose}>
-                    <Feather name="x" size={24} color="#666" />
-                  </TouchableOpacity>
-                </View>
-
-                <ScrollView
-                  style={styles.content}
-                  showsVerticalScrollIndicator={false}
-                  contentContainerStyle={styles.scrollContent}>
+        onClose={handleClose}
+        title="Filter"
+        scrollable={true}
+        maxHeight="85%"
+        overlayColor="rgba(0,0,0,0.5)">
+        <View style={styles.content}>
                   {/* Date Range Filter */}
                   <View style={styles.section}>
                     <Text style={styles.sectionTitle}>Date range</Text>
@@ -270,13 +255,13 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
                       ))}
                     </View>
                   </View>
-                </ScrollView>
-              </View>
-            </TouchableWithoutFeedback>
-          </View>
-        </TouchableWithoutFeedback>
-        <CustomBottomButton buttonText="Save" onPress={handleApplyFilters} />
-      </Modal>
+        </View>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={styles.saveButton} onPress={handleApplyFilters}>
+            <Text style={styles.saveButtonText}>Save</Text>
+          </TouchableOpacity>
+        </View>
+      </CustomAnimatedModal>
 
       {/* Calendar Modal */}
       <Modal
@@ -334,41 +319,8 @@ const TransferHistoryFilterModal = ({visible, onClose, onApplyFilters}) => {
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#f6f9fc',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '85%',
-    overflow: 'hidden',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    marginTop: 8,
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
   content: {
-    paddingHorizontal: 12,
-  },
-  scrollContent: {
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   section: {
     marginBottom: 10,
@@ -538,6 +490,21 @@ const styles = StyleSheet.create({
   },
   calendarCloseButton: {
     padding: 4,
+  },
+  buttonContainer: {
+    paddingBottom: 10,
+  },
+  saveButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

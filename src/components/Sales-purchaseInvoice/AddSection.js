@@ -4,7 +4,7 @@ import Colors from '../../utils/Colors';
 import AddProductModal from './ProductModal';
 import AddLogisticModal from './LogisticModal';
 import Icon from 'react-native-vector-icons/Ionicons';
-
+ 
 const AddSection = ({
   stockHeading = 'Stocks/Product',
   logisticsHeading = 'Logistics/Shipping',
@@ -15,34 +15,55 @@ const AddSection = ({
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [stocks, setStocks] = useState([]);
   const [logistics, setLogistics] = useState([]);
-
-  const handleProductModalClose = () => {
-    setShowProductModal(false);
-  };
-
+  const [editingIndex, setEditingIndex] = useState(null);
+ 
+ 
   const handleLogisticsModalClose = () => {
     setShowVendorModal(false);
   };
-
+ 
   const handleLogisticsSave = logisticsData => {
     setLogistics(prev => [...prev, logisticsData]);
   };
-
-  const handleProductSave = productData => {
-    setStocks(prev => [...prev, productData]);
+ 
+  const handleProductSave = (productData, editIndex) => {
+    if (editIndex !== null && editIndex !== undefined) {
+      // Update existing item
+      setStocks(prev =>
+        prev.map((item, index) => (index === editIndex ? productData : item)),
+      );
+      setEditingIndex(null);
+    } else {
+      // Add new item
+      setStocks(prev => [...prev, productData]);
+    }
   };
-
+ 
+  const handleEditProduct = (index, item) => {
+    setEditingIndex(index);
+    setShowProductModal(true);
+  };
+ 
+  const handleProductModalClose = () => {
+    setShowProductModal(false);
+    setEditingIndex(null);
+  };
+ 
+  // const handleDeleteProduct = index => {
+  //   setStocks(prev => prev.filter((_, i) => i !== index));
+  // };
+ 
   const calculateSubtotal = () => {
     return stocks.reduce((total, item) => {
       const qty = parseFloat(item.qty) || 0;
       const unitPrice = parseFloat(item.unitPrice) || 0;
       const tax = parseFloat(item.tax) || 0;
-
+ 
       const baseAmount = qty * unitPrice;
-
+ 
       let discountAmount = 0;
       const discountStr = (item.discount ?? '').toString().trim();
-
+ 
       // Treat both "10%" and "10" as percentage by default
       const discountPercent = parseFloat(discountStr) || 0;
       if (discountStr.endsWith('%') || discountStr !== '') {
@@ -50,9 +71,9 @@ const AddSection = ({
       } else {
         discountAmount = 0; // fallback if blank
       }
-
+ 
       const subtotal = baseAmount - discountAmount + tax;
-
+ 
       console.log({
         qty,
         unitPrice,
@@ -62,38 +83,53 @@ const AddSection = ({
         tax,
         subtotal,
       });
-
+ 
       return total + subtotal;
     }, 0);
   };
-
+ 
   return (
     <View style={styles.container}>
       {/* Stocks Section */}
       <View style={styles.cardContainer}>
         <Text style={styles.heading}>{stockHeading}</Text>
-
+ 
         {stocks.map((item, index) => (
           <View key={index} style={styles.stockCard}>
-            <View style={styles.row}>
-              <View style={styles.textWithIcon}>
-                <Icon
-                  name="person"
-                  size={18}
-                  color="#6F7C97"
-                  style={styles.icon}
-                />
-                <Text style={styles.boldText}>{item.productName}</Text>
-              </View>
-              <View style={styles.verticalDivider} />
-              <View style={styles.textWithIcon}>
-                <Icon
-                  name="home"
-                  size={18}
-                  color="#6F7C97"
-                  style={styles.icon}
-                />
-                <Text style={styles.boldText}>{item.logisticsCenter}</Text>
+            <View style={styles.productInfoContainer}>
+              <View style={styles.productInfoRow}>
+                <View style={styles.productInfoLeft}>
+                  <View style={styles.textWithIcon}>
+                    <Icon
+                      name="person"
+                      size={18}
+                      color="#6F7C97"
+                      style={styles.icon}
+                    />
+                    <Text style={styles.boldText}>{item.productName}</Text>
+                  </View>
+                  <View style={styles.textWithIcon}>
+                    <Icon
+                      name="home"
+                      size={18}
+                      color="#6F7C97"
+                      style={styles.icon}
+                    />
+                    <Text style={styles.boldText}>{item.logisticsCenter}</Text>
+                  </View>
+                </View>
+                <View style={styles.actionIcons}>
+                  <TouchableOpacity
+                    onPress={() => handleEditProduct(index, item)}
+                    style={styles.iconButton}>
+                    <Icon name="create-outline" size={20} color="#07624C" />
+                  </TouchableOpacity>
+                  {/* <TouchableOpacity
+                    onPress={() => handleDeleteProduct(index)}
+                    style={styles.iconButton}>
+                    <Icon name="trash-outline" size={20} color="#FF3B30" />
+                  </TouchableOpacity> */}
+                </View>
               </View>
             </View>
             <View style={styles.detailsRow}>
@@ -116,7 +152,7 @@ const AddSection = ({
             </View>
           </View>
         ))}
-
+ 
         {stocks.length > 0 && (
           <View style={styles.subtotalRow}>
             <Text style={styles.subtotalText}>Subtotal</Text>
@@ -125,7 +161,7 @@ const AddSection = ({
             </Text>
           </View>
         )}
-
+ 
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
@@ -134,18 +170,18 @@ const AddSection = ({
           <Text style={styles.cardText}>{stockButtonText}</Text>
         </TouchableOpacity>
       </View>
-
+ 
       {/* Logistics Section */}
       <View style={[styles.cardContainer, {marginTop: 16}]}>
         <Text style={styles.heading}>{logisticsHeading}</Text>
-
+ 
         {logistics.map((item, index) => (
           <View key={index} style={styles.logisticsCard}>
             <View style={{flexDirection: 'row', margin: 8, marginLeft: 20}}>
               <Icon name="home" size={18} color="#6F7C97" style={styles.icon} />
               <Text style={styles.boldText}>{item.logisticsCenter}</Text>
             </View>
-
+ 
             <View style={styles.logisticsRow}>
               <View style={[styles.detailItem, {marginLeft: 10}]}>
                 <Text style={styles.labelText}>Amount</Text>
@@ -160,13 +196,13 @@ const AddSection = ({
                 <Text style={styles.valueText}>{item.taxRate}</Text>
               </View>
             </View>
-
+ 
             <View style={{paddingTop: 4, paddingLeft: 8}}>
               <Text style={styles.remarks}>Remarks: {item.remarks}</Text>
             </View>
           </View>
         ))}
-
+ 
         <TouchableOpacity
           style={styles.innerCard}
           onPress={() => {
@@ -175,7 +211,7 @@ const AddSection = ({
           <Text style={styles.cardText}>{logisticsButtonText}</Text>
         </TouchableOpacity>
       </View>
-
+ 
       {/* Modals */}
       <AddProductModal
         visible={showProductModal}
@@ -183,6 +219,9 @@ const AddSection = ({
         showBarcodeBelow={true}
         showBarcodeAbove={false}
         onSave={handleProductSave}
+        editingItem={editingIndex !== null ? stocks[editingIndex] : null}
+        editingIndex={editingIndex}
+        header={editingIndex !== null ? 'Edit Product' : 'Add Product'}
       />
       <AddLogisticModal
         visible={showVendorModal}
@@ -193,7 +232,7 @@ const AddSection = ({
     </View>
   );
 };
-
+ 
 const styles = StyleSheet.create({
   container: {
     marginTop: 10,
@@ -217,26 +256,35 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     marginBottom: 10,
   },
-  row: {
+  productInfoContainer: {
+    padding: 8,
+    paddingLeft: 20,
+    paddingVertical: 10,
+  },
+  productInfoRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    margin: 8,
-    marginLeft: 20,
-    paddingVertical: 6,
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  productInfoLeft: {
+    flex: 1,
   },
   textWithIcon: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginBottom: 8,
   },
   icon: {
     marginRight: 12,
   },
-  verticalDivider: {
-    width: 1,
-    height: '100%',
-    backgroundColor: '#ccc',
-    marginHorizontal: 8,
+  actionIcons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight: 8,
+  },
+  iconButton: {
+    padding: 4,
+    marginLeft: 8,
   },
   boldText: {
     fontWeight: '600',
@@ -332,5 +380,5 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
 });
-
+ 
 export default AddSection;

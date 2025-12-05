@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   TextInput,
+  Platform,
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
@@ -326,18 +327,26 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 10,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
   },
   searchIcon: {
     marginRight: 8,
   },
   searchInput: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#333',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+    }),
   },
   clearButton: {
     padding: 4,
+  },
+  shimmerList: {
+    paddingHorizontal: 12,
+    paddingBottom: 20,
   },
   listContainer: {
     paddingHorizontal: 12,

@@ -8,9 +8,11 @@ import {
   TouchableOpacity,
   ScrollView,
   TouchableWithoutFeedback,
+  Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import {Calendar} from 'react-native-calendars';
 
 const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
@@ -89,24 +91,15 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="slide"
-      onRequestClose={onClose}>
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContent}>
-          {/* Header */}
-          <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Filter</Text>
-            <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-              <Feather name="x" size={24} color="#1A1A1A" />
-            </TouchableOpacity>
-          </View>
-
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            nestedScrollEnabled={true}>
+    <>
+      <CustomAnimatedModal
+        visible={visible}
+        onClose={onClose}
+        title="Filter"
+        scrollable={true}
+        maxHeight="85%"
+        overlayColor="rgba(0,0,0,0.5)">
+        <View style={styles.content}>
             {/* Date Range */}
             <View style={styles.filterSection}>
               <Text style={styles.filterLabel}>Date range</Text>
@@ -232,21 +225,13 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
                 )}
               </View>
             </View>
-          </ScrollView>
-
-          {/* Save Button */}
-          <View
-            style={{
-              backgroundColor: 'white',
-              borderColor: Colors.border,
-              borderWidth: 1,
-            }}>
-            <TouchableOpacity style={styles.saveButton} onPress={onSave}>
-              <Text style={styles.saveButtonText}>Save</Text>
-            </TouchableOpacity>
-          </View>
         </View>
-      </View>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={styles.saveButton} onPress={onSave}>
+            <Text style={styles.saveButtonText}>Save</Text>
+          </TouchableOpacity>
+        </View>
+      </CustomAnimatedModal>
 
       {/* Calendar Modal */}
       <Modal
@@ -299,41 +284,15 @@ const StockLedgerFilterModal = ({visible, onClose, onSave}) => {
           </View>
         </TouchableWithoutFeedback>
       </Modal>
-    </Modal>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContent: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    paddingTop: 10,
+  content: {
     paddingBottom: 10,
-    maxHeight: '86%',
-  },
-
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1A1A1A',
-  },
-  closeButton: {
-    padding: 4,
   },
   filterSection: {
-    paddingHorizontal: 12,
     paddingVertical: 8,
   },
   filterLabel: {
@@ -403,7 +362,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 4,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 8,
@@ -412,8 +372,11 @@ const styles = StyleSheet.create({
   },
   inputField: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#1A1A1A',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+    }),
   },
   dropdownContainer: {
     gap: 1,
@@ -467,13 +430,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1A1A1A',
   },
+  buttonContainer: {
+    paddingBottom: 10,
+  },
   saveButton: {
     backgroundColor: '#07624C',
-    marginHorizontal: 12,
-    marginTop: 20,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 8,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   saveButtonText: {
     color: '#FFFFFF',

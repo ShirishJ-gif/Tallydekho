@@ -471,16 +471,16 @@ export const ModalStyles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   dropdownOptionSelected: {
-    backgroundColor: '#F0F2F9',
+    // backgroundColor: '#F0F2F9',
   },
   dropdownOptionText: {
     fontSize: 14,
     color: '#666',
   },
-  dropdownOptionTextSelected: {
-    color: '#07624C',
-    fontWeight: '500',
-  },
+  // dropdownOptionTextSelected: {
+  //   color: '#07624C',
+  //   fontWeight: '500',
+  // },
 });
 
 export default ModalStyles;

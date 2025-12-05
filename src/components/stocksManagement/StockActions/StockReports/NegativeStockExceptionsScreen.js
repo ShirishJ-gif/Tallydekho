@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -189,13 +190,17 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 4,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
     gap: 8,
   },
   inputField: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#1A1A1A',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+    }),
   },
   listContainer: {
     paddingHorizontal: 12,

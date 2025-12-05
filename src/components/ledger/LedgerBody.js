@@ -99,11 +99,11 @@ const LedgerRow = React.memo(
             <View
               style={[
                 styles.iconCircle,
-                {backgroundColor: LEDGER_COLORS[index % LEDGER_COLORS.length]},
+                // {backgroundColor: LEDGER_COLORS[index % LEDGER_COLORS.length]},
               ]}>
               {/* <FontAwesome name="database" size={18} color="#fff" /> */}
               {/* <Icons.LedgerIconnew height={27} width={27}/> */}
-              <FontAwesome name="database" size={18} color="#07624c" />
+              {/* <FontAwesome name="database" size={18} color="#07624c" /> */}
             </View>
 
             <View style={styles.ledgerInfo}>
@@ -342,10 +342,10 @@ const LedgerBody = ({filterData, filterType}) => {
 
   const renderShimmerRow = key => (
     <View key={key} style={styles.card}>
-      <Shimmer
+      {/* <Shimmer
         style={{width: 40, height: 40, borderRadius: 20}}
         shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
-      />
+      /> */}
       <View style={[styles.ledgerInfo, {marginLeft: 12}]}>
         <Shimmer
           style={{width: '60%', height: 12, borderRadius: 6, marginBottom: 6}}
@@ -533,11 +533,11 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   iconCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
+    // width: 40,
+    // height: 40,
+    // borderRadius: 20,
+    // justifyContent: 'center',
+    // alignItems: 'center',
   },
   ledgerInfo: {flex: 1, marginLeft: 12},
   ledgerName: {fontSize: 12, fontWeight: '600'},

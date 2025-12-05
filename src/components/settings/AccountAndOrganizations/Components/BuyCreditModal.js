@@ -330,12 +330,12 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Modal,
   ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import BillingDetailsModal from './BillingDetailsModal';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const BuyCreditModal = ({
   visible,
@@ -371,12 +371,6 @@ const BuyCreditModal = ({
       amount: 0,
       description: 'Single User',
     },
-    {
-      invoice: 'INV-2025-0710-004',
-      date: '20 July 20',
-      amount: 2000,
-      description: '100 Credits',
-    },
   ];
 
   const handleBuyNow = () => {
@@ -393,103 +387,86 @@ const BuyCreditModal = ({
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="slide"
-      onRequestClose={onClose}>
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContent}>
-          {/* Header */}
-          <View style={styles.modalHeader}>
-            <View>
-              <Text style={styles.modalTitle}>Buy Credit</Text>
-              <Text style={styles.modalSubtitle}>
-                Add credit to your account.
-              </Text>
-            </View>
-            <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-              <Icon name="x" size={24} color="#666" />
-            </TouchableOpacity>
+    <>
+      <CustomAnimatedModal
+        visible={visible}
+        onClose={onClose}
+        scrollable={true}
+        showCloseButton={false}>
+        {/* Custom Header with Subtitle */}
+        <View style={styles.modalHeader}>
+          <View style={{flex: 1}}>
+            <Text style={styles.modalTitle}>Buy Credit</Text>
+            <Text style={styles.modalSubtitle}>
+              Add credit to your account.
+            </Text>
           </View>
-
-          <View
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="always"
-            bounces={false}>
-            {/* Choose Credit Section */}
-
-            <View style={styles.creditSection}>
-              <Text style={styles.sectionTitle}>Choose a credit</Text>
-
-              {creditOptionsData.map(option => (
-                <TouchableOpacity
-                  key={option.id}
-                  style={[
-                    styles.creditOption,
-                    selectedCreditOption === option.id &&
-                      styles.selectedCreditOption,
-                  ]}
-                  onPress={() => onCreditOptionSelect(option.id)}>
-                  <View
-                    style={[
-                      styles.radioButton,
-                      selectedCreditOption === option.id &&
-                        styles.selectedRadioButton,
-                    ]}>
-                    {selectedCreditOption === option.id && (
-                      <View style={styles.radioButtonSelected} />
-                    )}
-                  </View>
-                  <View style={styles.creditOptionContent}>
-                    <Text style={styles.creditAmount}>
-                      {option.credits} Credits
-                    </Text>
-                    <Text style={styles.creditPrice}>₹{option.price}</Text>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </View>
-
-          {/* Buy Now Button */}
-          <View style={{paddingHorizontal: 12, marginTop: 4}}>
-            <TouchableOpacity
-              style={styles.buyNowButton}
-              onPress={handleBuyNow}>
-              <Text style={styles.buyNowText}>Buy Now</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Purchase History Section */}
-          <ScrollView
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="always"
-            bounces={false}>
-            <View style={styles.purchaseHistorySection}>
-              <Text style={styles.sectionTitle}>Purchase History</Text>
-
-              {purchaseHistoryData.map(item => (
-                <View key={item.invoice} style={styles.purchaseItem}>
-                  <Icon name="file-text" size={20} color="#9CA3AF" />
-                  <View style={styles.purchaseInfo}>
-                    <Text style={styles.invoiceNumber}>{item.invoice}</Text>
-                    <Text style={styles.purchaseDate}>{item.date}</Text>
-                  </View>
-                  <View style={styles.purchaseAmount}>
-                    <Text style={styles.amount}>₹{item.amount.toFixed(2)}</Text>
-                    <Text style={styles.description}>{item.description}</Text>
-                  </View>
-                </View>
-              ))}
-            </View>
-          </ScrollView>
+          <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+            <Icon name="x" size={24} color="#666" />
+          </TouchableOpacity>
         </View>
-      </View>
+
+        {/* Choose Credit Section */}
+        <View style={styles.creditSection}>
+          <Text style={styles.sectionTitle}>Choose a credit</Text>
+
+          {creditOptionsData.map(option => (
+            <TouchableOpacity
+              key={option.id}
+              style={[
+                styles.creditOption,
+                selectedCreditOption === option.id &&
+                  styles.selectedCreditOption,
+              ]}
+              onPress={() => onCreditOptionSelect(option.id)}>
+              <View
+                style={[
+                  styles.radioButton,
+                  selectedCreditOption === option.id &&
+                    styles.selectedRadioButton,
+                ]}>
+                {selectedCreditOption === option.id && (
+                  <View style={styles.radioButtonSelected} />
+                )}
+              </View>
+              <View style={styles.creditOptionContent}>
+                <Text style={styles.creditAmount}>
+                  {option.credits} Credits
+                </Text>
+                <Text style={styles.creditPrice}>₹{option.price}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Buy Now Button */}
+        <View style={{marginTop: 6, marginBottom:10}}>
+          <TouchableOpacity
+            style={styles.buyNowButton}
+            onPress={handleBuyNow}>
+            <Text style={styles.buyNowText}>Buy Now</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Purchase History Section */}
+        <View style={styles.purchaseHistorySection}>
+          <Text style={styles.sectionTitle}>Purchase History</Text>
+
+          {purchaseHistoryData.map(item => (
+            <View key={item.invoice} style={styles.purchaseItem}>
+              <Icon name="file-text" size={20} color="#9CA3AF" />
+              <View style={styles.purchaseInfo}>
+                <Text style={styles.invoiceNumber}>{item.invoice}</Text>
+                <Text style={styles.purchaseDate}>{item.date}</Text>
+              </View>
+              <View style={styles.purchaseAmount}>
+                <Text style={styles.amount}>₹{item.amount.toFixed(2)}</Text>
+                <Text style={styles.description}>{item.description}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      </CustomAnimatedModal>
 
       {/* Billing Details Modal */}
       <BillingDetailsModal
@@ -497,31 +474,16 @@ const BuyCreditModal = ({
         onClose={handleBillingClose}
         onSubmit={handleBillingSubmit}
       />
-    </Modal>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContent: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%',
-  },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    marginTop: 8,
+    marginBottom: 8,
   },
   modalTitle: {
     fontSize: 18,
@@ -536,13 +498,6 @@ const styles = StyleSheet.create({
   closeButton: {
     padding: 4,
   },
-  content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
-  },
-  scrollContent: {
-    paddingBottom: 10,
-  },
   creditSection: {
     marginBottom: 4,
   },
@@ -551,6 +506,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#333',
     marginBottom: 12,
+    marginTop:6
   },
   creditOption: {
     flexDirection: 'row',
@@ -607,7 +563,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#07624C',
     borderRadius: 12,
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
   buyNowText: {
     fontSize: 16,
@@ -615,7 +571,7 @@ const styles = StyleSheet.create({
     color: '#FFF',
   },
   purchaseHistorySection: {
-    marginBottom: 20,
+    marginBottom: 10,
   },
   purchaseItem: {
     flexDirection: 'row',

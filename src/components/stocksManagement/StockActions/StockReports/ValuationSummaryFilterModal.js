@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import {CustomBottomButton} from '../../../common';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import {Calendar} from 'react-native-calendars';
 
 const {width} = Dimensions.get('window');
@@ -126,24 +126,14 @@ const ValuationSummaryFilterModal = ({
 
   return (
     <>
-      <Modal
+      <CustomAnimatedModal
         visible={visible}
-        transparent
-        animationType="slide"
-        onRequestClose={onClose}>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContainer}>
-            {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.headerTitle}>Filter</Text>
-              <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                <Feather name="x" size={24} color="#333" />
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView
-              style={styles.content}
-              showsVerticalScrollIndicator={false}>
+        onClose={onClose}
+        title="Filter"
+        scrollable={true}
+        maxHeight="85%"
+        >
+        <View style={styles.content}>
               {/* Date Range Section */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Date range</Text>
@@ -279,11 +269,13 @@ const ValuationSummaryFilterModal = ({
                   </View>
                 )}
               </View>
-            </ScrollView>
-          </View>
         </View>
-        <CustomBottomButton buttonText="Save" onPress={handleSave} />
-      </Modal>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <Text style={styles.saveButtonText}>Save</Text>
+          </TouchableOpacity>
+        </View>
+      </CustomAnimatedModal>
 
       {/* Calendar Modal */}
       <Modal
@@ -341,34 +333,8 @@ const ValuationSummaryFilterModal = ({
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '90%',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
   content: {
-    paddingHorizontal: 12,
+    paddingBottom: 10,
   },
   section: {
     marginBottom: 8,
@@ -559,6 +525,21 @@ const styles = StyleSheet.create({
   },
   calendarCloseButton: {
     padding: 4,
+  },
+  buttonContainer: {
+    paddingBottom: 10,
+  },
+  saveButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   loanCard: {
     width: CARD_WIDTH,
-    height: 140,
+    height: 145,
     borderRadius: 16,
     padding: 12,
     backgroundColor: '#10B981',

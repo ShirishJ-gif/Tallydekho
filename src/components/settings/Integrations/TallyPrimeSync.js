@@ -5,15 +5,16 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   ScrollView,
   Animated,
+  Image,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButton from '../../common/BottomButton';
+import CustomAnimatedModal from '../../common/CustomAnimatedModal';
 import PairedDeviceCard from './Components/PairedDeviceCard';
 import {Logger} from '../../../services/utils/logger';
 import {AuthContext} from '../../../context/AuthContext';
@@ -39,6 +40,7 @@ const TallyERPSync = () => {
   const [isPairing, setIsPairing] = useState(false);
   const [lastSync, setLastSync] = useState(null);
   const [isPaired, setIsPaired] = useState(false);
+  const [isCodeRevealed, setIsCodeRevealed] = useState(false);
   const inputRefs = useRef([]);
 
   const {companies, fetchCompaniesData, setCompanies} = useAuth(AuthContext);
@@ -158,10 +160,58 @@ const TallyERPSync = () => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
+  
 
-      <View style={styles.container}>
+      <ScrollView 
+        style={styles.container}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
         {!isPaired ? (
           <View style={styles.contentCard}>
+            <Text style={styles.instructionTitle}>Follow the steps mention below</Text>
+
+            <View style={styles.stepCard}>
+              <Text style={styles.stepLabel}>Step 1</Text>
+              <View style={styles.stepContent}>
+                <Image
+                  source={require('../../../assets/Desktop.png')}
+                  style={styles.desktopImage}
+                  resizeMode="contain"
+                />
+                <Text style={styles.stepText}>
+                  Download <Text style={styles.boldStepText}>TallyDekho</Text> Agent from https://www.tallydekho.com/download
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.stepCard}>
+              <Text style={styles.stepLabel}>Step 2</Text>
+              <View style={styles.pairingCard}>
+                <Text style={styles.pairingTitle}>Pairing</Text>
+                <View style={styles.pairingDivider} />
+                <View style={styles.codeDisplayContainer}>
+                  <View style={styles.codeDisplay}>
+                    <View style={styles.hiddenCodeContainer}>
+                      <View style={styles.codeDot} />
+                      <View style={styles.codeDot} />
+                      <View style={styles.codeDot} />
+                      <View style={styles.codeDot} />
+                    </View>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.revealButton}
+                    disabled={true}>
+                    <Text style={styles.revealButtonText}>
+                      Reveal code
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <Text style={styles.pairingInstruction}>
+                  Enter this code in the mobile app → Settings → Account Pairing
+                </Text>
+              </View>
+            </View>
+
             <Text style={styles.pairLabel}>Pair Device</Text>
 
             {!isPairing ? (
@@ -237,84 +287,63 @@ const TallyERPSync = () => {
           />
         )}
 
-        <Modal
+        <CustomAnimatedModal
           visible={showModal}
-          transparent={true}
-          animationType="slide"
-          onRequestClose={() => setShowModal(false)}>
-          <TouchableOpacity
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={() => setShowModal(false)}>
-            <TouchableOpacity
-              style={styles.modalContainer}
-              activeOpacity={1}
-              onPress={() => {}}>
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>Where Do I Find The Code?</Text>
-                <TouchableOpacity
-                  style={styles.closeButton}
-                  onPress={() => setShowModal(false)}>
-                  <Ionicons name="close" size={24} color="#6B7280" />
-                </TouchableOpacity>
-              </View>
+          onClose={() => setShowModal(false)}
+          title="Where Do I Find The Code?"
+          scrollable={true}>
+          <View style={styles.modalContent}>
+            <View style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>1.</Text>
+              <Text style={styles.modalInstructionText}>
+                On the desktop where Tally is installed, open your web
+                browser and visit{' '}
+                <Text
+                  style={styles.highlightedText}
+                  onPress={openTallyDekhoWebsite}>
+                  www.tallydekho.com
+                </Text>
+              </Text>
+            </View>
 
-              <ScrollView
-                style={styles.modalContent}
-                showsVerticalScrollIndicator={false}>
-                <View style={styles.instructionItem}>
-                  <Text style={styles.instructionNumber}>1.</Text>
-                  <Text style={styles.modalInstructionText}>
-                    On the desktop where Tally is installed, open your web
-                    browser and visit{' '}
-                    <Text
-                      style={styles.highlightedText}
-                      onPress={openTallyDekhoWebsite}>
-                      www.tallydekho.com
-                    </Text>
-                  </Text>
-                </View>
+            <View style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>2.</Text>
+              <Text style={styles.modalInstructionText}>
+                Download the{' '}
+                <Text style={styles.boldText}>
+                  TallyDekho Desktop Application.
+                </Text>
+              </Text>
+            </View>
 
-                <View style={styles.instructionItem}>
-                  <Text style={styles.instructionNumber}>2.</Text>
-                  <Text style={styles.modalInstructionText}>
-                    Download the{' '}
-                    <Text style={styles.boldText}>
-                      TallyDekho Desktop Application.
-                    </Text>
-                  </Text>
-                </View>
+            <View style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>3.</Text>
+              <Text style={styles.modalInstructionText}>
+                Run the setup file and complete the installation process.
+              </Text>
+            </View>
 
-                <View style={styles.instructionItem}>
-                  <Text style={styles.instructionNumber}>3.</Text>
-                  <Text style={styles.modalInstructionText}>
-                    Run the setup file and complete the installation process.
-                  </Text>
-                </View>
+            <View style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>4.</Text>
+              <Text style={styles.modalInstructionText}>
+                Open the application and{' '}
+                <Text style={styles.boldText}>sync the company.</Text>
+              </Text>
+            </View>
 
-                <View style={styles.instructionItem}>
-                  <Text style={styles.instructionNumber}>4.</Text>
-                  <Text style={styles.modalInstructionText}>
-                    Open the application and{' '}
-                    <Text style={styles.boldText}>sync the company.</Text>
-                  </Text>
-                </View>
+            <View style={styles.instructionItem}>
+              <Text style={styles.instructionNumber}>5.</Text>
+              <Text style={styles.modalInstructionText}>
+                Once the company is successfully synced, a{' '}
+                <Text style={styles.boldText}>4-digit code</Text> will be
+                displayed in the TallyDekho desktop application.
+              </Text>
+            </View>
+          </View>
 
-                <View style={styles.instructionItem}>
-                  <Text style={styles.instructionNumber}>5.</Text>
-                  <Text style={styles.modalInstructionText}>
-                    Once the company is successfully synced, a{' '}
-                    <Text style={styles.boldText}>4-digit code</Text> will be
-                    displayed in the TallyDekho desktop application.
-                  </Text>
-                </View>
-              </ScrollView>
-
-              <CustomBottomButton buttonText="Download" />
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </Modal>
-      </View>
+          {/* <CustomBottomButton buttonText="Download" /> */}
+        </CustomAnimatedModal>
+      </ScrollView>
     </>
   );
 };
@@ -322,30 +351,134 @@ const TallyERPSync = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
+  },
+  scrollContent: {
     padding: 12,
+    flexGrow: 1,
   },
   contentCard: {
-    // flex: 1,
     backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 12,
     alignItems: 'center',
-    // justifyContent: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
+  },
+  instructionTitle: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#111827',
+    alignSelf: 'flex-start',
+    marginBottom: 18,
+  },
+  stepCard: {
+    width: '100%',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  stepLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 8,
+  },
+  stepContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  desktopImage: {
+    width: 100,
+    height: 100,
+    marginBottom: 2,
+  },
+  stepText: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#108f6f',
+    textAlign: 'center',
+    marginTop: 12,
+    lineHeight: 20,
+  },
+  boldStepText: {
+    fontWeight: '600',
+  },
+  pairingCard: {
+    width: '100%',
+  },
+  pairingTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#108f6f',
+    marginBottom: 8,
+  },
+  pairingDivider: {
+    height: 1,
+    backgroundColor: Colors.border,
+    marginBottom: 15,
+  },
+  codeDisplayContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 12,
+    marginBottom: 12,
+  },
+  codeDisplay: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  hiddenCodeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  codeDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#111827',
+  },
+  revealedCode: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111827',
+    letterSpacing: 4,
+  },
+  revealButton: {
+    backgroundColor: '#F3F4F6',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  revealButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#108f6f',
+  },
+  pairingInstruction: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#108f6f',
+    lineHeight: 20,
   },
   pairLabel: {
     fontSize: 14,
     fontWeight: '400',
     color: '#111827',
     alignSelf: 'flex-start',
-    marginBottom: 12,
+    marginTop: 10,
+    marginBottom: 16,
   },
   codeInputContainer: {
     flexDirection: 'row',
     gap: 12,
     marginBottom: 12,
+    marginTop:8
   },
   codeInput: {
     width: 60,
@@ -360,7 +493,7 @@ const styles = StyleSheet.create({
   instructionText: {
     fontSize: 14,
     color: '#6B7280',
-    marginBottom: 20,
+    marginBottom: 16,
   },
   pairButton: {
     backgroundColor: '#07624C',
@@ -383,10 +516,11 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   helpLinkText: {
-    color: '#10B981',
+    color: '#108f6f',
     fontSize: 14,
     fontWeight: '500',
     textDecorationLine: 'underline',
+    marginBottom:12
   },
   statusText: {
     fontSize: 16,
@@ -420,36 +554,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#10B981',
     marginHorizontal: 4,
   },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    paddingTop: 12,
-    maxHeight: '80%',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1F2736',
-  },
-  closeButton: {
-    padding: 4,
-  },
   modalContent: {
     paddingHorizontal: 14,
     paddingVertical: 12,
+    marginBottom: 10,
   },
   instructionItem: {
     flexDirection: 'row',

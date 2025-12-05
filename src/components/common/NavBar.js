@@ -288,6 +288,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderColor: Colors.border,
     elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   navItem: {alignItems: 'center'},
   navText: {fontSize: 12, color: Colors.black},

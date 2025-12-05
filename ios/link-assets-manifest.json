@@ -51,7 +51,7 @@
     },
     {
       "path": "src/assets/fonts/SF-Pro-Display-Semibold.otf",
-      "sha1": "1919ecaa21bd612d41f8eeef6ccec2f28ad029f6"
+      "sha1": "dabd35822f74a2b233596527300b789de4406c5e"
     },
     {
       "path": "src/assets/fonts/SF-Pro-Display-SemiboldItalic.otf",
@@ -72,6 +72,10 @@
     {
       "path": "src/assets/fonts/SF-Pro-Display-UltralightItalic.otf",
       "sha1": "e3e3f7af872a6a0fa2d00d5099a7bf0bd4a46473"
+    },
+    {
+      "path": "src/assets/fonts/s.otf",
+      "sha1": "1919ecaa21bd612d41f8eeef6ccec2f28ad029f6"
     }
   ]
 }

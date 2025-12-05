@@ -36,4 +36,34 @@ const Colors = {
   placeholder: '#8F939E',
 };
 
+/**
+ * Cross-platform shadow utility
+ * @param {number} elevation - Android elevation (0-24)
+ * @param {object} options - iOS shadow options
+ * @param {string} options.shadowColor - Shadow color (default: '#000')
+ * @param {number} options.shadowOpacity - Shadow opacity 0-1 (default: 0.1)
+ * @param {number} options.shadowRadius - Shadow blur radius (default: elevation * 0.5)
+ * @param {object} options.shadowOffset - Shadow offset {width, height} (default: {width: 0, height: elevation * 0.5})
+ * @returns {object} Style object with elevation and shadow properties
+ */
+export const getShadowStyle = (
+  elevation = 4,
+  options = {},
+) => {
+  const {
+    shadowColor = '#000',
+    shadowOpacity = 0.1,
+    shadowRadius = elevation * 0.5,
+    shadowOffset = {width: 0, height: elevation * 0.5},
+  } = options;
+
+  return {
+    elevation,
+    shadowColor,
+    shadowOffset,
+    shadowOpacity,
+    shadowRadius,
+  };
+};
+
 export default Colors;

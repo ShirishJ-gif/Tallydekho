@@ -3,13 +3,13 @@ import {
   View,
   Text,
   StyleSheet,
-  Modal,
   TouchableOpacity,
   TextInput,
   ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const BillingDetailsModal = ({visible, onClose, onSubmit}) => {
   const [submitState, setSubmitState] = useState('submit'); // 'submit', 'process', 'done'
@@ -118,29 +118,25 @@ const BillingDetailsModal = ({visible, onClose, onSubmit}) => {
   };
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={onClose}>
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContent}>
-          {/* Header */}
-          <View style={styles.modalHeader}>
-            <View style={styles.headerText}>
-              <Text style={styles.modalTitle}>Billing Details</Text>
-              <Text style={styles.modalSubtitle}>
-                Fill The Form For Information
-              </Text>
-            </View>
-            <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Icon name="x" size={24} color="#666" />
-            </TouchableOpacity>
-          </View>
+      onClose={onClose}
+      scrollable={true}
+      showCloseButton={false}>
+      {/* Custom Header with Subtitle */}
+      <View style={styles.modalHeader}>
+        <View style={styles.headerText}>
+          <Text style={styles.modalTitle}>Billing Details</Text>
+          <Text style={styles.modalSubtitle}>
+            Fill The Form For Information
+          </Text>
+        </View>
+        <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+          <Icon name="x" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
 
-          <ScrollView
-            style={styles.scrollContent}
-            showsVerticalScrollIndicator={false}>
+      <View style={styles.scrollContent}>
             {/* Personal Information */}
             <View style={styles.section}>
               <View style={styles.inputGroup}>
@@ -279,44 +275,24 @@ const BillingDetailsModal = ({visible, onClose, onSubmit}) => {
                 />
               </View>
             </View>
-          </ScrollView>
-
-          {/* Submit Button */}
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={getSubmitButtonStyle()}
-              onPress={handleSubmit}
-              disabled={submitState === 'process'}>
-              {getSubmitButtonContent()}
-            </TouchableOpacity>
-          </View>
-        </View>
       </View>
-    </Modal>
+     
+        <TouchableOpacity
+          style={getSubmitButtonStyle()}
+          onPress={handleSubmit}
+          disabled={submitState === 'process'}>
+          {getSubmitButtonContent()}
+        </TouchableOpacity>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContent: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%',
-  },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    marginTop: 8,
+    marginBottom: 8,
   },
   headerText: {
     flex: 1,
@@ -336,9 +312,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   scrollContent: {
-    paddingHorizontal: 12,
     paddingTop: 10,
-    paddingBottom: 10,
   },
   section: {
     marginBottom: 2,

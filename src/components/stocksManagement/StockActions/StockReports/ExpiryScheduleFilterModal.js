@@ -4,11 +4,11 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Modal,
   ScrollView,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const ExpiryScheduleFilterModal = ({
   visible,
@@ -119,30 +119,13 @@ const ExpiryScheduleFilterModal = ({
   };
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      transparent={true}
-      animationType="slide"
-      onRequestClose={onClose}>
-      <TouchableOpacity
-        style={styles.overlay}
-        activeOpacity={1}
-        onPress={onClose}>
-        <TouchableOpacity
-          style={styles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Filter</Text>
-            <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Feather name="x" size={24} color="#1A1A1A" />
-            </TouchableOpacity>
-          </View>
-
-          <ScrollView
-            style={styles.content}
-            showsVerticalScrollIndicator={false}>
+      onClose={onClose}
+      title="Filter"
+      scrollable={true}
+      maxHeight="85%">
+      <View style={styles.content}>
             {/* Warehouse Section */}
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Warehouse</Text>
@@ -215,51 +198,19 @@ const ExpiryScheduleFilterModal = ({
                 </View>
               )}
             </View>
-          </ScrollView>
-
-          {/* Save Button */}
-          <View style={styles.footer}>
-            <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-              <Text style={styles.saveButtonText}>Save</Text>
-            </TouchableOpacity>
-          </View>
+      </View>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+          <Text style={styles.saveButtonText}>Save</Text>
         </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+      </View>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    width: '100%',
-    maxHeight: '88%',
-    overflow: 'hidden',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#1A1A1A',
-  },
-  closeButton: {
-    padding: 4,
-  },
   content: {
-    paddingHorizontal: 12,
+    paddingBottom: 10,
   },
   section: {
     marginVertical: 6,
@@ -276,7 +227,6 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     padding: 12,
-    marginBottom: 16,
   },
   chipContainer: {
     flexDirection: 'row',
@@ -348,6 +298,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 12,
+    marginBottom:6
   },
   dropdownPlaceholder: {
     fontSize: 14,
@@ -373,18 +324,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1A1A1A',
   },
-  footer: {
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: Colors.border,
+  buttonContainer: {
+    paddingBottom: 10,
   },
   saveButton: {
     backgroundColor: '#07624C',
     paddingVertical: 14,
     borderRadius: 8,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   saveButtonText: {
     color: '#FFFFFF',

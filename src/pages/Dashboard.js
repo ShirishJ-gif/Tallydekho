@@ -9,6 +9,7 @@ import {
   ScrollView,
   TouchableOpacity,
   RefreshControl,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {BackHandler} from 'react-native';
@@ -325,13 +326,14 @@ const Dashboard = ({navigation}) => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled={false}
+        style={{backgroundColor: Colors.backgroundColorPrimary}}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
             tintColor={Colors.primary}
             colors={[Colors.primary]}
-            progressBackgroundColor={Colors.white}
+            progressBackgroundColor={Colors.backgroundColorPrimary}
           />
         }>
         <View
@@ -427,13 +429,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F7F9FC',
     borderRadius: 8,
-    padding: 4,
+    padding: Platform.OS === 'ios' ? 12 : 4,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
     borderWidth: 1,
     borderColor: Colors.border,
     marginTop: 14,
   },
   searchIcon: {marginRight: 8},
-  searchInput: {flex: 1, color: Colors.black},
+  searchInput: {
+    flex: 1,
+    color: Colors.black,
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+      fontSize: 16,
+    }),
+  },
   micIcon: {marginLeft: 16},
   dropdown: {
     position: 'absolute',

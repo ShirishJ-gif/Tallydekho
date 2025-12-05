@@ -12,10 +12,14 @@ import {
   Linking,
   Image,
 } from 'react-native';
-import {Camera} from 'react-native-camera-kit';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import {Camera , CameraType} from 'react-native-camera-kit';
 import {launchImageLibrary} from 'react-native-image-picker';
 
 const ScannerScreen = () => {
+  const navigation = useNavigation();
+  const route = useRoute();
+  const {returnScreen, onScanComplete} = route.params || {};
   const [code, setCode] = useState(null);
   const [hasPermission, setHasPermission] = useState(false);
   const [scanned, setScanned] = useState(false);
@@ -56,9 +60,19 @@ const ScannerScreen = () => {
 
   const handleReadCode = event => {
     if (scanRequested && !scanned) {
+      const scannedCode = event.nativeEvent.codeStringValue || 'No data found';
       setScanned(true);
-      setCode(event.nativeEvent.codeStringValue || 'No data found');
+      setCode(scannedCode);
       setScanRequested(false);
+      
+      // If there's a callback, call it and go back
+      if (onScanComplete) {
+        onScanComplete(scannedCode);
+        navigation.goBack();
+      } else if (returnScreen) {
+        // Navigate back with the scanned code
+        navigation.navigate(returnScreen, {scannedBarcode: scannedCode});
+      }
     }
   };
 
@@ -79,6 +93,15 @@ const ScannerScreen = () => {
               setScanned(true);
               setCode(scannedResult);
               setIsScanning(false);
+              
+              // If there's a callback, call it and go back
+              if (onScanComplete) {
+                onScanComplete(scannedResult);
+                navigation.goBack();
+              } else if (returnScreen) {
+                // Navigate back with the scanned code
+                navigation.navigate(returnScreen, {scannedBarcode: scannedResult});
+              }
             } else {
               // Delayed response when no QR code is found
               Alert.alert(
@@ -142,6 +165,7 @@ const ScannerScreen = () => {
                     onReadCode={handleReadCode}
                     flashMode={flashOn ? 'on' : 'off'}
                     torchMode={flashOn ? 'on' : 'off'}
+                    cameraType={CameraType.Back} // front/back(default)
                   />
                 )}
 
@@ -231,6 +255,20 @@ const ScannerScreen = () => {
                 }}>
                 <Text style={styles.codeText}>{code}</Text>
               </TouchableOpacity>
+              {returnScreen || onScanComplete ? (
+                <TouchableOpacity
+                  style={[styles.button, styles.useCodeButton]}
+                  onPress={() => {
+                    if (onScanComplete) {
+                      onScanComplete(code);
+                      navigation.goBack();
+                    } else if (returnScreen) {
+                      navigation.navigate(returnScreen, {scannedBarcode: code});
+                    }
+                  }}>
+                  <Text style={styles.buttonText}>✓ Use This Code</Text>
+                </TouchableOpacity>
+              ) : null}
               <TouchableOpacity
                 style={[styles.button, styles.scanAgainButton]}
                 onPress={() => {
@@ -440,6 +478,13 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     marginBottom: 30,
     paddingHorizontal: 20,
+  },
+  useCodeButton: {
+    backgroundColor: '#07624C',
+    borderColor: '#065a47',
+    paddingVertical: 15,
+    paddingHorizontal: 30,
+    marginBottom: 10,
   },
   scanAgainButton: {
     backgroundColor: '#00ff88',

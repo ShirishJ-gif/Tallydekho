@@ -7,6 +7,7 @@ import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AppNavigator from './src/navigation/AppNavigator';
 import {AuthProvider} from './src/context/AuthContext';
 import NoInternetOverlay from './src/utils/NoInternet';
@@ -20,6 +21,7 @@ export default function App() {
     Ionicons.loadFont?.();
     Feather.loadFont?.();
     MaterialIcons.loadFont?.();
+    FontAwesome.loadFont?.();
   }, []);
 
   useEffect(() => {

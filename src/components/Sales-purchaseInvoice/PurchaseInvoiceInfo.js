@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
@@ -14,7 +15,7 @@ import AddVendorModal from './VendorModal';
 import ToolTip from './ToolTip';
 import CustomCalendarnew from '../orders/Calender';
 import { peopleList } from '../../utils/Constants';
-
+ 
 const ledgerOptions = [
   'Purchase - Raw Materials',
   'Purchase - Finished Goods',
@@ -22,12 +23,14 @@ const ledgerOptions = [
   'Capital Purchases',
   'Etc',
 ];
-
-
+ 
+ 
 const PurchaseInvoiceInfo = () => {
+  const navigation = useNavigation();
   const [ledger, setLedger] = useState('');
   const [selectedVendor, setSelectedVendor] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
+  const [scannedBarcode, setScannedBarcode] = useState('');
   const [invoiceNumber, setInvoiceNumber] = useState('');
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [referenceNumber, setReferenceNumber] = useState('');
@@ -40,13 +43,13 @@ const PurchaseInvoiceInfo = () => {
   const filteredPeople = peopleList.filter(name =>
     name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
-
+ 
   const todayPlaceholder = new Date().toLocaleDateString();
   const handleDatePress = fieldKey => {
     setSelectedDateField(fieldKey);
     setShowCalendar(true);
   };
-
+ 
   const handleDateSelected = date => {
     setDateValues(prev => ({
       ...prev,
@@ -54,7 +57,7 @@ const PurchaseInvoiceInfo = () => {
     }));
     setShowCalendar(false);
   };
-
+ 
   return (
     <View style={styles.container}>
       <View style={styles.row}>
@@ -66,12 +69,22 @@ const PurchaseInvoiceInfo = () => {
       <View style={{marginBottom: 16}}>
         <ToolTip />
       </View>
-
-      <TouchableOpacity style={styles.scanButton}>
+ 
+      <TouchableOpacity
+        style={styles.scanButton}
+        onPress={() => {
+          navigation.navigate('scanner', {
+            onScanComplete: (scannedCode) => {
+              setScannedBarcode(scannedCode);
+              // You can use the scanned barcode here as needed
+              // For example, search for a product with this barcode
+            },
+          });
+        }}>
         <Text style={styles.scanText}>Scan Barcode</Text>
         <Icon name="scan-outline" size={20} color="#333" />
       </TouchableOpacity>
-
+ 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
       <View style={{marginBottom: 16}}>
@@ -81,7 +94,7 @@ const PurchaseInvoiceInfo = () => {
           <Text>{ledger || 'Select Ledger'}</Text>
           <Icon name="chevron-down-outline" size={20} />
         </TouchableOpacity>
-
+ 
         {ledgerDropdownVisible && (
           <View style={styles.dropdown}>
             {ledgerOptions.map((item, index) => (
@@ -99,7 +112,7 @@ const PurchaseInvoiceInfo = () => {
           </View>
         )}
       </View>
-
+ 
       {/* Invoice Fields */}
       <View style={styles.inputRow}>
         <View style={styles.inputBox}>
@@ -112,7 +125,7 @@ const PurchaseInvoiceInfo = () => {
             style={styles.input}
           />
         </View>
-
+ 
         <View style={styles.inputBox}>
           <Text style={styles.label}>Invoice Date</Text>
           <TouchableOpacity
@@ -132,9 +145,9 @@ const PurchaseInvoiceInfo = () => {
             <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
           </TouchableOpacity>
         </View>
-
+ 
       </View>
-
+ 
       {/* Search People */}
       <View style={{marginTop: 12}}>
         <Text style={styles.label}>Vendor Selection</Text>
@@ -145,7 +158,7 @@ const PurchaseInvoiceInfo = () => {
             color="#8F939E"
             style={{marginRight: 8}}
           />
-
+ 
           <TextInput
             value={selectedVendor || searchQuery}
             onChangeText={text => {
@@ -156,7 +169,7 @@ const PurchaseInvoiceInfo = () => {
             placeholderTextColor="#8F939E"
             style={styles.input1}
           />
-
+ 
           <View
             style={{
               width: 1,
@@ -174,7 +187,7 @@ const PurchaseInvoiceInfo = () => {
             />
           </TouchableOpacity>
         </View>
-
+ 
         {searchQuery.trim().length > 1 ? (
           filteredPeople.length > 0 ? (
             <TouchableOpacity
@@ -196,7 +209,7 @@ const PurchaseInvoiceInfo = () => {
           )
         ) : null}
       </View>
-
+ 
       {showCalendar && (
         <CustomCalendarnew
           visible={showCalendar}
@@ -205,13 +218,13 @@ const PurchaseInvoiceInfo = () => {
           onClose={() => setShowCalendar(false)}
         />
       )}
-
+ 
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
         placeholderName="Party A"
       />
-
+ 
       {/* Reference Number */}
       <View style={{marginTop: 12}}>
         <Text style={styles.label}>Purchase Reference Number</Text>
@@ -226,7 +239,7 @@ const PurchaseInvoiceInfo = () => {
     </View>
   );
 };
-
+ 
 const styles = StyleSheet.create({
   container: {
     padding: 12,
@@ -350,5 +363,5 @@ const styles = StyleSheet.create({
     marginLeft:8
   },
 });
-
+ 
 export default PurchaseInvoiceInfo;

@@ -598,6 +598,7 @@ import {
   TextInput,
   Pressable,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
@@ -980,9 +981,9 @@ const TotalStockScreen = () => {
           activeOpacity={0.7}>
           <View style={styles.cardContent}>
             <View style={styles.leftSection}>
-              <View style={styles.iconContainer}>
+              {/* <View style={styles.iconContainer}>
                 <Feather name="box" size={20} color="#13A76D" />
-              </View>
+              </View> */}
               <View style={styles.productInfo}>
                 <Text style={styles.productName}>{item.name}</Text>
               </View>
@@ -1007,10 +1008,10 @@ const TotalStockScreen = () => {
     <View key={key} style={styles.stockCard}>
       <View style={styles.cardContent}>
         <View style={styles.leftSection}>
-          <Shimmer
+          {/* <Shimmer
             style={{width: 36, height: 36, borderRadius: 18, marginRight: 10}}
             shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
-          />
+          /> */}
           <View style={styles.productInfo}>
             <Shimmer
               style={{width: 160, height: 12, borderRadius: 6}}
@@ -1429,7 +1430,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 8,
     paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 8,
+    minHeight: Platform.OS === 'ios' ? 44 : undefined,
   },
   searchIcon: {
     marginRight: 8,
@@ -1438,6 +1440,10 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: '#333',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 8,
+      fontSize: 16,
+    }),
   },
   clearButton: {
     padding: 4,

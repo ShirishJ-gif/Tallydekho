@@ -159,7 +159,7 @@ const DashboardHeader = () => {
               onPress={toggleDropdown}
               style={styles.logoWrapper}>
               <Text style={styles.appName} numberOfLines={1}>
-                {selectedCompany?.name || 'Select Company'}
+                {selectedCompany?.name}
               </Text>
               <Icon
                 name={dropdownVisible ? 'chevron-up' : 'chevron-down'}
@@ -231,6 +231,13 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     zIndex: 10,
     elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   dropdownItem: {
     paddingVertical: 10,

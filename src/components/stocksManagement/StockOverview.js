@@ -24,9 +24,46 @@ const StockMetricCard = ({
   onPress,
   iconWidth = 28,
   iconHeight = 28,
+  isLoading = false,
+  shimmerData = null,
+  ShimmerComponent = null,
 }) => {
-  const renderData = () =>
-    Array.isArray(data) ? (
+  const renderData = () => {
+    if (isLoading && ShimmerComponent) {
+      // Show shimmer only for data values
+      if (Array.isArray(shimmerData)) {
+        return (
+          <View style={styles.dataRow}>
+            {shimmerData.map((line, idx) => (
+              <ShimmerComponent
+                key={idx}
+                style={{
+                  width: idx === 0 ? 80 : 100,
+                  height: 12,
+                  borderRadius: 6,
+                  marginBottom: 2,
+                }}
+                shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+              />
+            ))}
+          </View>
+        );
+      } else {
+        return (
+          <ShimmerComponent
+            style={{
+              width: 50,
+              height: 12,
+              borderRadius: 6,
+            }}
+            shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
+          />
+        );
+      }
+    }
+
+    // Show actual data when not loading
+    return Array.isArray(data) ? (
       <View style={styles.dataRow}>
         {data.map((line, idx) => (
           <Text key={idx} style={styles.metricData}>
@@ -37,12 +74,14 @@ const StockMetricCard = ({
     ) : (
       <Text style={styles.metricData}>{data}</Text>
     );
+  };
 
   return (
     <TouchableOpacity
       style={styles.metricCard}
       onPress={onPress}
-      activeOpacity={0.7}>
+      activeOpacity={0.7}
+      disabled={isLoading}>
       <View style={styles.iconContainer}>
         {IconComponent ? (
           <IconComponent width={iconWidth} height={iconHeight} />
@@ -97,49 +136,6 @@ const StockOverview = () => {
     fetchSummary();
   }, [selectedGuid]);
 
-  if (loading) {
-    return (
-      <View style={styles.container}>
-        <View style={styles.metricsGrid}>
-          {Array.from({length: 5}).map((_, idx) => (
-            <View key={idx} style={styles.metricCard}>
-              <View style={styles.iconContainer}>
-                <Shimmer
-                  style={{width: 24, height: 24, borderRadius: 12}}
-                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
-                />
-              </View>
-              <View style={styles.metricContent}>
-                <Shimmer
-                  style={{
-                    width: '45%',
-                    height: 12,
-                    borderRadius: 6,
-                    marginBottom: 8,
-                  }}
-                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
-                />
-                <Shimmer
-                  style={{
-                    width: '70%',
-                    height: 10,
-                    borderRadius: 6,
-                    marginBottom: 6,
-                  }}
-                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
-                />
-                <Shimmer
-                  style={{width: '55%', height: 10, borderRadius: 6}}
-                  shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
-                />
-              </View>
-            </View>
-          ))}
-        </View>
-      </View>
-    );
-  }
-
   const metrics = [
     {
       Icon: Icons.Box,
@@ -149,6 +145,8 @@ const StockOverview = () => {
         `Value: ₹${summary?.amount ?? '--'}`,
       ],
       route: 'totalStock',
+      isLoading: loading,
+      shimmerData: ['QTY: --', 'Value: ₹--'],
     },
     {
       Icon: Icons.Home2,
@@ -163,24 +161,32 @@ const StockOverview = () => {
         }),
       iconWidth: 26,
       iconHeight: 26,
+      isLoading: loading,
+      shimmerData: ['Total: --', 'Utilization: --%'],
     },
     {
       Icon: Icons.LowStock,
       title: 'Low-Stock Items',
       data: summary?.lowStockCount ?? '--',
       route: 'reorderQueue',
+      isLoading: loading,
+      shimmerData: '--',
     },
     {
       Icon: Icons.Inventory,
       title: 'Aged Inventory',
       data: ['--', '-- days'],
       route: 'agingItems',
+      isLoading: loading,
+      shimmerData: ['--', '-- days'],
     },
     {
       Icon: Icons.FastMoving,
       title: 'Fast-Moving Items',
       data: summary?.fastMovingCount ?? '--',
       route: 'movementAnalytics',
+      isLoading: loading,
+      shimmerData: '--',
     },
   ];
 
@@ -195,6 +201,9 @@ const StockOverview = () => {
             data={m.data}
             iconWidth={m.iconWidth}
             iconHeight={m.iconHeight}
+            isLoading={m.isLoading}
+            shimmerData={m.shimmerData}
+            ShimmerComponent={Shimmer}
             onPress={
               m.onPress
                 ? m.onPress

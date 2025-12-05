@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Pressable,
+  Image,
 } from 'react-native';
 import Colors from '../../../../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -15,6 +16,7 @@ import {formatDate} from '../utils/pairingHelpers';
 const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
   const [syncedAt, setSyncedAt] = useState(lastSync ?? null);
   const [loadingSync, setLoadingSync] = useState(false);
+  const [isCodeRevealed, setIsCodeRevealed] = useState(false);
 
   useEffect(() => {
     if (lastSync) {
@@ -91,6 +93,50 @@ const PairedDeviceCard = ({lastSync, companies = [], onUnpair}) => {
 
   return (
     <View style={styles.card}>
+      <Text style={styles.instructionTitle}>Follow the steps mention below</Text>
+
+      <View style={styles.stepCard}>
+        <Text style={styles.stepLabel}>Step 1</Text>
+        <View style={styles.stepContent}>
+          <Image
+            source={require('../../../../assets/Desktop.png')}
+            style={styles.desktopImage}
+            resizeMode="contain"
+          />
+          <Text style={styles.stepText}>
+            Download <Text style={styles.boldStepText}>TallyDekho</Text> Agent from https://www.tallydekho.com/download
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.stepCard}>
+        <Text style={styles.stepLabel}>Step 2</Text>
+        <View style={styles.pairingCard}>
+          <Text style={styles.pairingTitle}>Pairing</Text>
+          <View style={styles.pairingDivider} />
+          <View style={styles.codeDisplayContainer}>
+            <View style={styles.codeDisplay}>
+              <View style={styles.hiddenCodeContainer}>
+                <View style={styles.codeDot} />
+                <View style={styles.codeDot} />
+                <View style={styles.codeDot} />
+                <View style={styles.codeDot} />
+              </View>
+            </View>
+            <TouchableOpacity
+              style={styles.revealButton}
+              disabled={true}>
+              <Text style={styles.revealButtonText}>
+                Reveal code
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={styles.pairingInstruction}>
+            Enter this code in the mobile app → Settings → Account Pairing
+          </Text>
+        </View>
+      </View>
+
       <Text style={styles.title}>Paired Device</Text>
 
       {/* <Pressable style={styles.pairButton}>
@@ -126,9 +172,111 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
+  instructionTitle: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#111827',
+    alignSelf: 'flex-start',
+    marginBottom: 16,
+  },
+  stepCard: {
+    width: '100%',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  stepLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 12,
+  },
+  stepContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  desktopImage: {
+    width: 84,
+    height: 84,
+    marginBottom: 2,
+  },
+  stepText: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#108f6f',
+    textAlign: 'center',
+    marginTop: 12,
+    lineHeight: 20,
+  },
+  boldStepText: {
+    fontWeight: '600',
+  },
+  pairingCard: {
+    width: '100%',
+  },
+  pairingTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#108f6f',
+    marginBottom: 8,
+  },
+  pairingDivider: {
+    height: 1,
+    backgroundColor: Colors.border,
+    marginBottom: 16,
+  },
+  codeDisplayContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 12,
+    marginBottom: 12,
+  },
+  codeDisplay: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  hiddenCodeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  codeDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#111827',
+  },
+  revealedCode: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111827',
+    letterSpacing: 4,
+  },
+  revealButton: {
+    backgroundColor: '#F3F4F6',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  revealButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#108f6f',
+  },
+  pairingInstruction: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#108f6f',
+    lineHeight: 20,
+  },
   title: {
     fontSize: 16,
     fontWeight: '600',
+    marginTop: 8,
     marginBottom: 12,
   },
 
