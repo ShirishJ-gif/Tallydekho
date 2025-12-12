@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
@@ -160,15 +161,17 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingHorizontal: 10,
     marginBottom: 12,
-    paddingVertical: 6,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 6,
+    minHeight: Platform.OS === 'ios' ? 50 : undefined,
   },
   searchIcon: {
     marginRight: 8,
   },
   searchInput: {
     flex: 1,
-    fontSize: 15,
+    fontSize: Platform.OS === 'ios' ? 16 : 15,
     color: '#222',
+    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
   },
   toggleRow: {
     flexDirection: 'row',

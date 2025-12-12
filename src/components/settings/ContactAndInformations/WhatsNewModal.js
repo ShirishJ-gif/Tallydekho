@@ -4,14 +4,11 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Modal,
-  Dimensions,
+  ScrollView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Colors from '../../../utils/Colors';
-import {CustomBottomButton} from '../../common';
-
-const {width} = Dimensions.get('window');
+import CustomAnimatedModal from '../../common/CustomAnimatedModal';
 
 const WhatsNewModal = ({visible, onClose}) => {
   const newFeatures = [
@@ -38,78 +35,65 @@ const WhatsNewModal = ({visible, onClose}) => {
   ];
 
   return (
-    <>
-      <Modal
-        visible={visible}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={onClose}>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.title}>What's New?</Text>
-              <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                <Ionicons name="close" size={24} color="#6B7280" />
-              </TouchableOpacity>
-            </View>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      showCloseButton={false}
+      scrollable={true}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.title}>What's New?</Text>
+        <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+          <Ionicons name="close" size={24} color="#6B7280" />
+        </TouchableOpacity>
+      </View>
 
-            {/* App Info */}
-            <View style={styles.appInfo}>
-              <View style={styles.logoContainer}>
-                <View style={styles.logo}>
-                  <View style={styles.logoCheckmark1} />
-                  <View style={styles.logoCheckmark2} />
-                </View>
-              </View>
-              <Text style={styles.appName}>Tally Dekho</Text>
-              <Text style={styles.version}>Version : 3.7.2 (build 257)</Text>
-              <Text style={styles.releaseDate}>05 Jul 25</Text>
-            </View>
-
-            {/* Features List */}
-            <View style={styles.featuresContainer}>
-              {newFeatures.map((feature, index) => (
-                <View key={index} style={styles.featureItem}>
-                  <View style={styles.checkmarkContainer}>
-                    <Ionicons name="checkmark" size={16} color="#10B981" />
-                  </View>
-                  <View style={styles.featureContent}>
-                    <Text style={styles.featureTitle}>{feature.title}</Text>
-                    <Text style={styles.featureDescription}>
-                      {feature.description}
-                    </Text>
-                  </View>
-                </View>
-              ))}
-            </View>
+      {/* App Info */}
+      <View style={styles.appInfo}>
+        <View style={styles.logoContainer}>
+          <View style={styles.logo}>
+            <View style={styles.logoCheckmark1} />
+            <View style={styles.logoCheckmark2} />
           </View>
         </View>
-        <CustomBottomButton buttonText="Close" onPress={onClose} />
-      </Modal>
-    </>
+        <Text style={styles.appName}>Tally Dekho</Text>
+        <Text style={styles.version}>Version : 3.7.2 (build 257)</Text>
+        <Text style={styles.releaseDate}>05 Jul 25</Text>
+      </View>
+
+      {/* Features List */}
+      <View style={styles.featuresContainer}>
+        {newFeatures.map((feature, index) => (
+          <View key={index} style={styles.featureItem}>
+            <View style={styles.checkmarkContainer}>
+              <Ionicons name="checkmark" size={16} color="#10B981" />
+            </View>
+            <View style={styles.featureContent}>
+              <Text style={styles.featureTitle}>{feature.title}</Text>
+              <Text style={styles.featureDescription}>
+                {feature.description}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+
+      {/* Close Button */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity style={styles.closeButtonStyle} onPress={onClose}>
+          <Text style={styles.closeButtonText}>Close</Text>
+        </TouchableOpacity>
+      </View>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: '#F7FAFC',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    padding: 12,
-    width: '100%',
-    maxHeight: '75%',
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingVertical: 8,
     marginBottom: 10,
   },
   title: {
@@ -198,6 +182,22 @@ const styles = StyleSheet.create({
     color: '#494D58',
     fontWeight: '400',
     lineHeight: 20,
+  },
+  buttonContainer: {
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  closeButtonStyle: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  closeButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

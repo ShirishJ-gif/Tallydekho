@@ -1,17 +1,18 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   ScrollView,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 
 const EditStockModal = ({visible, onClose, product, onSave}) => {
@@ -83,83 +84,79 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
     // Simulate API call
     setTimeout(() => {
       setSaveState('saved');
-      setTimeout(() => {
-        setSaveState('save');
-        onSave({
-          productId: product?.id,
-          adjustmentQuantity: quantity,
-          adjustmentReason,
-          referenceNote: referenceNote === '-' ? '' : referenceNote,
-          warehouse,
-          binRack,
-          batchSerial,
-          currentQuantity,
-        });
 
-        // Reset form
-        setAdjustmentQuantity('0');
-        setAdjustmentReason('Damage');
-        setReferenceNote('-');
-        setWarehouse('Deltamas Logistics Center');
-        setBinRack('');
-        setBatchSerial('');
-        setCurrentQuantity('0');
-        onClose();
-      }, 2000);
+      const saveData = {
+        productId: product?.id,
+        adjustmentQuantity: quantity,
+        adjustmentReason,
+        referenceNote: referenceNote === '-' ? '' : referenceNote,
+        warehouse,
+        binRack,
+        batchSerial,
+        currentQuantity,
+      };
+
+      // Keep saved state visible for 1.5 seconds, then save (parent will close with animation)
+      setTimeout(() => {
+        onSave(saveData); // Parent will close modal, triggering animation
+        // Reset form and state after a delay to allow animation to complete
+        setTimeout(() => {
+          setSaveState('save');
+          setAdjustmentQuantity('0');
+          setAdjustmentReason('Damage');
+          setReferenceNote('-');
+          setWarehouse('Deltamas Logistics Center');
+          setBinRack('');
+          setBatchSerial('');
+          setCurrentQuantity('0');
+        }, 300);
+      }, 1500);
     }, 1500);
   };
 
-  const handleClose = () => {
-    // Reset form on close
-    setAdjustmentQuantity('0');
-    setAdjustmentReason('Damage');
-    setReferenceNote('-');
-    setWarehouse('Deltamas Logistics Center');
-    setBinRack('');
-    setBatchSerial('');
-    setCurrentQuantity('0');
-    onClose();
-  };
-
-  const handleOutsidePress = () => {
-    onClose();
-  };
+  const handleClose = useCallback(() => {
+    if (saveState !== 'saving') {
+      // Reset form on close
+      setAdjustmentQuantity('0');
+      setAdjustmentReason('Damage');
+      setReferenceNote('-');
+      setWarehouse('Deltamas Logistics Center');
+      setBinRack('');
+      setBatchSerial('');
+      setCurrentQuantity('0');
+      setSaveState('save');
+      onClose();
+    }
+  }, [onClose, saveState]);
 
   if (!product) return null;
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={handleClose}
-      statusBarTranslucent={true}
-      hardwareAccelerated={true}>
-      <TouchableOpacity
-        style={ModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={handleOutsidePress}>
+      onClose={handleClose}
+      showCloseButton={false}
+      scrollable={true}
+      maxHeight={'82%'}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={ModalStyles.header}>
+        <Text style={ModalStyles.headerTitle}>Edit Stock</Text>
         <TouchableOpacity
-          style={ModalStyles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={ModalStyles.header}>
-            <Text style={ModalStyles.headerTitle}>Edit Stock</Text>
-            <TouchableOpacity
-              onPress={handleClose}
-              style={ModalStyles.closeButton}>
-              <Feather name="x" size={24} color="#666" />
-            </TouchableOpacity>
-          </View>
+          onPress={handleClose}
+          style={ModalStyles.closeButton}
+          disabled={saveState === 'saving'}>
+          <Feather name="x" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
 
-          <ScrollView
-            style={ModalStyles.content}
-            contentContainerStyle={ModalStyles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            bounces={true}
-            scrollEventThrottle={32}>
+      <ScrollView
+        style={ModalStyles.content}
+        contentContainerStyle={ModalStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        bounces={true}
+        scrollEventThrottle={32}>
             {/* Product Information */}
             <View style={ModalStyles.itemCard}>
               <View style={ModalStyles.itemInfo}>
@@ -334,21 +331,62 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                 numberOfLines={3}
               />
             </View>
-          </ScrollView>
+      </ScrollView>
 
-          {/* Save Button */}
-          <CustomBottomButtons
-            onSave={handleSave}
-            saveState={saveState}
-            saveButtonText="Save Adjustment"
-            savingText="Saving..."
-            savedText="Adjustment Done"
-            showCancel={false}
-          />
+      {/* Save Button */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[
+            styles.saveButton,
+            saveState === 'saving' && styles.savingButton,
+            saveState === 'saved' && styles.savedButton,
+          ]}
+          onPress={handleSave}
+          disabled={saveState === 'saving'}>
+          {saveState === 'saving' ? (
+            <>
+              <ActivityIndicator size="small" color={Colors.white} />
+              <Text style={styles.saveButtonText}>Saving...</Text>
+            </>
+          ) : saveState === 'saved' ? (
+            <>
+              <Icon name="check" size={16} color={Colors.white} />
+              <Text style={styles.saveButtonText}>Adjustment Done</Text>
+            </>
+          ) : (
+            <Text style={styles.saveButtonText}>Save Adjustment</Text>
+          )}
         </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+      </View>
+    </CustomAnimatedModal>
   );
 };
+
+const styles = StyleSheet.create({
+  buttonContainer: {
+    flexDirection: 'column',
+    gap: 8,
+  },
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  savingButton: {
+    backgroundColor: '#059669',
+  },
+  savedButton: {
+    backgroundColor: '#059669',
+  },
+  saveButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
 
 export default EditStockModal;

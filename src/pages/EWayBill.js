@@ -7,8 +7,9 @@ import {
   TextInput,
   Alert,
   Platform,
+  ScrollView,
 } from 'react-native';
-import {SwipeListView} from 'react-native-swipe-list-view';
+import {SwipeRow} from 'react-native-swipe-list-view';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
@@ -22,6 +23,7 @@ const EWayBillScreen = ({navigation}) => {
   const [selectedFY, setSelectedFY] = useState('FY 2025-26');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [searchText, setSearchText] = useState('');
+  const [selectedItems, setSelectedItems] = useState([]);
 
   const [listData, setListData] = useState([
     {
@@ -156,56 +158,82 @@ const EWayBillScreen = ({navigation}) => {
     console.log('Card pressed:', card.title);
   };
 
-  const renderItem = ({item}) => (
-    <View style={styles.billCard}>
-      <View style={styles.billHeader}>
-        <View style={styles.billLeft}>
-          <Text style={styles.invoiceNumber}>{item.invoiceNumber}</Text>
-          <View style={styles.billContentRow}>
-            <View style={styles.statusIcon}>
-              <Feather name="arrow-down-left" size={16} color="#16C47F" />
-            </View>
-            <View style={styles.billInfo}>
-              <Text style={styles.companyName}>{item.companyName}</Text>
-              <Text style={styles.timestamp}>
-                {item.timestamp} {item.status}
-              </Text>
-            </View>
-            <View style={styles.billRight}>
-              <Text style={styles.date}>{item.date}</Text>
-              <Text style={styles.ewayBillNumber}>{item.ewayBillNumber}</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-    </View>
-  );
+  const toggleItemSelection = key => {
+    setSelectedItems(prev =>
+      prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key],
+    );
+  };
 
-  const renderHiddenItem = ({item}) => (
-    <View style={styles.rowBack}>
-      <TouchableOpacity
-        style={[styles.backBtn, styles.backLeftBtn]}
-        onPress={() => handleExtendValidity(item.key)}
-        disabled={!item.canExtend}>
-        <View style={styles.actionButton}>
-          <View style={styles.iconContainer}>
-            <Feather name="calendar" size={20} color="#6F7C97" />
+  const handleLongPress = key => {
+    if (!selectedItems.includes(key)) {
+      toggleItemSelection(key);
+    }
+  };
+
+  const handleTap = key => {
+    if (selectedItems.length > 0) {
+      toggleItemSelection(key);
+    }
+  };
+
+  const renderBillCard = item => {
+    const isSelected = selectedItems.includes(item.key);
+
+    return (
+      <CommonCardRenderer
+        key={item.key}
+        item={item}
+        isSelected={isSelected}
+        onPress={handleTap}
+        onLongPress={handleLongPress}
+        renderHiddenRow={() => (
+          <View style={styles.rowBack}>
+            <TouchableOpacity
+              style={[styles.backBtn, styles.backLeftBtn]}
+              onPress={() => handleExtendValidity(item.key)}
+              disabled={!item.canExtend}>
+              <View style={styles.actionButton}>
+                <View style={styles.iconContainer}>
+                  <Feather name="calendar" size={20} color="#6F7C97" />
+                </View>
+                <Text style={styles.backTextWhite}>Extend Validity</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.backBtn, styles.backRightBtn]}
+              onPress={() => handleCancel(item.key)}>
+              <View style={styles.actionButton}>
+                <View style={styles.iconContainer}>
+                  <Feather name="x-circle" size={20} color="#FF3B30" />
+                </View>
+                <Text style={styles.backTextWhite}>Cancel</Text>
+              </View>
+            </TouchableOpacity>
           </View>
-          <Text style={styles.backTextWhite}>Extend Validity</Text>
-        </View>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={[styles.backBtn, styles.backRightBtn]}
-        onPress={() => handleCancel(item.key)}>
-        <View style={styles.actionButton}>
-          <View style={styles.iconContainer}>
-            <Feather name="x-circle" size={20} color="#FF3B30" />
+        )}>
+        <View style={styles.billHeader}>
+          <View style={styles.billLeft}>
+            <Text style={styles.invoiceNumber}>{item.invoiceNumber}</Text>
+            <View style={styles.billContentRow}>
+              <View style={styles.statusIcon}>
+                <Feather name="arrow-down-left" size={16} color="#16C47F" />
+              </View>
+              <View style={styles.billInfo}>
+                <Text style={styles.companyName}>{item.companyName}</Text>
+                <Text style={styles.timestamp}>
+                  {item.timestamp} {item.status}
+                </Text>
+              </View>
+              <View style={styles.billRight}>
+                <Text style={styles.date}>{item.date}</Text>
+                <Text style={styles.ewayBillNumber}>{item.ewayBillNumber}</Text>
+              </View>
+            </View>
           </View>
-          <Text style={styles.backTextWhite}>Cancel</Text>
         </View>
-      </TouchableOpacity>
-    </View>
-  );
+      </CommonCardRenderer>
+    );
+  };
 
   const ListHeaderComponent = useMemo(
     () => (
@@ -241,21 +269,63 @@ const EWayBillScreen = ({navigation}) => {
         {ListHeaderComponent}
         <FinancialMetricsSection cards={Cards} onCardPress={CardPress} />
 
-        <SwipeListView
-          removeClippedSubviews={false}
-          data={filteredData} // 🔑 use filteredData instead of listData
-          keyExtractor={item => item.key}
-          renderItem={renderItem}
-          renderHiddenItem={renderHiddenItem}
-          leftOpenValue={145}
-          rightOpenValue={-145}
-          contentContainerStyle={styles.listContainer}
+        <ScrollView
+          style={styles.scrollView}
           showsVerticalScrollIndicator={false}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-        />
+          contentContainerStyle={styles.scrollContent}>
+          {filteredData.map(renderBillCard)}
+        </ScrollView>
       </View>
-      <CustomBottomButton buttonText="Share" />
+      {selectedItems.length > 0 && <CustomBottomButton buttonText="Share" />}
     </>
+  );
+};
+
+// Common card renderer component
+const CommonCardRenderer = ({
+  item,
+  isSelected,
+  onPress,
+  onLongPress,
+  renderHiddenRow,
+  children,
+}) => {
+  const [showBackRow, setShowBackRow] = useState(false);
+
+  return (
+    <SwipeRow
+      key={item.key}
+      leftOpenValue={155}
+      rightOpenValue={-145}
+      disableLeftSwipe={false}
+      disableRightSwipe={false}
+      onRowOpen={() => {
+        setTimeout(() => setShowBackRow(true), 200);
+      }}
+      onRowClose={() => setShowBackRow(false)}>
+      {/* Hidden row (only visible after 200ms of swiping) */}
+      {showBackRow ? (
+        renderHiddenRow ? (
+          renderHiddenRow()
+        ) : (
+          <View style={{flex: 1, backgroundColor: 'transparent'}} />
+        )
+      ) : (
+        <View style={{flex: 1, backgroundColor: 'transparent'}} />
+      )}
+
+      {/* Visible card */}
+      <TouchableOpacity
+        style={[
+          styles.billCard,
+          isSelected && {borderColor: '#10B981', borderWidth: 1},
+        ]}
+        onPress={() => onPress(item.key)}
+        onLongPress={() => onLongPress(item.key)}
+        activeOpacity={0.8}>
+        {children}
+      </TouchableOpacity>
+    </SwipeRow>
   );
 };
 
@@ -264,7 +334,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
   },
-  listContainer: {
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingHorizontal: 12,
     paddingBottom: 10,
   },
   filtersSection: {
@@ -292,12 +366,12 @@ const styles = StyleSheet.create({
   },
   billCard: {
     backgroundColor: '#FFFFFF',
-    marginHorizontal: 12,
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 12,
     padding: 12,
-    marginTop: 8,
+   
+    marginTop:8
   },
   billLeft: {
     flexDirection: 'column',
@@ -350,9 +424,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '500',
     color: '#667085',
-  },
-  separator: {
-    height: 1,
   },
   rowBack: {
     alignItems: 'center',

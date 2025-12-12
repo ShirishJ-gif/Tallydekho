@@ -6,6 +6,9 @@ import {
   StyleSheet,
   ScrollView,
   Image,
+  Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
@@ -37,8 +40,24 @@ const LicenseScreen = () => {
     });
   };
 
-  const handleBuyCredit = () => {
-    setIsBuyCreditModalVisible(true);
+  const handleBuyCredit = async () => {
+    if (Platform.OS === 'ios') {
+      // For iOS, open website
+      const url = 'https://www.tallydekho.com/tally-pricing-plans.html'; // Replace with your actual URL
+      try {
+        const supported = await Linking.canOpenURL(url);
+        if (supported) {
+          await Linking.openURL(url);
+        } else {
+          Alert.alert('Error', 'Cannot open the website');
+        }
+      } catch (error) {
+        Alert.alert('Error', 'Failed to open website');
+      }
+    } else {
+      // For Android, show modal
+      setIsBuyCreditModalVisible(true);
+    }
   };
 
   const closeBuyCreditModal = () => {
@@ -168,14 +187,16 @@ const LicenseScreen = () => {
         </View>
       </ScrollView>
 
-      {/* Buy Credit Modal */}
-      <BuyCreditModal
-        visible={isBuyCreditModalVisible}
-        onClose={closeBuyCreditModal}
-        selectedCreditOption={selectedCreditOption}
-        onCreditOptionSelect={handleCreditOptionSelect}
-        onBuyNow={handleBuyNow}
-      />
+      {/* Buy Credit Modal - Only show on Android */}
+      {Platform.OS === 'android' && (
+        <BuyCreditModal
+          visible={isBuyCreditModalVisible}
+          onClose={closeBuyCreditModal}
+          selectedCreditOption={selectedCreditOption}
+          onCreditOptionSelect={handleCreditOptionSelect}
+          onBuyNow={handleBuyNow}
+        />
+      )}
 
       {/* Multi User Access Modal */}
       <MultiUserAccessModal

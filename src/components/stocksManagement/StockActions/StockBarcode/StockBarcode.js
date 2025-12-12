@@ -9,6 +9,7 @@ import {
   FlatList,
   Modal,
   Alert,
+  Platform,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
@@ -371,14 +372,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 4,
+    minHeight: Platform.OS === 'ios' ? 50 : undefined,
     gap: 12,
   },
 
   searchInput: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#111111',
+    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
   },
 
   // Product List

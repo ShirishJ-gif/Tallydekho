@@ -7,6 +7,7 @@ import {
   ScrollView,
   FlatList,
   TextInput,
+  Platform,
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
@@ -217,15 +218,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 4,
     borderWidth: 1,
     borderColor: Colors.border,
+    minHeight: Platform.OS === 'ios' ? 50 : undefined,
   },
   searchTextInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: Platform.OS === 'ios' ? 16 : 16,
     color: '#333',
     marginLeft: 12,
+    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
   },
   stockItem: {
     flexDirection: 'row',

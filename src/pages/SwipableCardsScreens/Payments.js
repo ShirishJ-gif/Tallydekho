@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, StyleSheet, Text} from 'react-native';
 import Colors from '../../utils/Colors';
 import {
@@ -14,6 +14,8 @@ import {Icons} from '../../utils/Icons';
 const Payments = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('All');
+  const scrollViewRef = useRef(null);
+  const recentPaymentSectionRef = useRef(null);
 
   // Mock data for recent payments
   const receivablesCards = [
@@ -230,6 +232,20 @@ const getFilteredPayments = () => {
 };
 
   const filteredPayments = getFilteredPayments();
+  const [recentPaymentY, setRecentPaymentY] = useState(0);
+
+  // Auto-scroll to Recent Payment section when filter changes and there's data
+  useEffect(() => {
+    if (filteredPayments.length > 0 && recentPaymentY > 0 && scrollViewRef.current) {
+      // Use setTimeout to ensure the layout is complete before scrolling
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: recentPaymentY - 20, // Offset by 20px for better visibility
+          animated: true,
+        });
+      }, 200);
+    }
+  }, [selectedTimeFilter, selectedCategoryFilter, filteredPayments.length, recentPaymentY]);
 
   const handleCardPress = card => {
     // Handle card press if needed
@@ -245,7 +261,10 @@ const getFilteredPayments = () => {
         />
       </View>
 
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        ref={scrollViewRef}
+        style={styles.container} 
+        showsVerticalScrollIndicator={false}>
         <View style={{padding: 12}}>
           {/* Daily Outflow Chart */}
           <DailyOutflowChart />
@@ -264,7 +283,14 @@ const getFilteredPayments = () => {
             />
           </View>
 
-          <View style={styles.recentPaymentSection}>
+          <View 
+            ref={recentPaymentSectionRef}
+            style={styles.recentPaymentSection}
+            onLayout={(event) => {
+              const {y} = event.nativeEvent.layout;
+              // Y is relative to parent View, add padding to get absolute position
+              setRecentPaymentY(y + 12);
+            }}>
             <Text style={styles.recentPaymentTitle}>Recent Payment</Text>
 
             <TimeFilters

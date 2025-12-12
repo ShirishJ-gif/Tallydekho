@@ -5,12 +5,13 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 
 const AddNewItemModal = ({visible, onClose, onSave}) => {
@@ -55,26 +56,48 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
     // Simulate API call
     setTimeout(() => {
       setSaveState('saved');
+
+      const newItemData = {
+        group,
+        productName,
+        unitOfMeasure,
+        taxRate,
+        purchasePrice,
+        warehousePlacement,
+        quantity,
+        defaultSalePrice,
+        expiryDate,
+        batchNumber,
+        generateBarcode,
+        itemNameChecked,
+        skuChecked,
+        salePriceChecked,
+      };
+
+      // Keep saved state visible for 1.5 seconds, then save (parent will close with animation)
       setTimeout(() => {
-        setSaveState('save');
-        console.log('New item data:', {
-          group,
-          productName,
-          unitOfMeasure,
-          taxRate,
-          purchasePrice,
-          warehousePlacement,
-          quantity,
-          defaultSalePrice,
-          expiryDate,
-          batchNumber,
-          generateBarcode,
-          itemNameChecked,
-          skuChecked,
-          salePriceChecked,
-        });
-        onSave();
-      }, 2000);
+        console.log('New item data:', newItemData);
+        onSave(); // Parent will close modal, triggering animation
+        // Reset state after a delay to allow animation to complete
+        setTimeout(() => {
+          setSaveState('save');
+          // Reset form
+          setGroup('');
+          setProductName('');
+          setUnitOfMeasure('');
+          setTaxRate('');
+          setPurchasePrice('');
+          setWarehousePlacement('Deltamas Logistics Center');
+          setQuantity('');
+          setDefaultSalePrice('');
+          setExpiryDate('01/02/2025');
+          setBatchNumber('');
+          setGenerateBarcode(true);
+          setItemNameChecked(true);
+          setSkuChecked(false);
+          setSalePriceChecked(false);
+        }, 300);
+      }, 1500);
     }, 1500);
   }, [
     group,
@@ -94,62 +117,53 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
     onSave,
   ]);
 
-  const handleOutsidePress = useCallback(() => {
-    onClose();
-  }, [onClose]);
-
   const handleClose = useCallback(() => {
-    // Reset form on close
-    setGroup('');
-    setProductName('');
-    setUnitOfMeasure('');
-    setTaxRate('');
-    setPurchasePrice('');
-    setWarehousePlacement('Deltamas Logistics Center');
-    setQuantity('');
-    setDefaultSalePrice('');
-    setExpiryDate('01/02/2025');
-    setBatchNumber('');
-    setGenerateBarcode(true);
-    setItemNameChecked(true);
-    setSkuChecked(false);
-    setSalePriceChecked(false);
-    onClose();
-  }, [onClose]);
+    if (saveState !== 'saving') {
+      // Reset form on close
+      setGroup('');
+      setProductName('');
+      setUnitOfMeasure('');
+      setTaxRate('');
+      setPurchasePrice('');
+      setWarehousePlacement('Deltamas Logistics Center');
+      setQuantity('');
+      setDefaultSalePrice('');
+      setExpiryDate('01/02/2025');
+      setBatchNumber('');
+      setGenerateBarcode(true);
+      setItemNameChecked(true);
+      setSkuChecked(false);
+      setSalePriceChecked(false);
+      setSaveState('save');
+      onClose();
+    }
+  }, [onClose, saveState]);
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={handleClose}
-      statusBarTranslucent={true}
-      hardwareAccelerated={true}>
-      <TouchableOpacity
-        style={ModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={handleOutsidePress}>
+      onClose={handleClose}
+      showCloseButton={false}
+      scrollable={true}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={ModalStyles.header}>
+        <Text style={ModalStyles.headerTitle}>Add New Item</Text>
         <TouchableOpacity
-          style={ModalStyles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={ModalStyles.header}>
-            <Text style={ModalStyles.headerTitle}>Add New Item</Text>
-            <TouchableOpacity
-              style={ModalStyles.closeButton}
-              onPress={handleClose}>
-              <Feather name="x" size={24} color="#666" />
-            </TouchableOpacity>
-          </View>
+          style={ModalStyles.closeButton}
+          onPress={handleClose}
+          disabled={saveState === 'saving'}>
+          <Feather name="x" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
 
-          <ScrollView
-            style={ModalStyles.content}
-            contentContainerStyle={ModalStyles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            bounces={true}
-            scrollEventThrottle={32}>
+      <ScrollView
+        style={ModalStyles.content}
+        contentContainerStyle={ModalStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        bounces={true}
+        scrollEventThrottle={32}>
             {/* Group */}
             <View style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
@@ -463,21 +477,62 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
                 </View>
               </View>
             </View>
-          </ScrollView>
+      </ScrollView>
 
-          {/* Action Buttons */}
-          <CustomBottomButtons
-            onSave={handleSave}
-            saveState={saveState}
-            saveButtonText="Save"
-            savingText="Saving..."
-            savedText="Saved"
-            showCancel={false}
-          />
+      {/* Action Buttons */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[
+            styles.saveButton,
+            saveState === 'saving' && styles.savingButton,
+            saveState === 'saved' && styles.savedButton,
+          ]}
+          onPress={handleSave}
+          disabled={saveState === 'saving'}>
+          {saveState === 'saving' ? (
+            <>
+              <ActivityIndicator size="small" color={Colors.white} />
+              <Text style={styles.saveButtonText}>Saving...</Text>
+            </>
+          ) : saveState === 'saved' ? (
+            <>
+              <Icon name="check" size={16} color={Colors.white} />
+              <Text style={styles.saveButtonText}>Saved</Text>
+            </>
+          ) : (
+            <Text style={styles.saveButtonText}>Save</Text>
+          )}
         </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+      </View>
+    </CustomAnimatedModal>
   );
 };
+
+const styles = StyleSheet.create({
+  buttonContainer: {
+    flexDirection: 'column',
+    gap: 8,
+  },
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  savingButton: {
+    backgroundColor: '#059669',
+  },
+  savedButton: {
+    backgroundColor: '#059669',
+  },
+  saveButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
 
 export default AddNewItemModal;

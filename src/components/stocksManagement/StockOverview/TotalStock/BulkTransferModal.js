@@ -5,13 +5,14 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   ScrollView,
   Keyboard,
+  ActivityIndicator,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 
 const BulkTransferModal = ({visible, onClose, onTransfer}) => {
@@ -145,19 +146,32 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     // Simulate API call
     setTimeout(() => {
       setTransferState('transferred');
+
+      const transferData = {
+        selectedItems,
+        sourceWarehouse,
+        sourceRack,
+        destinationWarehouse,
+        destinationRack,
+        narration,
+      };
+
+      // Keep transferred state visible for 1.5 seconds, then transfer (parent will close with animation)
       setTimeout(() => {
-        setTransferState('transfer');
-        console.log('Bulk transfer data:', {
-          selectedItems,
-          sourceWarehouse,
-          sourceRack,
-          destinationWarehouse,
-          destinationRack,
-          narration,
-        });
-        onTransfer();
-        onClose();
-      }, 2000);
+        console.log('Bulk transfer data:', transferData);
+        onTransfer(); // Parent will close modal, triggering animation
+        // Reset state after a delay to allow animation to complete
+        setTimeout(() => {
+          setTransferState('transfer');
+          setSourceWarehouse('');
+          setSourceRack('');
+          setDestinationWarehouse('Deltamas Logistics Center');
+          setDestinationRack('');
+          setNarration('');
+          setSelectedItems([]);
+          setSearchQuery('');
+        }, 300);
+      }, 1500);
     }, 1500);
   }, [
     selectedItems,
@@ -170,23 +184,19 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     onClose,
   ]);
 
-  const handleOutsidePress = useCallback(() => {
-    // Reset state when closing
-    setTransferState('transfer');
-    onClose();
-  }, [onClose]);
-
   const handleClose = useCallback(() => {
-    setSourceWarehouse('');
-    setSourceRack('');
-    setDestinationWarehouse('Deltamas Logistics Center');
-    setDestinationRack('');
-    setNarration('');
-    setSelectedItems([]);
-    setSearchQuery('');
-    setTransferState('transfer'); // Reset transfer state
-    onClose();
-  }, [onClose]);
+    if (transferState !== 'transferring') {
+      setSourceWarehouse('');
+      setSourceRack('');
+      setDestinationWarehouse('Deltamas Logistics Center');
+      setDestinationRack('');
+      setNarration('');
+      setSelectedItems([]);
+      setSearchQuery('');
+      setTransferState('transfer'); // Reset transfer state
+      onClose();
+    }
+  }, [onClose, transferState]);
 
   const handleSourceWarehouseChange = useCallback(text => {
     setSourceWarehouse(text);
@@ -227,38 +237,30 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
   }, []);
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={handleClose}
-      statusBarTranslucent={true}
-      hardwareAccelerated={true}>
-      <TouchableOpacity
-        style={ModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={handleOutsidePress}>
+      onClose={handleClose}
+      showCloseButton={false}
+      scrollable={true}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={ModalStyles.header}>
+        <Text style={ModalStyles.headerTitle}>Bulk Transfer</Text>
         <TouchableOpacity
-          style={ModalStyles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={ModalStyles.header}>
-            <Text style={ModalStyles.headerTitle}>Bulk Transfer</Text>
-            <TouchableOpacity
-              style={ModalStyles.closeButton}
-              onPress={handleClose}>
-              <Feather name="x" size={24} color="#666" />
-            </TouchableOpacity>
-          </View>
+          style={ModalStyles.closeButton}
+          onPress={handleClose}
+          disabled={transferState === 'transferring'}>
+          <Feather name="x" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
 
-          <ScrollView
-            style={ModalStyles.content}
-            contentContainerStyle={ModalStyles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            bounces={true}
-            scrollEventThrottle={32}>
+      <ScrollView
+        style={ModalStyles.content}
+        contentContainerStyle={ModalStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        bounces={true}
+        scrollEventThrottle={32}>
             {/* Item Name (SKU) */}
             <View style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
@@ -575,23 +577,64 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                 />
               </View>
             </View>
-          </ScrollView>
+      </ScrollView>
 
-          {/* Action Buttons */}
-          {!isKeyboardVisible && (
-            <CustomBottomButtons
-              onSave={handleTransfer}
-              saveState={transferState}
-              saveButtonText="Transfer"
-              savingText="Transferring..."
-              savedText="Transferred"
-              showCancel={false}
-            />
-          )}
-        </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+      {/* Action Buttons */}
+      {!isKeyboardVisible && (
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            style={[
+              styles.transferButton,
+              transferState === 'transferring' && styles.transferringButton,
+              transferState === 'transferred' && styles.transferredButton,
+            ]}
+            onPress={handleTransfer}
+            disabled={transferState === 'transferring'}>
+            {transferState === 'transferring' ? (
+              <>
+                <ActivityIndicator size="small" color={Colors.white} />
+                <Text style={styles.transferButtonText}>Transferring...</Text>
+              </>
+            ) : transferState === 'transferred' ? (
+              <>
+                <Icon name="check" size={16} color={Colors.white} />
+                <Text style={styles.transferButtonText}>Transferred</Text>
+              </>
+            ) : (
+              <Text style={styles.transferButtonText}>Transfer</Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      )}
+    </CustomAnimatedModal>
   );
 };
+
+const styles = StyleSheet.create({
+  buttonContainer: {
+    flexDirection: 'column',
+    gap: 8,
+  },
+  transferButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  transferringButton: {
+    backgroundColor: '#059669',
+  },
+  transferredButton: {
+    backgroundColor: '#059669',
+  },
+  transferButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+});
 
 export default BulkTransferModal;

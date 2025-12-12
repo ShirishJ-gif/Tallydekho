@@ -9,6 +9,7 @@ import {
   PanResponder,
   TouchableOpacity,
   Alert,
+  Platform,
 } from 'react-native';
 import Svg, {Path, Line, Circle, Text as SvgText, Rect} from 'react-native-svg';
 import * as d3 from 'd3-shape';
@@ -387,13 +388,13 @@ const MovementAnalyticsScreen = () => {
             <Text style={styles.name}>{item.name}</Text>
             <Text style={styles.code}>{item.code}</Text>
           </View>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={styles.favoriteButton}
             onPress={() =>
               Alert.alert('Favorite', `Added ${item.name} to favorites`)
             }>
-            {/* <Feather name="heart" size={18} color="#8F939E" /> */}
-          </TouchableOpacity>
+            <Feather name="heart" size={18} color="#8F939E" />
+          </TouchableOpacity> */}
         </View>
 
         {/* Enhanced Metrics with better visualization */}
@@ -599,7 +600,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 6,
+    minHeight: Platform.OS === 'ios' ? 50 : undefined,
     marginBottom: 8,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -609,8 +611,9 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 14,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#333',
+    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
   },
   clearButton: {
     padding: 4,

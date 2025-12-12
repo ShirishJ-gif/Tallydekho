@@ -6,6 +6,8 @@ import {
   StyleSheet,
   TextInput,
   Modal,
+  Animated,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import OTPModal from './OTPModal';
@@ -19,6 +21,11 @@ const EditEmailModal = ({visible, onClose, currentEmail, onEmailUpdate}) => {
   const [newEmailInput, setNewEmailInput] = useState('');
   const [currentEmailTimer, setCurrentEmailTimer] = useState(0);
   const [newEmailTimer, setNewEmailTimer] = useState(0);
+  
+  // Animation state
+  const [isModalVisible, setIsModalVisible] = useState(visible);
+  const [fadeAnim] = useState(new Animated.Value(0));
+  const [slideAnim] = useState(new Animated.Value(300));
 
   useEffect(() => {
     if (visible && step === 1) {
@@ -63,6 +70,41 @@ const EditEmailModal = ({visible, onClose, currentEmail, onEmailUpdate}) => {
     if (!visible) {
       setCurrentEmailTimer(0);
       setNewEmailTimer(0);
+    }
+  }, [visible]);
+
+  // Animation effect
+  useEffect(() => {
+    if (visible) {
+      setIsModalVisible(true);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.spring(slideAnim, {
+          toValue: 0,
+          tension: 50,
+          friction: 10,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else {
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 300,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsModalVisible(false);
+      });
     }
   }, [visible]);
 
@@ -208,16 +250,30 @@ const EditEmailModal = ({visible, onClose, currentEmail, onEmailUpdate}) => {
     </>
   );
 
+  if (!isModalVisible) return null;
+
   return (
     <>
-      <Modal visible={visible} animationType="slide" transparent>
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            {step === 1 && renderStep1()}
-            {step === 2 && renderStep2()}
-            {step === 3 && renderStep3()}
-          </View>
-        </View>
+      <Modal visible={isModalVisible} animationType="none" transparent onRequestClose={onClose}>
+        <TouchableWithoutFeedback onPress={onClose}>
+          <Animated.View
+            style={[
+              styles.modalOverlay,
+              {opacity: fadeAnim},
+            ]}>
+            <TouchableWithoutFeedback>
+              <Animated.View
+                style={[
+                  styles.modalContent,
+                  {transform: [{translateY: slideAnim}]},
+                ]}>
+                {step === 1 && renderStep1()}
+                {step === 2 && renderStep2()}
+                {step === 3 && renderStep3()}
+              </Animated.View>
+            </TouchableWithoutFeedback>
+          </Animated.View>
+        </TouchableWithoutFeedback>
       </Modal>
 
       {/* OTP Modals */}

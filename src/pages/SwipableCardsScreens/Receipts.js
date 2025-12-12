@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, StyleSheet, Text} from 'react-native';
 import Colors from '../../utils/Colors';
 import {
@@ -14,6 +14,8 @@ import {Icons} from '../../utils/Icons';
 const Receipts = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('7D');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState('All');
+  const scrollViewRef = useRef(null);
+  const recentReceiptSectionRef = useRef(null);
 
   // Receipts-specific cards data - fixed structure to match SwipeableCards expectations
   const receiptsCards = [
@@ -234,6 +236,20 @@ const Receipts = () => {
   };
 
   const filteredReceipts = getFilteredReceipts();
+  const [recentReceiptY, setRecentReceiptY] = useState(0);
+
+  // Auto-scroll to Recent Receipts section when filter changes and there's data
+  useEffect(() => {
+    if (filteredReceipts.length > 0 && recentReceiptY > 0 && scrollViewRef.current) {
+      // Use setTimeout to ensure the layout is complete before scrolling
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: recentReceiptY - 20, // Offset by 20px for better visibility
+          animated: true,
+        });
+      }, 200);
+    }
+  }, [selectedTimeFilter, selectedCategoryFilter, filteredReceipts.length, recentReceiptY]);
 
   // Daily inflow data for receipts (different from payments)
   const dailyInflowData = [18500, 22400, 18900, 35200, 45600, 28900, 32500];
@@ -254,7 +270,10 @@ const Receipts = () => {
         />
       </View>
 
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        ref={scrollViewRef}
+        style={styles.container} 
+        showsVerticalScrollIndicator={false}>
         <View style={{padding: 12}}>
           {/* Daily Inflow Chart */}
           <DailyOutflowChart
@@ -276,7 +295,14 @@ const Receipts = () => {
             />
           </View>
 
-          <View style={styles.recentReceiptSection}>
+          <View 
+            ref={recentReceiptSectionRef}
+            style={styles.recentReceiptSection}
+            onLayout={(event) => {
+              const {y} = event.nativeEvent.layout;
+              // Y is relative to parent View, add padding to get absolute position
+              setRecentReceiptY(y + 12);
+            }}>
             <Text style={styles.recentReceiptTitle}>Recent Receipts</Text>
             <TimeFilters
               selectedFilter={selectedTimeFilter}
@@ -289,7 +315,7 @@ const Receipts = () => {
             <TransactionList transactions={filteredReceipts} type="receipt" />
           </View>
         </View>
-      </ScrollView>.
+      </ScrollView>
     </>
   );
 };

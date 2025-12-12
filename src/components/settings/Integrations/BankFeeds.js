@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
@@ -63,10 +64,9 @@ const BankFeeds = () => {
   ]);
 
   const handleEdit = accountId => {
-    console.log('Edit bank account:', accountId);
     setSelectedAccount(bankAccounts.find(acc => acc.id === accountId));
     setIsEditModalVisible(true);
-    // Close the row after action
+
     if (rowRefs.current[accountId]) {
       rowRefs.current[accountId].closeRow();
     }
@@ -87,14 +87,6 @@ const BankFeeds = () => {
     setSelectedAccount(null);
   };
 
-  const handleDelete = accountId => {
-    console.log('Delete bank account:', accountId);
-    // Close the row after action
-    if (rowRefs.current[accountId]) {
-      rowRefs.current[accountId].closeRow();
-    }
-  };
-
   const handleDeleteAccount = accountToDelete => {
     setBankAccounts(prevAccounts =>
       prevAccounts.filter(acc => acc.id !== accountToDelete.id),
@@ -111,6 +103,7 @@ const BankFeeds = () => {
       ref={ref => {
         if (ref) rowRefs.current[account.id] = ref;
       }}
+      style={{overflow: 'hidden'}}   // FIX for iOS row spacing
       onRowOpen={() => {
         if (
           openRowKey &&
@@ -124,12 +117,9 @@ const BankFeeds = () => {
       onRowClose={() => {
         if (openRowKey === account.id) setOpenRowKey(null);
       }}>
-      {/* Hidden row (swipe actions) */}
-      <View
-        style={[
-          styles.rowBack,
-          account.isPrimary && styles.rowBackWithPrimary,
-        ]}>
+      
+      {/* Hidden row */}
+      <View style={styles.rowBack}>
         <TouchableOpacity
           style={styles.editActionContainer}
           onPress={() => handleEdit(account.id)}>
@@ -140,20 +130,14 @@ const BankFeeds = () => {
         </TouchableOpacity>
       </View>
 
-      {/* Visible row (bank card) */}
+      {/* Visible card */}
       <View style={styles.cardContainer}>
-        {/* {account.isPrimary && (
-          <View style={styles.primaryLabel}>
-            <Ionicons name="star" size={12} color="#10B981" />
-            <Text style={styles.primaryLabelText}>PRIMARY ACCOUNT</Text>
-          </View>
-        )} */}
-
         <LinearGradient
           colors={account.gradientColors}
           style={styles.bankCard}
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}>
+          
           <View style={styles.cardContent}>
             <View style={styles.cardHeader}>
               <View style={styles.bankLabelContainer}>
@@ -185,6 +169,7 @@ const BankFeeds = () => {
               </View>
             </View>
           </View>
+
         </LinearGradient>
       </View>
     </SwipeRow>
@@ -199,10 +184,6 @@ const BankFeeds = () => {
     setIsAddBankModalVisible(false);
   };
 
-  const handleCloseAddBankModal = () => {
-    setIsAddBankModalVisible(false);
-  };
-
   return (
     <>
       <Header
@@ -210,6 +191,7 @@ const BankFeeds = () => {
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
+
       <View style={styles.container}>
         <ScrollView
           style={styles.scrollView}
@@ -218,7 +200,9 @@ const BankFeeds = () => {
           {bankAccounts.map((account, index) => renderBankCard(account, index))}
         </ScrollView>
       </View>
+
       <CustomBottomButton buttonText="Add Bank" onPress={handleAddBank} />
+
       <EditBankModal
         visible={isEditModalVisible}
         onClose={handleCloseModal}
@@ -226,9 +210,10 @@ const BankFeeds = () => {
         onSave={handleSaveAccount}
         onDelete={handleDeleteAccount}
       />
+
       <AddBankModal
         visible={isAddBankModalVisible}
-        onClose={handleCloseAddBankModal}
+        onClose={() => setIsAddBankModalVisible(false)}
         onSave={handleSaveNewBank}
       />
     </>
@@ -244,95 +229,91 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: 16,
+    padding: 12,
     paddingBottom: 20,
+   
   },
+
+  /* FIXED — only this controls spacing */
   cardContainer: {
-    marginBottom: 16,
+   
   },
-  primaryLabel: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#D1FAE5',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    alignSelf: 'flex-start',
-    marginBottom: 8,
-    gap: 6,
-  },
-  primaryLabelText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#10B981',
-  },
+
   bankCard: {
+    marginTop:10,
     borderRadius: 16,
-    padding: 20,
-    minHeight: 140,
+    padding: 12,
+    height: 160,   // unified height for iOS & Android
   },
+
   cardContent: {
     flex: 1,
     justifyContent: 'space-between',
   },
-  cardHeader: {
-    marginBottom: 16,
-  },
+
   bankLabelContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
+
   bankLabel: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
     fontSize: 12,
     fontWeight: '600',
+    includeFontPadding: false,    // FIX for iOS
+    textAlignVertical: 'center',
   },
+
   separator: {
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+    backgroundColor: 'rgba(255,255,255,0.8)',
   },
-  accountInfo: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
+
   accountNumber: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: Colors.white,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
+
   identifier: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: 'rgba(255,255,255,0.9)',
     marginBottom: 4,
+    includeFontPadding: false,
   },
+
   branch: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: 'rgba(255,255,255,0.9)',
+    includeFontPadding: false,
   },
-  accountTypeContainer: {
-    alignSelf: 'flex-end',
-  },
+
   accountType: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
     color: Colors.white,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    marginRight: Platform.OS === 'ios' ? 24 : 0,
     borderRadius: 12,
+    includeFontPadding: false,
+
   },
+
   bottomSection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    marginTop: 'auto',
+    alignItems: 'center',
+    marginBottom: Platform.OS === 'ios' ? 20 : 0
   },
+
   rowBack: {
     flex: 1,
     flexDirection: 'row',
@@ -340,29 +321,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F4F5FA',
     borderRadius: 16,
-    marginBottom: 16,
     paddingRight: 8,
-    paddingVertical: 16,
+    marginTop:10
   },
-  rowBackWithPrimary: {
-    // Remove the extra margin top as it causes alignment issues
-    // The rowBack will naturally align with the card height
-  },
+
   editActionContainer: {
-    flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    // Remove fixed minHeight to allow natural sizing
   },
+
   editActionText: {
     fontSize: 12,
     fontWeight: '600',
     color: '#6B7280',
-    textAlign: 'center',
   },
+
   editIconContainer: {
     width: 40,
     height: 40,

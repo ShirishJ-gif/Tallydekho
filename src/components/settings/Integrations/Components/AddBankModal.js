@@ -5,14 +5,14 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  Modal,
-  ActivityIndicator,
   ScrollView,
   Keyboard,
+  ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const AddBankModal = ({visible, onClose, onSave}) => {
   const [accountNumber, setAccountNumber] = useState('');
@@ -126,157 +126,141 @@ const AddBankModal = ({visible, onClose, onSave}) => {
   }, [onClose, saveState]);
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={handleClose}
-      statusBarTranslucent={true}
-      hardwareAccelerated={true}>
-      <TouchableOpacity
-        style={styles.modalOverlay}
-        activeOpacity={1}
-        onPress={handleClose}>
+      onClose={handleClose}
+      showCloseButton={false}
+      scrollable={true}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Add Bank</Text>
         <TouchableOpacity
-          style={styles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Add Bank</Text>
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={handleClose}
-              disabled={saveState === 'saving'}>
-              <Ionicons name="close" size={24} color="#666" />
-            </TouchableOpacity>
+          style={styles.closeButton}
+          onPress={handleClose}
+          disabled={saveState === 'saving'}>
+          <Ionicons name="close" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Input Fields */}
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="always"
+        bounces={false}
+        scrollEventThrottle={16}
+        removeClippedSubviews={false}
+        nestedScrollEnabled={true}
+        overScrollMode="never"
+        decelerationRate="normal"
+        snapToAlignment="start">
+        <View style={styles.section}>
+          <View style={styles.inputGroup}>
+            <Text style={styles.inputLabel}>Account Number</Text>
+            <TextInput
+              style={[styles.textInput, errors.accountNumber && styles.textInputError]}
+              value={accountNumber}
+              onChangeText={setAccountNumber}
+              placeholder="Enter account number"
+              placeholderTextColor="#8F939E"
+              editable={saveState !== 'saving'}
+            />
+            {errors.accountNumber && (
+              <Text style={styles.errorText}>{errors.accountNumber}</Text>
+            )}
+          </View>
+        </View>
+
+        <View style={styles.inputGroup}>
+          <Text style={styles.inputLabel}>IFSC</Text>
+          <TextInput
+            style={[styles.textInput, errors.ifsc && styles.textInputError]}
+            value={ifsc}
+            onChangeText={setIfsc}
+            placeholder="Enter IFSC"
+            placeholderTextColor="#8F939E"
+            editable={saveState !== 'saving'}
+            autoCapitalize="characters"
+          />
+          {errors.ifsc && <Text style={styles.errorText}>{errors.ifsc}</Text>}
+        </View>
+
+        <View style={styles.rowContainer}>
+          <View style={[styles.inputGroup, styles.halfWidth]}>
+            <Text style={styles.inputLabel}>Bank Name</Text>
+            <TextInput
+              style={[styles.textInput, errors.bankName && styles.textInputError]}
+              value={bankName}
+              onChangeText={setBankName}
+              placeholder="Enter bank name"
+              placeholderTextColor="#8F939E"
+              editable={saveState !== 'saving'}
+            />
+            {errors.bankName && <Text style={styles.errorText}>{errors.bankName}</Text>}
           </View>
 
-          {/* Input Fields */}
-          <ScrollView
-            style={styles.content}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="always"
-            bounces={false}
-            scrollEventThrottle={16}
-            removeClippedSubviews={false}
-            nestedScrollEnabled={true}
-            overScrollMode="never"
-            decelerationRate="normal"
-            snapToAlignment="start">
-            <View style={styles.section}>
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>Account Number</Text>
-                <TextInput
-                  style={[
-                    styles.textInput,
-                    errors.accountNumber && styles.textInputError,
-                  ]}
-                  value={accountNumber}
-                  onChangeText={setAccountNumber}
-                  placeholder="Enter account number"
-                  placeholderTextColor="#8F939E"
-                  editable={saveState !== 'saving'}
-                />
-                {errors.accountNumber && (
-                  <Text style={styles.errorText}>{errors.accountNumber}</Text>
-                )}
-              </View>
-            </View>
-
-            <View style={styles.inputGroup}>
-              <Text style={styles.inputLabel}>IFSC</Text>
-              <TextInput
-                style={[styles.textInput, errors.ifsc && styles.textInputError]}
-                value={ifsc}
-                onChangeText={setIfsc}
-                placeholder="Enter IFSC"
-                placeholderTextColor="#8F939E"
-                editable={saveState !== 'saving'}
-                autoCapitalize="characters"
-              />
-              {errors.ifsc && (
-                <Text style={styles.errorText}>{errors.ifsc}</Text>
-              )}
-            </View>
-
-            <View style={styles.rowContainer}>
-              <View style={[styles.inputGroup, styles.halfWidth]}>
-                <Text style={styles.inputLabel}>Bank Name</Text>
-                <TextInput
-                  style={[
-                    styles.textInput,
-                    errors.bankName && styles.textInputError,
-                  ]}
-                  value={bankName}
-                  onChangeText={setBankName}
-                  placeholder="Enter bank name"
-                  placeholderTextColor="#8F939E"
-                  editable={saveState !== 'saving'}
-                />
-                {errors.bankName && (
-                  <Text style={styles.errorText}>{errors.bankName}</Text>
-                )}
-              </View>
-
-              <View style={[styles.inputGroup, styles.halfWidth]}>
-                <Text style={styles.inputLabel}>Branch</Text>
-                <TextInput
-                  style={[
-                    styles.textInput,
-                    errors.branch && styles.textInputError,
-                  ]}
-                  value={branch}
-                  onChangeText={setBranch}
-                  placeholder="Enter branch"
-                  placeholderTextColor="#8F939E"
-                  editable={saveState !== 'saving'}
-                />
-                {errors.branch && (
-                  <Text style={styles.errorText}>{errors.branch}</Text>
-                )}
-              </View>
-            </View>
-
-            {/* Remove duplicate status indicators - CustomBottomButtons handles this */}
-          </ScrollView>
-
-          {/* Action Buttons */}
-          {!isKeyboardVisible && (
-            <CustomBottomButtons
-              onSave={handleSave}
-              onCancel={handleClose}
-              saveState={saveState}
+          <View style={[styles.inputGroup, styles.halfWidth]}>
+            <Text style={styles.inputLabel}>Branch</Text>
+            <TextInput
+              style={[styles.textInput, errors.branch && styles.textInputError]}
+              value={branch}
+              onChangeText={setBranch}
+              placeholder="Enter branch"
+              placeholderTextColor="#8F939E"
+              editable={saveState !== 'saving'}
             />
-          )}
-        </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+            {errors.branch && <Text style={styles.errorText}>{errors.branch}</Text>}
+          </View>
+        </View>
+      </ScrollView>
+
+      {/* Action Buttons */}
+      {!isKeyboardVisible && (
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            style={[
+              styles.saveButton,
+              saveState === 'saving' && styles.savingButton,
+              saveState === 'saved' && styles.savedButton,
+            ]}
+            onPress={handleSave}
+            disabled={saveState === 'saving'}>
+            {saveState === 'saving' ? (
+              <>
+                <ActivityIndicator size="small" color={Colors.white} />
+                <Text style={styles.saveButtonText}>Saving...</Text>
+              </>
+            ) : saveState === 'saved' ? (
+              <>
+                <Icon name="check" size={16} color={Colors.white} />
+                <Text style={styles.saveButtonText}>Saved</Text>
+              </>
+            ) : (
+              <Text style={styles.saveButtonText}>Save</Text>
+            )}
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.cancelButton}
+            onPress={handleClose}>
+            <Text style={styles.cancelButtonText}>Cancel</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: '#F4F5FA',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    maxHeight: '85%',
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 12,
     paddingVertical: 8,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    marginTop: 8,
   },
   headerTitle: {
     fontSize: 18,
@@ -287,18 +271,16 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   content: {
-    paddingHorizontal: 12,
-    paddingTop: 2,
     paddingBottom: 2,
   },
   scrollContent: {
     paddingBottom: 2, // Add padding to the bottom of the ScrollView content
   },
   section: {
-    marginBottom: 4,
+    marginBottom: 2,
   },
   inputGroup: {
-    marginBottom: 12,
+    marginBottom: 10,
   },
   inputLabel: {
     fontSize: 12,
@@ -330,6 +312,43 @@ const styles = StyleSheet.create({
   },
   halfWidth: {
     width: '48%', // Adjust as needed for the desired width
+  },
+  buttonContainer: {
+    flexDirection: 'column',
+    gap:8
+  },
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  savingButton: {
+    backgroundColor: '#059669',
+  },
+  savedButton: {
+    backgroundColor: '#059669',
+  },
+  saveButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  cancelButton: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  cancelButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#374151',
   },
 });
 

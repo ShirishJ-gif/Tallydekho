@@ -6,6 +6,8 @@ import {
   StyleSheet,
   Modal,
   TextInput,
+  Animated,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -75,6 +77,11 @@ const OTPModal = ({
 }) => {
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
   const [focusedIndex, setFocusedIndex] = useState(0);
+  
+  // Animation state
+  const [isModalVisible, setIsModalVisible] = useState(visible);
+  const [fadeAnim] = useState(new Animated.Value(0));
+  const [slideAnim] = useState(new Animated.Value(300));
 
   useEffect(() => {
     if (visible) {
@@ -82,6 +89,41 @@ const OTPModal = ({
       setFocusedIndex(0);
     }
   }, [visible, otpLength]);
+
+  // Animation effect
+  useEffect(() => {
+    if (visible) {
+      setIsModalVisible(true);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.spring(slideAnim, {
+          toValue: 0,
+          tension: 50,
+          friction: 10,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else {
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 300,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsModalVisible(false);
+      });
+    }
+  }, [visible]);
 
   const handleKeyPress = key => {
     // If the focused index is empty, fill it
@@ -146,14 +188,26 @@ const OTPModal = ({
   const isPrimaryButtonDisabled =
     isPrimaryDisabled || otp.some(digit => digit === '');
 
+  if (!isModalVisible) return null;
+
   return (
     <Modal
-      visible={visible}
+      visible={isModalVisible}
       transparent
-      animationType="slide"
+      animationType="none"
       onRequestClose={onClose}>
-      <View style={styles.overlay}>
-        <View style={styles.modal}>
+      <TouchableWithoutFeedback onPress={onClose}>
+        <Animated.View
+          style={[
+            styles.overlay,
+            {opacity: fadeAnim},
+          ]}>
+          <TouchableWithoutFeedback>
+            <Animated.View
+              style={[
+                styles.modal,
+                {transform: [{translateY: slideAnim}]},
+              ]}>
           {/* Modal Header */}
           <View style={styles.modalHeader}>
             <View style={styles.headerContent}>
@@ -250,8 +304,10 @@ const OTPModal = ({
 
           {/* Numeric Keypad */}
           <Dialpad onKeyPress={handleKeyPress} onBackspace={handleBackspace} />
-        </View>
-      </View>
+            </Animated.View>
+          </TouchableWithoutFeedback>
+        </Animated.View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };

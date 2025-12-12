@@ -76,18 +76,18 @@ const StockSnapshotScreen = ({navigation}) => {
 
   const renderGrandTotal = () => (
     <View style={styles.grandTotalRow}>
-      <View style={[styles.cell, styles.serialCell]}>
+      <View style={[styles.cell, styles.grandTotalCell, styles.serialCell]}>
         <Text style={styles.grandTotalText}>-</Text>
       </View>
-      <View style={[styles.cell, styles.warehouseCell]}>
+      <View style={[styles.cell, styles.grandTotalCell, styles.warehouseCell]}>
         <Text style={styles.grandTotalText}>Grand Total</Text>
       </View>
-      <View style={[styles.cell, styles.valueCell]}>
+      <View style={[styles.cell, styles.grandTotalCell, styles.valueCell]}>
         <Text style={[styles.grandTotalText, styles.valueText]}>
           {grandTotal}
         </Text>
       </View>
-      <View style={[styles.cell, styles.percentageCell]}>
+      <View style={[styles.cell, styles.grandTotalCell, styles.percentageCell]}>
         <Text style={[styles.grandTotalText, styles.percentageText]}>100%</Text>
       </View>
     </View>
@@ -236,6 +236,9 @@ const styles = StyleSheet.create({
   grandTotalRow: {
     flexDirection: 'row',
     backgroundColor: '#F7F9FC',
+  },
+  grandTotalCell: {
+    borderBottomWidth: 0,
   },
   grandTotalText: {
     fontSize: 12,

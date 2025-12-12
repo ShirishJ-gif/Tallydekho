@@ -6,6 +6,8 @@ import {
   StyleSheet,
   TextInput,
   Switch,
+  Alert,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
@@ -17,6 +19,9 @@ import EditPhoneModal from './Components/EditPhoneModal';
 import Colors from '../../../utils/Colors';
 import CustomBottomButton from '../../common/BottomButton';
 import CustomSwitch from '../../common/CustomSwitch';
+import biometricService from '../../../services/security/biometricService';
+import passkeyService from '../../../services/security/passkeyService';
+import screenLockService from '../../../services/security/screenLockService';
 
 const Profile = () => {
   const navigation = useNavigation();
@@ -35,11 +40,20 @@ const Profile = () => {
   const [passkeyModalTimer, setPasskeyModalTimer] = useState(0);
   const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [biometricAvailable, setBiometricAvailable] = useState(false);
+  const [biometricType, setBiometricType] = useState(null);
 
   // Load profile data from AsyncStorage when component mounts
   useEffect(() => {
     loadProfileData();
+    checkBiometricAvailability();
   }, []);
+
+  const checkBiometricAvailability = async () => {
+    const {available, type} = await biometricService.isAvailable();
+    setBiometricAvailable(available);
+    setBiometricType(type);
+  };
 
   const loadProfileData = async () => {
     try {
@@ -196,11 +210,40 @@ const Profile = () => {
     setShowDeleteModal(true);
   };
 
-  const handlePasskeyToggle = value => {
+  const handlePasskeyToggle = async value => {
     if (value && !passkeyEnabled) {
-      setShowPasskeyModal(true);
+      // Check if passkey already exists
+      const hasPasskey = await passkeyService.hasPasskey();
+      if (hasPasskey) {
+        // Passkey exists, just enable it
+        const result = await passkeyService.enablePasskey();
+        if (result.success) {
+          setPasskeyEnabled(true);
+          await AsyncStorage.setItem('profile_passkeyEnabled', 'true');
+          
+          // Enable screen lock
+          await screenLockService.enableScreenLock();
+        } else {
+          Alert.alert('Error', result.error || 'Failed to enable passkey. Please try again.');
+        }
+      } else {
+        // No passkey exists, show modal to create one
+        setShowPasskeyModal(true);
+      }
     } else {
-      setPasskeyEnabled(value);
+      // Disable passkey
+      const result = await passkeyService.disablePasskey();
+      if (result.success) {
+        setPasskeyEnabled(false);
+        await AsyncStorage.setItem('profile_passkeyEnabled', 'false');
+        
+        // Disable screen lock if biometric is also disabled
+        if (!biometricEnabled) {
+          await screenLockService.disableScreenLock();
+        }
+      } else {
+        Alert.alert('Error', 'Failed to disable passkey. Please try again.');
+      }
     }
   };
 
@@ -214,10 +257,54 @@ const Profile = () => {
     console.log('Resend passkey OTP');
   };
 
-  const handleResetPasscode = () => {
+  const handleResetPasscode = async () => {
     // Reset passcode logic here
-    console.log('Reset passcode');
-    setShowPasskeyModal(false);
+    const result = await passkeyService.disablePasskey();
+    if (result.success) {
+      setPasskeyEnabled(false);
+      setShowPasskeyModal(false);
+      Alert.alert('Success', 'Passkey has been reset. You can create a new one.');
+    } else {
+      Alert.alert('Error', 'Failed to reset passkey. Please try again.');
+    }
+  };
+
+  const handleBiometricToggle = async value => {
+    if (value) {
+      // Check if biometric is available
+      if (!biometricAvailable) {
+        Alert.alert(
+          'Biometric Not Available',
+          'Biometric authentication is not available on this device.',
+        );
+        return;
+      }
+
+      // Test biometric authentication
+      const result = await biometricService.authenticate(
+        'Enable biometric authentication',
+      );
+      
+      if (result.success) {
+        setBiometricEnabled(true);
+        await AsyncStorage.setItem('profile_biometricEnabled', 'true');
+        
+        // Enable screen lock if biometric is enabled
+        await screenLockService.enableScreenLock();
+      } else {
+        Alert.alert('Authentication Failed', result.error || 'Biometric authentication failed');
+      }
+    } else {
+      // Disable biometric
+      setBiometricEnabled(false);
+      await AsyncStorage.setItem('profile_biometricEnabled', 'false');
+      
+      // Disable screen lock if both biometric and passkey are disabled
+      const passkeyEnabled = await passkeyService.isPasskeyEnabled();
+      if (!passkeyEnabled) {
+        await screenLockService.disableScreenLock();
+      }
+    }
   };
 
   // Timer countdown for delete modal
@@ -380,19 +467,18 @@ const Profile = () => {
               </View>
             </View>
             <View style={styles.settingRow}>
-              <Text style={styles.settingLabel}>Biometric & screen lock</Text>
+              <View style={styles.settingLabelContainer}>
+                <Text style={styles.settingLabel}>Biometric & screen lock</Text>
+                {biometricAvailable && (
+                  <Text style={styles.settingSubLabel}>
+                    ({biometricService.getBiometricTypeName(biometricType)})
+                  </Text>
+                )}
+              </View>
               <CustomSwitch
                 value={biometricEnabled}
-                onValueChange={value => {
-                  setBiometricEnabled(value);
-                  // Save biometric setting immediately
-                  AsyncStorage.setItem(
-                    'profile_biometricEnabled',
-                    value.toString(),
-                  ).catch(error => {
-                    console.log('Error saving biometric setting:', error);
-                  });
-                }}
+                onValueChange={handleBiometricToggle}
+                disabled={!biometricAvailable}
               />
             </View>
 
@@ -439,11 +525,31 @@ const Profile = () => {
           visible={showPasskeyModal}
           onClose={() => setShowPasskeyModal(false)}
           title="Create A Passkey"
-          subtitle="Enter A 4-Character Passkey"
+          subtitle="Enter A 4-Digit Passkey"
           primaryButtonText="Confirm"
-          onPrimaryPress={otp => {
-            setPasskeyEnabled(true);
-            setShowPasskeyModal(false);
+          onPrimaryPress={async otp => {
+            if (otp.length !== 4 || !/^\d{4}$/.test(otp)) {
+              Alert.alert('Invalid Passkey', 'Please enter a valid 4-digit passkey.');
+              return;
+            }
+
+            const result = await passkeyService.setPasskey(otp);
+            if (result.success) {
+              setPasskeyEnabled(true);
+              await AsyncStorage.setItem('profile_passkeyEnabled', 'true');
+              setShowPasskeyModal(false);
+              
+              // Enable screen lock if biometric is also enabled
+              if (biometricEnabled) {
+                await screenLockService.enableScreenLock();
+              } else {
+                await screenLockService.enableScreenLock();
+              }
+              
+              Alert.alert('Success', 'Passkey created successfully!');
+            } else {
+              Alert.alert('Error', result.error || 'Failed to create passkey. Please try again.');
+            }
           }}
           secondaryButtonText="Reset passcode"
           onSecondaryPress={handleResetPasscode}
@@ -494,7 +600,7 @@ const Profile = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   content: {
     flex: 1,
@@ -570,6 +676,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#8F939E',
     fontWeight: '400',
+  },
+  settingLabelContainer: {
+    flex: 1,
+  },
+  settingSubLabel: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    fontWeight: '400',
+    marginTop: 2,
   },
   successMessage: {
     flexDirection: 'row',

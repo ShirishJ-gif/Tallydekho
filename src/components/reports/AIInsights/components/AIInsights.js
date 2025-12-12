@@ -229,7 +229,9 @@ const AIInsights = () => {
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
+          <View style={{marginBottom:8}}>
           <Text style={styles.cardTitle}>Stock-out Risk</Text>
+          </View>
         </View>
         {stockOutRisk.map((item, index) => (
           <View key={index} style={styles.riskItem}>
@@ -385,7 +387,9 @@ const AIInsights = () => {
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
+          <View style={{marginBottom:8}}>
           <Text style={styles.cardTitle}>Receivables Risk</Text>
+          </View>
         </View>
         <View style={styles.receivablesContainer}>
           <View style={styles.donutContainer}>
@@ -495,7 +499,9 @@ const AIInsights = () => {
     return (
       <View style={styles.card}>
         <View style={styles.cardHeader}>
+          <View style={{marginBottom:8}}>
           <Text style={styles.cardTitle}>Top 3 suppliers</Text>
+          </View>
         </View>
         {topSuppliers.map((supplier, index) => (
           <View key={index} style={styles.supplierItem}>

@@ -41,6 +41,8 @@
 	<string>The app needs microphone access to power the voice features.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>The app uses speech recognition to transcribe your voice commands.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>This app uses Face ID to securely authenticate and unlock the app.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SF-Pro-Display-Black.otf</string>
@@ -84,5 +86,10 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+
+	<key>CFBundleIcons</key>
+	<dict/>
+	<key>XSAppIconAssets</key>
+	<string>AppIcon</string>
 </dict>
 </plist>

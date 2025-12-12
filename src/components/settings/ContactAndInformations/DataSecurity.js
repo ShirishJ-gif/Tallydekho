@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   checkmarkEnabled: {
-    backgroundColor: '#34C759',
+    backgroundColor: '#10B981',
   },
   checkmarkDisabled: {
     backgroundColor: '#fff',

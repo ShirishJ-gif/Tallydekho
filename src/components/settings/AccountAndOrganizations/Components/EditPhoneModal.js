@@ -6,6 +6,8 @@ import {
   StyleSheet,
   TextInput,
   Modal,
+  Animated,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import OTPModal, {Dialpad} from './OTPModal';
@@ -27,6 +29,11 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
   const [currentPhoneToVerify, setCurrentPhoneToVerify] = useState('');
   const [focusedPosition, setFocusedPosition] = useState(-1);
   const [newPhoneFocusedPosition, setNewPhoneFocusedPosition] = useState(-1);
+  
+  // Animation state
+  const [isModalVisible, setIsModalVisible] = useState(visible);
+  const [fadeAnim] = useState(new Animated.Value(0));
+  const [slideAnim] = useState(new Animated.Value(300));
 
   useEffect(() => {
     if (visible) {
@@ -78,6 +85,41 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
     if (!visible) {
       setCurrentPhoneTimer(0);
       setNewPhoneTimer(0);
+    }
+  }, [visible]);
+
+  // Animation effect
+  useEffect(() => {
+    if (visible) {
+      setIsModalVisible(true);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.spring(slideAnim, {
+          toValue: 0,
+          tension: 50,
+          friction: 10,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else {
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 0,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 300,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsModalVisible(false);
+      });
     }
   }, [visible]);
 
@@ -389,20 +431,34 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
     </>
   );
 
+  if (!isModalVisible) return null;
+
   return (
     <>
       <Modal
-        visible={visible}
+        visible={isModalVisible}
         transparent
-        animationType="slide"
+        animationType="none"
         onRequestClose={onClose}>
-        <View style={styles.overlay}>
-          <View style={styles.modal}>
-            {step === 1 && renderStep1()}
-            {step === 2 && renderStep2()}
-            {step === 3 && renderStep3()}
-          </View>
-        </View>
+        <TouchableWithoutFeedback onPress={onClose}>
+          <Animated.View
+            style={[
+              styles.overlay,
+              {opacity: fadeAnim},
+            ]}>
+            <TouchableWithoutFeedback>
+              <Animated.View
+                style={[
+                  styles.modal,
+                  {transform: [{translateY: slideAnim}]},
+                ]}>
+                {step === 1 && renderStep1()}
+                {step === 2 && renderStep2()}
+                {step === 3 && renderStep3()}
+              </Animated.View>
+            </TouchableWithoutFeedback>
+          </Animated.View>
+        </TouchableWithoutFeedback>
       </Modal>
 
       {/* OTP Modals */}

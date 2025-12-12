@@ -25,7 +25,7 @@ const TransactionItem = ({item, type = 'payment'}) => {
       <View style={styles.transactionRight}>
         <Text style={styles.transactionAmount}>{item.amount}</Text>
         <View style={styles.statusIcon}>
-          <Feather name="check" size={12} color="#fff" />
+          <Feather name="check" size={14} color="#fff" />
         </View>
       </View>
     </View>
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: '#34C759',
+    backgroundColor: '#10B981',
     justifyContent: 'center',
     alignItems: 'center',
   },

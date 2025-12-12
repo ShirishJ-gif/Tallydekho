@@ -21,11 +21,11 @@ export const ModalStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 12,
+    // paddingHorizontal: 12,
     paddingVertical: 8,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    marginTop: 8,
+    // marginTop: 8,
   },
   headerTitle: {
     fontSize: 18,
@@ -38,8 +38,8 @@ export const ModalStyles = StyleSheet.create({
 
   // Content Styles
   content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
+ 
+    paddingTop: 1,
   },
   scrollContent: {
     paddingBottom: 20,
@@ -84,7 +84,7 @@ export const ModalStyles = StyleSheet.create({
     height: 50,
   },
   narrationInput: {
-    height: 120,
+    height: 100,
     textAlignVertical: 'top',
     marginBottom: 8,
   },

@@ -40,6 +40,7 @@ const AddProductModal = ({
   const [currency, setCurrency] = useState('INR');
   const [isFlatDiscount, setIsFlatDiscount] = useState(true);
   const [taxAmount, setTaxAmount] = useState('');
+  const [isFlatTax, setIsFlatTax] = useState(true);
 
   const [selectedWarehouse, setSelectedWarehouse] = useState('');
 
@@ -117,7 +118,8 @@ const AddProductModal = ({
     setShowCurrencyDropdown(false);
     setShowProductDropdown(false);
     setFilteredProducts([]);
-    setIsFlatDiscount(false); // If you're toggling between flat/% discount
+    setIsFlatDiscount(true);
+    setIsFlatTax(true);
   };
 
   // Listen for scanned barcode when returning from scanner
@@ -168,11 +170,23 @@ const AddProductModal = ({
         setDiscount(discountStr);
       } else {
         setDiscount('');
-        setIsFlatDiscount(false);
+        setIsFlatDiscount(true);
       }
       
-      // Set tax and unit price
-      setTaxAmount(editingItem.tax || '');
+      // Parse tax (can be "10%" or "10" or flat amount)
+      const taxStr = (editingItem.tax || '').toString();
+      if (taxStr.includes('%')) {
+        setIsFlatTax(false);
+        setTaxAmount(taxStr.replace('%', '').trim());
+      } else if (taxStr) {
+        setIsFlatTax(true);
+        setTaxAmount(taxStr);
+      } else {
+        setTaxAmount('');
+        setIsFlatTax(true);
+      }
+      
+      // Set unit price
       setUnitPrice(editingItem.unitPrice || '');
     } else if (!visible) {
       // Reset when modal closes
@@ -202,19 +216,32 @@ const AddProductModal = ({
   const calculateSubtotal = () => {
     const qtyNum = parseFloat(qty) || 0;
     const priceNum = parseFloat(unitPrice) || 0;
+    const discountNum = parseFloat(discount) || 0;
     const taxNum = parseFloat(taxAmount) || 0;
-
-    const discountStr = (discount ?? '').toString().trim();
-    const discountPercent = parseFloat(discountStr) || 0;
 
     let subtotalValue = qtyNum * priceNum;
 
-    // Always treat discount as percentage
-    const discountAmount = (discountPercent / 100) * subtotalValue;
+    // Calculate discount based on discount toggle (flat or percentage)
+    let discountAmount = 0;
+    if (isFlatDiscount) {
+      // Flat amount for discount
+      discountAmount = discountNum;
+    } else {
+      // Percentage for discount
+      discountAmount = (discountNum / 100) * subtotalValue;
+    }
     subtotalValue -= discountAmount;
 
-    // Add flat tax
-    subtotalValue += taxNum;
+    // Calculate tax based on tax toggle (flat or percentage)
+    let taxAmountCalculated = 0;
+    if (isFlatTax) {
+      // Flat amount for tax
+      taxAmountCalculated = taxNum;
+    } else {
+      // Percentage for tax (apply on amount after discount)
+      taxAmountCalculated = (taxNum / 100) * subtotalValue;
+    }
+    subtotalValue += taxAmountCalculated;
 
     return `₹${subtotalValue.toFixed(2)}`;
   };
@@ -313,11 +340,11 @@ const AddProductModal = ({
         <TouchableOpacity
           style={[InvoicesModalStyles.modalContainer, {flex: 1}]}
           activeOpacity={1}
-          onPress={e => e.stopPropagation()}>
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            style={{flex: 1}}>
-            <View style={InvoicesModalStyles.header}>
+          onPress={e => e.stopPropagation()}> 
+               <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{flex: 1}}>
+           <View style={InvoicesModalStyles.header}>
               <Text style={InvoicesModalStyles.headerTitle}>{header}</Text>
               <TouchableOpacity
                 onPress={onClose}
@@ -325,15 +352,15 @@ const AddProductModal = ({
                 <Icon name="close" color={'#6F7C97'} size={26} />
               </TouchableOpacity>
             </View>
-            <Text style={InvoicesModalStyles.subtext}>
-              Fill The Form For Information
-            </Text>
+        <Text style={InvoicesModalStyles.subtext}>
+          Fill The Form For Information
+        </Text>
 
-            <ScrollView
-              style={[InvoicesModalStyles.content, {marginTop: 4}]}
-              contentContainerStyle={InvoicesModalStyles.scrollContent}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled">
+        <ScrollView
+          style={[InvoicesModalStyles.content, {marginTop: 4}]}
+          contentContainerStyle={InvoicesModalStyles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
               {showBarcodeAbove && (
                 <TouchableOpacity
                   style={styles.barcodeBtn}
@@ -501,14 +528,25 @@ const AddProductModal = ({
               </View>
 
               <Text style={InvoicesModalStyles.label}>Tax</Text>
-              <TextInput
-                placeholder="-"
-                style={InvoicesModalStyles.input}
-                placeholderTextColor="#999"
-                keyboardType="numeric"
-                value={taxAmount}
-                onChangeText={setTaxAmount}
-              />
+              <View style={styles.discountRow}>
+                <TextInput
+                  style={[InvoicesModalStyles.input1, {flex: 1}]}
+                  keyboardType="numeric"
+                  placeholder="20"
+                  placeholderTextColor="#8F939E"
+                  value={taxAmount}
+                  onChangeText={setTaxAmount}
+                />
+                <View style={styles.discountDivider} />
+                <Text style={styles.percentText}>%</Text>
+                <CustomSwitch
+                  value={isFlatTax}
+                  onValueChange={setIsFlatTax}
+                />
+                <Text style={styles.discountLabel}>
+                  {isFlatTax ? 'Flat' : 'Percentage'}
+                </Text>
+              </View>
 
               <View style={styles.subtotalRow}>
                 <Text style={InvoicesModalStyles.label2}>Subtotal</Text>
@@ -529,32 +567,32 @@ const AddProductModal = ({
                   <Icon name="scan" size={20} />
                 </TouchableOpacity>
               )}
-            </ScrollView>
+        </ScrollView>
 
-            {!isKeyboardVisible && (
-              <CustomBottomButton
-                onPress={() => {
-                  const productData = {
-                    productName: productSearch,
-                    logisticsCenter: selectedWarehouse,
-                    qty: qty + unit,
-                    discount: isFlatDiscount ? `${discount}` : `${discount}%`,
-                    tax: taxAmount, // dynamic flat amount
-                    unitPrice: unitPrice,
-                  };
+        {!isKeyboardVisible && (
+          <CustomBottomButton
+            onPress={() => {
+              const productData = {
+                productName: productSearch,
+                logisticsCenter: selectedWarehouse,
+                qty: qty + unit,
+                discount: isFlatDiscount ? `${discount}` : `${discount}%`,
+                tax: isFlatTax ? taxAmount : `${taxAmount}%`,
+                unitPrice: unitPrice,
+              };
 
-                  onSave(productData, editingIndex); // ✅ Call the parent with editing index
-                  resetFields();
-                  onClose(); // ✅ Close the modal
-                }}
-                buttonText={editingItem ? 'Update' : 'Save'}
-                buttonColor="#07624C"
-                textColor="#FFFFFF"
-              />
-            )}
-          </KeyboardAvoidingView>
-        </TouchableOpacity>
-      </TouchableOpacity>
+              onSave(productData, editingIndex); // ✅ Call the parent with editing index
+              resetFields();
+              onClose(); // ✅ Close the modal
+            }}
+            buttonText={editingItem ? 'Update' : 'Save'}
+            buttonColor="#07624C"
+            textColor="#FFFFFF"
+          />
+        )}
+      </KeyboardAvoidingView>
+    </TouchableOpacity>
+    </TouchableOpacity>
     </Modal>
   );
 };

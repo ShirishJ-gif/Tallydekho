@@ -1,17 +1,17 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  Modal,
   TouchableOpacity,
   TextInput,
   ScrollView,
-  TouchableWithoutFeedback,
+  ActivityIndicator,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
 const AddWarehouseModal = ({visible, onClose, onSave}) => {
   const [warehouseCode, setWarehouseCode] = useState('');
@@ -57,15 +57,18 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
     setTimeout(() => {
       setSaveStatus('saved');
 
-      // Call onSave to add warehouse to the list
-      if (onSave) {
-        onSave(newWarehouse);
-      }
-
-      // Reset to 'save' after 2 seconds
+      // Keep saved state visible for 1.5 seconds, then save (parent will close with animation)
       setTimeout(() => {
-        setSaveStatus('save');
-      }, 2000);
+        // Call onSave to add warehouse to the list
+        if (onSave) {
+          onSave(newWarehouse);
+        }
+        // Reset state after a delay to allow animation to complete
+        setTimeout(() => {
+          setSaveStatus('save');
+          resetForm();
+        }, 300);
+      }, 1500);
     }, 1500);
   };
 
@@ -94,40 +97,41 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
     setRacks(racks.filter((_, i) => i !== index));
   };
 
-  const handleCancel = () => {
-    onClose();
-    resetForm();
-  };
+  const handleCancel = useCallback(() => {
+    if (saveStatus !== 'saving') {
+      resetForm();
+      setSaveStatus('save');
+      onClose();
+    }
+  }, [onClose, saveStatus]);
 
   return (
-    <>
-      <Modal
-        visible={visible}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={handleCancel}>
-        <View style={styles.overlay}>
-          <TouchableWithoutFeedback onPress={handleCancel}>
-            <View style={styles.overlayTouchable} />
-          </TouchableWithoutFeedback>
-          <View style={styles.modalContainer}>
-            {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.headerTitle}>Add Warehouse</Text>
-              <TouchableOpacity onPress={handleCancel}>
-                <Feather name="x" size={24} color="#1A1A1A" />
-              </TouchableOpacity>
-            </View>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={handleCancel}
+      showCloseButton={false}
+      scrollable={true}
+      maxHeight={'84%'}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Add Warehouse</Text>
+        <TouchableOpacity
+          onPress={handleCancel}
+          disabled={saveStatus === 'saving'}>
+          <Feather name="x" size={24} color="#1A1A1A" />
+        </TouchableOpacity>
+      </View>
 
-            {/* Content */}
-            <ScrollView
-              style={styles.content}
-              contentContainerStyle={styles.scrollContent}
-              showsVerticalScrollIndicator={false}
-              bounces={false}
-              overScrollMode="never"
-              keyboardShouldPersistTaps="handled"
-              nestedScrollEnabled={true}>
+      {/* Content */}
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+        overScrollMode="never"
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}>
               <View style={styles.formSection}>
                 <View style={styles.inputGroup}>
                   <Text style={styles.label}>Warehouse Code</Text>
@@ -260,36 +264,49 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
                   />
                 </View>
               </View>
-            </ScrollView>
-          </View>
-        </View>
-        <CustomBottomButtons
-          onSave={handleSave}
-          onCancel={handleCancel}
-          saveState={saveStatus}
-        />
-      </Modal>
-    </>
+      </ScrollView>
+
+      {/* Action Buttons */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[
+            styles.saveButton,
+            saveStatus === 'saving' && styles.savingButton,
+            saveStatus === 'saved' && styles.savedButton,
+          ]}
+          onPress={handleSave}
+          disabled={saveStatus === 'saving'}>
+          {saveStatus === 'saving' ? (
+            <>
+              <ActivityIndicator size="small" color={Colors.white} />
+              <Text style={styles.saveButtonText}>Saving...</Text>
+            </>
+          ) : saveStatus === 'saved' ? (
+            <>
+              <Icon name="check" size={16} color={Colors.white} />
+              <Text style={styles.saveButtonText}>Saved</Text>
+            </>
+          ) : (
+            <Text style={styles.saveButtonText}>Save</Text>
+          )}
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.cancelButton}
+          onPress={handleCancel}>
+          <Text style={styles.cancelButtonText}>Cancel</Text>
+        </TouchableOpacity>
+      </View>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  modalContainer: {
-    backgroundColor: Colors.backgroundColorPrimary,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: '90%',
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
+    paddingVertical: 8,
   },
   headerTitle: {
     fontSize: 18,
@@ -297,14 +314,14 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
   },
   content: {
-    padding: 12,
+    padding: 0,
   },
   scrollContent: {
     flexGrow: 1,
     paddingBottom: 10,
   },
   formSection: {
-    marginBottom: 10,
+    // marginBottom: 10,
   },
   sectionTitle: {
     fontSize: 16,
@@ -370,17 +387,42 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  overlayTouchable: {
-    flex: 1,
+  buttonContainer: {
+    flexDirection: 'column',
+    gap: 8,
   },
-  checkIconContainer: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#FFFFFF',
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  savingButton: {
+    backgroundColor: '#059669',
+  },
+  savedButton: {
+    backgroundColor: '#059669',
+  },
+  saveButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  cancelButton: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 8,
+    backgroundColor: '#fff',
+  },
+  cancelButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#374151',
   },
 });
 

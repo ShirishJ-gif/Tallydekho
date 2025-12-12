@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   summaryText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
     color: '#000000',
   },
@@ -575,7 +575,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-  
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    minHeight: 28,
   },
   monthTitle: {
     fontSize: 14,

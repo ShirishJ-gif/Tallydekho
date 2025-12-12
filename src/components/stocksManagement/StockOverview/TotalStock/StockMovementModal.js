@@ -5,12 +5,13 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
-import CustomBottomButtons from '../../../common/CustomBottomButtons';
+import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 
 const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
@@ -48,18 +49,30 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
     // Simulate API call
     setTimeout(() => {
       setTransferState('transferred');
+
+      const transferData = {
+        item,
+        sourceRack,
+        destinationRack,
+        transferQty,
+        narration,
+      };
+
+      // Keep transferred state visible for 1.5 seconds, then transfer (parent will close with animation)
       setTimeout(() => {
-        setTransferState('transfer');
-        console.log('Transfer initiated:', {
-          item,
-          sourceRack,
-          destinationRack,
-          transferQty,
-          narration,
-        });
-        onTransfer();
-        onClose();
-      }, 2000);
+        console.log('Transfer initiated:', transferData);
+        onTransfer(); // Parent will close modal, triggering animation
+        // Reset state after a delay to allow animation to complete
+        setTimeout(() => {
+          setTransferState('transfer');
+          setSourceRack('');
+          setDestinationRack('');
+          setOnHandQty('');
+          setBatchSerial('');
+          setTransferQty('');
+          setNarration('');
+        }, 300);
+      }, 1500);
     }, 1500);
   }, [
     item,
@@ -71,11 +84,18 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
     onClose,
   ]);
 
-  const handleOutsidePress = useCallback(() => {
-    // Reset state when closing
-    setTransferState('transfer');
-    onClose();
-  }, [onClose]);
+  const handleClose = useCallback(() => {
+    if (transferState !== 'transferring') {
+      setTransferState('transfer');
+      setSourceRack('');
+      setDestinationRack('');
+      setOnHandQty('');
+      setBatchSerial('');
+      setTransferQty('');
+      setNarration('');
+      onClose();
+    }
+  }, [onClose, transferState]);
 
   // Dropdown handlers
   const handleRackSelect = useCallback((rack, isSource = true) => {
@@ -99,36 +119,31 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
   if (!item) return null;
 
   return (
-    <Modal
+    <CustomAnimatedModal
       visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={onClose}
-      statusBarTranslucent={true}
-      hardwareAccelerated={true}>
-      <TouchableOpacity
-        style={ModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={handleOutsidePress}>
+      onClose={handleClose}
+      showCloseButton={false}
+      scrollable={true}
+      maxHeight={'82%'}
+      statusBarTranslucent={true}>
+      {/* Header */}
+      <View style={ModalStyles.header}>
+        <Text style={ModalStyles.headerTitle}>Stock Transfer</Text>
         <TouchableOpacity
-          style={ModalStyles.modalContainer}
-          activeOpacity={1}
-          onPress={() => {}}>
-          {/* Header */}
-          <View style={ModalStyles.header}>
-            <Text style={ModalStyles.headerTitle}>Stock Transfer</Text>
-            <TouchableOpacity style={ModalStyles.closeButton} onPress={onClose}>
-              <Feather name="x" size={24} color="#666" />
-            </TouchableOpacity>
-          </View>
+          style={ModalStyles.closeButton}
+          onPress={handleClose}
+          disabled={transferState === 'transferring'}>
+          <Feather name="x" size={24} color="#666" />
+        </TouchableOpacity>
+      </View>
 
-          <ScrollView
-            style={ModalStyles.content}
-            contentContainerStyle={ModalStyles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            bounces={true}
-            scrollEventThrottle={32}>
+      <ScrollView
+        style={ModalStyles.content}
+        contentContainerStyle={ModalStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        bounces={true}
+        scrollEventThrottle={32}>
             {/* Item Information Card */}
             <View style={ModalStyles.itemCard}>
               <View style={ModalStyles.itemInfo}>
@@ -347,26 +362,64 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                 placeholderTextColor="#8F939E"
               />
             </View>
-          </ScrollView>
+      </ScrollView>
 
-          {/* Transfer Button */}
-          <CustomBottomButtons
-            onSave={handleTransfer}
-            saveState={transferState}
-            saveButtonText="Transfer"
-            savingText="Transferring..."
-            savedText="Transferred"
-            showCancel={false}
-          />
+      {/* Transfer Button */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[
+            styles.transferButton,
+            transferState === 'transferring' && styles.transferringButton,
+            transferState === 'transferred' && styles.transferredButton,
+          ]}
+          onPress={handleTransfer}
+          disabled={transferState === 'transferring'}>
+          {transferState === 'transferring' ? (
+            <>
+              <ActivityIndicator size="small" color={Colors.white} />
+              <Text style={styles.transferButtonText}>Transferring...</Text>
+            </>
+          ) : transferState === 'transferred' ? (
+            <>
+              <Icon name="check" size={16} color={Colors.white} />
+              <Text style={styles.transferButtonText}>Transferred</Text>
+            </>
+          ) : (
+            <Text style={styles.transferButtonText}>Transfer</Text>
+          )}
         </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+      </View>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
   fieldIcon: {
     marginRight: 8,
+  },
+  buttonContainer: {
+    flexDirection: 'column',
+    gap: 8,
+  },
+  transferButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderRadius: 8,
+    backgroundColor: '#07624C',
+    gap: 8,
+  },
+  transferringButton: {
+    backgroundColor: '#059669',
+  },
+  transferredButton: {
+    backgroundColor: '#059669',
+  },
+  transferButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

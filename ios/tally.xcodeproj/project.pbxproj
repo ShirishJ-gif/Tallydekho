@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		0489D8CC34444FEFB903AB38 /* s.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5DC40CF95CD44C0A9812D55E /* s.otf */; };
-		0C80B921A6F3F58F76C31292 /* libPods-tally.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-tally.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		319EF7E154DD4E19B0F950C7 /* SF-Pro-Display-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = E8B72FBB6F654BEDB575D98E /* SF-Pro-Display-Black.otf */; };
 		31DE4AF00B074D00BC1CFEA2 /* SF-Pro-Display-BlackItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 342E0336129D43E4BF6CFFE3 /* SF-Pro-Display-BlackItalic.otf */; };
@@ -21,6 +20,7 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		77D1143DCDE545B48DC88B04 /* SF-Pro-Display-MediumItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 617E29E329BD4258844D4081 /* SF-Pro-Display-MediumItalic.otf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8701510D33768CD327A8FC21 /* libPods-tally.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-tally.a */; };
 		88984B8161C54FBCBAC6D6AD /* SF-Pro-Display-HeavyItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0AD4CED2C74249D9AD1005D5 /* SF-Pro-Display-HeavyItalic.otf */; };
 		9BDE7A0A5771461AB8822FC8 /* SF-Pro-Display-SemiboldItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 3CCEF48F502B4B2198B1DCC4 /* SF-Pro-Display-SemiboldItalic.otf */; };
 		9E62EC60BC25D6BE3CB90955 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
@@ -70,7 +70,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-tally.a in Frameworks */,
+				8701510D33768CD327A8FC21 /* libPods-tally.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,8 +342,11 @@
 			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-tally.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = 7S5RJ2Y38B;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = tally/Info.plist;
@@ -372,8 +375,11 @@
 			baseConfigurationReference = 5709B34CF0A7D63546082F79 /* Pods-tally.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = 7S5RJ2Y38B;
 				INFOPLIST_FILE = tally/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tally;
