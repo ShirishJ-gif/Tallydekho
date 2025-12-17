@@ -61,6 +61,10 @@ const StockBarcode = () => {
   const [groupFilter, setGroupFilter] = useState([]);
   const [statusFilter, setStatusFilter] = useState([]);
 
+  const periodOptions = ['Today', 'Last 7 Days', 'Last 30 Days', 'This FY'];
+  const groupOptions = ['Electronics', 'Audio', 'Accessories', 'Appliances'];
+  const statusOptions = ['Available', 'Reserved', 'Damaged', 'In Transit'];
+
   // Dummy data for products
   const [products] = useState([
     // Audio Products
@@ -147,11 +151,6 @@ const StockBarcode = () => {
     {id: 'PRD-1062-YZA', name: 'HP LaserJet Pro M404n', quantity: 67},
     {id: 'PRD-1063-BCD', name: 'Brother HL-L2350DW Printer', quantity: 123},
     {id: 'PRD-1064-EFG', name: 'Epson EcoTank ET-4760', quantity: 78},
-    {id: 'PRD-1065-HIJ', name: 'Fujitsu ScanSnap iX1500', quantity: 45},
-    {id: 'PRD-1066-KLM', name: 'Logitech C920 HD Webcam', quantity: 167},
-    {id: 'PRD-1067-NOP', name: 'Blue Yeti USB Microphone', quantity: 98},
-    {id: 'PRD-1068-QRS', name: 'Elgato Stream Deck MK.2', quantity: 67},
-    {id: 'PRD-1069-TUV', name: 'Wacom Intuos Pro Tablet', quantity: 34},
   ]);
 
   const toggleSelection = productId => {
@@ -212,20 +211,17 @@ const StockBarcode = () => {
     }
   };
 
-  const renderFilterChips = (filters, filterType, onRemove) => (
-    <View style={styles.chipContainer}>
-      {filters.map((filter, index) => (
-        <View key={index} style={styles.chip}>
-          <Text style={styles.chipText}>{filter}</Text>
-          <TouchableOpacity
-            style={styles.chipRemove}
-            onPress={() => onRemove(filterType, filter)}>
-            <Feather name="x" size={12} color="#1A1A1A" />
-          </TouchableOpacity>
-        </View>
-      ))}
-    </View>
-  );
+  const renderFilterChips = (filters, filterType, onRemove) =>
+    filters.map((filter, index) => (
+      <View key={`${filterType}-${index}`} style={styles.chip}>
+        <Text style={styles.chipText}>{filter}</Text>
+        <TouchableOpacity
+          style={styles.chipRemove}
+          onPress={() => onRemove(filterType, filter)}>
+          <Feather name="x" size={12} color="#1A1A1A" />
+        </TouchableOpacity>
+      </View>
+    ));
 
   const filteredProducts = products.filter(
     product =>
@@ -246,21 +242,80 @@ const StockBarcode = () => {
         {/* Filter Section */}
         <View style={styles.filterSection}>
           <View style={styles.filterButtons}>
-            <FilterButton
-              icon="home"
-              title="Period"
-              onPress={() => setShowWarehouseDropdown(!showWarehouseDropdown)}
-            />
-            <FilterButton
-              icon="layers"
-              title="Group"
-              onPress={() => setShowGroupDropdown(!showGroupDropdown)}
-            />
-            <FilterButton
-              icon="check-circle"
-              title="Status"
-              onPress={() => setShowStatusDropdown(!setShowStatusDropdown)}
-            />
+            <View style={styles.filterButtonWrapper}>
+              <FilterButton
+                icon="home"
+                title="Period"
+                onPress={() =>
+                  setShowWarehouseDropdown(prev => !prev)
+                }
+              />
+              {showWarehouseDropdown && (
+                <View style={styles.dropdownCard}>
+                  {periodOptions.map(option => (
+                    <TouchableOpacity
+                      key={option}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setWarehouseFilter([option]);
+                        setShowWarehouseDropdown(false);
+                      }}>
+                      <Text style={styles.dropdownItemText}>{option}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+
+            <View style={styles.filterButtonWrapper}>
+              <FilterButton
+                icon="layers"
+                title="Group"
+                onPress={() =>
+                  setShowGroupDropdown(prev => !prev)
+                }
+              />
+              {showGroupDropdown && (
+                <View style={styles.dropdownCard}>
+                  {groupOptions.map(option => (
+                    <TouchableOpacity
+                      key={option}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setGroupFilter([option]);
+                        setShowGroupDropdown(false);
+                      }}>
+                      <Text style={styles.dropdownItemText}>{option}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+
+            <View style={styles.filterButtonWrapper}>
+              <FilterButton
+                icon="check-circle"
+                title="Status"
+                onPress={() =>
+                  setShowStatusDropdown(prev => !prev)
+                }
+              />
+              {showStatusDropdown && (
+                <View style={styles.dropdownCard}>
+                  {statusOptions.map(option => (
+                    <TouchableOpacity
+                      key={option}
+                      style={styles.dropdownItem}
+                      onPress={() => {
+                        setStatusFilter([option]);
+                        setShowStatusDropdown(false);
+                      }}>
+                      <Text style={styles.dropdownItemText}>{option}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
           </View>
 
           {/* Filter Chips */}
@@ -332,6 +387,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     marginTop: 10,
     borderRadius: 12,
+    zIndex: 10,
   },
 
   filterButtons: {
@@ -339,9 +395,16 @@ const styles = StyleSheet.create({
     gap: 12,
   },
 
+  filterButtonWrapper: {
+    flex: 1,
+    position: 'relative',
+    zIndex: 10,
+  },
+
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: Colors.white,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -349,6 +412,37 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
+  },
+
+  dropdownCard: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    marginTop: 6,
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    overflow: 'hidden',
+    zIndex: 30,
+    elevation: 6,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+  },
+
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+
+  dropdownItemText: {
+    fontSize: 14,
+    color: '#333',
   },
 
   filterButtonText: {
@@ -372,7 +466,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 4,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 13,
     minHeight: Platform.OS === 'ios' ? 50 : undefined,
     gap: 12,
   },
@@ -467,6 +561,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
+    marginBottom: Platform.OS === 'ios' ? 10 : 0,
   },
 
   printQueueButtonText: {
@@ -476,14 +571,6 @@ const styles = StyleSheet.create({
   },
 
   // Filter Chips
-  chipContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 10,
-    paddingHorizontal: 10,
-  },
-
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -506,8 +593,10 @@ const styles = StyleSheet.create({
   },
 
   chipsSection: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     marginTop: 10,
-    paddingHorizontal: 10,
   },
 });
 

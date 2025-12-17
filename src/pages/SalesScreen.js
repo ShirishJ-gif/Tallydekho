@@ -232,7 +232,7 @@ const SalesScreen = () => {
     {
       id: 1,
       customer: 'ABC Traders',
-      totalAmount: '₹1.9M',
+      totalAmount: '₹19,000',
       transactionCount: 25,
       initial: 'A',
       color: '#3B82F6',
@@ -240,7 +240,7 @@ const SalesScreen = () => {
     {
       id: 2,
       customer: 'PQR Exports',
-      totalAmount: '₹1.2M',
+      totalAmount: '₹12,546',
       transactionCount: 18,
       initial: 'P',
       color: '#F59E0B',
@@ -248,7 +248,7 @@ const SalesScreen = () => {
     {
       id: 3,
       customer: 'Julia Martineze',
-      totalAmount: '₹850K',
+      totalAmount: '₹85,000',
       transactionCount: 12,
       initial: 'J',
       color: '#3B82F6',
@@ -256,7 +256,7 @@ const SalesScreen = () => {
     {
       id: 4,
       customer: 'PQR Exports',
-      totalAmount: '₹1.2M',
+      totalAmount: '₹12,500',
       transactionCount: 18,
       initial: 'P',
       color: '#F59E0B',
@@ -264,10 +264,18 @@ const SalesScreen = () => {
     {
       id: 5,
       customer: 'Julia Martineze',
-      totalAmount: '₹850K',
+      totalAmount: '₹89,986',
       transactionCount: 12,
       initial: 'J',
       color: '#3B82F6',
+    },
+     {
+      id: 6,
+      customer: 'Andrea gonzoliy',
+      totalAmount: '₹54,908',
+      transactionCount: 12,
+      initial: 'J',
+      color: '#F59E0B',
     },
   ];
 

@@ -194,6 +194,7 @@ const CurrencyNumberFormat = () => {
                           styles.dropdownOption,
                           formData.currency === currency &&
                             styles.selectedOption,
+                          index === currencies.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleCurrencySelect(currency)}>
                         <Text
@@ -243,6 +244,7 @@ const CurrencyNumberFormat = () => {
                           styles.dropdownOption,
                           formData.dateStyle === dateStyle &&
                             styles.selectedOption,
+                          index === dateStyles.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleDateStyleSelect(dateStyle)}>
                         <Text
@@ -292,6 +294,7 @@ const CurrencyNumberFormat = () => {
                           styles.dropdownOption,
                           formData.timeStyle === timeStyle &&
                             styles.selectedOption,
+                          index === timeStyles.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleTimeStyleSelect(timeStyle)}>
                         <Text
@@ -349,6 +352,7 @@ const CurrencyNumberFormat = () => {
                           styles.dropdownOption,
                           formData.thousandsSeparator === separator &&
                             styles.selectedOption,
+                          index === thousandsSeparators.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() =>
                           handleThousandsSeparatorSelect(separator)
@@ -404,6 +408,7 @@ const CurrencyNumberFormat = () => {
                           styles.dropdownOption,
                           formData.negativeStyle === negativeStyle &&
                             styles.selectedOption,
+                          index === negativeStyles.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() =>
                           handleNegativeStyleSelect(negativeStyle)
@@ -519,6 +524,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -528,6 +534,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
   },
   selectedOption: {
     backgroundColor: '#fff',

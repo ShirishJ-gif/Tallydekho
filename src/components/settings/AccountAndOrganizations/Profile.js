@@ -573,13 +573,17 @@ const Profile = () => {
         />
       </View>
 
+
       {/* Success Message */}
+      <View style={{backgroundColor:Colors.backgroundColorPrimary}}>
       {showSuccessMessage && (
         <View style={styles.successMessage}>
           <Icon name="check-circle" size={20} color="#10B981" />
           <Text style={styles.successText}>Profile saved successfully!</Text>
         </View>
       )}
+      </View>
+
 
       <CustomBottomButton
         buttonText={getSaveButtonProps().text}
@@ -696,7 +700,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     margin: 16,
-    marginBottom: 8,
+   
   },
   successText: {
     fontSize: 14,

@@ -112,7 +112,7 @@
 // export default BottomNav;
 
 import React, {useState, useCallback, useMemo} from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet, Platform} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useNavigationState} from '@react-navigation/native';
 import Colors from '../../utils/Colors';
@@ -295,6 +295,7 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+    paddingBottom: Platform.OS === 'ios' ? 14 : 10,
   },
   navItem: {alignItems: 'center'},
   navText: {fontSize: 12, color: Colors.black},

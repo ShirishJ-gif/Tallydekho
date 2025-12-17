@@ -235,7 +235,10 @@ const PaymentReminder = () => {
     return (
       <View key={reminder.id} style={styles.reminderItem}>
         <TouchableOpacity
-          style={styles.reminderHeader}
+          style={[
+            styles.reminderHeader,
+            isExpanded && styles.reminderHeaderExpanded,
+          ]}
           onPress={() => toggleReminderSection(reminder.id)}>
           <Text style={styles.reminderTitle}>
             {reminder.name || 'First Reminder -7 Days'}
@@ -475,6 +478,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 12,
+  },
+  reminderHeaderExpanded: {
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },

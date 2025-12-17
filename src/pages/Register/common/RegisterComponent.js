@@ -142,11 +142,13 @@ const RegisterComponent = ({
           {filters.map((filter, index) => (
             <View key={index} style={styles.filterItemContainer}>
               {filter === 'Period' ? (
-                <CustomCalendar
-                  label={selectedPeriod}
-                  style={styles.filterButton}
-                  width="auto"
-                  onDateRangeChange={({startDate, endDate}) => {
+                <View style={styles.filterButton}>
+                  <CustomCalendar
+                    label={selectedPeriod}
+                    style={{paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent'}}
+                    containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
+                    width="auto"
+                    onDateRangeChange={({startDate, endDate}) => {
                     setDateRange({startDate, endDate});
                     if (startDate && endDate) {
                       // Date range selection
@@ -172,7 +174,8 @@ const RegisterComponent = ({
                       setSelectedPeriod('Period');
                     }
                   }}
-                />
+                  />
+                </View>
               ) : (
                 <TouchableOpacity
                   style={styles.filterButton}
@@ -511,7 +514,7 @@ const styles = StyleSheet.create({
     gap: 6,
     borderWidth: 1,
     borderColor: Colors.border,
-    minWidth: 100,
+    height: 41,
   },
   filterButtonText: {
     fontSize: 14,

@@ -308,7 +308,7 @@ const Dashboard = ({navigation}) => {
             style={styles.searchIcon}
           />
           <TextInput
-            placeholder="Search for recent transactions..."
+            placeholder="Search for recent transactions"
             style={styles.searchInput}
             placeholderTextColor="#8F939E"
             value={searchQuery}

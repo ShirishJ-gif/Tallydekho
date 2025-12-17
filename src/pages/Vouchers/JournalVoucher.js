@@ -1,14 +1,14 @@
 import React from 'react';
-import {ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import Header from '../../components/common/Header';
 import VoucherInfo from '../../components/voucher/VoucherInfo';
 import JournalVoucherForm from '../../components/voucher/JournalVoucherForm';
-import {voucherScreenStyles} from '../../components/voucher/shared/VoucherStyles';
-import { CustomBottomButton } from '../../components/common';
+import BottomArea from '../../components/common/BottomArea';
+import {commonScreenStyles} from '../Invoice/ScreenStyles';
 
 const JournalVoucher = ({navigation}) => {
   return (
-    <>
+    <View style={commonScreenStyles.container}>
       <Header
         title="Journal Voucher"
         leftIcon="chevron-left"
@@ -16,17 +16,17 @@ const JournalVoucher = ({navigation}) => {
       />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={voucherScreenStyles.container}>
+        contentContainerStyle={commonScreenStyles.scrollContent}>
         <VoucherInfo />
         <JournalVoucherForm />
+        <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>
-      <CustomBottomButton
+      <BottomArea
         buttonText="Submit Journal"
-        showSecondButton
+        showSecondButton={true}
         secondButtonText="Share PDF"
-        secondButtonColor="#F7F9FC"
       />
-    </>
+    </View>
   );
 };
 

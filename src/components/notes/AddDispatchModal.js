@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {
-  Modal,
   View,
   Text,
   TextInput,
@@ -9,12 +8,11 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../common/BottomButton';
+import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 
 const AddDispatchModal = ({visible, onClose, onSave}) => {
@@ -193,141 +191,117 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
   );
 
   return (
-    <>
-      <Modal
-        visible={visible}
-        transparent
-        animationType="slide"
-        onRequestClose={onClose} // Android back button
-      >
-        <TouchableOpacity
-          style={InvoicesModalStyles.modalOverlay}
-          activeOpacity={1}
-          onPress={onClose}>
-          <View
-            style={[
-              InvoicesModalStyles.modalContainer,
-              {
-                flex: 1,
-                maxHeight: '60%', // or any value you want
-              },
-            ]}>
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={e => e.stopPropagation()}
-              style={{flex: 1}}>
-              <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={{flex: 1}}>
-                <View style={InvoicesModalStyles.header}>
-                  <Text style={InvoicesModalStyles.headerTitle}>
-                    Add Dispatch Items
-                  </Text>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      title="Add Dispatch Items"
+      scrollable={false}
+      maxHeight={isKeyboardVisible ? '90%' : '60%'}
+      statusBarTranslucent={true}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        style={{}}>
+        <Text style={InvoicesModalStyles.subtext}>
+          Fill The Form For Information
+        </Text>
+
+        <ScrollView
+          style={[InvoicesModalStyles.content, {marginTop: 4}]}
+          contentContainerStyle={[
+            InvoicesModalStyles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}>
+          {/* Product Search */}
+          <View>
+            <Text style={InvoicesModalStyles.label}>Product Name</Text>
+            <View style={InvoicesModalStyles.inputWithIcon}>
+              <Icon
+                name="search"
+                size={20}
+                style={InvoicesModalStyles.iconLeft}
+              />
+              <TextInput
+                value={productSearchQuery}
+                placeholder="Search Product"
+                placeholderTextColor="#8F939E"
+                style={[InvoicesModalStyles.input1, {paddingLeft: 24}]}
+                onChangeText={handleProductSearch}
+              />
+            </View>
+            {isProductDropdownOpen && filteredProducts.length > 0 && (
+              <View style={InvoicesModalStyles.dropdownList}>
+                {filteredProducts.map((p, i) => (
                   <TouchableOpacity
-                    onPress={onClose}
-                    style={InvoicesModalStyles.closeButton}>
-                    <Icon name="close" color="#6F7C97" size={26} />
-                  </TouchableOpacity>
-                </View>
-
-                <Text style={InvoicesModalStyles.subtext}>
-                  Fill The Form For Information
-                </Text>
-
-                <ScrollView
-                  style={[InvoicesModalStyles.content, {marginTop: 4}]}
-                  contentContainerStyle={InvoicesModalStyles.scrollContent}
-                  showsVerticalScrollIndicator={false}
-                  keyboardShouldPersistTaps="handled">
-                  {/* Product Search */}
-                  <View>
-                    <Text style={InvoicesModalStyles.label}>Product Name</Text>
-                    <View style={InvoicesModalStyles.inputWithIcon}>
-                      <Icon
-                        name="search"
-                        size={20}
-                        style={InvoicesModalStyles.iconLeft}
-                      />
-                      <TextInput
-                        value={productSearchQuery}
-                        placeholder="Search Product"
-                        placeholderTextColor="#8F939E"
-                        style={[InvoicesModalStyles.input1, {paddingLeft: 24}]}
-                        onChangeText={handleProductSearch}
-                      />
-                    </View>
-                    {isProductDropdownOpen && filteredProducts.length > 0 && (
-                      <View style={InvoicesModalStyles.dropdownList}>
-                        {filteredProducts.map((p, i) => (
-                          <TouchableOpacity
-                            key={p + i}
-                            style={InvoicesModalStyles.dropdownItem}
-                            onPress={() => selectProduct(p)}
-                            activeOpacity={0.6}>
-                            <Text style={InvoicesModalStyles.dropdownText}>
-                              {p}
-                            </Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    )}
-                  </View>
-
-                  {/* QTY & Unit / Unit Price & Currency */}
-                  <View style={InvoicesModalStyles.row}>
-                    {renderInputWithDropdown(
-                      'QTY. & Unit',
-                      '199',
-                      quantity,
-                      setQuantity,
-                      unitOptions,
-                      selectedUnit,
-                      setSelectedUnit,
-                      isUnitDropdownOpen,
-                      setIsUnitDropdownOpen,
-                    )}
-                    {renderInputWithDropdown(
-                      'Unit Price',
-                      '₹5,000',
-                      unitPrice,
-                      setUnitPrice,
-                      currencyOptions,
-                      selectedCurrency,
-                      setSelectedCurrency,
-                      isCurrencyDropdownOpen,
-                      setIsCurrencyDropdownOpen,
-                    )}
-                  </View>
-
-                  {/* Narration */}
-                  <View style={InvoicesModalStyles.formGroup}>
-                    <Text style={InvoicesModalStyles.label}>
-                      Narration/Notes
+                    key={p + i}
+                    style={InvoicesModalStyles.dropdownItem}
+                    onPress={() => selectProduct(p)}
+                    activeOpacity={0.6}>
+                    <Text style={InvoicesModalStyles.dropdownText}>
+                      {p}
                     </Text>
-                    <TextInput
-                      style={[InvoicesModalStyles.input, {height: 50}]}
-                      multiline
-                      placeholder="Enter Notes"
-                      placeholderTextColor="#8F939E"
-                      value={narration}
-                      onChangeText={setNarration}
-                    />
-                  </View>
-                </ScrollView>
-                {!isKeyboardVisible && (
-                  <CustomBottomButton
-                    onPress={handleSave}
-                    buttonText="Save"
-                    buttonColor="#07624C"
-                    textColor="#FFFFFF"
-                  />
-                )}
-              </KeyboardAvoidingView>
-            </TouchableOpacity>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
           </View>
-        </TouchableOpacity>
-      </Modal>
-    </>
+
+          {/* QTY & Unit / Unit Price & Currency */}
+          <View style={InvoicesModalStyles.row}>
+            {renderInputWithDropdown(
+              'QTY. & Unit',
+              '199',
+              quantity,
+              setQuantity,
+              unitOptions,
+              selectedUnit,
+              setSelectedUnit,
+              isUnitDropdownOpen,
+              setIsUnitDropdownOpen,
+            )}
+            {renderInputWithDropdown(
+              'Unit Price',
+              '₹5,000',
+              unitPrice,
+              setUnitPrice,
+              currencyOptions,
+              selectedCurrency,
+              setSelectedCurrency,
+              isCurrencyDropdownOpen,
+              setIsCurrencyDropdownOpen,
+            )}
+          </View>
+
+          {/* Narration */}
+          <View style={InvoicesModalStyles.formGroup}>
+            <Text style={InvoicesModalStyles.label}>
+              Narration/Notes
+            </Text>
+            <TextInput
+              style={[InvoicesModalStyles.input, {height: 100, textAlignVertical: 'top', paddingTop: 12}]}
+              multiline
+              placeholder="Enter Notes"
+              placeholderTextColor="#8F939E"
+              value={narration}
+              onChangeText={setNarration}
+            />
+          </View>
+          <View style={styles.bottomSpacer} />
+        </ScrollView>
+
+        {!isKeyboardVisible && (
+          <TouchableOpacity
+            style={styles.primaryButton}
+            activeOpacity={0.8}
+            onPress={handleSave}>
+            <Text style={styles.primaryButtonText}>Save</Text>
+          </TouchableOpacity>
+        )}
+      </KeyboardAvoidingView>
+    </CustomAnimatedModal>
   );
 };
 
@@ -338,6 +312,24 @@ const styles = StyleSheet.create({
   // Unique styles for DispatchModal only
   field: {
     marginBottom: 8,
+  },
+  primaryButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 180 : 1,
+  },
+  bottomSpacer: {
+    height: 1,
   },
 });
 

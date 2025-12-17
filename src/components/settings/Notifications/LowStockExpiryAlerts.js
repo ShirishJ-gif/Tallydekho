@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   TextInput,
+  Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
@@ -43,7 +44,7 @@ const LowStockExpiryAlerts = () => {
     dailySendTime: true,
   });
 
-  const alertOptions = ['7 Days', '15 Days', '30 Days', '45 Days', '60 Days'];
+  const alertOptions = ['7 Days', '15 Days', '30 Days', '60 Days'];
   const frequencyOptions = ['immediate', 'daily', 'weekly'];
   const channelOptions = ['push', 'email', 'whatsapp', 'sms'];
 
@@ -90,6 +91,7 @@ const LowStockExpiryAlerts = () => {
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}
+          scrollEnabled={!showAlertDropdown}
           contentContainerStyle={styles.scrollContent}>
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Low Stock</Text>
@@ -176,6 +178,7 @@ const LowStockExpiryAlerts = () => {
                           styles.dropdownOption,
                           expiry.alertBefore === option &&
                             styles.selectedOption,
+                          index === alertOptions.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleAlertSelect(option)}>
                         <Text
@@ -331,12 +334,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 8 : 4,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
+    minHeight: Platform.OS === 'ios' ? 48 : undefined,
   },
-  searchText: {flex: 1, marginLeft: 8, fontSize: 14, color: '#111827'},
+  searchText: {
+    flex: 1,
+    marginLeft: 8,
+    fontSize: Platform.OS === 'ios' ? 13 : 14,
+    color: '#111827',
+    paddingVertical: Platform.OS === 'ios' ? 8 : 0,
+  },
   reorderSection: {marginBottom: 12},
   reorderLabel: {
     fontSize: 12,
@@ -350,7 +360,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
-  dropdownSection: {marginBottom: 12, position: 'relative'},
+  dropdownSection: {marginBottom: 12},
   dropdownLabel: {
     fontSize: 12,
     color: '#8F939E',
@@ -366,26 +376,31 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
+    backgroundColor: Colors.white,
   },
   dropdownValue: {fontSize: 14, color: '#111827', fontWeight: '500'},
   dropdownOptions: {
     backgroundColor: Colors.white,
-    borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginTop: 8,
-    maxHeight: 160,
+    borderRadius: 8,
+    marginTop: 4,
+    maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
-  dropdownOptionText: {fontSize: 14, color: '#111827', fontWeight: '400'},
+  lastDropdownOption: {
+    borderBottomWidth: 0,
+  },
+  dropdownOptionText: {fontSize: 14, color: '#374151'},
   selectedOption: {backgroundColor: '#fff'},
   selectedOptionText: {color: '#10B981', fontWeight: '500'},
   channelsSection: {marginBottom: 12},

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   StyleSheet,
   Platform,
   KeyboardAvoidingView,
+  ScrollView,
+  Keyboard,
 } from 'react-native';
 import Colors from '../../utils/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -48,6 +50,20 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
     },
     duties: {gstin: '', pan: '', vat: '', rate: ''},
   });
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', () =>
+      setIsKeyboardVisible(true),
+    );
+    const hideSub = Keyboard.addListener('keyboardDidHide', () =>
+      setIsKeyboardVisible(false),
+    );
+    return () => {
+      showSub?.remove();
+      hideSub?.remove();
+    };
+  }, []);
 
   const toggleSection = section => {
     setExpandedSections(prev => ({...prev, [section]: !prev[section]}));
@@ -80,12 +96,23 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
       visible={visible}
       onClose={onClose}
       title="Ledger Creation"
-      scrollable={true}
+      scrollable={false}
       statusBarTranslucent={true}
-      maxHeight="82%">
+      maxHeight={isKeyboardVisible ? '90%' : '82%'}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <CustomTextInput
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        style={{}}>
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}>
+          <CustomTextInput
           label="Ledger Name"
           value={ledgerName}
           onChangeText={setLedgerName}
@@ -286,15 +313,28 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
           />
         </CollapsibleCard>
 
-        <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
-          <Text style={styles.saveBtnText}>Save</Text>
-        </TouchableOpacity>
+          <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
+            <Text style={styles.saveBtnText}>Save</Text>
+          </TouchableOpacity>
+          <View style={styles.bottomSpacer} />
+        </ScrollView>
       </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
+  content: {
+  },
+  scrollContent: {
+    paddingBottom: 20,
+  },
+  keyboardPadding: {
+  paddingBottom: Platform.OS === 'ios' ? 120 : 20,
+  },
+  bottomSpacer: {
+    height: 20,
+  },
   label: {
     fontWeight: '400',
     fontSize: 12,

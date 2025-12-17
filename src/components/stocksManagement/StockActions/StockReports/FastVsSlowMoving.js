@@ -587,7 +587,13 @@ const FastVsSlowMovingScreen = () => {
   ];
 
   const maxSalesValue = Math.max(...chartData.map(item => item.salesValue));
+  const maxPercent = Math.max(...chartData.map(item => item.cumulativePercent));
+  const adjustedMaxSales = maxSalesValue > 0 ? maxSalesValue * 1.1 : 1;
+  const adjustedMaxPercent = Math.max(100, Math.min(115, (maxPercent || 100) * 1.05));
   const chartHeight = 220;
+  const chartTopPadding = 16;
+  const chartBottomPadding = 0;
+  const chartInnerHeight = chartHeight - chartTopPadding - chartBottomPadding;
   const barWidth = 40;
   const barSpacing = 12;
   const leftPadding = 10;
@@ -682,12 +688,19 @@ const FastVsSlowMovingScreen = () => {
       let path = '';
       chartData.forEach((item, index) => {
         const x = getBarCenterX(index);
-        const y = chartHeight - (item.cumulativePercent / 100) * chartHeight;
+        const y =
+          chartTopPadding +
+          (chartInnerHeight -
+            (item.cumulativePercent / adjustedMaxPercent) * chartInnerHeight);
         if (index === 0) {
           path += `M ${x} ${y}`;
         } else {
           const prevX = getBarCenterX(index - 1);
-          const prevY = chartHeight - (chartData[index - 1].cumulativePercent / 100) * chartHeight;
+          const prevY =
+            chartTopPadding +
+            (chartInnerHeight -
+              (chartData[index - 1].cumulativePercent / adjustedMaxPercent) *
+                chartInnerHeight);
           // Use quadratic curve for smoother lines
           const controlX = (prevX + x) / 2;
           path += ` Q ${controlX} ${prevY} ${x} ${y}`;
@@ -715,16 +728,16 @@ const FastVsSlowMovingScreen = () => {
         <View style={styles.chartAreaContainer}>
           {/* Y-axis labels (left side - Sales Value) - Outside ScrollView */}
           <View style={[styles.yAxisLabelsLeft, {height: chartHeight}]}>
-            {[5, 4, 3, 2, 1, 0].map(i => (
+          {[5, 4, 3, 2, 1, 0].map(i => (
               <Text key={`y-label-${i}`} style={styles.yAxisLabel}>
-                {Math.round(((maxSalesValue / 5) * i) / 1000)}k
+                {Math.round(((adjustedMaxSales / 5) * i) / 1000)}k
               </Text>
             ))}
           </View>
 
           {/* Scrollable chart area */}
           <View style={styles.chartScrollContainer}>
-            <ScrollView 
+          <ScrollView 
               ref={chartScrollRef}
               horizontal 
               showsHorizontalScrollIndicator={false}
@@ -749,7 +762,7 @@ const FastVsSlowMovingScreen = () => {
 
             {/* Grid lines */}
             {[0, 1, 2, 3, 4, 5].map(i => {
-              const yPos = (chartHeight / 5) * i;
+              const yPos = chartTopPadding + (chartInnerHeight / 5) * i;
               return (
                 <Line
                   key={`grid-${i}`}
@@ -766,15 +779,18 @@ const FastVsSlowMovingScreen = () => {
 
             {/* Area under cumulative line */}
             <Path
-              d={`${buildCumulativePath()} L ${getBarCenterX(chartData.length - 1)} ${chartHeight} L ${getBarCenterX(0)} ${chartHeight} Z`}
+              d={`${buildCumulativePath()} L ${getBarCenterX(chartData.length - 1)} ${
+                chartTopPadding + chartInnerHeight
+              } L ${getBarCenterX(0)} ${chartTopPadding + chartInnerHeight} Z`}
               fill="url(#lineGradient)"
             />
 
             {/* Bars with gradient */}
             {chartData.map((item, index) => {
-              const barHeight = (item.salesValue / maxSalesValue) * chartHeight;
+              const barHeight =
+                (item.salesValue / adjustedMaxSales) * chartInnerHeight;
               const x = getBarX(index);
-              const y = chartHeight - barHeight;
+              const y = chartTopPadding + (chartInnerHeight - barHeight);
               return (
                 <React.Fragment key={`bar-group-${index}`}>
                   <Rect
@@ -790,7 +806,7 @@ const FastVsSlowMovingScreen = () => {
                   {barHeight > 20 && (
                     <SvgText
                       x={getBarCenterX(index)}
-                      y={y - 6}
+                      y={Math.max(y - 16, 8)}
                       fontSize="10"
                       fontWeight="600"
                       fill="#000"
@@ -816,7 +832,10 @@ const FastVsSlowMovingScreen = () => {
             {/* Points on cumulative line */}
             {chartData.map((item, index) => {
               const x = getBarCenterX(index);
-              const y = chartHeight - (item.cumulativePercent / 100) * chartHeight;
+              const y =
+                chartTopPadding +
+                (chartInnerHeight -
+                  (item.cumulativePercent / adjustedMaxPercent) * chartInnerHeight);
               return (
                 <React.Fragment key={`point-group-${index}`}>
                   <Circle
@@ -830,7 +849,7 @@ const FastVsSlowMovingScreen = () => {
                   {/* Percentage label */}
                   <SvgText
                     x={x}
-                    y={y - 12}
+                y={Math.max(y - 24, 8)}
                     fontSize="10"
                     fontWeight="600"
                     fill="#000"
@@ -848,30 +867,41 @@ const FastVsSlowMovingScreen = () => {
 
           {/* Y-axis labels (right side - Percentage) - Outside ScrollView */}
           <View style={[styles.yAxisLabelsRight, {height: chartHeight}]}>
-            {[5, 4, 3, 2, 1, 0].map(i => (
-              <Text key={`y-percent-${i}`} style={styles.yAxisPercentLabel}>
-                {i * 20}%
-              </Text>
-            ))}
+            {[5, 4, 3, 2, 1, 0].map(i => {
+              const pct = Math.round((adjustedMaxPercent / 5) * i);
+              return (
+                <Text key={`y-percent-${i}`} style={styles.yAxisPercentLabel}>
+                  {pct}%
+                </Text>
+              );
+            })}
           </View>
         </View>
 
         {/* X-axis labels */}
         <View style={styles.xAxisContainer}>
           <View style={styles.xAxisSpacer} />
-          <ScrollView 
+          <ScrollView
             ref={xAxisScrollRef}
-            horizontal 
+            horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.xAxisScrollView}
-            contentContainerStyle={[styles.xAxisScrollContent, {width: totalChartWidth}]}
+            contentContainerStyle={[
+              styles.xAxisScrollContent,
+              {width: totalChartWidth + leftPadding + rightPadding},
+            ]}
             scrollEnabled={true}
-            onMomentumScrollEnd={handleXAxisScrollEnd}
-          >
+            onMomentumScrollEnd={handleXAxisScrollEnd}>
             {chartData.map((item, index) => {
-              const xPosition = leftPadding + index * (barWidth + barSpacing) + barWidth / 2;
+              const xPosition =
+                leftPadding + index * (barWidth + barSpacing) + barWidth / 2;
               return (
-                <View key={`x-label-${index}`} style={[styles.xAxisLabelContainer, {left: xPosition - 30, width: 60}]}>
+                <View
+                  key={`x-label-${index}`}
+                  style={[
+                    styles.xAxisLabelContainer,
+                    {left: xPosition - 25, width: 50},
+                  ]}>
                   <Text style={styles.xAxisLabel}>{item.sku}</Text>
                 </View>
               );

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   StatusBar,
+  Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
@@ -460,10 +461,10 @@ const TransferHistoryScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   searchContainer: {
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
     paddingVertical: 12,
   },
   searchBar: {
@@ -472,15 +473,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: Platform.OS === 'ios' ? 10 : 8,
     borderWidth: 1,
     borderColor: Colors.border,
   },
   searchInput: {
     flex: 1,
-    marginLeft: 12,
+    marginLeft: 10,
     fontSize: 16,
     color: '#1A1A1A',
+    paddingVertical: Platform.OS === 'ios' ? 8 : 6,
+    textAlignVertical: 'center',
   },
   content: {
     flex: 1,

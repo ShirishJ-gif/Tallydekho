@@ -147,11 +147,11 @@ const DashboardHeader = () => {
             <Text style={styles.errorText}>
               {error || 'No companies available'}
             </Text>
-            <TouchableOpacity onPress={console.log('-----')}>
+            {/* <TouchableOpacity onPress={console.log('-----')}>
               <View style={{marginLeft: 10}}>
                 <Icon name="refresh-cw" size={18} color="#FF6B6B" />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </TouchableOpacity>
         ) : (
           <>

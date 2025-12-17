@@ -195,7 +195,7 @@ const WarehousesListScreen = () => {
             <View key={idx} style={styles.warehouseCard}>
               <View style={styles.topRow}>
                 <View style={styles.warehouseIcon}>
-                  <Shimmer style={{width: 24, height: 24, borderRadius: 12}} />
+                  <Icons.Home2 height={26} width={26}/>
                 </View>
                 <View style={{flex: 1, gap: 6}}>
                   <Shimmer

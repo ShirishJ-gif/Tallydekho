@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 6,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 12,
     minHeight: Platform.OS === 'ios' ? 50 : undefined,
     marginBottom: 8,
     borderWidth: 1,

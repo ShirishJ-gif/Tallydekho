@@ -14,12 +14,10 @@ import {Icons} from '../../../utils/Icons';
 
 const {width} = Dimensions.get('window');
 
-const ComplianceCard = ({onPress}) => {
-  const [gstStatus] = useState({
-    filed: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    unfiled: ['Jan', 'Feb', 'Mar'],
-  });
-
+const ComplianceCard = ({
+  onPress,
+  data = {currentMonth: 'Jul'}, // API data: currentMonth indicates filing progress
+}) => {
   const graphWidth = width - 80;
   const graphHeight = 140;
   const centerX = graphWidth / 2;
@@ -42,6 +40,16 @@ const ComplianceCard = ({onPress}) => {
     'Dec',
   ];
 
+  // Get current month from API data
+  const currentMonth = data.currentMonth || 'Mar';
+  const currentMonthIndex = allMonths.indexOf(currentMonth);
+
+  // Calculate filed and unfiled months based on current month
+  // Filed months: Jan to currentMonth (green)
+  // Unfiled months: months after currentMonth (gray)
+  const filedMonths = allMonths.slice(0, currentMonthIndex + 1);
+  const unfiledMonths = allMonths.slice(currentMonthIndex + 1);
+
   // Calculate positions for month labels around the arc
   const getMonthPosition = (month, index) => {
     // Arc goes from left to right (180° to 0°), but months are in chronological order
@@ -58,11 +66,11 @@ const ComplianceCard = ({onPress}) => {
     const segments = [];
     const totalMonths = allMonths.length;
 
-    // Create one continuous arc for filed months
-    const filedStartIndex = allMonths.indexOf('Apr');
-    const filedEndIndex = allMonths.indexOf('Dec');
+    // Create one continuous green arc for filed months (Jan to currentMonth)
+    if (currentMonthIndex >= 0) {
+      const filedStartIndex = 0; // Always start from Jan
+      const filedEndIndex = currentMonthIndex;
 
-    if (filedStartIndex !== -1 && filedEndIndex !== -1) {
       const startAngle =
         Math.PI - (filedStartIndex / (totalMonths - 1)) * Math.PI;
       const endAngle = Math.PI - (filedEndIndex / (totalMonths - 1)) * Math.PI;
@@ -72,39 +80,10 @@ const ComplianceCard = ({onPress}) => {
       const x2 = centerX + radius * Math.cos(endAngle);
       const y2 = centerY - radius * Math.sin(endAngle);
 
+      // For a semi-circle, we never need largeArcFlag since max arc is 180°
       segments.push(
         <Path
           key="filed-arc"
-          d={`M ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2}`}
-          stroke="#E5E7EB"
-          strokeWidth="10"
-          fill="none"
-          strokeLinecap="round"
-        />,
-      );
-    }
-
-    // E5E7EB;
-    // 10B981
-
-    // Create arcs for unfiled months (Jan-Mar)
-    const unfiledMonths = ['Jan', 'Feb', 'Mar'];
-    unfiledMonths.forEach((month, idx) => {
-      const monthIndex = allMonths.indexOf(month);
-      if (monthIndex === -1) return;
-
-      const startAngle = Math.PI - (monthIndex / (totalMonths - 1)) * Math.PI;
-      const endAngle =
-        Math.PI - ((monthIndex + 0.8) / (totalMonths - 1)) * Math.PI; // Slightly shorter segments
-
-      const x1 = centerX + radius * Math.cos(startAngle);
-      const y1 = centerY - radius * Math.sin(startAngle);
-      const x2 = centerX + radius * Math.cos(endAngle);
-      const y2 = centerY - radius * Math.sin(endAngle);
-
-      segments.push(
-        <Path
-          key={`unfiled-${month}`}
           d={`M ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2}`}
           stroke="#10B981"
           strokeWidth="10"
@@ -112,13 +91,13 @@ const ComplianceCard = ({onPress}) => {
           strokeLinecap="round"
         />,
       );
-    });
+    }
 
     return segments;
   };
 
-  // Calculate needle position
-  const needleAngle = 0; // Pointing straight up (12 o'clock position)
+  // Calculate needle position to point at current month
+  const needleAngle = Math.PI - (currentMonthIndex / (allMonths.length - 1)) * Math.PI;
   const needleLength = radius - 10;
   const needleX = centerX + needleLength * Math.cos(needleAngle);
   const needleY = centerY - needleLength * Math.sin(needleAngle);
@@ -156,7 +135,7 @@ const ComplianceCard = ({onPress}) => {
             {createArcSegments()}
             {/* Month labels around the arc */}
             {allMonths.map((month, index) => {
-              const isFiled = gstStatus.filed.includes(month);
+              const isFiled = filedMonths.includes(month);
               const pos = getMonthPosition(month, index);
 
               return (
@@ -165,7 +144,7 @@ const ComplianceCard = ({onPress}) => {
                   x={pos.x}
                   y={pos.y}
                   fontSize="11"
-                  fill={isFiled ? '#9CA3AF' : '#10B981'}
+                  fill={isFiled ? '#10B981' : '#9CA3AF'}
                   fontWeight="500"
                   textAnchor="middle"
                   dominantBaseline="middle">

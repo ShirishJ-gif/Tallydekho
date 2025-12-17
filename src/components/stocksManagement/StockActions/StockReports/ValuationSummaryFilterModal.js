@@ -1,14 +1,17 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback , useEffect} from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  Modal,
   TouchableOpacity,
   TextInput,
   ScrollView,
   Dimensions,
   TouchableWithoutFeedback,
+  KeyboardAvoidingView,
+  Platform,
+  Modal,
+  Keyboard,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -33,6 +36,7 @@ const ValuationSummaryFilterModal = ({
   const [warehouseSearchText, setWarehouseSearchText] = useState('');
   const [showCalendar, setShowCalendar] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
   // Warehouse data
   const warehouses = [
@@ -124,16 +128,40 @@ const ValuationSummaryFilterModal = ({
     };
   };
 
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', () =>
+      setIsKeyboardVisible(true),
+    );
+    const hideSub = Keyboard.addListener('keyboardDidHide', () =>
+      setIsKeyboardVisible(false),
+    );
+    return () => {
+      showSub?.remove();
+      hideSub?.remove();
+    };
+  }, []);
+
   return (
     <>
       <CustomAnimatedModal
         visible={visible}
         onClose={onClose}
         title="Filter"
-        scrollable={true}
-        maxHeight="85%"
-        >
-        <View style={styles.content}>
+        scrollable={false}
+        maxHeight={isKeyboardVisible ? '90%' : '85%'}
+        statusBarTranslucent={true}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={{}}>
+          <ScrollView
+            style={styles.content}
+            contentContainerStyle={[
+              styles.scrollContent,
+              isKeyboardVisible && styles.keyboardPadding,
+            ]}
+            showsVerticalScrollIndicator={false}
+            keyboardDismissMode="interactive"
+            keyboardShouldPersistTaps="handled">
               {/* Date Range Section */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Date range</Text>
@@ -269,12 +297,14 @@ const ValuationSummaryFilterModal = ({
                   </View>
                 )}
               </View>
-        </View>
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-            <Text style={styles.saveButtonText}>Save</Text>
-          </TouchableOpacity>
-        </View>
+              <View style={styles.buttonContainer}>
+                <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+                  <Text style={styles.saveButtonText}>Save</Text>
+                </TouchableOpacity>
+              </View>
+              <View style={{height: isKeyboardVisible ? 20 : 8}} />
+          </ScrollView>
+        </KeyboardAvoidingView>
       </CustomAnimatedModal>
 
       {/* Calendar Modal */}
@@ -335,6 +365,9 @@ const ValuationSummaryFilterModal = ({
 const styles = StyleSheet.create({
   content: {
     paddingBottom: 10,
+  },
+  keyboardPadding: {
+    paddingBottom: 240,
   },
   section: {
     marginBottom: 8,
@@ -527,7 +560,8 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   buttonContainer: {
-    paddingBottom: 10,
+    paddingBottom: 1,
+   
   },
   saveButton: {
     backgroundColor: '#07624C',
@@ -535,6 +569,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop:4
   },
   saveButtonText: {
     color: '#FFFFFF',

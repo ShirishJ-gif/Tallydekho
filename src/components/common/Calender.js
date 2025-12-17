@@ -440,6 +440,7 @@ const CustomCalendar = ({
   style,
   width = '',
   onDateRangeChange,
+  containerStyle,
 }) => {
   // Memoized years array - only recalculated when component mounts
   const yearItems = useMemo(() => {
@@ -648,7 +649,7 @@ const CustomCalendar = ({
   );
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <TouchableOpacity style={styles.button} onPress={openCalendar}>
         <View style={[styles.infoContainer, {width}, style]}>
           <View style={styles.labelContainer}>

@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   TextInput,
   ScrollView,
   Dimensions,
+  KeyboardAvoidingView,
+  Keyboard,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
@@ -30,6 +32,7 @@ const FastVsSlowMovingFilterModal = ({
   const [showWarehouseDropdown, setShowWarehouseDropdown] = useState(false);
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
   const [warehouseSearchText, setWarehouseSearchText] = useState('');
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
   // Warehouse data
   const warehouses = [
@@ -92,15 +95,38 @@ const FastVsSlowMovingFilterModal = ({
   const isWarehouseSelected = warehouseId =>
     selectedWarehouses.includes(warehouseId);
 
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', () =>
+      setIsKeyboardVisible(true),
+    );
+    const hideSub = Keyboard.addListener('keyboardDidHide', () =>
+      setIsKeyboardVisible(false),
+    );
+    return () => {
+      showSub?.remove();
+      hideSub?.remove();
+    };
+  }, []);
+
   return (
     <CustomAnimatedModal
       visible={visible}
       onClose={onClose}
       title="Filter"
-      scrollable={true}
-      maxHeight="85%"
-    >
-      <View style={styles.content}>
+      scrollable={false}
+      maxHeight={isKeyboardVisible ? '90%' : '85%'}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{}}>
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled">
               {/* Period Selector Section */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Period selector</Text>
@@ -267,12 +293,14 @@ const FastVsSlowMovingFilterModal = ({
                   </View>
                 )}
               </View>
-      </View>
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-          <Text style={styles.saveButtonText}>Save</Text>
-        </TouchableOpacity>
-      </View>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+              <Text style={styles.saveButtonText}>Save</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={{height: isKeyboardVisible ? 20 : 8}} />
+        </ScrollView>
+      </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
 };
@@ -280,6 +308,12 @@ const FastVsSlowMovingFilterModal = ({
 const styles = StyleSheet.create({
   content: {
     paddingBottom: 10,
+  },
+  scrollContent: {
+    paddingBottom: 10,
+  },
+  keyboardPadding: {
+    paddingBottom: 240,
   },
   section: {
     marginBottom: 8,

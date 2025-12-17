@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {
-  Modal,
   View,
   Text,
   TextInput,
@@ -16,7 +15,7 @@ import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomSwitch from '../common/CustomSwitch';
-import CustomBottomButton from '../common/BottomButton';
+import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 
 const AddProductModal = ({
@@ -332,26 +331,15 @@ const AddProductModal = ({
   );
 
   return (
-    <Modal visible={visible} transparent animationType="slide">
-      <TouchableOpacity
-        style={InvoicesModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={onClose}>
-        <TouchableOpacity
-          style={[InvoicesModalStyles.modalContainer, {flex: 1}]}
-          activeOpacity={1}
-          onPress={e => e.stopPropagation()}> 
-               <KeyboardAvoidingView
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      title={header}
+      scrollable={false}
+      maxHeight="90%">
+      <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{flex: 1}}>
-           <View style={InvoicesModalStyles.header}>
-              <Text style={InvoicesModalStyles.headerTitle}>{header}</Text>
-              <TouchableOpacity
-                onPress={onClose}
-                style={InvoicesModalStyles.closeButton}>
-                <Icon name="close" color={'#6F7C97'} size={26} />
-              </TouchableOpacity>
-            </View>
+        style={{}}>
         <Text style={InvoicesModalStyles.subtext}>
           Fill The Form For Information
         </Text>
@@ -361,22 +349,22 @@ const AddProductModal = ({
           contentContainerStyle={InvoicesModalStyles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
-              {showBarcodeAbove && (
-                <TouchableOpacity
-                  style={styles.barcodeBtn}
-                  onPress={() => {
-                    navigation.navigate('scanner', {
-                      onScanComplete: (scannedCode) => {
-                        setProductSearch(scannedCode);
-                      },
-                    });
-                  }}>
-                  <Text style={styles.scanText}>Scan Barcode</Text>
-                  <Icon name="scan" size={20} />
-                </TouchableOpacity>
-              )}
+          {showBarcodeAbove && (
+            <TouchableOpacity
+              style={styles.barcodeBtn}
+              onPress={() => {
+                navigation.navigate('scanner', {
+                  onScanComplete: scannedCode => {
+                    setProductSearch(scannedCode);
+                  },
+                });
+              }}>
+              <Text style={styles.scanText}>Scan Barcode</Text>
+              <Icon name="scan" size={20} />
+            </TouchableOpacity>
+          )}
 
-              <Text style={InvoicesModalStyles.label}>{label1}</Text>
+          <Text style={InvoicesModalStyles.label}>{label1}</Text>
 
               <View style={InvoicesModalStyles.inputWithIcon}>
                 <Icon
@@ -389,12 +377,16 @@ const AddProductModal = ({
                   placeholder="Search Warehouse"
                   style={[
                     InvoicesModalStyles.input1,
-                    {paddingLeft: 24, paddingRight: 30},
+                    {paddingLeft: 20},
                   ]}
                   placeholderTextColor="#8F939E"
                   onChangeText={text => {
                     setSelectedWarehouse(text);
-                    setWarehouseDropdownVisible(true);
+                    if (text.length >= 2) {
+                      setWarehouseDropdownVisible(true);
+                    } else {
+                      setWarehouseDropdownVisible(false);
+                    }
                   }}
                 />
                 <Icon
@@ -404,38 +396,29 @@ const AddProductModal = ({
                 />
               </View>
 
-              {warehouseDropdownVisible && selectedWarehouse.length > 0 && (
-                <FlatList
-                  data={filteredWarehouses}
-                  removeClippedSubviews={false}
-                  scrollEnabled={false}
-                  keyExtractor={(item, index) => index.toString()}
-                  style={{
-                    maxHeight: 180,
-                    backgroundColor: '#fff',
-                    marginTop: 5,
-                    borderRadius: 10,
-                  }}
-                  renderItem={({item}) => (
+              {warehouseDropdownVisible && selectedWarehouse.length >= 2 && filteredWarehouses.length > 0 && (
+                <View style={InvoicesModalStyles.dropdownList}>
+                  {filteredWarehouses.map((item, index) => (
                     <TouchableOpacity
+                      key={index}
                       onPress={() => {
                         setSelectedWarehouse(item);
-                        setWarehouseDropdownVisible(false); // hide after selection
+                        setWarehouseDropdownVisible(false);
                       }}
-                      style={{
-                        padding: 10,
-                      }}>
-                      <Text>{item}</Text>
+                      style={InvoicesModalStyles.dropdownItem}>
+                      <Text style={InvoicesModalStyles.dropdownText}>
+                        {item}
+                      </Text>
                     </TouchableOpacity>
-                  )}
-                />
+                  ))}
+                </View>
               )}
 
               <View>
                 <Text style={InvoicesModalStyles.label}>Product Name</Text>
                 <View style={InvoicesModalStyles.inputWithIcon}>
                   <Icon
-                    name="search"
+                    name="search-outline"
                     size={20}
                     style={InvoicesModalStyles.iconLeft}
                   />
@@ -509,7 +492,7 @@ const AddProductModal = ({
               <Text style={InvoicesModalStyles.label}>Discounts</Text>
               <View style={styles.discountRow}>
                 <TextInput
-                  style={[InvoicesModalStyles.input1, {flex: 1}]}
+                  style={[InvoicesModalStyles.input2, {flex: 1}]}
                   keyboardType="numeric"
                   placeholder="20"
                   placeholderTextColor="#8F939E"
@@ -530,7 +513,7 @@ const AddProductModal = ({
               <Text style={InvoicesModalStyles.label}>Tax</Text>
               <View style={styles.discountRow}>
                 <TextInput
-                  style={[InvoicesModalStyles.input1, {flex: 1}]}
+                  style={[InvoicesModalStyles.input2, {flex: 1}]}
                   keyboardType="numeric"
                   placeholder="20"
                   placeholderTextColor="#8F939E"
@@ -570,7 +553,9 @@ const AddProductModal = ({
         </ScrollView>
 
         {!isKeyboardVisible && (
-          <CustomBottomButton
+          <TouchableOpacity
+            style={styles.primaryButton}
+            activeOpacity={0.8}
             onPress={() => {
               const productData = {
                 productName: productSearch,
@@ -584,16 +569,14 @@ const AddProductModal = ({
               onSave(productData, editingIndex); // ✅ Call the parent with editing index
               resetFields();
               onClose(); // ✅ Close the modal
-            }}
-            buttonText={editingItem ? 'Update' : 'Save'}
-            buttonColor="#07624C"
-            textColor="#FFFFFF"
-          />
+            }}>
+            <Text style={styles.primaryButtonText}>
+              {editingItem ? 'Update' : 'Save'}
+            </Text>
+          </TouchableOpacity>
         )}
       </KeyboardAvoidingView>
-    </TouchableOpacity>
-    </TouchableOpacity>
-    </Modal>
+    </CustomAnimatedModal>
   );
 };
 
@@ -617,7 +600,7 @@ const styles = StyleSheet.create({
   },
   qtyInput: {
     flex: 1,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 10,
     fontSize: 14,
     color: '#333',
@@ -645,6 +628,18 @@ const styles = StyleSheet.create({
   },
   chevronRotated: {
     transform: [{rotate: '180deg'}],
+  },
+  primaryButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom:4
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
   modernDropdownMenu: {
     position: 'absolute',

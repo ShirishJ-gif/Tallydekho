@@ -309,7 +309,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 8,
-    marginTop: 8,
     maxHeight: 500,
     overflow: 'hidden',
   },

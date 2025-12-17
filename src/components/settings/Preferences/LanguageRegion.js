@@ -192,6 +192,7 @@ const LanguageRegion = () => {
                           styles.dropdownOption,
                           formData.language === language &&
                             styles.selectedOption,
+                          index === languages.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleLanguageSelect(language)}>
                         <Text
@@ -238,6 +239,7 @@ const LanguageRegion = () => {
                         style={[
                           styles.dropdownOption,
                           formData.country === country && styles.selectedOption,
+                          index === countries.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleCountrySelect(country)}>
                         <Text
@@ -285,6 +287,7 @@ const LanguageRegion = () => {
                           styles.dropdownOption,
                           formData.timeZone === timeZone &&
                             styles.selectedOption,
+                          index === timeZones.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleTimeZoneSelect(timeZone)}>
                         <Text
@@ -334,6 +337,7 @@ const LanguageRegion = () => {
                           styles.dropdownOption,
                           formData.firstDayOfWeek === firstDay &&
                             styles.selectedOption,
+                          index === firstDays.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() => handleFirstDaySelect(firstDay)}>
                         <Text
@@ -421,6 +425,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -430,6 +435,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
   },
   selectedOption: {
     backgroundColor: '#fff',

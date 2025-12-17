@@ -23,33 +23,35 @@ const TopSection = ({
     <TouchableWithoutFeedback onPress={() => setShowStatusDropdown(false)}>
       <View style={styles.topSection}>
         <View style={styles.filterSection}>
-          <CustomCalendar
-            label="Period"
-            style={styles.filterButton}
-            width="auto"
-            onDateRangeChange={({startDate, endDate}) => {
-              console.log(
-                'Calendar callback - startDate:',
-                startDate,
-                'endDate:',
-                endDate,
-              );
+          <View style={styles.filterButton}>
+            <CustomCalendar
+              label="Period"
+              style={{paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent'}}
+              containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
+              width="auto"
+              onDateRangeChange={({startDate, endDate}) => {
+                console.log(
+                  'Calendar callback - startDate:',
+                  startDate,
+                  'endDate:',
+                  endDate,
+                );
 
-              if (startDate && endDate) {
-                // Date range selection
-                setSelectedPeriod(`${startDate} to ${endDate}`);
-              } else if (startDate && !endDate) {
-                // Single date selection
-                setSelectedPeriod(startDate);
-              } else if (!startDate && !endDate) {
-                // Reset to default when both dates are null (cancel pressed)
-                setSelectedPeriod('June 20');
-              }
-            }}
-          />
+                if (startDate && endDate) {
+                  // Date range selection
+                  setSelectedPeriod(`${startDate} to ${endDate}`);
+                } else if (startDate && !endDate) {
+                  // Single date selection
+                  setSelectedPeriod(startDate);
+                } else if (!startDate && !endDate) {
+                  // Reset to default when both dates are null (cancel pressed)
+                  setSelectedPeriod('June 20');
+                }
+              }}
+            />
+          </View>
 
           <View style={styles.statusFilterContainer}>
-            <View style={{marginTop:2}}></View>
             <TouchableOpacity
               style={styles.filterButton}
               onPress={() => setShowStatusDropdown(!showStatusDropdown)}>
@@ -93,19 +95,20 @@ const styles = StyleSheet.create({
   },
   filterSection: {
     flexDirection: 'row',
-    gap: 12,
   },
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 8,
     borderRadius: 20,
     backgroundColor: '#F6F8FA',
     borderWidth: 1,
     borderColor: Colors.border,
     minWidth: 90,
     justifyContent: 'space-between',
+    height: 41,
+    marginLeft:12
   },
   filterText: {
     fontSize: 14,

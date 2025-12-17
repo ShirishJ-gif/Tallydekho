@@ -264,6 +264,9 @@ const CompanyInformation = () => {
                         styles.dropdownOption,
                         formData.registrationType === type &&
                           styles.selectedOption,
+                        index === 0 && styles.firstDropdownOption,
+                        index === registrationTypes.length - 1 &&
+                          styles.lastDropdownOption,
                       ]}
                       onPress={() => handleRegistrationTypeSelect(type)}>
                       <Text
@@ -320,6 +323,9 @@ const CompanyInformation = () => {
                           styles.dropdownOption,
                           formData.fyStartMonth === month &&
                             styles.selectedOption,
+                          index === 0 && styles.firstDropdownOption,
+                          index === months.length - 1 &&
+                            styles.lastDropdownOption,
                         ]}
                         onPress={() => handleMonthSelect(month)}>
                         <Text
@@ -496,7 +502,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     marginTop: 4,
-    maxHeight: 260,
+    maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -506,6 +513,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  firstDropdownOption: {
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
   },
   selectedOption: {
     backgroundColor: '#fff',

@@ -1,20 +1,18 @@
 import React, {useState, useEffect} from 'react';
 import {
-  Modal,
   View,
   Text,
   TouchableOpacity,
-  StyleSheet,
   TextInput,
   ScrollView,
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   Keyboard,
+  StyleSheet,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../common/BottomButton';
+import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
  
 const logisticTypes = ['Courier', 'Transport', 'Freight', 'Custom'];
@@ -81,181 +79,189 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
   };
  
   return (
-    <>
-      <Modal visible={visible} transparent animationType="slide">
-        <TouchableOpacity
-          style={InvoicesModalStyles.modalOverlay}
-          activeOpacity={1}
-          onPress={onClose}>
-          <View
-            style={[
-              InvoicesModalStyles.modalContainer,
-              {
-                flex: 1,
-                maxHeight: showTaxDropdown ? '87%' : '66%',
-              },
-            ]}>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      title="Add Logistic"
+      scrollable={false}
+      maxHeight={isKeyboardVisible ? '90%' : (showTaxDropdown ? '87%' : '66%')}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        style={{}}>
+        <Text style={InvoicesModalStyles.subtext}>
+          Fill The Form For Information
+        </Text>
+
+        <ScrollView
+          style={[InvoicesModalStyles.content, {marginTop: 4}]}
+          contentContainerStyle={[
+            InvoicesModalStyles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}>
+          {/* Logistics Type */}
+          <Text style={InvoicesModalStyles.label}>Logistics Type</Text>
+          <TouchableOpacity
+            style={InvoicesModalStyles.dropdownInput}
+            onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
+            <Text style={InvoicesModalStyles.dropdownText}>
+              {selectedLogisticType}
+            </Text>
+            <Icon name="chevron-down" size={20} color="#888" />
+          </TouchableOpacity>
+          {showTypeDropdown && (
+            <View style={InvoicesModalStyles.dropdownList}>
+              {logisticTypes.map((item, index) => (
+                <TouchableOpacity
+                  key={index}
+                  style={InvoicesModalStyles.dropdownItem}
+                  onPress={() => {
+                    setSelectedLogisticType(item);
+                    setShowTypeDropdown(false);
+                  }}>
+                  <Icon
+                    name="cube-outline"
+                    size={18}
+                    color="#333"
+                    style={{marginRight: 10}}
+                  />
+                  <Text style={InvoicesModalStyles.dropdownText}>{item}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+
+          {/* Amount and Tracking */}
+          <View style={InvoicesModalStyles.row}>
+            <View style={{flex: 1}}>
+              <Text style={InvoicesModalStyles.label}>Amount</Text>
+              <TextInput
+                style={InvoicesModalStyles.input}
+                placeholder="122"
+                placeholderTextColor="#8F939E"
+                value={amount}
+                keyboardType="numeric"
+                onChangeText={setAmount}
+              />
+            </View>
+            <View style={{flex: 1}}>
+              <Text style={InvoicesModalStyles.label}>
+                Tracking Number <Text style={{color: 'red'}}>*</Text> (Optional)
+              </Text>
+              <TextInput
+                style={InvoicesModalStyles.input}
+                placeholder="108643216874"
+                keyboardType="numeric"
+                placeholderTextColor="#8F939E"
+                value={trackingNumber}
+                onChangeText={setTrackingNumber}
+              />
+            </View>
+          </View>
+
+          {/* Remarks */}
+          <Text style={InvoicesModalStyles.label}>
+            Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
+          </Text>
+          <TextInput
+            style={InvoicesModalStyles.input}
+            placeholder="-"
+            placeholderTextColor="#8F939E"
+            value={remarks}
+            returnKeyType="done"
+            onSubmitEditing={() => Keyboard.dismiss()}
+            onChangeText={setRemarks}
+          />
+
+          <Text style={InvoicesModalStyles.label}>Tax on Logistics</Text>
+          <TouchableOpacity
+            style={InvoicesModalStyles.dropdownInput}
+            onPress={() => setShowTaxDropdown(!showTaxDropdown)}>
+            <Text style={InvoicesModalStyles.dropdownText}>
+              {selectedTax || 'Applied to All Logistics Entries'}
+            </Text>
+            <Icon name="chevron-down" size={20} color="#888" />
+          </TouchableOpacity>
+
+          {showTaxDropdown && (
+            <View style={InvoicesModalStyles.dropdownList}>
+              {taxOptions.map((item, index) => (
+                <TouchableOpacity
+                  key={index}
+                  style={[InvoicesModalStyles.dropdownItem, {paddingLeft: 12}]}
+                  onPress={() => {
+                    setSelectedTax(item);
+                    setShowTaxDropdown(false);
+                  }}>
+                  <Text style={InvoicesModalStyles.dropdownText}>{item}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+          <View style={styles.bottomSpacer} />
+        </ScrollView>
+        {!isKeyboardVisible && (
+          <View style={styles.buttonsRow}>
             <TouchableOpacity
-              activeOpacity={1}
-              onPress={e => e.stopPropagation()}
-              style={{flex: 1}}>
-              <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={{flex: 1}}>
-                <View style={InvoicesModalStyles.header}>
-                  <Text style={InvoicesModalStyles.headerTitle}>
-                    Add Logistic
-                  </Text>
-                  <TouchableOpacity
-                    onPress={onClose}
-                    style={InvoicesModalStyles.closeButton}>
-                    <Icon name="close" color={'#6F7C97'} size={26} />
-                  </TouchableOpacity>
-                </View>
- 
-                <Text style={InvoicesModalStyles.subtext}>
-                  Fill The Form For Information
-                </Text>
- 
-                <ScrollView
-                  style={[InvoicesModalStyles.content, {marginTop: 4}]}
-                  contentContainerStyle={InvoicesModalStyles.scrollContent}
-                  showsVerticalScrollIndicator={false}
-                  keyboardShouldPersistTaps="handled">
-                  {/* Logistics Type */}
-                  <Text style={InvoicesModalStyles.label}>Logistics Type</Text>
-                  <TouchableOpacity
-                    style={InvoicesModalStyles.dropdownInput}
-                    onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
-                    <Text style={InvoicesModalStyles.dropdownText}>
-                      {selectedLogisticType}
-                    </Text>
-                    <Icon name="chevron-down" size={20} color="#888" />
-                  </TouchableOpacity>
-                  {showTypeDropdown && (
-                    <View style={InvoicesModalStyles.dropdownList}>
-                      {logisticTypes.map((item, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={InvoicesModalStyles.dropdownItem}
-                          onPress={() => {
-                            setSelectedLogisticType(item);
-                            setShowTypeDropdown(false);
-                          }}>
-                          <Icon
-                            name="cube-outline"
-                            size={18}
-                            color="#333"
-                            style={{marginRight: 10}}
-                          />
-                          <Text style={InvoicesModalStyles.dropdownText}>
-                            {item}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
- 
-                  {/* Amount and Tracking */}
-                  <View style={InvoicesModalStyles.row}>
-                    <View style={{flex: 1}}>
-                      <Text style={InvoicesModalStyles.label}>Amount</Text>
-                      <TextInput
-                        style={InvoicesModalStyles.input}
-                        placeholder="122"
-                        placeholderTextColor="#8F939E"
-                        value={amount}
-                        keyboardType="numeric"
-                        onChangeText={setAmount}
-                      />
-                    </View>
-                    <View style={{flex: 1}}>
-                      <Text style={InvoicesModalStyles.label}>
-                        Tracking Number <Text style={{color: 'red'}}>*</Text>{' '}
-                        (Optional)
-                      </Text>
-                      <TextInput
-                        style={InvoicesModalStyles.input}
-                        placeholder="108643216874"
-                        keyboardType="numeric"
-                        placeholderTextColor="#8F939E"
-                        value={trackingNumber}
-                        onChangeText={setTrackingNumber}
-                      />
-                    </View>
-                  </View>
- 
-                  {/* Remarks */}
-                  <Text style={InvoicesModalStyles.label}>
-                    Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
-                  </Text>
-                  <TextInput
-                    style={[InvoicesModalStyles.input, {height: 45}]}
-                    placeholder="-"
-                    placeholderTextColor="#8F939E"
-                    value={remarks}
-                    multiline
-                    onChangeText={setRemarks}
-                  />
- 
-                  <Text style={InvoicesModalStyles.label}>
-                    Tax on Logistics
-                  </Text>
-                  <TouchableOpacity
-                    style={InvoicesModalStyles.dropdownInput}
-                    onPress={() => setShowTaxDropdown(!showTaxDropdown)}>
-                    <Text style={InvoicesModalStyles.dropdownText}>
-                      {selectedTax || 'Applied to All Logistics Entries'}
-                    </Text>
-                    <Icon name="chevron-down" size={20} color="#888" />
-                  </TouchableOpacity>
- 
-                  {showTaxDropdown && (
-                    <View style={InvoicesModalStyles.dropdownList}>
-                      {taxOptions.map((item, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={[
-                            InvoicesModalStyles.dropdownItem,
-                            {paddingLeft: 12},
-                          ]}
-                          onPress={() => {
-                            setSelectedTax(item);
-                            setShowTaxDropdown(false);
-                          }}>
-                          <Text style={InvoicesModalStyles.dropdownText}>
-                            {item}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  )}
-                </ScrollView>
-                {!isKeyboardVisible && (
-                  <CustomBottomButton
-                    onSecondPress={onClose}
-                    buttonText="Save & Use"
-                    buttonColor="#07624C"
-                    textColor="#FFFFFF"
-                    showSecondButton={true}
-                    secondButtonText="Save"
-                    secondButtonColor="#F7F9FC"
-                    onPress={handleSave}
-                  />
-                )}
-              </KeyboardAvoidingView>
+              style={styles.primaryButton}
+              activeOpacity={0.85}
+              onPress={handleSave}>
+              <Text style={styles.primaryText}>Save & Use</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.secondaryButton}
+              activeOpacity={0.85}
+              onPress={onClose}>
+              <Text style={styles.secondaryText}>Save</Text>
             </TouchableOpacity>
           </View>
-        </TouchableOpacity>
-      </Modal>
-    </>
+        )}
+      </KeyboardAvoidingView>
+    </CustomAnimatedModal>
   );
 };
  
 const styles = StyleSheet.create({
-  // All styles moved to InvoicesModalStyles.js
+  buttonsRow: {
+    flexDirection: 'column',
+    gap: 12,
+    marginTop: 12,
+  },
+  primaryButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  secondaryButton: {
+    backgroundColor: '#F7F9FC',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  primaryText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  secondaryText: {
+    color: '#041B29',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 220 : 1,
+  },
+  bottomSpacer: {
+    height: 1,
+  },
 });
- 
+
 export default AddLogisticModal;
  
  

@@ -8,7 +8,7 @@ const QuotationStyles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: 12,
     borderRadius: 10,
-    marginTop: 2,
+    marginTop: 8,
   },
   containerWithFlex: {
     padding: 10,

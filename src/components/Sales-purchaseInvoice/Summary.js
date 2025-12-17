@@ -4,7 +4,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 import PaymentDropdown from './PaymentStatus';
 
-const Summary = ({showPaymentDropdown = false}) => {
+const Summary = ({showPaymentDropdown = false, onExpand}) => {
   const [expanded, setExpanded] = useState(true);
 
   return (
@@ -21,7 +21,17 @@ const Summary = ({showPaymentDropdown = false}) => {
         ]}>
         <View style={styles.leftSection}>
           <Text style={styles.textGray}>Total amount</Text>
-          <TouchableOpacity onPress={() => setExpanded(!expanded)}>
+          <TouchableOpacity
+            onPress={() => {
+              const newExpanded = !expanded;
+              setExpanded(newExpanded);
+              // Auto-scroll when expanding
+              if (newExpanded && onExpand) {
+                setTimeout(() => {
+                  onExpand();
+                }, 100);
+              }
+            }}>
             <Feather
               name={expanded ? 'chevron-up' : 'chevron-down'}
               size={18}
@@ -58,7 +68,7 @@ const Summary = ({showPaymentDropdown = false}) => {
           </View>
         </View>
       )}
-      {showPaymentDropdown && <PaymentDropdown />}
+      {showPaymentDropdown && <PaymentDropdown onExpand={onExpand} />}
     </View>
   );
 };

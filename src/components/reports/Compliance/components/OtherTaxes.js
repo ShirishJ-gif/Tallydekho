@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StatusBar,
   Dimensions,
+  Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
@@ -20,6 +21,27 @@ const {width} = Dimensions.get('window');
 const OtherTaxes = () => {
   const navigation = useNavigation();
   const [selectedTab, setSelectedTab] = useState('TDS');
+
+  // Dropdown states
+  const [showFYDropdown, setShowFYDropdown] = useState(false);
+  const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
+  const [selectedFY, setSelectedFY] = useState('FY 2025-26');
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
+
+  // Dropdown options
+  const fyOptions = ['FY 2024-25', 'FY 2025-26', 'FY 2026-27'];
+  const periodOptions = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
+
+  // Handlers
+  const handleFYSelect = (fy) => {
+    setSelectedFY(fy);
+    setShowFYDropdown(false);
+  };
+
+  const handlePeriodSelect = (period) => {
+    setSelectedPeriod(period);
+    setShowPeriodDropdown(false);
+  };
 
   // Mock data for different tabs
   const tabFinancialData = {
@@ -213,14 +235,65 @@ const OtherTaxes = () => {
           showsVerticalScrollIndicator={false}>
           {/* Filters */}
           <View style={styles.filtersContainer}>
-            <TouchableOpacity style={styles.filterDropdown}>
-              <Text style={styles.filterText}>FY 2025-26</Text>
-              <Feather name="chevron-down" size={16} color="#6B7280" />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.filterDropdown}>
-              <Text style={styles.filterText}>Period</Text>
-              <Feather name="chevron-down" size={16} color="#6B7280" />
-            </TouchableOpacity>
+            <View style={styles.filterItemContainer}>
+              <TouchableOpacity
+                style={styles.filterDropdown}
+                onPress={() => setShowFYDropdown(!showFYDropdown)}>
+                <Text style={styles.filterText}>{selectedFY}</Text>
+                <Feather name={showFYDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              </TouchableOpacity>
+
+              {showFYDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {fyOptions.map((option, index) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.dropdownItem,
+                        index === fyOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
+                      onPress={() => handleFYSelect(option)}>
+                      <Text style={[
+                        styles.dropdownText,
+                        selectedFY === option && styles.dropdownTextSelected,
+                      ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+
+            <View style={styles.filterItemContainer}>
+              <TouchableOpacity
+                style={styles.filterDropdown}
+                onPress={() => setShowPeriodDropdown(!showPeriodDropdown)}>
+                <Text style={styles.filterText}>{selectedPeriod}</Text>
+                <Feather name={showPeriodDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              </TouchableOpacity>
+
+              {showPeriodDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {periodOptions.map((option, index) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.dropdownItem,
+                        index === periodOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
+                      onPress={() => handlePeriodSelect(option)}>
+                      <Text style={[
+                        styles.dropdownText,
+                        selectedPeriod === option && styles.dropdownTextSelected,
+                      ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
           </View>
 
           {/* Tabs */}
@@ -270,6 +343,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     marginBottom: 10,
+    zIndex: 10,
+  },
+  filterItemContainer: {
+    position: 'relative',
+    zIndex: 10,
   },
   filterDropdown: {
     flexDirection: 'row',
@@ -286,6 +364,43 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#374151',
     fontWeight: '500',
+  },
+  dropdownContainer: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    marginTop: 4,
+    zIndex: 1000,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    ...(Platform.OS === 'ios' && {
+      shadowColor: '#000',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    }),
+  },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
+  },
+  dropdownText: {
+    fontSize: 12,
+    color: '#6F7C97',
+    fontWeight: '400',
+  },
+  dropdownTextSelected: {
+    color: '#6F7C97',
+    fontWeight: '500',
+    fontSize: 12,
   },
   tabsContainer: {
     marginBottom: 10,

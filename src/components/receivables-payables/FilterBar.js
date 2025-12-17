@@ -13,64 +13,73 @@ const FilterBar = ({
 }) => {
   return (
     <View style={styles.filterBar}>
-      <CustomCalendar
-        label={selectedPeriod}
-        style={styles.filterButton}
-        width="auto"
-        onDateRangeChange={({startDate, endDate}) => {
-          console.log(
-            'Calendar callback - startDate:',
-            startDate,
-            'endDate:',
-            endDate,
-          );
+      <View style={styles.filterItemContainer}>
+        <View style={styles.filterButton}>
+          <CustomCalendar
+            label={selectedPeriod}
+            style={{paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent'}}
+            containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
+            width="auto"
+            onDateRangeChange={({startDate, endDate}) => {
+              console.log(
+                'Calendar callback - startDate:',
+                startDate,
+                'endDate:',
+                endDate,
+              );
 
-          if (startDate && endDate) {
-            // Date range selection - convert to "YYYY-MM-DD to YYYY-MM-DD" format
-            setSelectedPeriod(`${startDate} to ${endDate}`);
-          } else if (startDate && !endDate) {
-            // Single date selection - keep "YYYY-MM-DD" format (DateFilterHelper expects this)
-            setSelectedPeriod(startDate);
-          } else if (!startDate && !endDate) {
-            // Reset to default when both dates are null (cancel pressed)
-            setSelectedPeriod('Period');
-          }
-        }}
-      />
+              if (startDate && endDate) {
+                // Date range selection - convert to "YYYY-MM-DD to YYYY-MM-DD" format
+                setSelectedPeriod(`${startDate} to ${endDate}`);
+              } else if (startDate && !endDate) {
+                // Single date selection - keep "YYYY-MM-DD" format (DateFilterHelper expects this)
+                setSelectedPeriod(startDate);
+              } else if (!startDate && !endDate) {
+                // Reset to default when both dates are null (cancel pressed)
+                setSelectedPeriod('Period');
+              }
+            }}
+          />
+        </View>
+      </View>
 
       {filters.includes('Overdue') && (
-        <TouchableOpacity
-          style={[
-            styles.filterButton,
-            selectedFilter === 'Overdue' && styles.activeFilterButton,
-          ]}
-          onPress={() => setSelectedFilter('Overdue')}>
-          <Text
+        <View style={styles.filterItemContainer}>
+          <TouchableOpacity
             style={[
-              styles.filterButtonText,
-              selectedFilter === 'Overdue' && styles.activeFilterButtonText,
-            ]}>
-            Overdue
-          </Text>
-        </TouchableOpacity>
+              styles.filterButton,
+              selectedFilter === 'Overdue' && styles.activeFilterButton,
+            ]}
+            onPress={() => setSelectedFilter('Overdue')}>
+            <Text
+              style={[
+                styles.filterButtonText,
+                selectedFilter === 'Overdue' && styles.activeFilterButtonText,
+              ]}>
+              Overdue
+            </Text>
+          </TouchableOpacity>
+        </View>
       )}
 
       {filters.includes('Receipts') && (
-        <TouchableOpacity
-          style={[
-            styles.filterButton,
-            selectedFilter === 'Receipts' && styles.activeFilterButton,
-          ]}
-          onPress={() => setSelectedFilter('Receipts')}>
-          <Text
+        <View style={styles.filterItemContainer}>
+          <TouchableOpacity
             style={[
-              styles.filterButtonText,
-              selectedFilter === 'Receipts' && styles.activeFilterButtonText,
-            ]}>
-            34 Receipts
-          </Text>
-          <Feather name="chevron-down" size={16} color={Colors.secondaryText} />
-        </TouchableOpacity>
+              styles.filterButton,
+              selectedFilter === 'Receipts' && styles.activeFilterButton,
+            ]}
+            onPress={() => setSelectedFilter('Receipts')}>
+            <Text
+              style={[
+                styles.filterButtonText,
+                selectedFilter === 'Receipts' && styles.activeFilterButtonText,
+              ]}>
+              34 Receipts
+            </Text>
+            <Feather name="chevron-down" size={16} color={Colors.secondaryText} />
+          </TouchableOpacity>
+        </View>
       )}
     </View>
   );
@@ -84,17 +93,21 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     gap: 8,
   },
+  filterItemContainer: {
+    position: 'relative',
+  },
   filterButton: {
-    marginTop: 10,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#F6F8FA',
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 22,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.border,
-    gap: 4,
+    gap: 6,
+    justifyContent: 'space-between',
+    height: 41,
   },
   activeFilterButton: {
     borderColor: Colors.border,

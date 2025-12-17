@@ -423,6 +423,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
+    marginBottom: Platform.OS === 'ios' ? 10 : 0,
   },
 
   printExportButtonText: {

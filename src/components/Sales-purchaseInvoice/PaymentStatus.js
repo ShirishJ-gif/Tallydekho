@@ -11,9 +11,9 @@ import Colors from '../../utils/Colors';
 
 const paymentOptions = ['Payment Received', '15 Days', '30 Days', 'Custom'];
 
-const PaymentDropdown = () => {
+const PaymentDropdown = ({onExpand}) => {
   const [selectedOption, setSelectedOption] = useState('Payment Received');
-  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [dropdownVisible, setDropdownVisible] = useState(true); // Open by default
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customDays, setCustomDays] = useState('');
 
@@ -46,8 +46,15 @@ const PaymentDropdown = () => {
       <TouchableOpacity
         style={styles.dropdownHeader}
         onPress={() => {
-          setDropdownVisible(v => !v);
+          const newValue = !dropdownVisible;
+          setDropdownVisible(newValue);
           setShowCustomInput(false);
+          // Auto-scroll when opening
+          if (newValue && onExpand) {
+            setTimeout(() => {
+              onExpand();
+            }, 100);
+          }
         }}
         activeOpacity={0.8}>
         <Text style={styles.selectedText}>{selectedOption}</Text>

@@ -78,11 +78,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   bankCardsContainer: {
-    paddingHorizontal: 0,
+    paddingRight: 14,
   },
   bankCard: {
     width: CARD_WIDTH,
-    height: 145,
+    height: 155,
     borderRadius: 16,
     padding: 12,
     justifyContent: 'space-between',

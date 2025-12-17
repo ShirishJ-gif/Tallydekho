@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   topList: {
-    gap: 12,
+    gap: 6,
     marginBottom: 10,
   },
   emptyContainer: {

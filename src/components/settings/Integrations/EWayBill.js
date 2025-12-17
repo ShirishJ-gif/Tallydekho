@@ -31,6 +31,10 @@ const EWayBill = () => {
   const [saveState, setSaveState] = useState('save');
   const [showGspDropdown, setShowGspDropdown] = useState(false);
   const [isAccountConnected, setIsAccountConnected] = useState(false);
+  const [validationError, setValidationError] = useState('');
+  const scrollViewRef = React.useRef(null);
+  const errorRef = React.useRef(null);
+  const errorYPosition = React.useRef(0);
 
   // Add loading state to prevent flashing
   const [isLoading, setIsLoading] = useState(true);
@@ -83,15 +87,37 @@ const EWayBill = () => {
   ];
 
   const handleVerify = async () => {
-    if (
-      !formData.apiUsername ||
-      !formData.apiPassword ||
-      !formData.gspClientId ||
-      !formData.gspClientSecret
-    ) {
+    const missingFields = [];
+    
+    if (!formData.apiUsername || formData.apiUsername.trim() === '') {
+      missingFields.push('API Username');
+    }
+    if (!formData.apiPassword || formData.apiPassword.trim() === '') {
+      missingFields.push('API Password');
+    }
+    if (!formData.gspClientId || formData.gspClientId.trim() === '') {
+      missingFields.push('GSP Client ID');
+    }
+    if (!formData.gspClientSecret || formData.gspClientSecret.trim() === '') {
+      missingFields.push('GSP Client Secret');
+    }
+
+    if (missingFields.length > 0) {
+      const errorMessage = `Please fill the following details: ${missingFields.join(', ')}`;
+      setValidationError(errorMessage);
+      // Scroll to error message after a short delay
+      setTimeout(() => {
+        if (scrollViewRef.current && errorYPosition.current > 0) {
+          scrollViewRef.current.scrollTo({
+            y: errorYPosition.current - 50,
+            animated: true,
+          });
+        }
+      }, 300);
       return;
     }
 
+    setValidationError('');
     setSaveState('saving');
 
     // Simulate API verification
@@ -157,6 +183,7 @@ const EWayBill = () => {
         <Header title="E-Way Bill" leftIcon="chevron-left" />
 
         <ScrollView
+          ref={scrollViewRef}
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
           {/* Form Section - Hidden when account is connected */}
@@ -189,6 +216,9 @@ const EWayBill = () => {
                           styles.dropdownOption,
                           formData.gspProvider === provider &&
                             styles.selectedOption,
+                          index === 0 && styles.firstDropdownOption,
+                          index === gspProviders.length - 1 &&
+                            styles.lastDropdownOption,
                         ]}
                         onPress={() => selectGspProvider(provider)}>
                         <Text
@@ -214,9 +244,10 @@ const EWayBill = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.apiUsername}
-                  onChangeText={text =>
-                    setFormData({...formData, apiUsername: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, apiUsername: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter API Username"
                   placeholderTextColor="#8F939E"
                 />
@@ -228,9 +259,10 @@ const EWayBill = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.apiPassword}
-                  onChangeText={text =>
-                    setFormData({...formData, apiPassword: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, apiPassword: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter API Password"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
@@ -243,9 +275,10 @@ const EWayBill = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.gspClientId}
-                  onChangeText={text =>
-                    setFormData({...formData, gspClientId: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, gspClientId: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter GSP Client ID"
                   placeholderTextColor="#8F939E"
                 />
@@ -257,9 +290,10 @@ const EWayBill = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.gspClientSecret}
-                  onChangeText={text =>
-                    setFormData({...formData, gspClientSecret: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, gspClientSecret: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter GSP Client Secret"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
@@ -291,6 +325,19 @@ const EWayBill = () => {
                   placeholderTextColor="#8F939E"
                 />
               </View>
+
+              {/* Validation Error Message */}
+              {validationError ? (
+                <View 
+                  ref={errorRef}
+                  onLayout={(event) => {
+                    const {y} = event.nativeEvent.layout;
+                    errorYPosition.current = y;
+                  }}
+                  style={styles.errorContainer}>
+                  <Text style={styles.errorText}>{validationError}</Text>
+                </View>
+              ) : null}
             </View>
           )}
 
@@ -316,12 +363,6 @@ const EWayBill = () => {
           cancelTextColor="#374151"
           savingText="Verification..."
           savedText="Verified"
-          disabled={
-            !formData.apiUsername ||
-            !formData.apiPassword ||
-            !formData.gspClientId ||
-            !formData.gspClientSecret
-          }
         />
       )}
     </>
@@ -391,6 +432,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -400,6 +442,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  firstDropdownOption: {
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
   },
   selectedOption: {
     backgroundColor: '#fff',
@@ -426,6 +477,14 @@ const styles = StyleSheet.create({
     color: '#EF4444',
     fontSize: 12,
     marginTop: 4,
+  },
+  errorContainer: {
+    marginTop: 8,
+    padding: 12,
+    backgroundColor: '#FEF2F2',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#FECACA',
   },
   statusText: {
     fontSize: 14,

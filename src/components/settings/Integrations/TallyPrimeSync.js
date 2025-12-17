@@ -8,6 +8,8 @@ import {
   ScrollView,
   Animated,
   Image,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
@@ -42,6 +44,9 @@ const TallyERPSync = () => {
   const [isPaired, setIsPaired] = useState(false);
   const [isCodeRevealed, setIsCodeRevealed] = useState(false);
   const inputRefs = useRef([]);
+  const scrollViewRef = useRef(null);
+  const codeInputContainerRef = useRef(null);
+  const codeInputYPosition = useRef(0);
 
   const {companies, fetchCompaniesData, setCompanies} = useAuth(AuthContext);
 
@@ -125,6 +130,22 @@ const TallyERPSync = () => {
     });
   };
 
+  const handleCodeInputLayout = (event) => {
+    const {y} = event.nativeEvent.layout;
+    codeInputYPosition.current = y;
+  };
+
+  const handleCodeInputFocus = (index) => {
+    setTimeout(() => {
+      if (scrollViewRef.current && codeInputYPosition.current > 0) {
+        scrollViewRef.current.scrollTo({
+          y: codeInputYPosition.current - 150,
+          animated: true,
+        });
+      }
+    }, 300);
+  };
+
   const handleCodeChangeWrapper = (text, index) => {
     handleCodeChange(text, index, code, setCode, inputRefs);
   };
@@ -162,10 +183,17 @@ const TallyERPSync = () => {
       />
   
 
-      <ScrollView 
+      <KeyboardAvoidingView
         style={styles.container}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}>
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
+        <ScrollView 
+          ref={scrollViewRef}
+          style={styles.container}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive">
         {!isPaired ? (
           <View style={styles.contentCard}>
             <Text style={styles.instructionTitle}>Follow the steps mention below</Text>
@@ -216,7 +244,10 @@ const TallyERPSync = () => {
 
             {!isPairing ? (
               <>
-                <View style={styles.codeInputContainer}>
+                <View 
+                  ref={codeInputContainerRef}
+                  onLayout={handleCodeInputLayout}
+                  style={styles.codeInputContainer}>
                   {code.map((digit, index) => (
                     <TextInput
                       key={index}
@@ -225,6 +256,7 @@ const TallyERPSync = () => {
                       value={digit}
                       onChangeText={text => handleCodeChangeWrapper(text, index)}
                       onKeyPress={e => handleKeyPressWrapper(e, index)}
+                      onFocus={() => handleCodeInputFocus(index)}
                       placeholder="-"
                       placeholderTextColor="#9CA3AF"
                       keyboardType="numeric"
@@ -343,7 +375,8 @@ const TallyERPSync = () => {
 
           {/* <CustomBottomButton buttonText="Download" /> */}
         </CustomAnimatedModal>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </>
   );
 };
@@ -555,8 +588,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   modalContent: {
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
     marginBottom: 10,
   },
   instructionItem: {

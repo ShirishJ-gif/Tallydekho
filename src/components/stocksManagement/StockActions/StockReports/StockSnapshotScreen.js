@@ -7,36 +7,99 @@ import {
   ScrollView,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import {CustomBottomButton} from '../../../common';
+import CustomCalendar from '../../../common/Calender';
 
 const StockSnapshotScreen = ({navigation}) => {
-  const [selectedPeriod, setSelectedPeriod] = useState('Today');
   const [selectedView, setSelectedView] = useState('Average');
+  const [showViewDropdown, setShowViewDropdown] = useState(false);
+  const [dateRange, setDateRange] = useState({
+    startDate: null,
+    endDate: null,
+  });
 
-  const stockData = [
+  // This structure matches what you would receive from API
+  const stockTables = [
     {
       id: 1,
-      warehouse: 'Jaipur - Main Depot',
-      value: '32.10 L',
-      percentage: '48%',
+      // title: 'Primary Warehouses',
+      grandTotal: '65.80 L',
+      data: [
+        {
+          id: 1,
+          warehouse: 'Jaipur - Main Depot',
+          value: '32.10 L',
+          percentage: '48%',
+        },
+        {
+          id: 2,
+          warehouse: 'Delhi Depot',
+          value: '22.30 L',
+          percentage: '33%',
+        },
+        {
+          id: 3,
+          warehouse: 'Mumbai Satellite',
+          value: '11.60 L',
+          percentage: '19%',
+        },
+      ],
     },
     {
       id: 2,
-      warehouse: 'Delhi Depot',
-      value: '22.30 L',
-      percentage: '33%',
-    },
-    {
-      id: 3,
-      warehouse: 'Mumbai Satellite',
-      value: '11.60 L',
-      percentage: '19%',
+      // title: 'Secondary Warehouses',
+      grandTotal: '81.00 L',
+      data: [
+        {
+          id: 1,
+          warehouse: 'Chennai Warehouse',
+          value: '28.50 L',
+          percentage: '35%',
+        },
+        {
+          id: 2,
+          warehouse: 'Pune Distribution',
+          value: '24.20 L',
+          percentage: '30%',
+        },
+        {
+          id: 3,
+          warehouse: 'Hyderabad Center',
+          value: '18.80 L',
+          percentage: '23%',
+        },
+        {
+          id: 4,
+          warehouse: 'Kolkata Hub',
+          value: '9.50 L',
+          percentage: '12%',
+        },
+      ],
     },
   ];
+  
+  const viewOptions = ['Average', 'Opening', 'Closing', 'Peak'];
 
-  const grandTotal = '66.00 L';
+  const handleViewSelect = (view) => {
+    setSelectedView(view);
+    setShowViewDropdown(false);
+  };
+
+  const handleDateSelect = (startDate, endDate) => {
+    // Handle date selection logic here
+    // You can fetch new data from API based on date range
+    setDateRange({startDate, endDate});
+    // Fetch data with new date range
+  };
+
+  // When fetching from API, you can use:
+  // const [stockTables, setStockTables] = useState([]);
+  // useEffect(() => {
+  //   fetchStockData().then(data => setStockTables(data));
+  // }, [dateRange, selectedView]);
 
   const renderTableHeader = () => (
     <View style={styles.tableHeader}>
@@ -74,7 +137,7 @@ const StockSnapshotScreen = ({navigation}) => {
     </View>
   );
 
-  const renderGrandTotal = () => (
+  const renderGrandTotal = (totalValue) => (
     <View style={styles.grandTotalRow}>
       <View style={[styles.cell, styles.grandTotalCell, styles.serialCell]}>
         <Text style={styles.grandTotalText}>-</Text>
@@ -84,11 +147,26 @@ const StockSnapshotScreen = ({navigation}) => {
       </View>
       <View style={[styles.cell, styles.grandTotalCell, styles.valueCell]}>
         <Text style={[styles.grandTotalText, styles.valueText]}>
-          {grandTotal}
+          {totalValue}
         </Text>
       </View>
       <View style={[styles.cell, styles.grandTotalCell, styles.percentageCell]}>
         <Text style={[styles.grandTotalText, styles.percentageText]}>100%</Text>
+      </View>
+    </View>
+  );
+
+  const renderTable = (data, total, tableTitle) => (
+    <View style={styles.tableWrapper}>
+      {tableTitle && <Text style={styles.tableTitle}>{tableTitle}</Text>}
+      <View style={styles.tableContainer}>
+        {renderTableHeader()}
+        <ScrollView
+          style={styles.tableScrollView}
+          showsVerticalScrollIndicator={false}>
+          {data.map((item, index) => renderTableRow(item, index))}
+        </ScrollView>
+        {renderGrandTotal(total)}
       </View>
     </View>
   );
@@ -105,31 +183,63 @@ const StockSnapshotScreen = ({navigation}) => {
 
         {/* Filter Dropdowns */}
         <View style={styles.filterContainer}>
-          <TouchableOpacity style={styles.filterDropdown}>
-            <Feather name="calendar" size={16} color="#8F939E" />
-            <Text style={styles.filterText}>{selectedPeriod}</Text>
-            <Feather name="chevron-down" size={16} color="#8F939E" />
-          </TouchableOpacity>
+          <View style={styles.filterButton}>
+            <CustomCalendar
+              label="Today"
+              onApply={handleDateSelect}
+              style={{paddingHorizontal: 0, paddingVertical: 0}}
+              containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
+            />
+          </View>
 
-          <TouchableOpacity style={styles.filterDropdown}>
-            <Feather name="refresh-cw" size={16} color="#8F939E" />
-            <Text style={styles.filterText}>{selectedView}</Text>
-            <Feather name="chevron-down" size={16} color="#8F939E" />
-          </TouchableOpacity>
-        </View>
+          <View style={styles.viewDropdownWrapper}>
+            <TouchableOpacity 
+              style={styles.filterButton}
+              onPress={() => setShowViewDropdown(!showViewDropdown)}>
+              <Feather name="refresh-cw" size={16} color="#8F939E" />
+              <Text style={styles.filterText}>{selectedView}</Text>
+              <Feather name={showViewDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+            </TouchableOpacity>
 
-        {/* Stock Table */}
-        <View style={styles.tableWrapper}>
-          <View style={styles.tableContainer}>
-            {renderTableHeader()}
-            <ScrollView
-              style={styles.tableScrollView}
-              showsVerticalScrollIndicator={false}>
-              {stockData.map((item, index) => renderTableRow(item, index))}
-            </ScrollView>
-            {renderGrandTotal()}
+            {showViewDropdown && (
+              <View style={styles.viewDropdownOptions}>
+                {viewOptions.map((option, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={[
+                      styles.viewDropdownOption,
+                      selectedView === option && styles.selectedViewOption,
+                      index === viewOptions.length - 1 && styles.lastViewOption,
+                    ]}
+                    onPress={() => handleViewSelect(option)}>
+                    <Text
+                      style={[
+                        styles.viewDropdownOptionText,
+                        selectedView === option && styles.selectedViewOptionText,
+                      ]}>
+                      {option}
+                    </Text>
+                    {selectedView === option && (
+                      <Ionicons name="checkmark" size={16} color="#10B981" />
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
           </View>
         </View>
+
+        {/* Stock Tables */}
+        <ScrollView
+          style={styles.tablesScrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.tablesContentContainer}>
+          {stockTables.map((table) => (
+            <View key={table.id}>
+              {renderTable(table.data, table.grandTotal, table.title)}
+            </View>
+          ))}
+        </ScrollView>
       </View>
       <CustomBottomButton buttonText="Share" />
     </>
@@ -139,35 +249,90 @@ const StockSnapshotScreen = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f8fa',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   filterContainer: {
     flexDirection: 'row',
-    paddingHorizontal: 12,
+    paddingHorizontal: 4,
     paddingVertical: 12,
-    gap: 12,
   },
-  filterDropdown: {
+  filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    minWidth: 90,
+    justifyContent: 'space-between',
+    height: 41,
+    marginLeft: 12,
     gap: 8,
   },
   filterText: {
     fontSize: 14,
-    color: '#1A1A1A',
+    fontWeight: '500',
+    color: '#6B7280',
+  },
+  viewDropdownWrapper: {
+    position: 'relative',
+  },
+  viewDropdownOptions: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    marginTop: 4,
+    minWidth: 140,
+    overflow: 'hidden',
+    zIndex: 20,
+  },
+  viewDropdownOption: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastViewOption: {
+    borderBottomWidth: 0,
+  },
+  selectedViewOption: {
+    backgroundColor: '#F9FAFB',
+  },
+  viewDropdownOptionText: {
+    fontSize: 14,
+    color: '#374151',
+    fontWeight: '400',
+  },
+  selectedViewOptionText: {
+    color: '#10B981',
     fontWeight: '500',
   },
-  tableWrapper: {
+  tablesScrollView: {
     flex: 1,
+  },
+  tablesContentContainer: {
     paddingHorizontal: 12,
     paddingTop: 8,
     paddingBottom: 16,
+  },
+  tableWrapper: {
+    marginBottom: 16,
+  },
+  tableTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111827',
+    marginBottom: 8,
+    paddingHorizontal: 4,
   },
   tableContainer: {
     backgroundColor: '#FFFFFF',

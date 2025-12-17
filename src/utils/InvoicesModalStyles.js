@@ -39,18 +39,16 @@ export const InvoicesModalStyles = StyleSheet.create({
 
   // Content Styles
   content: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
+    paddingTop: 4,
   },
   scrollContent: {
-    paddingBottom: 20,
+    paddingBottom: 14,
   },
 
   // Common Text Styles
   subtext: {
     color: 'gray',
     fontSize: 12,
-    marginLeft: 12,
   },
   label: {
     marginTop: 6,
@@ -73,10 +71,18 @@ export const InvoicesModalStyles = StyleSheet.create({
   },
   input1: {
     flex: 1,
-    fontSize: Platform.OS === 'ios' ? 16 : 14,
+    fontSize: Platform.OS === 'ios' ? 13 : 14,
     color: '#000',
     ...(Platform.OS === 'ios' && {
-      paddingVertical: 8,
+      paddingVertical: 6,
+    }),
+  },
+   input2: {
+    flex: 1,
+    fontSize: Platform.OS === 'ios' ? 13 : 14,
+    color: '#000',
+    ...(Platform.OS === 'ios' && {
+      paddingVertical: 12,
     }),
   },
 
@@ -84,7 +90,7 @@ export const InvoicesModalStyles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 10,
+    gap: 6,
   },
   halfInput: {
     flex: 1,
@@ -143,9 +149,9 @@ export const InvoicesModalStyles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 10,
     backgroundColor: '#fff',
-    paddingVertical: Platform.OS === 'ios' ? 12 : 6,
+    paddingVertical: Platform.OS === 'ios' ? 10 : 6,
     paddingLeft: 20,
-    minHeight: Platform.OS === 'ios' ? 44 : undefined,
+    minHeight: Platform.OS === 'ios' ? 40 : undefined,
     position: 'relative',
   },
 
@@ -235,9 +241,8 @@ export const InvoicesModalStyles = StyleSheet.create({
   // Product Modal Specific Styles
   smallInput: {
     flex: 1,
-    minWidth: '45%',
-    marginHorizontal: 4,
-    marginVertical: 8,
+    minWidth: '49%',
+    marginVertical: 2,
   },
   qtyUnitBox: {
     flexDirection: 'row',

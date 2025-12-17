@@ -9,6 +9,7 @@ import {
   Dimensions,
   Animated,
   PanResponder,
+  Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
@@ -22,6 +23,35 @@ const AIInsights = () => {
   const [tooltipVisible, setTooltipVisible] = useState(false);
   const [tooltipData, setTooltipData] = useState({});
   const [tooltipPosition, setTooltipPosition] = useState({x: 0, y: 0});
+  
+  // Dropdown states
+  const [showFYDropdown, setShowFYDropdown] = useState(false);
+  const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
+  const [showSensitivityDropdown, setShowSensitivityDropdown] = useState(false);
+  const [selectedFY, setSelectedFY] = useState('FY 2025-26');
+  const [selectedPeriod, setSelectedPeriod] = useState('Period');
+  const [selectedSensitivity, setSelectedSensitivity] = useState('Sensitivity');
+
+  // Dropdown options
+  const fyOptions = ['FY 2024-25', 'FY 2025-26', 'FY 2026-27'];
+  const periodOptions = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
+  const sensitivityOptions = ['Low', 'Medium', 'High'];
+
+  // Handlers
+  const handleFYSelect = (fy) => {
+    setSelectedFY(fy);
+    setShowFYDropdown(false);
+  };
+
+  const handlePeriodSelect = (period) => {
+    setSelectedPeriod(period);
+    setShowPeriodDropdown(false);
+  };
+
+  const handleSensitivitySelect = (sensitivity) => {
+    setSelectedSensitivity(sensitivity);
+    setShowSensitivityDropdown(false);
+  };
 
   // Mock data
   const revenueData = [
@@ -211,15 +241,15 @@ const AIInsights = () => {
         </View>
         <View style={styles.cashFlowItem}>
           <Text style={styles.cashFlowLabel}>Inflows</Text>
-          <Text style={styles.cashFlowValue}>+₹1.3 M</Text>
+          <Text style={styles.cashFlowValue}>+₹13,000</Text>
         </View>
         <View style={styles.cashFlowItem}>
           <Text style={styles.cashFlowLabel}>Outflows</Text>
-          <Text style={styles.cashFlowValue}>-₹0.9 M</Text>
+          <Text style={styles.cashFlowValue}>-₹9,000</Text>
         </View>
         <View style={styles.cashFlowItem}>
           <Text style={styles.cashFlowLabel}>Net</Text>
-          <Text style={styles.cashFlowValue}>+₹0.4 M</Text>
+          <Text style={styles.cashFlowValue}>+₹4,000</Text>
         </View>
       </View>
     );
@@ -497,7 +527,7 @@ const AIInsights = () => {
 
   const renderTopSuppliers = () => {
     return (
-      <View style={styles.card}>
+      <View style={styles.card1}>
         <View style={styles.cardHeader}>
           <View style={{marginBottom:8}}>
           <Text style={styles.cardTitle}>Top 3 suppliers</Text>
@@ -529,22 +559,98 @@ const AIInsights = () => {
           showsVerticalScrollIndicator={false}>
           {/* Header Info */}
           <View style={styles.headerInfo}>
-            <View style={styles.filterItem}>
-              <Text style={styles.filterLabel}>FY 2025-26</Text>
-              <Ionicons name="chevron-down" size={16} color="#6B7280" />
+            <View style={styles.filterItemContainer}>
+              <TouchableOpacity
+                style={styles.filterItem}
+                onPress={() => setShowFYDropdown(!showFYDropdown)}>
+                <Text style={styles.filterLabel}>{selectedFY}</Text>
+                <Ionicons name={showFYDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              </TouchableOpacity>
+
+              {showFYDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {fyOptions.map((option, index) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.dropdownItem,
+                        index === fyOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
+                      onPress={() => handleFYSelect(option)}>
+                      <Text style={[
+                        styles.dropdownText,
+                        selectedFY === option && styles.dropdownTextSelected,
+                      ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
             </View>
             <Text style={styles.updateTime}>Updated 10 Jul 25 10:41</Text>
           </View>
 
           {/* Filter Buttons */}
           <View style={styles.filterContainer}>
-            <View style={styles.filterItem}>
-              <Text style={styles.filterLabel}>Period</Text>
-              <Ionicons name="chevron-down" size={16} color="#6B7280" />
+            <View style={styles.filterItemContainer}>
+              <TouchableOpacity
+                style={styles.filterItem}
+                onPress={() => setShowPeriodDropdown(!showPeriodDropdown)}>
+                <Text style={styles.filterLabel}>{selectedPeriod}</Text>
+                <Ionicons name={showPeriodDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              </TouchableOpacity>
+
+              {showPeriodDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {periodOptions.map((option, index) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.dropdownItem,
+                        index === periodOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
+                      onPress={() => handlePeriodSelect(option)}>
+                      <Text style={[
+                        styles.dropdownText,
+                        selectedPeriod === option && styles.dropdownTextSelected,
+                      ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
             </View>
-            <View style={styles.filterItem}>
-              <Text style={styles.filterLabel}>Sensitivity</Text>
-              <Ionicons name="chevron-down" size={16} color="#6B7280" />
+
+            <View style={styles.filterItemContainer}>
+              <TouchableOpacity
+                style={styles.filterItem}
+                onPress={() => setShowSensitivityDropdown(!showSensitivityDropdown)}>
+                <Text style={styles.filterLabel}>{selectedSensitivity}</Text>
+                <Ionicons name={showSensitivityDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              </TouchableOpacity>
+
+              {showSensitivityDropdown && (
+                <View style={styles.dropdownContainer}>
+                  {sensitivityOptions.map((option, index) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.dropdownItem,
+                        index === sensitivityOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
+                      onPress={() => handleSensitivitySelect(option)}>
+                      <Text style={[
+                        styles.dropdownText,
+                        selectedSensitivity === option && styles.dropdownTextSelected,
+                      ]}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
             </View>
           </View>
 
@@ -578,7 +684,7 @@ const AIInsights = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollView: {
     flex: 1,
@@ -589,11 +695,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
     gap: 8,
+    zIndex: 20,
   },
   filterContainer: {
     flexDirection: 'row',
     gap: 12,
     marginBottom: 16,
+    zIndex: 5,
+  },
+  filterItemContainer: {
+    position: 'relative',
+    zIndex: 10,
   },
   filterItem: {
     flexDirection: 'row',
@@ -611,6 +723,43 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     fontWeight: '500',
   },
+  dropdownContainer: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    marginTop: 4,
+    zIndex: 1000,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    ...(Platform.OS === 'ios' && {
+      shadowColor: '#000',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    }),
+  },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
+  },
+  dropdownText: {
+    fontSize: 12,
+    color: '#6F7C97',
+    fontWeight: '400',
+  },
+  dropdownTextSelected: {
+    color: '#6F7C97',
+    fontWeight: '500',
+    fontSize: 12,
+  },
   updateTime: {
     fontSize: 12,
     color: '#6B7280',
@@ -622,7 +771,14 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginBottom: 12,
+    marginBottom: 6,
+  },
+  card1: {
+    backgroundColor: '#fff',
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   cardHeader: {
     flexDirection: 'row',

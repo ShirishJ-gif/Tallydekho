@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StatusBar,
+  Platform,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Feather';
@@ -24,6 +25,8 @@ const DayBook = () => {
   const [selectedVoucherType, setSelectedVoucherType] =
     useState('Voucher Type');
   const [selectedStatus, setSelectedStatus] = useState('Status');
+  const [showDr, setShowDr] = useState(true);
+  const [showCr, setShowCr] = useState(true);
 
   // Mock data for transactions
   const transactions = [
@@ -183,10 +186,14 @@ const DayBook = () => {
 
             {showVoucherTypeDropdown && (
               <View style={styles.dropdownContainer}>
-                {voucherTypeOptions.map(option => (
+                {voucherTypeOptions.map((option, index) => (
                   <TouchableOpacity
                     key={option}
-                    style={styles.dropdownItem}
+                    style={[
+                      styles.dropdownItem,
+                      index === voucherTypeOptions.length - 1 &&
+                        styles.lastDropdownItem,
+                    ]}
                     onPress={() => handleVoucherTypeSelect(option)}>
                     <Text
                       style={[
@@ -216,10 +223,14 @@ const DayBook = () => {
 
             {showStatusDropdown && (
               <View style={styles.dropdownContainer}>
-                {statusOptions.map(option => (
+                {statusOptions.map((option, index) => (
                   <TouchableOpacity
                     key={option}
-                    style={styles.dropdownItem}
+                    style={[
+                      styles.dropdownItem,
+                      index === statusOptions.length - 1 &&
+                        styles.lastDropdownItem,
+                    ]}
                     onPress={() => handleStatusSelect(option)}>
                     <Text
                       style={[
@@ -235,22 +246,18 @@ const DayBook = () => {
             )}
           </View>
 
-          <View style={styles.checkboxContainer}>
-            <TouchableOpacity style={styles.checkbox}>
-              <Icon name="check" size={12} color="#fff" />
-            </TouchableOpacity>
-            <Text style={styles.checkboxLabel}>Dr</Text>
-          </View>
-
-          <View style={styles.checkboxContainer}>
-            <TouchableOpacity style={styles.checkbox}>
-              <Icon name="check" size={12} color="#fff" />
-            </TouchableOpacity>
-            <Text style={styles.checkboxLabel}>Cr</Text>
-          </View>
-
-          {/* <Checkbox label="DR" style={{marginBottom: 0, marginRight: 8}} />
-          <Checkbox label="CR" style={{marginBottom: 0}} /> */}
+          <Checkbox
+            label="Dr"
+            checked={showDr}
+            onPress={() => setShowDr(!showDr)}
+            style={{marginBottom: 0, marginRight: 8}}
+          />
+          <Checkbox
+            label="Cr"
+            checked={showCr}
+            onPress={() => setShowCr(!showCr)}
+            style={{marginBottom: 0}}
+          />
         </View>
 
         {/* View Selection */}
@@ -259,7 +266,6 @@ const DayBook = () => {
             style={[
               styles.viewButton,
               selectedView === 'myEntries' && styles.viewButtonActive,
-              selectedView === 'myEntries' && styles.viewButtonSelected,
             ]}
             onPress={() => handleViewChange('myEntries')}>
             <Icon
@@ -479,13 +485,23 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     zIndex: 1000,
-    elevation: 3,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    ...(Platform.OS === 'ios' && {
+      shadowColor: '#000',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+    }),
   },
   dropdownItem: {
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
   },
   dropdownText: {
     fontSize: 12,
@@ -496,24 +512,6 @@ const styles = StyleSheet.create({
     color: '#6F7C97',
     fontWeight: '500',
     fontSize: 12,
-  },
-  checkboxContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  checkbox: {
-    width: 18,
-    height: 18,
-    borderRadius: 4,
-    backgroundColor: '#10B981',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#1F2937',
-    fontWeight: '500',
   },
   viewSelectionContainer: {
     flexDirection: 'row',
@@ -537,7 +535,6 @@ const styles = StyleSheet.create({
   viewButtonActive: {
     backgroundColor: '#fff',
   },
-  viewButtonSelected: {},
   viewButtonText: {
     fontSize: 14,
     color: '#6B7280',

@@ -211,7 +211,7 @@ const LicenseScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollView: {
     flex: 1,
@@ -223,6 +223,8 @@ const styles = StyleSheet.create({
   outerContainer: {
     backgroundColor: Colors.white,
     padding: 12,
+    marginTop:4,
+    paddingBottom:30
   },
   innerBox: {
     backgroundColor: '#fff',

@@ -2,7 +2,7 @@ import React from 'react';
 import {View, StyleSheet, Text, Dimensions, ScrollView} from 'react-native';
 
 const {width} = Dimensions.get('window');
-const CARD_WIDTH = width * 0.88;
+const CARD_WIDTH = width * 0.85;
 const CARD_SPACING = 16;
 
 const LoanCard = ({loan = {}}) => {
@@ -69,11 +69,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   loanCardsContainer: {
-    paddingHorizontal: 0,
+    paddingRight: 14,
   },
   loanCard: {
     width: CARD_WIDTH,
-    height: 145,
+    height: 155,
     borderRadius: 16,
     padding: 12,
     backgroundColor: '#10B981',

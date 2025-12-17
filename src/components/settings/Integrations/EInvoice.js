@@ -31,6 +31,10 @@ const EInvoice = () => {
   const [saveState, setSaveState] = useState('save');
   const [showIrpDropdown, setShowIrpDropdown] = useState(false);
   const [isAccountConnected, setIsAccountConnected] = useState(false);
+  const [validationError, setValidationError] = useState('');
+  const scrollViewRef = React.useRef(null);
+  const errorRef = React.useRef(null);
+  const errorYPosition = React.useRef(0);
 
   // Add loading state to prevent flashing
   const [isLoading, setIsLoading] = useState(true);
@@ -83,15 +87,37 @@ const EInvoice = () => {
   ];
 
   const handleVerify = async () => {
-    if (
-      !formData.irpClientId ||
-      !formData.irpClientSecret ||
-      !formData.irpUsername ||
-      !formData.irpPassword
-    ) {
+    const missingFields = [];
+    
+    if (!formData.irpClientId || formData.irpClientId.trim() === '') {
+      missingFields.push('IRP Client ID');
+    }
+    if (!formData.irpClientSecret || formData.irpClientSecret.trim() === '') {
+      missingFields.push('IRP Client Secret');
+    }
+    if (!formData.irpUsername || formData.irpUsername.trim() === '') {
+      missingFields.push('User Name (IRP)');
+    }
+    if (!formData.irpPassword || formData.irpPassword.trim() === '') {
+      missingFields.push('Password (IRP)');
+    }
+
+    if (missingFields.length > 0) {
+      const errorMessage = `Please fill the following details: ${missingFields.join(', ')}`;
+      setValidationError(errorMessage);
+      // Scroll to error message after a short delay
+      setTimeout(() => {
+        if (scrollViewRef.current && errorYPosition.current > 0) {
+          scrollViewRef.current.scrollTo({
+            y: errorYPosition.current - 50,
+            animated: true,
+          });
+        }
+      }, 300);
       return;
     }
 
+    setValidationError('');
     setSaveState('saving');
 
     // Simulate API verification
@@ -161,6 +187,7 @@ const EInvoice = () => {
         <Header title="E-Invoice" leftIcon="chevron-left" />
 
         <ScrollView
+          ref={scrollViewRef}
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
           {/* Form Section - Hidden when account is connected */}
@@ -193,6 +220,9 @@ const EInvoice = () => {
                           styles.dropdownOption,
                           formData.gspProvider === provider &&
                             styles.selectedOption,
+                          index === 0 && styles.firstDropdownOption,
+                          index === gspProviders.length - 1 &&
+                            styles.lastDropdownOption,
                         ]}
                         onPress={() => selectGspProvider(provider)}>
                         <Text
@@ -218,9 +248,10 @@ const EInvoice = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.irpClientId}
-                  onChangeText={text =>
-                    setFormData({...formData, irpClientId: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, irpClientId: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter IRP Client ID"
                   placeholderTextColor="#8F939E"
                 />
@@ -232,9 +263,10 @@ const EInvoice = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.irpClientSecret}
-                  onChangeText={text =>
-                    setFormData({...formData, irpClientSecret: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, irpClientSecret: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter IRP Client Secret"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
@@ -247,9 +279,10 @@ const EInvoice = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.irpUsername}
-                  onChangeText={text =>
-                    setFormData({...formData, irpUsername: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, irpUsername: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter User Name (IRP)"
                   placeholderTextColor="#8F939E"
                 />
@@ -261,9 +294,10 @@ const EInvoice = () => {
                 <TextInput
                   style={styles.textInput}
                   value={formData.irpPassword}
-                  onChangeText={text =>
-                    setFormData({...formData, irpPassword: text})
-                  }
+                  onChangeText={text => {
+                    setFormData({...formData, irpPassword: text});
+                    if (validationError) setValidationError('');
+                  }}
                   placeholder="Enter Password"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
@@ -295,6 +329,19 @@ const EInvoice = () => {
                   placeholderTextColor="#8F939E"
                 />
               </View>
+
+              {/* Validation Error Message */}
+              {validationError ? (
+                <View 
+                  ref={errorRef}
+                  onLayout={(event) => {
+                    const {y} = event.nativeEvent.layout;
+                    errorYPosition.current = y;
+                  }}
+                  style={styles.errorContainer}>
+                  <Text style={styles.errorText}>{validationError}</Text>
+                </View>
+              ) : null}
             </View>
           )}
 
@@ -315,17 +362,11 @@ const EInvoice = () => {
           saveState={saveState}
           saveButtonText="Verify"
           cancelButtonText="Cancel"
-          saveButtonColor="#10B981"
+          saveButtonColor="#108f6f"
           cancelButtonColor="#F7F9FC"
           cancelTextColor="#374151"
           savingText="Verification..."
           savedText="Verified"
-          disabled={
-            !formData.irpClientId ||
-            !formData.irpClientSecret ||
-            !formData.irpUsername ||
-            !formData.irpPassword
-          }
         />
       )}
     </>
@@ -335,7 +376,7 @@ const EInvoice = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F5FA',
+    backgroundColor: Colors.backgroundColorPrimary,
   },
   scrollView: {
     flex: 1,
@@ -395,6 +436,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -404,6 +446,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  firstDropdownOption: {
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
   },
   selectedOption: {
     backgroundColor: '#fff',
@@ -430,6 +481,14 @@ const styles = StyleSheet.create({
     color: '#EF4444',
     fontSize: 12,
     marginTop: 4,
+  },
+  errorContainer: {
+    marginTop: 8,
+    padding: 12,
+    backgroundColor: '#FEF2F2',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#FECACA',
   },
 });
 

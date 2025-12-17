@@ -346,7 +346,7 @@ const LedgerBody = ({filterData, filterType}) => {
         style={{width: 40, height: 40, borderRadius: 20}}
         shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
       /> */}
-      <View style={[styles.ledgerInfo, {marginLeft: 12}]}>
+      <View style={[styles.ledgerInfo]}>
         <Shimmer
           style={{width: '60%', height: 12, borderRadius: 6, marginBottom: 6}}
           shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
     // justifyContent: 'center',
     // alignItems: 'center',
   },
-  ledgerInfo: {flex: 1, marginLeft: 12},
+  ledgerInfo: {flex: 1},
   ledgerName: {fontSize: 12, fontWeight: '600'},
   ledgerType: {fontSize: 10, color: '#888', marginTop: 2},
   amount: {fontWeight: '600', fontSize: 12, color: '#000'},

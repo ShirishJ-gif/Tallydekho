@@ -303,12 +303,13 @@ const VoucherConfiguration = () => {
 
               {isBankDropdownOpen && (
                 <View style={styles.dropdownOptions}>
-                  {bankOptions.map(bank => (
+                  {bankOptions.map((bank, index) => (
                     <TouchableOpacity
                       key={bank}
                       style={[
                         styles.dropdownOption,
                         config.bank === bank && styles.selectedOption,
+                        index === bankOptions.length - 1 && styles.lastDropdownOption,
                       ]}
                       onPress={() => handleBankSelect(voucherType, bank)}>
                       <Text
@@ -575,6 +576,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
     maxHeight: 250,
+    overflow: 'hidden',
   },
   dropdownOption: {
     flexDirection: 'row',
@@ -584,6 +586,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
   },
   selectedOption: {
     backgroundColor: '#F9FAFB',

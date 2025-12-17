@@ -312,9 +312,6 @@ const AgingItemsScreen = () => {
                 {period.label}
               </Text>
             </TouchableOpacity>
-            {index < agingPeriods.length - 1 && (
-              <View style={styles.separator} />
-            )}
           </View>
         ))}
       </View>
@@ -379,13 +376,6 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     fontWeight: '600',
     letterSpacing: 0.3,
-  },
-  separator: {
-    width: 1,
-    height: 24,
-    backgroundColor: '#F0F0F0',
-    marginHorizontal: 4,
-    borderRadius: 0.5,
   },
   listHeader: {
     paddingHorizontal: 12,

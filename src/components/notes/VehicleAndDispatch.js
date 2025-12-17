@@ -58,24 +58,17 @@ const DispatchInfo = () => {
       {/* Dropdown Options */}
       {showDispatchDropdown && (
         <View style={styles.dropdownList}>
-          {dispatchMethods.map(method => (
+          {dispatchMethods.map((method, index) => (
             <TouchableOpacity
               key={method.id}
               style={[
                 styles.dropdownItem,
                 dispatchMethod === method.label && styles.selectedDropdownItem,
+                index === dispatchMethods.length - 1 && styles.lastDropdownItem,
               ]}
               onPress={() => handleDispatchMethodSelect(method)}>
               <Icon name={method.icon} size={18} color="#444" />
               <Text style={styles.dropdownItemText}>{method.label}</Text>
-              {dispatchMethod === method.label && (
-                <Icon
-                  name="checkmark-circle"
-                  size={18}
-                  color="green"
-                  style={styles.checkIcon}
-                />
-              )}
             </TouchableOpacity>
           ))}
         </View>
@@ -195,6 +188,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     marginTop: 4,
+    overflow: 'hidden',
   },
   dropdownItem: {
     flexDirection: 'row',
@@ -202,7 +196,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
   },
   selectedDropdownItem: {
     backgroundColor: '#fff',
@@ -212,9 +209,6 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     color: '#333',
     fontSize: 14,
-  },
-  checkIcon: {
-    marginLeft: 'auto',
   },
   input: {
     borderWidth: 1,
@@ -227,7 +221,7 @@ const styles = StyleSheet.create({
     height: 40,
   },
   notesBox: {
-    height: 50,
+    height: 75,
     textAlignVertical: 'top',
   },
   toggleRow: {

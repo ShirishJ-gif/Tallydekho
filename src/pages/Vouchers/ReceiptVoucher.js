@@ -1,14 +1,14 @@
 import React from 'react';
-import {ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import Header from '../../components/common/Header';
 import VoucherInfo from '../../components/voucher/VoucherInfo';
 import ReceiptVoucherForm from '../../components/voucher/ReceiptVoucherForm';
 import BottomArea from '../../components/common/BottomArea';
-import {voucherScreenStyles} from '../../components/voucher/shared/VoucherStyles';
+import {commonScreenStyles} from '../Invoice/ScreenStyles';
 
 const ReceiptVoucher = ({navigation}) => {
   return (
-    <>
+    <View style={commonScreenStyles.container}>
       <Header
         title="Receipt Voucher"
         leftIcon="chevron-left"
@@ -16,12 +16,13 @@ const ReceiptVoucher = ({navigation}) => {
       />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={voucherScreenStyles.container}>
+        contentContainerStyle={commonScreenStyles.scrollContent}>
         <VoucherInfo />
         <ReceiptVoucherForm />
-        <BottomArea buttonText="Submit Receipt" showSecondButton={true} />
+        <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>
-    </>
+      <BottomArea buttonText="Submit Receipt" showSecondButton={true} />
+    </View>
   );
 };
 
