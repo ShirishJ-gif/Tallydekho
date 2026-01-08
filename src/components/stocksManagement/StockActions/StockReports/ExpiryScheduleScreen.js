@@ -1,18 +1,81 @@
-import React, {useState} from 'react';
+import React, {useState, useMemo, useCallback} from 'react';
 import {View, Text, StyleSheet, FlatList, TouchableOpacity, Alert} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
-import ExpiryScheduleFilterModal from './ExpiryScheduleFilterModal';
+import {FilterDrawer} from '../../../filterdrawer';
+import {useStockFilters} from '../../../../hooks/useStockFilters';
 
 const ExpiryScheduleScreen = ({navigation}) => {
+  // Use custom hook for stock filters
+  const {warehouseNames: availableWarehouses} = useStockFilters();
   const [selectedDayRange, setSelectedDayRange] = useState('0-30');
-  const [warehouses, setWarehouses] = useState([
-    'Echo Depot',
-    'Sierra Storage',
-  ]);
-  const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
-  const [selectedItemGroup, setSelectedItemGroup] = useState(null);
+  // Actual filter state (applied filters)
+  const [warehouses, setWarehouses] = useState([]);
+  const [selectedItemGroup, setSelectedItemGroup] = useState([]);
+  
+  // Temporary filter state (for drawer - not applied until Apply is clicked)
+  const [tempWarehouses, setTempWarehouses] = useState([]);
+  const [tempItemGroup, setTempItemGroup] = useState([]);
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
+
+  const itemGroupOptions = [
+    'Electronics',
+    'Clothing',
+    'Food & Beverages',
+    'Home & Garden',
+    'Automotive',
+  ];
+
+  // Filter handlers (work with temporary state)
+  const handleWarehouseSelect = useCallback((value) => {
+    setTempWarehouses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleWarehouseDeselect = useCallback((value) => {
+    setTempWarehouses(prev => prev.filter(w => w !== value));
+  }, []);
+
+  const handleWarehouseDeselectAll = useCallback(() => {
+    setTempWarehouses([]);
+  }, []);
+
+  const handleItemGroupSelect = useCallback((value) => {
+    // Multi-select - add to array if not already present
+    setTempItemGroup(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleItemGroupDeselect = useCallback((value) => {
+    // Multi-select - remove from array
+    setTempItemGroup(prev => prev.filter(item => item !== value));
+  }, []);
+
+  const handleItemGroupDeselectAll = useCallback(() => {
+    setTempItemGroup([]);
+  }, []);
+
+  // Initialize temporary states when drawer opens
+  const handleFilterPress = useCallback(() => {
+    setTempWarehouses([...warehouses]);
+    setTempItemGroup([...selectedItemGroup]);
+    setShowFilterDrawer(true);
+  }, [warehouses, selectedItemGroup]);
+
+  // Apply filters when Apply button is clicked
+  const handleApplyFilters = useCallback(() => {
+    setWarehouses([...tempWarehouses]);
+    setSelectedItemGroup([...tempItemGroup]);
+  }, [tempWarehouses, tempItemGroup]);
   
   // Separate selection states for each day range filter
   const [selected0_30, setSelected0_30] = useState([]);
@@ -536,10 +599,6 @@ const ExpiryScheduleScreen = ({navigation}) => {
     );
   };
 
-  const handleFilterSave = () => {
-    // Filter logic can be implemented here
-    console.log('Filters applied:', {warehouses, selectedItemGroup});
-  };
 
   // Handle item selection
   const toggleItemSelection = itemId => {
@@ -602,11 +661,15 @@ const ExpiryScheduleScreen = ({navigation}) => {
     }
   };
 
-  // Filter data based on selected day range and warehouses
+  // Filter data based on selected day range, warehouses, and item group
   const getFilteredData = () => {
     return expiryData.filter(item => {
-      // Filter by warehouse
-      const warehouseMatch = warehouses.includes(item.warehouse);
+      // Filter by warehouse (show all if none selected)
+      const warehouseMatch = warehouses.length === 0 || warehouses.includes(item.warehouse);
+
+      // Filter by item group (if selected and item has itemGroup field)
+      const itemGroupMatch = selectedItemGroup.length === 0 || 
+        (item.itemGroup && selectedItemGroup.includes(item.itemGroup));
 
       // Filter by day range
       let dayRangeMatch = false;
@@ -628,7 +691,7 @@ const ExpiryScheduleScreen = ({navigation}) => {
           dayRangeMatch = true;
       }
 
-      return warehouseMatch && dayRangeMatch;
+      return warehouseMatch && itemGroupMatch && dayRangeMatch;
     });
   };
 
@@ -753,7 +816,7 @@ const ExpiryScheduleScreen = ({navigation}) => {
         onLeftPress={() => navigation.goBack()}
         rightIcon="filter"
         rightIconType="Ionicons"
-        onRightPress={() => setIsFilterModalVisible(true)}
+        onRightPress={handleFilterPress}
         rightBadge={warehouses.length}
       />
 
@@ -783,15 +846,32 @@ const ExpiryScheduleScreen = ({navigation}) => {
         </TouchableOpacity>
       </View>
 
-      {/* Filter Modal */}
-      <ExpiryScheduleFilterModal
-        visible={isFilterModalVisible}
-        onClose={() => setIsFilterModalVisible(false)}
-        warehouses={warehouses}
-        onWarehouseChange={setWarehouses}
-        selectedItemGroup={selectedItemGroup}
-        onItemGroupChange={setSelectedItemGroup}
-        onSave={handleFilterSave}
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={() => setShowFilterDrawer(false)}
+        slideDirection="left"
+        customFilters={useMemo(() => {
+          return {
+            warehouse: {
+              label: 'Warehouse',
+              options: availableWarehouses.map(opt => ({key: opt, label: opt})),
+              selected: tempWarehouses,
+              onSelect: handleWarehouseSelect,
+              onDeselect: handleWarehouseDeselect,
+              onDeselectAll: handleWarehouseDeselectAll,
+            },
+            itemGroup: {
+              label: 'Item Group',
+              options: itemGroupOptions.map(opt => ({key: opt, label: opt})),
+              selected: tempItemGroup,
+              onSelect: handleItemGroupSelect,
+              onDeselect: handleItemGroupDeselect,
+              onDeselectAll: handleItemGroupDeselectAll,
+            },
+          };
+        }, [tempWarehouses, tempItemGroup, availableWarehouses, itemGroupOptions, handleWarehouseSelect, handleWarehouseDeselect, handleWarehouseDeselectAll, handleItemGroupSelect, handleItemGroupDeselect, handleItemGroupDeselectAll])}
+        onApply={handleApplyFilters}
       />
     </View>
   );

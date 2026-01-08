@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {TextSemibold} from '../../../utils/CustomText';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
@@ -21,6 +22,9 @@ import {Checkbox} from '../../Helper/HelperComponents';
 // Import DatePicker for time selection
 import DatePicker from 'react-native-date-picker';
 
+const STORAGE_KEY_REMINDERS = 'payment_reminders';
+const STORAGE_KEY_AVOID_REMINDER = 'payment_avoid_reminder';
+
 const PaymentReminder = () => {
   const navigation = useNavigation();
   const [avoidReminder, setAvoidReminder] = useState(500);
@@ -28,7 +32,7 @@ const PaymentReminder = () => {
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [selectedReminderId, setSelectedReminderId] = useState(null);
   const [activeTimePicker, setActiveTimePicker] = useState(null);
-  const [reminders, setReminders] = useState([
+  const defaultReminders = [
     {
       id: 1,
       name: 'BUY',
@@ -59,7 +63,37 @@ const PaymentReminder = () => {
       },
       exceptions: [],
     },
-  ]);
+  ];
+
+  const [reminders, setReminders] = useState(defaultReminders);
+
+  // Load saved reminders on mount
+  useEffect(() => {
+    const loadSavedReminders = async () => {
+      try {
+        const savedReminders = await AsyncStorage.getItem(STORAGE_KEY_REMINDERS);
+        const savedAvoidReminder = await AsyncStorage.getItem(STORAGE_KEY_AVOID_REMINDER);
+        
+        if (savedReminders) {
+          const parsedReminders = JSON.parse(savedReminders);
+          if (Array.isArray(parsedReminders) && parsedReminders.length > 0) {
+            setReminders(parsedReminders);
+          }
+        }
+        
+        if (savedAvoidReminder) {
+          const parsedValue = parseInt(savedAvoidReminder, 10);
+          if (!isNaN(parsedValue)) {
+            setAvoidReminder(parsedValue);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading saved reminders:', error);
+      }
+    };
+
+    loadSavedReminders();
+  }, []);
 
   const toggleReminder = id => {
     setReminders(prev =>
@@ -180,15 +214,24 @@ const PaymentReminder = () => {
   const handleSave = async () => {
     setSaveStatus('saving');
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    try {
+      // Save reminders and avoidReminder to AsyncStorage
+      await AsyncStorage.setItem(STORAGE_KEY_REMINDERS, JSON.stringify(reminders));
+      await AsyncStorage.setItem(STORAGE_KEY_AVOID_REMINDER, avoidReminder.toString());
 
-    setSaveStatus('saved');
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
-    // Reset to idle after 3 seconds
-    setTimeout(() => {
+      setSaveStatus('saved');
+
+      // Reset to idle after 3 seconds
+      setTimeout(() => {
+        setSaveStatus('idle');
+      }, 3000);
+    } catch (error) {
+      console.error('Error saving reminders:', error);
       setSaveStatus('idle');
-    }, 3000);
+    }
   };
 
   const handleCancel = () => {
@@ -395,11 +438,13 @@ const PaymentReminder = () => {
 
             {reminders.map(renderReminder)}
 
-            <TouchableOpacity
-              style={styles.addReminderButton}
-              onPress={addReminder}>
-              <Text style={styles.addReminderText}>+ Add Reminder</Text>
-            </TouchableOpacity>
+            {reminders.length < 4 && (
+              <TouchableOpacity
+                style={styles.addReminderButton}
+                onPress={addReminder}>
+                <Text style={styles.addReminderText}>+ Add Reminder</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </ScrollView>
 

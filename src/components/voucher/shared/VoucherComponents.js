@@ -1,10 +1,12 @@
-import React, {useState, useMemo} from 'react';
+import React, {useState, useMemo, useRef, useEffect} from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Keyboard,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../../utils/Colors';
@@ -33,9 +35,17 @@ export const SearchableDropdown = ({
   onChange,
   placeholder,
   data = [],
+  scrollViewRef,
+  inputRef,
+  nextInputRef,
+  returnKeyType = 'next',
+  onSubmitEditing,
+  onFocus,
 }) => {
   const [search, setSearch] = useState('');
   const [show, setShow] = useState(false);
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
 
   const filtered = useMemo(
     () =>
@@ -45,15 +55,81 @@ export const SearchableDropdown = ({
     [data, search],
   );
 
+  // Scroll when dropdown opens - only if field is lower on screen
+  useEffect(() => {
+    const SCROLL_THRESHOLD = 150;
+    if (
+      show &&
+      search.length > 0 &&
+      scrollViewRef?.current &&
+      containerY > SCROLL_THRESHOLD
+    ) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY + 120, // Add space for dropdown
+          animated: true,
+        });
+      }, 150);
+    }
+  }, [show, search, scrollViewRef, containerY]);
+
+  // Determine the "no results" message based on placeholder
+  const getNoResultsMessage = () => {
+    if (placeholder?.toLowerCase().includes('name')) {
+      return 'No party found';
+    } else if (placeholder?.toLowerCase().includes('invoice')) {
+      return 'No invoices found';
+    } else if (placeholder?.toLowerCase().includes('bank')) {
+      return 'No bank found';
+    }
+    return 'No results found';
+  };
+
+  const handleFocus = () => {
+    if (onFocus) {
+      onFocus();
+    }
+    // Only scroll if field is below threshold (not at top of screen)
+    // Threshold: 200px - fields above this don't need scrolling
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY - 100, // Smooth offset for better UX
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
+  };
+
   return (
-    <>
+    <View ref={containerRef} onLayout={handleContainerLayout}>
       <View style={styles.searchContainer}>
         <Icon name="search-outline" size={20} color="#8F939E" />
         <TextInput
+          ref={inputRef}
           style={styles.searchInput}
           placeholder={placeholder}
           placeholderTextColor="#8F939E"
           value={value}
+          returnKeyType={returnKeyType}
+          blurOnSubmit={false}
+          onSubmitEditing={() => {
+            if (onSubmitEditing) {
+              onSubmitEditing();
+            } else if (nextInputRef?.current) {
+              // Jump directly to next field, keyboard stays open
+              setTimeout(() => {
+                nextInputRef.current?.focus();
+              }, 50);
+            }
+          }}
+          onFocus={handleFocus}
           onChangeText={text => {
             onChange(text);
             setSearch(text);
@@ -63,33 +139,113 @@ export const SearchableDropdown = ({
       </View>
       {show && search.length > 0 && (
         <View style={styles.dropdownOptions}>
-          {filtered.map(item => (
-            <TouchableOpacity
-              key={item}
-              style={styles.option}
-              onPress={() => {
-                onChange(item);
-                setShow(false);
-              }}>
-              <Text>{item}</Text>
-            </TouchableOpacity>
-          ))}
+          {filtered.length > 0 ? (
+            filtered.map(item => (
+              <TouchableOpacity
+                key={item}
+                style={styles.option}
+                onPress={() => {
+                  onChange(item);
+                  setShow(false);
+                  // Move to next input after selection
+                  if (nextInputRef?.current) {
+                    setTimeout(() => {
+                      nextInputRef.current.focus();
+                    }, 100);
+                  }
+                }}>
+                <Text>{item}</Text>
+              </TouchableOpacity>
+            ))
+          ) : (
+            <View style={styles.noResultsOption}>
+              <Text style={styles.noResultsText}>
+                {getNoResultsMessage()}
+              </Text>
+            </View>
+          )}
         </View>
       )}
-    </>
+    </View>
   );
 };
 
-export const LabeledInput = ({label, style, ...props}) => (
-  <>
-    <Text style={styles.label}>{label}</Text>
-    <TextInput
-      style={[styles.input, style]}
-      placeholderTextColor="#8F939E"
-      {...props}
-    />
-  </>
-);
+export const LabeledInput = ({
+  label,
+  style,
+  inputRef,
+  nextInputRef,
+  returnKeyType = 'next',
+  onSubmitEditing,
+  onFocus,
+  scrollViewRef,
+  scrollToNextOnFocus = false,
+  keyboardType,
+  ...props
+}) => {
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+
+  const handleFocus = () => {
+    if (onFocus) {
+      onFocus();
+    }
+    // Only scroll if field is below threshold (not at top of screen)
+    // Threshold: 200px - fields above this don't need scrolling
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        // If scrollToNextOnFocus is true, scroll further to show next field
+        const scrollOffset = scrollToNextOnFocus ? 200 : 100;
+        scrollViewRef.current?.scrollTo({
+          y: containerY - scrollOffset, // Smooth offset for better UX
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
+  };
+
+  const handleSubmit = () => {
+    if (returnKeyType === 'done') {
+      // Close keyboard when "Done" is pressed
+      Keyboard.dismiss();
+    } else if (onSubmitEditing) {
+      onSubmitEditing();
+    } else if (nextInputRef?.current) {
+      // Smoothly move to next field without closing keyboard.  // Small delay to ensure smooth transition
+      setTimeout(() => {
+        nextInputRef.current?.focus();
+      }, 50);
+    }
+  };
+
+  const effectiveKeyboardType =
+    Platform.OS === 'ios' && keyboardType === 'numeric'
+      ? 'numbers-and-punctuation'
+      : keyboardType;
+
+  return (
+    <View ref={containerRef} onLayout={handleContainerLayout}>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput
+        ref={inputRef}
+        style={[styles.input, style]}
+        placeholderTextColor="#8F939E"
+        returnKeyType={returnKeyType}
+        onSubmitEditing={handleSubmit}
+        onFocus={handleFocus}
+        blurOnSubmit={returnKeyType === 'done'}
+        keyboardType={effectiveKeyboardType}
+        {...props}
+      />
+    </View>
+  );
+};
 
 export const PaymentMethodDropdown = ({
   selected,
@@ -131,27 +287,8 @@ export const PaymentMethodDropdown = ({
   </>
 );
 
-export const VoucherTypeHeader = ({icon, title, color}) => (
-  <View style={styles.voucherTypeHeader}>
-    <Icon name={icon} size={24} color={color} />
-    <Text style={[styles.voucherTypeText, {color}]}>{title}</Text>
-  </View>
-);
 
 const styles = StyleSheet.create({
-  voucherTypeHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 20,
-    paddingBottom: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  voucherTypeText: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginLeft: 10,
-  },
   label: {
     fontSize: 14,
     fontWeight: '400',
@@ -196,6 +333,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  noResultsOption: {
+    padding: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noResultsText: {
+    fontSize: 14,
+    color: '#8F939E',
+    fontStyle: 'italic',
+  },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -214,14 +361,14 @@ const styles = StyleSheet.create({
   },
   floatingDropdown: {
     position: 'absolute',
-    top: 90,
+    top: 85,
     left: 0,
     right: 0,
     backgroundColor: '#fff',
     borderRadius: 8,
     borderColor: Colors.border,
     borderWidth: 1,
-    elevation: 4,
+    elevation: 1,
     zIndex: 999,
   },
 });

@@ -1,4 +1,4 @@
-import React , {useEffect }from 'react';
+import React, {useEffect} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Image} from 'react-native';
 import {globalStyles} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
@@ -9,6 +9,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {navigateNext} from '../navigation/FlowController';
 
 const SyncTally = ({navigation}) => {
+  // Set flag to indicate user is in onboarding flow
+  useEffect(() => {
+    const setOnboardingFlag = async () => {
+      try {
+        await AsyncStorage.setItem('isInOnboardingFlow', 'true');
+      } catch (error) {
+        console.log('Error setting onboarding flag:', error);
+      }
+    };
+    setOnboardingFlag();
+  }, []);
+
   const next = async () => {
     await navigateNext(navigation, 'AFTER_SYNC');
   };

@@ -276,7 +276,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    paddingBottom: 20,
+    backgroundColor:"#F4F5FA"
   },
   footerLink: {
     fontSize: 14,

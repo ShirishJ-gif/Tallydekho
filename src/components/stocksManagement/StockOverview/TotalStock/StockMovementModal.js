@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useRef} from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,16 @@ import {
   TextInput,
   ScrollView,
   ActivityIndicator,
+  Platform,
+  Keyboard,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
+import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
+import {useInputNavigation} from './Components/inputNavigation';
 
 const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
   const [sourceRack, setSourceRack] = useState('');
@@ -22,6 +26,29 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
   const [transferQty, setTransferQty] = useState('');
   const [narration, setNarration] = useState('');
   const [transferState, setTransferState] = useState('transfer'); // 'transfer', 'transferring', 'transferred'
+
+  // Keyboard and scroll management
+  const isKeyboardVisible = useKeyboardVisibility();
+  const scrollViewRef = useRef(null);
+
+  // Field names in order (text inputs only)
+  const fieldNames = [
+    'onHandQty',
+    'batchSerial',
+    'transferQty',
+    'narration',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   // Dropdown states
   const [showSourceRackDropdown, setShowSourceRackDropdown] = useState(false);
@@ -62,15 +89,25 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
       setTimeout(() => {
         console.log('Transfer initiated:', transferData);
         onTransfer(); // Parent will close modal, triggering animation
+        
+        // Clear all fields immediately
+        setSourceRack('');
+        setDestinationRack('');
+        setOnHandQty('');
+        setBatchSerial('');
+        setTransferQty('');
+        setNarration('');
+        setShowSourceRackDropdown(false);
+        setShowDestinationRackDropdown(false);
+        setShowSourceWarehouseDropdown(false);
+        setShowDestinationWarehouseDropdown(false);
+        
+        // Clear all input refs
+        clearInputRefs();
+        
         // Reset state after a delay to allow animation to complete
         setTimeout(() => {
           setTransferState('transfer');
-          setSourceRack('');
-          setDestinationRack('');
-          setOnHandQty('');
-          setBatchSerial('');
-          setTransferQty('');
-          setNarration('');
         }, 300);
       }, 1500);
     }, 1500);
@@ -116,16 +153,18 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
     }
   }, []);
 
-  if (!item) return null;
+  // Don't render modal if no item (prevents flash of empty content)
+  if (!item && !visible) return null;
 
   return (
     <CustomAnimatedModal
-      visible={visible}
+      visible={visible && !!item}
       onClose={handleClose}
       showCloseButton={false}
       scrollable={true}
-      maxHeight={'82%'}
-      statusBarTranslucent={true}>
+      maxHeight={isKeyboardVisible ? '92%' : '90%'}
+      statusBarTranslucent={true}
+      animationDuration={300}>
       {/* Header */}
       <View style={ModalStyles.header}>
         <Text style={ModalStyles.headerTitle}>Stock Transfer</Text>
@@ -138,31 +177,42 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
       </View>
 
       <ScrollView
+        ref={scrollViewRef}
         style={ModalStyles.content}
         contentContainerStyle={ModalStyles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        nestedScrollEnabled={true}
+        scrollEnabled={
+          !showSourceRackDropdown &&
+          !showDestinationRackDropdown &&
+          !showSourceWarehouseDropdown &&
+          !showDestinationWarehouseDropdown
+        }
         bounces={true}
         scrollEventThrottle={32}>
             {/* Item Information Card */}
-            <View style={ModalStyles.itemCard}>
-              <View style={ModalStyles.itemInfo}>
-                <View style={ModalStyles.itemIcon}>
-                  <Feather name="box" size={20} color="#16C47F" />
+            {item && (
+              <View style={ModalStyles.itemCard}>
+                <View style={ModalStyles.itemInfo}>
+                  <View style={ModalStyles.itemIcon}>
+                    <Feather name="box" size={20} color="#16C47F" />
+                  </View>
+                  <View style={ModalStyles.itemDetails}>
+                    <Text style={ModalStyles.itemName}>{item.name}</Text>
+                    <Text style={ModalStyles.itemId}>{item.productId}</Text>
+                  </View>
                 </View>
-                <View style={ModalStyles.itemDetails}>
-                  <Text style={ModalStyles.itemName}>{item.name}</Text>
-                  <Text style={ModalStyles.itemId}>{item.productId}</Text>
+                <View style={ModalStyles.itemStatus}>
+                  <Text
+                    style={[ModalStyles.statusText, {color: item.statusColor}]}>
+                    ▲ {item.status}
+                  </Text>
+                  <Text style={ModalStyles.stockQty}>12 Stock</Text>
                 </View>
               </View>
-              <View style={ModalStyles.itemStatus}>
-                <Text
-                  style={[ModalStyles.statusText, {color: item.statusColor}]}>
-                  ▲ {item.status}
-                </Text>
-                <Text style={ModalStyles.stockQty}>12 Stock</Text>
-              </View>
-            </View>
+            )}
 
             {/* Source Details */}
             <View style={ModalStyles.section}>
@@ -192,7 +242,10 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                     {warehouseOptions.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={ModalStyles.dropdownItem}
+                        style={[
+                          ModalStyles.dropdownItem,
+                          index === warehouseOptions.length - 1 && ModalStyles.lastDropdownOption,
+                        ]}
                         onPress={() => handleWarehouseSelect(warehouse, true)}>
                         <Text style={ModalStyles.dropdownItemText}>
                           {warehouse}
@@ -225,7 +278,10 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                     {rackOptions.map((rack, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={ModalStyles.dropdownItem}
+                        style={[
+                          ModalStyles.dropdownItem,
+                          index === rackOptions.length - 1 && ModalStyles.lastDropdownOption,
+                        ]}
                         onPress={() => handleRackSelect(rack, true)}>
                         <Text style={ModalStyles.dropdownItemText}>{rack}</Text>
                       </TouchableOpacity>
@@ -235,28 +291,44 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
               </View>
 
               <View style={ModalStyles.rowGroup}>
-                <View style={ModalStyles.halfInputGroup}>
+                <View 
+                  style={ModalStyles.halfInputGroup}
+                  ref={getContainerRef(0)}
+                  onLayout={e => handleContainerLayout(0, e)}>
                   <Text style={ModalStyles.inputLabel}>On-hand Qty</Text>
                   <TextInput
+                    ref={getInputRef(0)}
                     style={ModalStyles.textInput}
                     value={onHandQty}
                     onChangeText={setOnHandQty}
-                    keyboardType="numeric"
+                    keyboardType={getKeyboardType('numeric')}
                     placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
+                    onFocus={() => handleInputFocus(0)}
                   />
                 </View>
 
-                <View style={ModalStyles.halfInputGroup}>
+                <View 
+                  style={ModalStyles.halfInputGroup}
+                  ref={getContainerRef(1)}
+                  onLayout={e => handleContainerLayout(1, e)}>
                   <Text style={ModalStyles.inputLabel}>
                     Batch / Serial Picker
                   </Text>
                   <TextInput
+                    ref={getInputRef(1)}
                     style={ModalStyles.textInput}
                     value={batchSerial}
                     onChangeText={setBatchSerial}
                     placeholder="Enter batch no."
                     placeholderTextColor="#8F939E"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
+                    onFocus={() => handleInputFocus(1)}
                   />
                 </View>
               </View>
@@ -286,7 +358,10 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                     {warehouseOptions.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
-                        style={ModalStyles.dropdownItem}
+                        style={[
+                          ModalStyles.dropdownItem,
+                          index === warehouseOptions.length - 1 && ModalStyles.lastDropdownOption,
+                        ]}
                         onPress={() => handleWarehouseSelect(warehouse, false)}>
                         <Text style={ModalStyles.dropdownItemText}>
                           {warehouse}
@@ -322,7 +397,10 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                       {rackOptions.map((rack, index) => (
                         <TouchableOpacity
                           key={index}
-                          style={ModalStyles.dropdownItem}
+                          style={[
+                            ModalStyles.dropdownItem,
+                            index === rackOptions.length - 1 && ModalStyles.lastDropdownOption,
+                          ]}
                           onPress={() => handleRackSelect(rack, false)}>
                           <Text style={ModalStyles.dropdownItemText}>
                             {rack}
@@ -333,26 +411,38 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                   )}
                 </View>
 
-                <View style={ModalStyles.halfInputGroup}>
+                <View 
+                  style={ModalStyles.halfInputGroup}
+                  ref={getContainerRef(2)}
+                  onLayout={e => handleContainerLayout(2, e)}>
                   <Text style={ModalStyles.inputLabel}>
                     Quantity to Transfer (required)
                   </Text>
                   <TextInput
+                    ref={getInputRef(2)}
                     style={ModalStyles.textInput}
                     value={transferQty}
                     onChangeText={setTransferQty}
-                    keyboardType="numeric"
+                    keyboardType={getKeyboardType('numeric')}
                     placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                    onFocus={() => handleInputFocus(2)}
                   />
                 </View>
               </View>
             </View>
 
             {/* Narration */}
-            <View style={ModalStyles.section}>
+            <View 
+              style={ModalStyles.section}
+              ref={getContainerRef(3)}
+              onLayout={e => handleContainerLayout(3, e)}>
               <Text style={ModalStyles.inputLabel}>Narration</Text>
               <TextInput
+                ref={getInputRef(3)}
                 style={[ModalStyles.textInput, ModalStyles.narrationInput]}
                 value={narration}
                 onChangeText={setNarration}
@@ -360,6 +450,10 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                 numberOfLines={3}
                 placeholder="Enter transfer notes..."
                 placeholderTextColor="#8F939E"
+                returnKeyType="done"
+                blurOnSubmit={true}
+                onSubmitEditing={() => handleSubmitEditing(3, null, 'done')}
+                onFocus={() => handleInputFocus(3)}
               />
             </View>
       </ScrollView>

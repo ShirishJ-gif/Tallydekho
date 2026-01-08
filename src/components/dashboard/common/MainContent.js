@@ -30,10 +30,14 @@ const MainContent = ({
     <View style={[styles.mainContentSection, {minHeight}]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContentContainer}
+        contentContainerStyle={[
+          styles.scrollContentContainer,
+          isRecentEmpty || isTopEmpty ? {flexGrow: 1} : {},
+        ]}
         style={styles.scrollContainer}
         bounces={false}
-        alwaysBounceVertical={false}>
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled">
         {/* Tab Navigation */}
         <View style={styles.tabContainer}>
           <TouchableOpacity
@@ -134,7 +138,8 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {},
   scrollContentContainer: {
-    paddingBottom: 10,
+    paddingBottom: 20,
+    flexGrow: 1, // Ensure content can expand and button is accessible
   },
   tabContainer: {
     flexDirection: 'row',
@@ -171,9 +176,8 @@ const styles = StyleSheet.create({
   emptyContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 10,
-   minHeight:'80%',
-  //  backgroundColor:'red'
+    paddingVertical: 20,
+    minHeight: 200, // Use fixed height instead of percentage for better iOS compatibility
   },
   emptyText: {
     fontSize: 16,
@@ -193,6 +197,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     alignSelf: 'center',
+    minWidth: 100, // Ensure button has minimum width for better touch target
+    minHeight: 44, // iOS recommended minimum touch target size
   },
   viewAllText: {
     fontSize: 12,

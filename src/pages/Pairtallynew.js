@@ -170,6 +170,8 @@ const PairTallynew = ({navigation}) => {
               try {
                 await syncPairingDetails();
                 await AsyncStorage.setItem('onboardingDone', 'true');
+                // Clear onboarding flow flag when onboarding completes
+                await AsyncStorage.removeItem('isInOnboardingFlow');
                 Logger.info('Onboarding complete, navigating to MainTabs');
                 navigation.replace('MainTabs');
               } catch (error) {
@@ -183,6 +185,8 @@ const PairTallynew = ({navigation}) => {
                   // For other errors, continue to MainTabs
                   Logger.warn('Sync failed but continuing to MainTabs', error);
                   await AsyncStorage.setItem('onboardingDone', 'true');
+                  // Clear onboarding flow flag when onboarding completes
+                  await AsyncStorage.removeItem('isInOnboardingFlow');
                   navigation.replace('MainTabs');
                 }
               }

@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,8 @@ import {PieChart} from 'react-native-svg-charts';
 import {Circle, G, Text as SvgText} from 'react-native-svg';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
-import ValuationSummaryFilterModal from './ValuationSummaryFilterModal';
+import {FilterDrawer} from '../../../filterdrawer';
+import {useStockFilters} from '../../../../hooks/useStockFilters';
 
 const warehouses = [
   {
@@ -70,30 +71,67 @@ const Labels = () => (
 );
 
 const ValuationSummary = () => {
-  // Filter state
-  const [showFilterModal, setShowFilterModal] = useState(false);
+  // Use custom hook for stock filters
+  const {warehouseOptions} = useStockFilters();
+  
+  // Actual filter state (applied filters)
   const [selectedDateRange, setSelectedDateRange] = useState({
-    startDate: '01/02/2025',
-    endDate: '01/02/2025',
+    startDate: '',
+    endDate: '',
   });
-  const [selectedWarehouses, setSelectedWarehouses] = useState(['1', '2']); // Default selected
+  const [selectedWarehouses, setSelectedWarehouses] = useState([]);
   const [selectedCosting, setSelectedCosting] = useState('fifo');
+  
+  // Temporary filter state (for drawer - not applied until Apply is clicked)
+  const [tempDateRange, setTempDateRange] = useState({
+    startDate: '',
+    endDate: '',
+  });
+  const [tempWarehouses, setTempWarehouses] = useState([]);
+  const [tempCosting, setTempCosting] = useState('fifo');
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
 
   const handleFilterPress = useCallback(() => {
-    setShowFilterModal(true);
+    // Initialize temporary states with current applied filters
+    setTempDateRange(selectedDateRange);
+    setTempWarehouses([...selectedWarehouses]);
+    setTempCosting(selectedCosting);
+    setShowFilterDrawer(true);
+  }, [selectedDateRange, selectedWarehouses, selectedCosting]);
+
+  // Warehouse handlers (work with temporary state)
+  const handleWarehouseSelect = useCallback((value) => {
+    setTempWarehouses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
   }, []);
 
-  const handleFilterClose = useCallback(() => {
-    setShowFilterModal(false);
+  const handleWarehouseDeselect = useCallback((value) => {
+    setTempWarehouses(prev => prev.filter(w => w !== value));
   }, []);
 
-  const handleFilterSave = useCallback(filterData => {
-    console.log('Filter applied:', filterData);
-    // Here you would apply the filters to your data
-    setSelectedDateRange(filterData.dateRange);
-    setSelectedWarehouses(filterData.warehouses);
-    setSelectedCosting(filterData.costing);
+  const handleWarehouseDeselectAll = useCallback(() => {
+    setTempWarehouses([]);
   }, []);
+
+  // Costing handlers (work with temporary state)
+  const handleCostingSelect = useCallback((value) => {
+    setTempCosting(value);
+  }, []);
+
+  const handleCostingDeselect = useCallback(() => {
+    setTempCosting('fifo'); // Reset to default
+  }, []);
+
+  // Apply filters when Apply button is clicked
+  const handleApplyFilters = useCallback(() => {
+    setSelectedDateRange({...tempDateRange});
+    setSelectedWarehouses([...tempWarehouses]);
+    setSelectedCosting(tempCosting);
+  }, [tempDateRange, tempWarehouses, tempCosting]);
 
   return (
     <>
@@ -165,17 +203,41 @@ const ValuationSummary = () => {
       </ScrollView>
       <CustomBottomButton buttonText="Share" />
 
-      {/* Filter Modal */}
-      <ValuationSummaryFilterModal
-        visible={showFilterModal}
-        onClose={handleFilterClose}
-        onSave={handleFilterSave}
-        selectedDateRange={selectedDateRange}
-        setSelectedDateRange={setSelectedDateRange}
-        selectedWarehouses={selectedWarehouses}
-        setSelectedWarehouses={setSelectedWarehouses}
-        selectedCosting={selectedCosting}
-        setSelectedCosting={setSelectedCosting}
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={() => setShowFilterDrawer(false)}
+        slideDirection="left"
+        customFilters={useMemo(() => {
+          return {
+            dateRange: {
+              label: 'Date Range',
+              type: 'dateRange',
+              value: tempDateRange,
+              onChange: setTempDateRange,
+            },
+            warehouse: {
+              label: 'Warehouse',
+              options: warehouseOptions.map(opt => ({key: opt.id, label: opt.name})),
+              selected: tempWarehouses,
+              onSelect: handleWarehouseSelect,
+              onDeselect: handleWarehouseDeselect,
+              onDeselectAll: handleWarehouseDeselectAll,
+            },
+            costing: {
+              label: 'Costing',
+              options: [
+                {key: 'fifo', label: 'FIFO'},
+                {key: 'arange', label: 'Arange'},
+              ],
+              selected: tempCosting ? [tempCosting] : [],
+              onSelect: handleCostingSelect,
+              onDeselect: handleCostingDeselect,
+              onDeselectAll: handleCostingDeselect,
+            },
+          };
+        }, [tempDateRange, tempWarehouses, tempCosting, warehouseOptions, handleWarehouseSelect, handleWarehouseDeselect, handleWarehouseDeselectAll, handleCostingSelect, handleCostingDeselect])}
+        onApply={handleApplyFilters}
       />
     </>
   );

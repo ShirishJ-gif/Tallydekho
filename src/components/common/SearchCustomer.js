@@ -18,11 +18,21 @@ const SearchCustomer = ({
   vendorModalHeader = 'Add New Customer',
   showShippingAddress = true,
   enableAddCustomer = true,
+  scrollViewRef,
+  inputRef: externalInputRef,
+  nextInputRef,
+  returnKeyType = 'next',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
-  const inputRef = useRef(null);
+  const internalInputRef = useRef(null);
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+  
+  // Use external ref if provided, otherwise use internal
+  const inputRef = externalInputRef || internalInputRef;
+  
   const filteredPeople = useMemo(() => {
     return peopleList.filter(person =>
       person.toLowerCase().includes(searchQuery.toLowerCase()),
@@ -34,12 +44,37 @@ const SearchCustomer = ({
     setSearchQuery('');
     onCustomerSelect && onCustomerSelect(customer);
 
-    inputRef.current?.blur(); // ✅ Blur the TextInput
-    Keyboard.dismiss(); // ✅ Ensure the keyboard closes
+    // Move to next input after selection - keep keyboard open
+    if (nextInputRef?.current) {
+      setTimeout(() => {
+        nextInputRef.current?.focus();
+      }, 50);
+    } else {
+      inputRef.current?.blur();
+      Keyboard.dismiss();
+    }
+  };
+
+  const handleFocus = () => {
+    // Only scroll if field is below threshold (not at top of screen)
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY - 100,
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
   };
 
   return (
-    <View style={{marginTop: 8}}>
+    <View ref={containerRef} onLayout={handleContainerLayout} style={{marginTop: 8}}>
       <Text style={styles.label}>{label}</Text>
 
       <View style={styles.searchContainer}>
@@ -59,6 +94,16 @@ const SearchCustomer = ({
           placeholder="Search Customer"
           placeholderTextColor="#8F939E"
           style={styles.input1}
+          returnKeyType={returnKeyType}
+          blurOnSubmit={false}
+          onSubmitEditing={() => {
+            if (nextInputRef?.current) {
+              setTimeout(() => {
+                nextInputRef.current?.focus();
+              }, 50);
+            }
+          }}
+          onFocus={handleFocus}
         />
 
         {enableAddCustomer && (
@@ -160,9 +205,10 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   noResult: {
-    marginTop: 6,
-    color: Colors.secondaryText,
-    fontSize: 12,
+    marginTop: 10,
+    textAlign: 'center',
+    color: '#999',
+    fontStyle: 'italic',
   },
 });
 

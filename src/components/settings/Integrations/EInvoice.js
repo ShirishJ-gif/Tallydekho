@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   TextInput,
   ScrollView,
   ActivityIndicator,
+  Platform,
+  Keyboard,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -16,25 +18,51 @@ import Header from '../../common/Header';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import EInvoiceConnectionStatus from './Components/EInvoiceConnectionStatus';
+import useKeyboardVisibility from '../../../hooks/useKeyboardVisibility';
+import { useInputNavigation } from '../../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const EInvoice = () => {
   const navigation = useNavigation();
   const [formData, setFormData] = useState({
-    gspProvider: 'Clear Tax',
-    irpClientId: 'ewb_usr',
+    gspProvider: '',
+    irpClientId: '',
     irpClientSecret: '',
-    irpUsername: 'maaruji_irn',
+    irpUsername: '',
     irpPassword: '',
-    gstin: '08AAFCM1234G1Z5',
-    companyName: 'Maaruji Technologies Private Limited',
+    gstin: '',
+    companyName: '',
   });
   const [saveState, setSaveState] = useState('save');
   const [showIrpDropdown, setShowIrpDropdown] = useState(false);
   const [isAccountConnected, setIsAccountConnected] = useState(false);
   const [validationError, setValidationError] = useState('');
-  const scrollViewRef = React.useRef(null);
-  const errorRef = React.useRef(null);
-  const errorYPosition = React.useRef(0);
+  const scrollViewRef = useRef(null);
+  const errorRef = useRef(null);
+  const errorYPosition = useRef(0);
+
+  // Keyboard and scroll management
+  const isKeyboardVisible = useKeyboardVisibility();
+
+  // Field names in order (text inputs only)
+  const fieldNames = [
+    'irpClientId',
+    'irpClientSecret',
+    'irpUsername',
+    'irpPassword',
+    'gstin',
+    'companyName',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   // Add loading state to prevent flashing
   const [isLoading, setIsLoading] = useState(true);
@@ -134,14 +162,17 @@ const EInvoice = () => {
 
   const handleCancel = () => {
     setFormData({
-      gspProvider: 'Clear Tax',
-      irpClientId: 'ewb_usr',
+      gspProvider: '',
+      irpClientId: '',
       irpClientSecret: '',
-      irpUsername: 'maaruji_irn',
+      irpUsername: '',
       irpPassword: '',
-      gstin: '08AAFCM1234G1Z5',
-      companyName: 'Maaruji Technologies Private Limited',
+      gstin: '',
+      companyName: '',
     });
+    setShowIrpDropdown(false);
+    setValidationError('');
+    clearInputRefs();
     setSaveState('save');
   };
 
@@ -152,16 +183,18 @@ const EInvoice = () => {
 
   const handleUnpairIntegration = async () => {
     setIsAccountConnected(false);
-    await saveConnectionStatus('disconnected'); // Added await
+    await saveConnectionStatus('disconnected');
     setFormData({
-      gspProvider: 'Clear Tax',
-      irpClientId: 'ewb_usr',
+      gspProvider: '',
+      irpClientId: '',
       irpClientSecret: '',
-      irpUsername: 'maaruji_irn',
+      irpUsername: '',
       irpPassword: '',
-      gstin: '08AAFCM1234G1Z5',
-      companyName: 'Maaruji Technologies Private Limited',
+      gstin: '',
+      companyName: '',
     });
+    setShowIrpDropdown(false);
+    clearInputRefs();
   };
 
   const handleSyncMissedIRNs = () => {
@@ -189,7 +222,14 @@ const EInvoice = () => {
         <ScrollView
           ref={scrollViewRef}
           style={styles.scrollView}
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          nestedScrollEnabled={true}
+          scrollEnabled={!showIrpDropdown}
+            contentContainerStyle={
+              isKeyboardVisible && Platform.OS === 'ios' && {paddingBottom: 200}
+            }>
           {/* Form Section - Hidden when account is connected */}
           {!isAccountConnected && (
             <View style={styles.formContainer}>
@@ -201,8 +241,12 @@ const EInvoice = () => {
                 <TouchableOpacity
                   style={styles.dropdownInput}
                   onPress={() => setShowIrpDropdown(!showIrpDropdown)}>
-                  <Text style={styles.dropdownText}>
-                    {formData.gspProvider}
+                  <Text
+                    style={[
+                      styles.dropdownText,
+                      !formData.gspProvider && styles.placeholderText,
+                    ]}>
+                    {formData.gspProvider || 'Select GSP Provider'}
                   </Text>
                   <Ionicons
                     name={showIrpDropdown ? 'chevron-up' : 'chevron-down'}
@@ -243,9 +287,13 @@ const EInvoice = () => {
               </View>
 
               {/* IRP Client ID */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(0)}
+                onLayout={e => handleContainerLayout(0, e)}>
                 <Text style={styles.label}>IRP Client ID*</Text>
                 <TextInput
+                  ref={getInputRef(0)}
                   style={styles.textInput}
                   value={formData.irpClientId}
                   onChangeText={text => {
@@ -254,13 +302,21 @@ const EInvoice = () => {
                   }}
                   placeholder="Enter IRP Client ID"
                   placeholderTextColor="#8F939E"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
+                  onFocus={() => handleInputFocus(0)}
                 />
               </View>
 
               {/* IRP Client Secret */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(1)}
+                onLayout={e => handleContainerLayout(1, e)}>
                 <Text style={styles.label}>IRP Client Secret*</Text>
                 <TextInput
+                  ref={getInputRef(1)}
                   style={styles.textInput}
                   value={formData.irpClientSecret}
                   onChangeText={text => {
@@ -270,13 +326,21 @@ const EInvoice = () => {
                   placeholder="Enter IRP Client Secret"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
+                  onFocus={() => handleInputFocus(1)}
                 />
               </View>
 
               {/* User Name (IRP) */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(2)}
+                onLayout={e => handleContainerLayout(2, e)}>
                 <Text style={styles.label}>User Name (IRP)*</Text>
                 <TextInput
+                  ref={getInputRef(2)}
                   style={styles.textInput}
                   value={formData.irpUsername}
                   onChangeText={text => {
@@ -285,13 +349,21 @@ const EInvoice = () => {
                   }}
                   placeholder="Enter User Name (IRP)"
                   placeholderTextColor="#8F939E"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                  onFocus={() => handleInputFocus(2)}
                 />
               </View>
 
               {/* Password (IRP) */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(3)}
+                onLayout={e => handleContainerLayout(3, e)}>
                 <Text style={styles.label}>Password (IRP)*</Text>
                 <TextInput
+                  ref={getInputRef(3)}
                   style={styles.textInput}
                   value={formData.irpPassword}
                   onChangeText={text => {
@@ -301,25 +373,49 @@ const EInvoice = () => {
                   placeholder="Enter Password"
                   placeholderTextColor="#8F939E"
                   secureTextEntry
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
+                  onFocus={() => handleInputFocus(3)}
                 />
               </View>
 
               {/* GSTIN */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(4)}
+                onLayout={e => handleContainerLayout(4, e)}>
                 <Text style={styles.label}>GSTIN</Text>
                 <TextInput
+                  ref={getInputRef(4)}
                   style={styles.textInput}
                   value={formData.gstin}
                   onChangeText={text => setFormData({...formData, gstin: text})}
                   placeholder="Enter GSTIN"
                   placeholderTextColor="#8F939E"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => {
+                    // Pre-scroll to end when moving to last field
+                    if (scrollViewRef?.current) {
+                      scrollViewRef.current.scrollToEnd({animated: true});
+                    }
+                    setTimeout(() => {
+                      handleSubmitEditing(4, 5, 'next');
+                    }, 100);
+                  }}
+                  onFocus={() => handleInputFocus(4)}
                 />
               </View>
 
               {/* Company Name */}
-              <View style={styles.inputGroup}>
+              <View 
+                style={styles.inputGroup}
+                ref={getContainerRef(5)}
+                onLayout={e => handleContainerLayout(5, e)}>
                 <Text style={styles.label}>Company Name</Text>
                 <TextInput
+                  ref={getInputRef(5)}
                   style={styles.textInput}
                   value={formData.companyName}
                   onChangeText={text =>
@@ -327,6 +423,18 @@ const EInvoice = () => {
                   }
                   placeholder="Enter Company Name"
                   placeholderTextColor="#8F939E"
+                  returnKeyType="done"
+                  blurOnSubmit={true}
+                  onSubmitEditing={() => handleSubmitEditing(5, null, 'done')}
+                  onFocus={() => {
+                    // For last field, scroll to end to ensure visibility
+                    setTimeout(() => {
+                      if (scrollViewRef?.current) {
+                        scrollViewRef.current.scrollToEnd({animated: true});
+                      }
+                    }, 300);
+                    handleInputFocus(5);
+                  }}
                 />
               </View>
 
@@ -342,6 +450,11 @@ const EInvoice = () => {
                   <Text style={styles.errorText}>{validationError}</Text>
                 </View>
               ) : null}
+
+              {/* Bottom spacer for iOS keyboard */}
+              {isKeyboardVisible && Platform.OS === 'ios' && (
+                <View style={{height: 20}} />
+              )}
             </View>
           )}
 
@@ -428,6 +541,9 @@ const styles = StyleSheet.create({
   dropdownText: {
     fontSize: 14,
     color: '#111827',
+  },
+  placeholderText: {
+    color: '#8F939E',
   },
   dropdownOptions: {
     backgroundColor: Colors.white,

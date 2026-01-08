@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -13,11 +13,14 @@ import Colors from '../../utils/Colors';
 const LedgerTilesList = ({tilesData}) => {
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('All');
-  const [openMonths, setOpenMonths] = useState([
-    'May 2025',
-    // 'June 2025',
-    // 'July 2025',
-  ]);
+  const [openMonths, setOpenMonths] = useState([]);
+
+  // Automatically open the first month when tilesData loads
+  useEffect(() => {
+    if (tilesData && tilesData.length > 0 && openMonths.length === 0) {
+      setOpenMonths([tilesData[0].month]);
+    }
+  }, [tilesData]);
 
   const handleToggleMonth = month => {
     setOpenMonths(prev =>
@@ -161,7 +164,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingHorizontal: 10,
     marginBottom: 12,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 6,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 12,
     minHeight: Platform.OS === 'ios' ? 50 : undefined,
   },
   searchIcon: {
@@ -169,7 +172,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: Platform.OS === 'ios' ? 16 : 15,
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
     color: '#222',
     paddingVertical: Platform.OS === 'ios' ? 4 : 0,
   },
@@ -189,18 +192,17 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   toggleButtonActive: {
-    backgroundColor: '#fff', // Changed
-    borderColor: Colors.border, // Changed
+    backgroundColor: '#fff', 
+    borderColor: Colors.border,
   },
   toggleButtonText: {
     color: '#222',
     fontWeight: 'bold',
   },
   toggleButtonTextActive: {
-    color: '#222', // Changed
+    color: '#222',
   },
   monthSection: {
-    // This is now the main bordered container for each month
     marginBottom: 10,
     backgroundColor: '#fff',
     borderRadius: 8,
@@ -214,7 +216,6 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   monthHeaderOpen: {
-    // Style for the separator line when open
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
@@ -224,9 +225,9 @@ const styles = StyleSheet.create({
     color: '#838F9A',
   },
   tilesContainer: {
-    // New style for the area holding the tiles
-    paddingHorizontal: 10, // Aligns tile content with header padding
-    paddingBottom: 4, // Adds a little space at the bottom
+   
+    paddingHorizontal: 10,
+    paddingBottom: 4,
   },
   tileRow: {
     flexDirection: 'row',

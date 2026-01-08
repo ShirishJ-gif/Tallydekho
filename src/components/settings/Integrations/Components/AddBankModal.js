@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect} from 'react';
+import React, {useState, useCallback, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -25,6 +25,12 @@ const AddBankModal = ({visible, onClose, onSave}) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
+  // Refs for input navigation
+  const accountNumberRef = useRef(null);
+  const ifscRef = useRef(null);
+  const bankNameRef = useRef(null);
+  const branchRef = useRef(null);
+
   // Generate different gradient colors for new bank accounts
   const generateGradientColors = () => {
     const colorSchemes = [
@@ -45,20 +51,31 @@ const AddBankModal = ({visible, onClose, onSave}) => {
 
   // Keyboard event listeners
   useEffect(() => {
+    let hideTimeout;
+    
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
       () => {
+        if (hideTimeout) {
+          clearTimeout(hideTimeout);
+        }
         setIsKeyboardVisible(true);
       },
     );
     const keyboardDidHideListener = Keyboard.addListener(
       'keyboardDidHide',
       () => {
-        setIsKeyboardVisible(false);
+        // Add small delay to prevent flicker when keyboard dismisses
+        hideTimeout = setTimeout(() => {
+          setIsKeyboardVisible(false);
+        }, 100);
       },
     );
 
     return () => {
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+      }
       keyboardDidShowListener?.remove();
       keyboardDidHideListener?.remove();
     };
@@ -149,6 +166,7 @@ const AddBankModal = ({visible, onClose, onSave}) => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="always"
+        keyboardDismissMode="interactive"
         bounces={false}
         scrollEventThrottle={16}
         removeClippedSubviews={false}
@@ -160,12 +178,19 @@ const AddBankModal = ({visible, onClose, onSave}) => {
           <View style={styles.inputGroup}>
             <Text style={styles.inputLabel}>Account Number</Text>
             <TextInput
+              ref={accountNumberRef}
               style={[styles.textInput, errors.accountNumber && styles.textInputError]}
               value={accountNumber}
               onChangeText={setAccountNumber}
               placeholder="Enter account number"
               placeholderTextColor="#8F939E"
               editable={saveState !== 'saving'}
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                ifscRef.current?.focus();
+              }}
+              keyboardType="numeric"
             />
             {errors.accountNumber && (
               <Text style={styles.errorText}>{errors.accountNumber}</Text>
@@ -176,6 +201,7 @@ const AddBankModal = ({visible, onClose, onSave}) => {
         <View style={styles.inputGroup}>
           <Text style={styles.inputLabel}>IFSC</Text>
           <TextInput
+            ref={ifscRef}
             style={[styles.textInput, errors.ifsc && styles.textInputError]}
             value={ifsc}
             onChangeText={setIfsc}
@@ -183,6 +209,11 @@ const AddBankModal = ({visible, onClose, onSave}) => {
             placeholderTextColor="#8F939E"
             editable={saveState !== 'saving'}
             autoCapitalize="characters"
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => {
+              bankNameRef.current?.focus();
+            }}
           />
           {errors.ifsc && <Text style={styles.errorText}>{errors.ifsc}</Text>}
         </View>
@@ -191,12 +222,18 @@ const AddBankModal = ({visible, onClose, onSave}) => {
           <View style={[styles.inputGroup, styles.halfWidth]}>
             <Text style={styles.inputLabel}>Bank Name</Text>
             <TextInput
+              ref={bankNameRef}
               style={[styles.textInput, errors.bankName && styles.textInputError]}
               value={bankName}
               onChangeText={setBankName}
               placeholder="Enter bank name"
               placeholderTextColor="#8F939E"
               editable={saveState !== 'saving'}
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                branchRef.current?.focus();
+              }}
             />
             {errors.bankName && <Text style={styles.errorText}>{errors.bankName}</Text>}
           </View>
@@ -204,12 +241,21 @@ const AddBankModal = ({visible, onClose, onSave}) => {
           <View style={[styles.inputGroup, styles.halfWidth]}>
             <Text style={styles.inputLabel}>Branch</Text>
             <TextInput
+              ref={branchRef}
               style={[styles.textInput, errors.branch && styles.textInputError]}
               value={branch}
               onChangeText={setBranch}
               placeholder="Enter branch"
               placeholderTextColor="#8F939E"
               editable={saveState !== 'saving'}
+              returnKeyType="done"
+              blurOnSubmit={true}
+              onSubmitEditing={() => {
+                // Use a small delay to prevent flicker
+                setTimeout(() => {
+                  Keyboard.dismiss();
+                }, 50);
+              }}
             />
             {errors.branch && <Text style={styles.errorText}>{errors.branch}</Text>}
           </View>

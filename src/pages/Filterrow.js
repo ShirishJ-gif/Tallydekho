@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   filterText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#6B7280',
+    color: '#000',
   },
   dropdownContainer: {
     position: 'absolute',

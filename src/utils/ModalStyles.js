@@ -84,9 +84,8 @@ export const ModalStyles = StyleSheet.create({
     height: 50,
   },
   narrationInput: {
-    height: 100,
+    height: 80,
     textAlignVertical: 'top',
-    marginBottom: 8,
   },
 
   // Dropdown Styles
@@ -122,13 +121,17 @@ export const ModalStyles = StyleSheet.create({
     marginTop: 4,
     maxHeight: 180,
     zIndex: 1000,
-    elevation: 2,
+    elevation: 0.2,
+    overflow: 'hidden',
   },
   dropdownItem: {
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
   },
   dropdownItemText: {
     fontSize: 14,
@@ -459,10 +462,9 @@ export const ModalStyles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginTop: 4,
+    marginTop: 2,
     maxHeight: 200,
     zIndex: 1000,
-    elevation: 2,
   },
   dropdownOption: {
     paddingHorizontal: 12,

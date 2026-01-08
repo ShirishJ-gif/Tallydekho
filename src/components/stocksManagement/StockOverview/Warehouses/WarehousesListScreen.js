@@ -192,7 +192,7 @@ const WarehousesListScreen = () => {
                 ? Math.max(Math.min(expectedWarehouses, 3), 0)
                 : 3,
           }).map((_, idx) => (
-            <View key={idx} style={styles.warehouseCard}>
+            <View key={`shimmer-warehouse-${idx}`} style={styles.warehouseCard}>
               <View style={styles.topRow}>
                 <View style={styles.warehouseIcon}>
                   <Icons.Home2 height={26} width={26}/>
@@ -264,7 +264,12 @@ const WarehousesListScreen = () => {
       <FlatList
         data={filteredWarehouses}
         renderItem={renderWarehouseItem}
-        keyExtractor={item => item.id}
+        keyExtractor={(item, index) => 
+          item.id?.toString() || 
+          item.guid?.toString() || 
+          item.name || 
+          `warehouse-${index}`
+        }
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContainer}
         removeClippedSubviews={false}

@@ -1,6 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
-  Modal,
   View,
   Text,
   TextInput,
@@ -12,10 +11,12 @@ import {
   Keyboard,
 } from 'react-native';
 import Colors from '../../utils/Colors';
-import CustomBottomButton from '../common/BottomButton';
+import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { Checkbox } from '../Helper/HelperComponents';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 import ModalStyles from '../../utils/ModalStyles';
+import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const AddVendorModal = ({
   visible,
@@ -37,6 +38,7 @@ const AddVendorModal = ({
 }) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const scrollViewRef = useRef(null);
 
   const [vendorName, setVendorName] = useState('');
   const [contactNumber, setContactNumber] = useState('');
@@ -45,6 +47,22 @@ const AddVendorModal = ({
   const [shippingAddress, setShippingAddress] = useState('');
   const [gstin, setGstin] = useState('');
   const [sameAsBilling, setSameAsBilling] = useState(false);
+
+  // Field names in order (dynamic based on showShippingAddress)
+  const fieldNames = showShippingAddress
+    ? ['vendorName', 'contactNumber', 'email', 'billingAddress', 'shippingAddress', 'gstin']
+    : ['vendorName', 'contactNumber', 'email', 'billingAddress', 'gstin'];
+
+  // Use input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   useEffect(() => {
     if (sameAsBilling) {
@@ -73,188 +91,318 @@ const AddVendorModal = ({
     };
   }, []);
 
+  const handleSave = () => {
+    onClose();
+  };
+
+  const handleSaveAndUse = () => {
+    if (vendorName.trim()) {
+      console.log('Saving and using vendor:', vendorName);
+      onClose();
+      onSaveAndUse?.(vendorName.trim());
+      // clear fields
+      setVendorName('');
+      setContactNumber('');
+      setEmail('');
+      setBillingAddress('');
+      setShippingAddress('');
+      setGstin('');
+      setSameAsBilling(false);
+    }
+  };
+
   return (
-    <Modal visible={visible} transparent animationType="slide">
-      <TouchableOpacity
-        style={InvoicesModalStyles.modalOverlay}
-        activeOpacity={1}
-        onPress={onClose}>
-        <TouchableOpacity
-          style={[InvoicesModalStyles.modalContainer, {flex: 1}]}
-          activeOpacity={1}
-          onPress={e => e.stopPropagation()}>
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            style={{flex: 1}}>
-            <View style={InvoicesModalStyles.header}>
-              <Text style={InvoicesModalStyles.headerTitle}>{headerText}</Text>
-              <TouchableOpacity
-                onPress={onClose}
-                style={InvoicesModalStyles.closeButton}>
-                <Icon name="close" color={'#6F7C97'} size={26} />
-              </TouchableOpacity>
-            </View>
-            <Text style={InvoicesModalStyles.subtext}>{subText}</Text>
+    <CustomAnimatedModal
+      visible={visible}
+      onClose={onClose}
+      showCloseButton={false}
+      scrollable={false}
+      maxHeight={isKeyboardVisible ? '90%' : '85%'}
+      statusBarTranslucent={true}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        style={{}}>
+        <View style={InvoicesModalStyles.header}>
+          <Text style={InvoicesModalStyles.headerTitle}>{headerText}</Text>
+          <TouchableOpacity
+            onPress={onClose}
+            style={InvoicesModalStyles.closeButton}>
+            <Icon name="close" color={'#6F7C97'} size={26} />
+          </TouchableOpacity>
+        </View>
+        <Text style={InvoicesModalStyles.subtext}>{subText}</Text>
 
-            <ScrollView
-              style={[ModalStyles.content, {marginTop: 4}]}
-              contentContainerStyle={ModalStyles.scrollContent}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled">
-              <View style={InvoicesModalStyles.formGroup}>
-                <Text style={[InvoicesModalStyles.label, {marginTop: 6}]}>
-                  {vendorNameLabel}
-                </Text>
-                <TextInput
-                  style={InvoicesModalStyles.input}
-                  placeholder={placeholderName}
-                  placeholderTextColor="#8F939E"
-                  value={vendorName}
-                  onChangeText={setVendorName}
-                />
-              </View>
+        <ScrollView
+          ref={scrollViewRef}
+          style={[ModalStyles.content, { marginTop: 4 }]}
+          contentContainerStyle={[
+            ModalStyles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+            !isKeyboardVisible && styles.normalPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          bounces={true}>
+          <View
+            style={InvoicesModalStyles.formGroup}
+            ref={getContainerRef(0)}
+            onLayout={e => handleContainerLayout(0, e)}>
+            <Text style={[InvoicesModalStyles.label, { marginTop: 6 }]}>
+              {vendorNameLabel}
+            </Text>
+            <TextInput
+              ref={getInputRef(0)}
+              style={InvoicesModalStyles.input}
+              placeholder={placeholderName}
+              placeholderTextColor="#8F939E"
+              value={vendorName}
+              onChangeText={setVendorName}
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                const nextRef = getInputRef(1);
+                if (nextRef?.current) {
+                  setTimeout(() => {
+                    nextRef.current?.focus();
+                  }, 50);
+                }
+              }}
+              onFocus={() => handleInputFocus(0)}
+            />
+          </View>
 
-              <View style={InvoicesModalStyles.row}>
-                <View style={InvoicesModalStyles.halfInput}>
-                  <Text style={InvoicesModalStyles.label}>
-                    {contactNumberLabel}
-                  </Text>
-                  <TextInput
-                    style={InvoicesModalStyles.input}
-                    placeholder="Phone number"
-                    placeholderTextColor="#8F939E"
-                    keyboardType="phone-pad"
-                    value={contactNumber}
-                    onChangeText={setContactNumber}
-                  />
-                </View>
-
-                <View style={InvoicesModalStyles.halfInput}>
-                  <Text style={InvoicesModalStyles.label}>{emailLabel}</Text>
-                  <TextInput
-                    style={InvoicesModalStyles.input}
-                    placeholder="Email address"
-                    placeholderTextColor="#8F939E"
-                    keyboardType="email-address"
-                    value={email}
-                    onChangeText={setEmail}
-                  />
-                </View>
-              </View>
-
-              <View style={InvoicesModalStyles.formGroup}>
-                <Text style={InvoicesModalStyles.label}>
-                  {billingAddressLabel}
-                </Text>
-                <TextInput
-                  style={[InvoicesModalStyles.input, {height: 50}]}
-                  placeholder="-"
-                  placeholderTextColor="#8F939E"
-                  multiline
-                  value={billingAddress}
-                  onChangeText={setBillingAddress}
-                />
-              </View>
-
-              {showShippingAddress && (
-                <View style={InvoicesModalStyles.formGroup}>
-                  <TouchableOpacity
-                    style={InvoicesModalStyles.checkboxContainer}
-                    onPress={() => setSameAsBilling(!sameAsBilling)}
-                    activeOpacity={0.8}>
-                    <View
-                      style={[
-                        InvoicesModalStyles.checkboxBox,
-                        {
-                          backgroundColor: sameAsBilling ? '#34C759' : '#fff',
-                        },
-                      ]}>
-                      {sameAsBilling && (
-                        <Icon name="check" size={16} color="#fff" />
-                      )}
-                    </View>
-
-                    <Text style={InvoicesModalStyles.checkboxLabel}>
-                      Same as billing address
-                    </Text>
-                  </TouchableOpacity>
-
-                  <Text style={InvoicesModalStyles.label}>
-                    {shippingAddressLabel}
-                  </Text>
-                  <TextInput
-                    style={[InvoicesModalStyles.input, {height: 50}]}
-                    placeholder="-"
-                    placeholderTextColor="#8F939E"
-                    multiline
-                    value={shippingAddress}
-                    onChangeText={text => {
-                      setShippingAddress(text);
-                      if (sameAsBilling && text !== billingAddress) {
-                        setSameAsBilling(false);
-                      }
-                    }}
-                    editable={!sameAsBilling}
-                  />
-                </View>
-              )}
-
-              <View style={InvoicesModalStyles.formGroup}>
-                <Text style={InvoicesModalStyles.label}>{gstinLabel}</Text>
-                <TextInput
-                  style={[InvoicesModalStyles.input, {height: 50}]}
-                  placeholder="GSTIN/VAT Number"
-                  placeholderTextColor="#8F939E"
-                  value={gstin}
-                  onChangeText={setGstin}
-                />
-              </View>
-            </ScrollView>
-
-            {/* Bottom Buttons */}
-            {!isKeyboardVisible && showfirstButton && (
-              <CustomBottomButton
-                onPress={onClose}
-                buttonText="Save"
-                buttonColor="#07624C"
-                textColor="#FFFFFF"
+          <View style={InvoicesModalStyles.row}>
+            <View
+              style={InvoicesModalStyles.halfInput}
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}>
+              <Text style={InvoicesModalStyles.label}>
+                {contactNumberLabel}
+              </Text>
+              <TextInput
+                ref={getInputRef(1)}
+                style={InvoicesModalStyles.input}
+                placeholder="Phone number"
+                placeholderTextColor="#8F939E"
+                keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'phone-pad'}
+                value={contactNumber}
+                onChangeText={setContactNumber}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  const nextRef = getInputRef(2);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 50);
+                  }
+                }}
+                onFocus={() => handleInputFocus(1)}
               />
-            )}
+            </View>
 
-            {!isKeyboardVisible && showSecondButton && (
-              <CustomBottomButton
-                onPress={() => {
-                  if (vendorName.trim()) {
-                    console.log('Saving and using vendor:', vendorName); // ✅ LOG HERE
-                    onClose();
-                    onSaveAndUse?.(vendorName.trim());
-                    // clear fields
-                    setVendorName('');
-                    setContactNumber('');
-                    setEmail('');
-                    setBillingAddress('');
-                    setShippingAddress('');
-                    setGstin('');
+            <View
+              style={InvoicesModalStyles.halfInput}
+              ref={getContainerRef(2)}
+              onLayout={e => handleContainerLayout(2, e)}>
+              <Text style={InvoicesModalStyles.label}>{emailLabel}</Text>
+              <TextInput
+                ref={getInputRef(2)}
+                style={InvoicesModalStyles.input}
+                placeholder="Email address"
+                placeholderTextColor="#8F939E"
+                keyboardType="email-address"
+                value={email}
+                onChangeText={setEmail}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  const nextRef = getInputRef(3);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 50);
+                  }
+                }}
+                onFocus={() => handleInputFocus(2)}
+              />
+            </View>
+          </View>
+
+          <View
+            style={InvoicesModalStyles.formGroup}
+            ref={getContainerRef(3)}
+            onLayout={e => handleContainerLayout(3, e)}>
+            <Text style={InvoicesModalStyles.label}>
+              {billingAddressLabel}
+            </Text>
+            <TextInput
+              ref={getInputRef(3)}
+              style={[InvoicesModalStyles.input, { height: 50 }]}
+              placeholder="-"
+              placeholderTextColor="#8F939E"
+              multiline
+              value={billingAddress}
+              onChangeText={setBillingAddress}
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                const nextIndex = showShippingAddress ? 4 : 4;
+                const nextRef = getInputRef(nextIndex);
+                if (nextRef?.current) {
+                  setTimeout(() => {
+                    nextRef.current?.focus();
+                  }, 50);
+                }
+              }}
+              onFocus={() => handleInputFocus(3)}
+            />
+          </View>
+
+          {showShippingAddress && (
+            <View
+              style={InvoicesModalStyles.formGroup}
+              ref={getContainerRef(4)}
+              onLayout={e => handleContainerLayout(4, e)}>
+              <Checkbox
+                checked={sameAsBilling}
+                onPress={() => setSameAsBilling(!sameAsBilling)}
+                label="Same as billing address"
+              />
+
+              <Text style={InvoicesModalStyles.label}>
+                {shippingAddressLabel}
+              </Text>
+              <TextInput
+                ref={getInputRef(4)}
+                style={[InvoicesModalStyles.input, { height: 50 }]}
+                placeholder="-"
+                placeholderTextColor="#8F939E"
+                multiline
+                value={shippingAddress}
+                onChangeText={text => {
+                  setShippingAddress(text);
+                  if (sameAsBilling && text !== billingAddress) {
                     setSameAsBilling(false);
                   }
                 }}
-                buttonText="Save & Use"
-                buttonColor="#07624C"
-                textColor="#FFFFFF"
-                showSecondButton={true}
-                secondButtonText="Save Only"
-                secondButtonColor="#F7F9FC"
+                editable={!sameAsBilling}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  const nextRef = getInputRef(5);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 50);
+                  }
+                }}
+                onFocus={() => handleInputFocus(4)}
               />
-            )}
-          </KeyboardAvoidingView>
-        </TouchableOpacity>
-      </TouchableOpacity>
-    </Modal>
+            </View>
+          )}
+
+          <View
+            style={InvoicesModalStyles.formGroup}
+            ref={getContainerRef(showShippingAddress ? 5 : 4)}
+            onLayout={e => handleContainerLayout(showShippingAddress ? 5 : 4, e)}>
+            <Text style={InvoicesModalStyles.label}>{gstinLabel}</Text>
+            <TextInput
+              ref={getInputRef(showShippingAddress ? 5 : 4)}
+              style={[InvoicesModalStyles.input, { height: 50 }]}
+              placeholder="GSTIN/VAT Number"
+              placeholderTextColor="#8F939E"
+              value={gstin}
+              onChangeText={setGstin}
+              returnKeyType="done"
+              blurOnSubmit={true}
+              onSubmitEditing={() => {
+                Keyboard.dismiss();
+              }}
+              onFocus={() => handleInputFocus(showShippingAddress ? 5 : 4)}
+            />
+          </View>
+          {isKeyboardVisible && <View style={styles.bottomSpacer} />}
+        </ScrollView>
+
+        {/* Bottom Buttons */}
+        {!isKeyboardVisible && showfirstButton && (
+          <View style={styles.buttonsRow}>
+            <TouchableOpacity
+              style={styles.primaryButton}
+              activeOpacity={0.85}
+              onPress={handleSave}>
+              <Text style={styles.primaryText}>Save</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {!isKeyboardVisible && showSecondButton && (
+          <View style={styles.buttonsRow}>
+            <TouchableOpacity
+              style={styles.primaryButton}
+              activeOpacity={0.85}
+              onPress={handleSaveAndUse}>
+              <Text style={styles.primaryText}>Save & Use</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.secondaryButton,
+                Platform.OS === 'ios' && { marginBottom: 16 },
+              ]}
+              activeOpacity={0.85}
+              onPress={handleSave}
+            >
+              <Text style={styles.secondaryText}>Save Only</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      </KeyboardAvoidingView>
+    </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
-  // All styles moved to InvoicesModalStyles.js
+  buttonsRow: {
+    flexDirection: 'column',
+    gap: 12,
+    marginTop: 12,
+  },
+  primaryButton: {
+    backgroundColor: '#07624C',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  secondaryButton: {
+    backgroundColor: '#fff',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  primaryText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  secondaryText: {
+    color: '#041B29',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 40 : 10,
+  },
+  normalPadding: {
+    paddingBottom: 20,
+  },
+  bottomSpacer: {
+    height: Platform.OS === 'ios' ? 60 : 60,
+  },
 });
 
 export default AddVendorModal;

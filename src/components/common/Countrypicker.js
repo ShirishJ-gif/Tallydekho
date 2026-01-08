@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef , useEffect} from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import {countries} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
@@ -17,6 +18,8 @@ const CountryPickernew = ({
   Icons,
   setShowButton,
   setCountryCode,
+  initialCountryCode,
+  initialPhoneNumber,
   style,
   isReadOnly = false,
   onDigitPress,
@@ -24,9 +27,34 @@ const CountryPickernew = ({
   dialpadMode = false,
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState(countries[1]);
+  // Find country by code if initialCountryCode is provided
+  const getInitialCountry = () => {
+    if (initialCountryCode) {
+      const found = countries.find(
+        country => country.code === initialCountryCode || country.code === `+${initialCountryCode.replace('+', '')}`,
+      );
+      return found || countries[1]; // Default to India if not found
+    }
+    return countries[1]; // Default to India
+  };
+  const [selectedCountry, setSelectedCountry] = useState(getInitialCountry());
   const [isInputFocused, setIsInputFocused] = useState(false);
   const inputRef = useRef(null);
+
+  // Update selected country when initialCountryCode changes
+  useEffect(() => {
+    if (initialCountryCode) {
+      const found = countries.find(
+        country => country.code === initialCountryCode || country.code === `+${initialCountryCode.replace('+', '')}`,
+      );
+      if (found) {
+        setSelectedCountry(found);
+        if (setCountryCode) {
+          setCountryCode(found.code);
+        }
+      }
+    }
+  }, [initialCountryCode]);
 
   const toggleDropdown = () => {
     setShowDropdown(!showDropdown);
@@ -34,6 +62,11 @@ const CountryPickernew = ({
   };
 
   const selectCountry = country => {
+    // Clear phone number when country code changes (only if different country)
+    // But preserve if initialPhoneNumber was provided (coming back from OTP)
+    if (selectedCountry.code !== country.code && setPhoneNumber && !initialPhoneNumber) {
+      setPhoneNumber('');
+    }
     setSelectedCountry(country);
     setShowDropdown(false);
     if (onSelect) onSelect(country);
@@ -75,6 +108,12 @@ const CountryPickernew = ({
   // Calculate the current cursor position
   const currentCursorPosition = phoneNumber.length;
 
+  // Check country code digit length (excluding + sign)
+  const countryCodeDigits = selectedCountry.code.replace(/[^0-9]/g, '');
+  const digitLength = countryCodeDigits.length;
+  const hasOneDigitCode = digitLength === 1;
+  const hasThreeDigitCode = digitLength === 3;
+
   return (
     <View style={[styles.inputRow, style]}>
       <TouchableOpacity
@@ -86,7 +125,14 @@ const CountryPickernew = ({
         <View style={styles.icon}>{Icons.Expand(24, '#89839a')}</View>
       </TouchableOpacity>
 
-      <View style={styles.divider} />
+      <View
+        style={[
+          styles.divider,
+          Platform.OS === 'ios' && styles.dividerIOS,
+          hasOneDigitCode && styles.dividerOneDigit,
+          hasThreeDigitCode && styles.dividerThreeDigit,
+        ]}
+      />
 
       <TouchableOpacity
         style={styles.phoneInputContainer}
@@ -122,6 +168,7 @@ const CountryPickernew = ({
         <View style={styles.dropdownContainer}>
           <FlatList
             data={countries}
+            showsVerticalScrollIndicator={false}
             keyExtractor={item => item.code}
             nestedScrollEnabled
             style={{maxHeight: 370}}
@@ -158,7 +205,7 @@ const styles = StyleSheet.create({
   countryPickerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '30%',
+    width: '25%',
     paddingVertical: 12,
   },
   callingCode: {
@@ -171,8 +218,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#ccc',
     marginHorizontal: 10,
   },
+  dividerIOS: {
+    marginLeft: 8,
+  },
+  dividerOneDigit: {
+    marginHorizontal: 2,
+  },
+  dividerThreeDigit: {
+    marginHorizontal: 16,
+  },
   icon: {
-    marginLeft: 10,
+    marginLeft: 8,
   },
   input: {
     flex: 1,
@@ -186,11 +242,11 @@ const styles = StyleSheet.create({
   },
   dropdownContainer: {
     position: 'absolute',
-    top: 50,
+    top: 62,
     left: 0,
     backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.border,
     borderRadius: 5,
     zIndex: 10,
     width: '106%',

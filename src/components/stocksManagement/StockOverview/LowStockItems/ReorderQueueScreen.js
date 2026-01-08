@@ -29,8 +29,8 @@ const ReorderQueueScreen = () => {
     },
     {
       id: '2',
-      name: 'Black JBL',
-      productId: 'PRD-1002-ABC',
+      name: 'Red JBL',
+      productId: 'PRD-1002-XYZ',
       onHand: '856',
       suggestedQty: '1500',
       reorderPoint: 'DN-00046',
@@ -72,18 +72,36 @@ const ReorderQueueScreen = () => {
 
   const handleNewPurchaseOrder = useCallback(() => {
     const selectedItemIds = Array.from(selectedItems);
-    const selectedItemsWithValues = selectedItemIds.map(id => ({
-      id,
-      ...inputValues[id],
-      originalData: reorderItems.find(item => item.id === id),
-    }));
+    
+    if (selectedItemIds.length === 0) {
+      alert('Please select at least one item to create a purchase order');
+      return;
+    }
 
-    console.log('Creating purchase order for items:', selectedItemsWithValues);
-    // Here you would typically navigate to purchase order creation or show a modal
-    alert(
-      `Creating purchase order for ${selectedItemIds.length} items with updated values`,
-    );
-  }, [selectedItems, inputValues]);
+    // Map selected items to purchase order format
+    const purchaseOrderItems = selectedItemIds.map(id => {
+      const originalItem = reorderItems.find(item => item.id === id);
+      const inputData = inputValues[id] || {};
+      
+      return {
+        productName: originalItem.name,
+        productId: originalItem.productId,
+        qty: inputData.suggestedQty || originalItem.suggestedQty || '0',
+        onHand: inputData.onHand || originalItem.onHand || '0',
+        reorderPoint: inputData.reorderPoint || originalItem.reorderPoint || '',
+        // Default values for fields not in reorder queue
+        logisticsCenter: '', // Will be filled by user in purchase order
+        discount: '0',
+        tax: '0',
+        unitPrice: '0',
+      };
+    });
+
+    // Navigate to purchase orders screen with pre-filled data
+    navigation.navigate('purchaseOrders', {
+      initialProducts: purchaseOrderItems,
+    });
+  }, [selectedItems, inputValues, reorderItems, navigation]);
 
   const renderReorderItem = useCallback(
     ({item}) => {

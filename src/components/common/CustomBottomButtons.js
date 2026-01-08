@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
@@ -67,13 +68,20 @@ const CustomBottomButtons = ({
   };
 
   return (
-    <View style={[styles.buttonContainer, customStyles.buttonContainer]}>
+    <View
+      style={[
+        styles.buttonContainer,
+        Platform.OS === 'ios' && {paddingBottom: 18}, // iOS-specific margin
+        customStyles.buttonContainer,
+      ]}
+    >
       <TouchableOpacity
         style={getSaveButtonStyle()}
         onPress={onSave}
         disabled={
           disabled || saveState === 'saving' || saveState === 'transferring'
-        }>
+        }
+      >
         {getSaveButtonContent()}
       </TouchableOpacity>
 
@@ -84,13 +92,15 @@ const CustomBottomButtons = ({
             {backgroundColor: cancelButtonColor},
             customStyles.cancelButton,
           ]}
-          onPress={onCancel}>
+          onPress={onCancel}
+        >
           <Text
             style={[
               styles.cancelButtonText,
               {color: cancelTextColor},
               customStyles.cancelButtonText,
-            ]}>
+            ]}
+          >
             {cancelButtonText}
           </Text>
         </TouchableOpacity>
@@ -118,10 +128,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   savingButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   savedButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   saveButtonText: {
     color: Colors.white,

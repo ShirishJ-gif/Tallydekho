@@ -67,7 +67,7 @@ const OnHandStockItemDetail = () => {
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Item Identification Section */}
-        <View style={styles.itemIdentification}>
+     <View style={[styles.section, {alignItems: 'center'}]}>
           <View style={styles.itemIconContainer}>
             <Feather name="box" size={24} color="#16C47F" />
           </View>
@@ -203,13 +203,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 12,
   },
-  itemIdentification: {
-    alignItems: 'center',
-    backgroundColor: '#FFF',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-  },
   itemIconContainer: {
     width: 60,
     height: 60,
@@ -233,6 +226,7 @@ const styles = StyleSheet.create({
   barcodeContainer: {
     width: '100%',
     alignItems: 'center',
+    
   },
   barcodeText: {
     fontSize: 16,
@@ -244,6 +238,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
+    borderWidth:1,
+    borderColor:Colors.border
   },
   sectionTitle: {
     fontSize: 16,

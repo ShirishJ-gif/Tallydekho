@@ -1,187 +1,4 @@
-// import React, { useState, useEffect, useRef } from "react";
-// import { View, Text, TextInput, TouchableOpacity, Image, StyleSheet, ImageBackground, SafeAreaView } from "react-native";
-// import Logo from "../../common/Logo";
-// import { globalStyles } from "../../Utils/Constants";
-// import { useRoute } from "@react-navigation/native";
-
-// const OtpScreen = ({ navigation }) => {
-//     const [otp, setOtp] = useState(["", "", "", ""]);
-//     const [timer, setTimer] = useState(30);
-//     const [isResendDisabled, setIsResendDisabled] = useState(false);
-//     const route = useRoute();
-//     const phoneNumber = route.params?.phoneNumber || "";
-//     const inputRefs = [useRef(null), useRef(null), useRef(null), useRef(null)];
-
-//     const handleContinueOTP = () => {
-//         navigation.navigate("Getstarted");
-//     };
-
-//     const handleResendOTP = () => {
-//         if (isResendDisabled) return;
-
-//         setTimer(30);
-//         setIsResendDisabled(true);
-
-//         const interval = setInterval(() => {
-//             setTimer((prevTimer) => {
-//                 if (prevTimer <= 1) {
-//                     clearInterval(interval);
-//                     setIsResendDisabled(false);
-//                     return 0;
-//                 }
-//                 return prevTimer - 1;
-//             });
-//         }, 1000);
-//     };
-
-//     useEffect(() => {
-//         let interval;
-//         if (isResendDisabled && timer > 0) {
-//             interval = setInterval(() => {
-//                 setTimer((prev) => prev - 1);
-//             }, 1000);
-//         } else {
-//             setIsResendDisabled(false);
-//         }
-//         return () => clearInterval(interval);
-//     }, [timer, isResendDisabled]);
-
-//     const handleOtpChange = (value, index) => {
-//         const newOtp = [...otp];
-//         newOtp[index] = value;
-//         setOtp(newOtp);
-
-//         if (value && index < otp.length - 1) {
-//             inputRefs[index + 1].current.focus();
-//         } else if (!value && index > 0) {
-//             inputRefs[index - 1].current.focus();
-//         }
-//     };
-//     return (
-//         <SafeAreaView style={styles.safeArea}>
-//             <View style={styles.backgroundContainer}>
-//                 {/* Background Image */}
-//                 <ImageBackground
-//                     source={require("../../../assets/Group37.png")}
-//                     style={styles.backgroundImage}
-//                     resizeMode="cover"
-//                 >
-//                     <View style={styles.overlay} /> {/* Add an overlay color */}
-//                 </ImageBackground>
-
-//                 {/* Content */}
-//                 <View style={styles.container}>
-//                     <Logo></Logo>
-
-//                     <Text style={[styles.title, globalStyles.textSemibold(36)]}>We’ve sent code to your WhatsApp number</Text>
-//                     <Text style={[styles.subtitle, globalStyles.textRegular(14)]}>Code has been sent to {phoneNumber}</Text>
-
-//                     <View style={styles.otpContainer}>
-//                         {otp.map((digit, index) => (
-//                             <TextInput
-//                                 key={index}
-//                                 ref={inputRefs[index]}
-//                                 style={styles.otpInput}
-//                                 value={digit}
-//                                 onChangeText={(value) => handleOtpChange(value, index)}
-//                                 keyboardType="numeric"
-//                                 maxLength={1}
-//                                 autoFocus={index === 0}
-//                             />
-//                         ))}
-//                     </View>
-
-//                     <TouchableOpacity style={styles.button} onPress={handleContinueOTP}>
-//                         <Text style={[globalStyles.textRegular(14), styles.buttonText]}>Continue</Text>
-//                     </TouchableOpacity>
-
-//                     <TouchableOpacity style={styles.resendbutton} onPress={handleResendOTP} disabled={isResendDisabled}>
-//                         <Text style={[globalStyles.textRegular(14), styles.resendbuttonText]}>
-//                             {isResendDisabled ? `Resend in (${timer}s)` : "Resend OTP"}
-//                         </Text>
-//                     </TouchableOpacity>
-//                 </View>
-//             </View>
-//         </SafeAreaView>
-//     );
-// };
-
-// const styles = StyleSheet.create({
-//     safeArea: {
-//         flex: 1,
-//         backgroundColor: "#fff",
-//     },
-//     backgroundContainer: {
-//         flex: 1,
-//         position: "relative",
-//     },
-//     backgroundImage: {
-//         position: "absolute",
-//         top: 0,
-//         left: 0,
-//         right: 0,
-//         height: "50%",
-//     },
-//     container: {
-//         flex: 1,
-//         paddingHorizontal: 20,
-//     },
-//     title: {
-//         fontSize: 36,
-//         fontWeight: "500",
-//         color: "#494d58",
-//         marginBottom: 10,
-//     },
-//     subtitle: {
-//         fontSize: 16,
-//         color: "#8f939e",
-//         marginBottom: 16,
-//     },
-//     otpContainer: {
-//         flexDirection: "row",
-//         justifyContent: "space-between",
-//         width: "100%",
-//         marginBottom: 16,
-//     },
-//     otpInput: {
-//         width: 75.5,
-//         height: 72,
-//         borderWidth: 2,
-//         borderRadius: 8,
-//         borderColor: "#f0eff4",
-//         textAlign: "center",
-//         fontSize: 24,
-//         marginHorizontal: 4,
-//     },
-//     button: {
-//         backgroundColor: "#07624c",
-//         paddingVertical: 12,
-//         borderRadius: 32,
-//         marginTop: 12,
-//     },
-//     buttonText: {
-//         color: "#fff",
-//         fontSize: 18,
-//         textAlign: "center",
-//     },
-//     resendbutton: {
-//         backgroundColor: "#eceff7",
-//         paddingVertical: 12,
-//         borderRadius: 32,
-//         marginTop: 12,
-//     },
-//     resendbuttonText: {
-//         color: "#76777b",
-//         fontSize: 16,
-//         textAlign: "center",
-//     },
-// });
-
-// export default OtpScreen;
-
-// Hard Coded Otp
-
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -191,22 +8,27 @@ import {
   SafeAreaView,
   Keyboard,
   StyleSheet,
-  Alert,
+  Platform,
+  KeyboardAvoidingView,
+  ScrollView,
+  ActivityIndicator,
 } from 'react-native';
-import {useRoute} from '@react-navigation/native';
-import {globalStyles} from '../utils/Constants';
+import { useRoute } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/Feather';
+import { globalStyles } from '../utils/Constants';
 import Logo from '../components/common/Logo';
-import {TextRegular, TextSemibold} from '../utils/CustomText';
+import { TextRegular, TextSemibold } from '../utils/CustomText';
 import Colors from '../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import apiService from '../services/api/apiService';
-import {Logger} from '../services/utils/logger';
+import { Logger } from '../services/utils/logger';
 import wsService from '../services/websocket/websocketService';
-import {verifySessionToken} from '../utils/sessionManager';
-import {getDeviceDetails} from '../utils/devicedetails';
-import {useAuth} from '../hooks/useAuth';
+import { verifySessionToken } from '../utils/sessionManager';
+import { getDeviceDetails } from '../utils/devicedetails';
+import { useAuth } from '../hooks/useAuth';
+import useKeyboardVisibility from '../hooks/useKeyboardVisibility';
 
-const OtpScreen = ({navigation}) => {
+const OtpScreen = ({ navigation }) => {
   const [otp, setOtp] = useState(['', '', '', '']);
   const [timer, setTimer] = useState(30);
   const [errorMessage, setErrorMessage] = useState('');
@@ -217,7 +39,8 @@ const OtpScreen = ({navigation}) => {
   const phoneNumber = route.params?.phoneNumber || '';
   const countryCode = route.params?.countryCode || '+91-';
   const inputRefs = useRef([...Array(4)].map(() => React.createRef()));
-  const {fetchCompaniesData} = useAuth();
+  const { fetchCompaniesData } = useAuth();
+  const isKeyboardVisible = useKeyboardVisibility();
 
   /** OTP Resend Timer */
   const handleResendOTP = async () => {
@@ -225,21 +48,18 @@ const OtpScreen = ({navigation}) => {
 
     try {
       setResending(true);
-      Logger.info('OTP: resend requested', {mobileNumber: phoneNumber});
-      const response = await apiService.sendOtp({mobileNumber: phoneNumber});
+      Logger.info('OTP: resend requested', { mobileNumber: phoneNumber });
+      const response = await apiService.sendOtp({ mobileNumber: phoneNumber });
 
       if (response?.status) {
         setTimer(30);
         setIsResendDisabled(true);
-        Logger.info('OTP: resend success', {message: response?.message});
-        Alert.alert('Success', response?.message || 'OTP resent successfully');
+        Logger.info('OTP: resend success', { message: response?.message });
       } else {
-        Logger.warn('OTP: resend failed', {message: response?.message});
-        Alert.alert('Error', response?.message || 'Failed to resend OTP');
+        Logger.warn('OTP: resend failed', { message: response?.message });
       }
     } catch (error) {
       Logger.error('OTP: resend error', error);
-      Alert.alert('Error', error.message || 'Failed to resend OTP');
     } finally {
       setResending(false);
     }
@@ -257,7 +77,7 @@ const OtpScreen = ({navigation}) => {
     }
 
     setVerifying(true);
-    Logger.info('OTP: verifying', {mobileNumber: phoneNumber, otp: enteredOtp});
+    Logger.info('OTP: verifying', { mobileNumber: phoneNumber, otp: enteredOtp });
     try {
       const response = await apiService.verifyOtp({
         mobileNumber: phoneNumber,
@@ -376,7 +196,7 @@ const OtpScreen = ({navigation}) => {
         if (typeof fetchCompaniesData === 'function') {
           try {
             Logger.info('OTP: Fetching companies immediately after login');
-            await fetchCompaniesData({force: true});
+            await fetchCompaniesData({ force: true });
           } catch (companiesError) {
             Logger.error(
               'OTP: Failed to fetch companies after login',
@@ -387,6 +207,12 @@ const OtpScreen = ({navigation}) => {
 
         // Step 7: Navigate based on profile name
         const nextScreen = hasProfileName ? 'MainTabs' : 'getStarted';
+
+        // Set flag if navigating to GetStarted - this persists until user completes onboarding
+        if (!hasProfileName) {
+          await AsyncStorage.setItem('reachedGetStarted', 'true');
+          console.log('🚩 [OTP] Set reachedGetStarted flag - user will return to GetStarted until completed');
+        }
 
         Logger.info('OTP: verification success - navigating', {
           isPairedFromAPI,
@@ -409,33 +235,12 @@ const OtpScreen = ({navigation}) => {
     }
   };
 
-  // const determinePairedStatus = async serverFlag => {
-  //   if (serverFlag === true) {
-  //     await AsyncStorage.setItem('isPaired', 'true');
-  //     Logger.info('OTP: server indicates paired');
-  //     return true;
-  //   }
-
-  //   let isPairedFromAPI = false;
-  //   const pairedFlag = await AsyncStorage.getItem('isPaired');
-  //   if (pairedFlag === 'true') {
-  //     isPairedFromAPI = true;
-  //   } else {
-  //     const cachedCompanies = await AsyncStorage.getItem('cachedCompanies');
-  //     const savedGuid = await AsyncStorage.getItem('SELECTED_GUID');
-  //     if ((cachedCompanies && cachedCompanies !== '[]') || savedGuid) {
-  //       isPairedFromAPI = true;
-  //       await AsyncStorage.setItem('isPaired', 'true');
-  //     }
-  //   }
-
-  //   Logger.info('OTP: derived pairing status', {isPairedFromAPI});
-  //   return isPairedFromAPI;
-  // };
-
   const handleOtpChange = (value, index) => {
+    // Only take the last character if multiple characters are entered
+    const digit = value.slice(-1);
+    
     const newOtp = [...otp];
-    newOtp[index] = value;
+    newOtp[index] = digit;
     setOtp(newOtp);
 
     // Clear error message when user edits OTP
@@ -443,8 +248,12 @@ const OtpScreen = ({navigation}) => {
       setErrorMessage('');
     }
 
-    if (value && index < otp.length - 1) {
-      inputRefs.current[index + 1].current.focus(); // Move to next field
+    // Move to next field if a digit was entered and it's not the last field
+    if (digit && index < otp.length - 1) {
+      // Use setTimeout to ensure the focus happens after the state update
+      setTimeout(() => {
+        inputRefs.current[index + 1].current.focus();
+      }, 10);
     }
   };
 
@@ -477,33 +286,79 @@ const OtpScreen = ({navigation}) => {
     return () => clearInterval(interval);
   }, [timer, isResendDisabled]);
 
+  const scrollViewRef = useRef(null);
+
+  /** Scroll content up when keyboard opens */
+  useEffect(() => {
+    if (isKeyboardVisible) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: Platform.OS === 'ios' ? 150 : 300,
+          animated: true,
+        });
+      }, Platform.OS === 'ios' ? 300 : 250);
+    } else if (!isKeyboardVisible) {
+      // Reset scroll position when keyboard closes
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: 0,
+          animated: true,
+        });
+      }, 100);
+    }
+  }, [isKeyboardVisible]);
+
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.backgroundContainer}>
-        <ImageBackground
-          source={require('../assets/Group37.png')}
-          style={styles.backgroundImage}
-          resizeMode="cover">
-          <View style={styles.overlay} />
-        </ImageBackground>
+      <ImageBackground
+        source={require('../assets/Group37.png')}
+        style={styles.backgroundImage}
+        resizeMode="cover">
+        <View style={styles.overlay} />
+      </ImageBackground>
 
+      <ScrollView
+        ref={scrollViewRef}
+        contentContainerStyle={[
+          styles.scrollContent,
+          isKeyboardVisible && styles.keyboardPadding,
+        ]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        keyboardDismissMode="interactive">
         <View style={styles.container}>
           <Logo />
-          <TextSemibold
-            fontSize={36}
-            color={Colors.primaryTitle}
-            fontWeight={500}
-            style={styles.title}>
-            We’ve sent code to your WhatsApp number
-          </TextSemibold>
+          <View>
+            <TextSemibold
+              fontSize={36}
+              color={Colors.primaryTitle}
+              fontWeight={500}
+              style={styles.title}>
+              We've sent code to your WhatsApp number
+            </TextSemibold>
+          </View>
 
-          <TextRegular
-            fontSize={14}
-            color={Colors.secondaryText}
-            style={styles.subtitle}>
-            Code has been sent to {countryCode}
-            {phoneNumber}
-          </TextRegular>
+          <View style={styles.phoneNumberContainer}>
+            <TextRegular
+              fontSize={14}
+              color={Colors.secondaryText}
+              style={styles.subtitle}>
+              Code has been sent to {countryCode}
+              {phoneNumber}
+            </TextRegular>
+            <TouchableOpacity
+              onPress={() => {
+                // Remove dash from country code if present (e.g., '+91-' -> '+91')
+                const cleanCountryCode = countryCode.replace('-', '');
+                navigation.navigate('login', {
+                  countryCode: cleanCountryCode,
+                  phoneNumber: phoneNumber,
+                });
+              }}
+              style={styles.editIcon}>
+              <Text style={styles.changeText}>Change</Text>
+            </TouchableOpacity>
+          </View>
 
           <View style={styles.otpContainer}>
             {otp.map((digit, index) => (
@@ -513,11 +368,25 @@ const OtpScreen = ({navigation}) => {
                 style={styles.otpInput}
                 value={digit}
                 onChangeText={value => handleOtpChange(value, index)}
-                keyboardType="numeric"
+                keyboardType={Platform.OS === 'ios' ? 'number-pad' : 'numeric'}
                 maxLength={1}
                 autoFocus={index === 0}
+                blurOnSubmit={false}
+                returnKeyType={Platform.OS === 'android' ? 'done' : 'default'}
                 onKeyPress={event => handleOtpKeyPress(event, index)}
+                onSubmitEditing={() => {
+                  if (
+                    Platform.OS === 'android' &&
+                    index === otp.length - 1
+                  ) {
+                    handleContinueOTP();
+                  }
+                }}
+                textContentType="oneTimeCode"
+                selectTextOnFocus={true}
               />
+
+
             ))}
           </View>
           {errorMessage ? (
@@ -525,15 +394,19 @@ const OtpScreen = ({navigation}) => {
           ) : null}
 
           <TouchableOpacity
-            style={[styles.button, verifying && styles.buttonDisabled]}
+            style={styles.button}
             onPress={handleContinueOTP}
             disabled={verifying}>
-            <TextRegular
-              fontSize={18}
-              color={Colors.white}
-              style={styles.buttonText}>
-              Continue
-            </TextRegular>
+            {verifying ? (
+              <ActivityIndicator size="small" color={Colors.white} />
+            ) : (
+              <TextRegular
+                fontSize={18}
+                color={Colors.white}
+                style={styles.buttonText}>
+                Continue
+              </TextRegular>
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -548,7 +421,7 @@ const OtpScreen = ({navigation}) => {
             </TextRegular>
           </TouchableOpacity>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -558,26 +431,47 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.white,
   },
-  backgroundContainer: {
-    flex: 1,
-    position: 'relative',
-  },
   backgroundImage: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     height: '50%',
+    zIndex: 0,
+  },
+  scrollContent: {
+    flexGrow: 1,
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 280 : 340,
   },
   container: {
-    flex: 1,
     paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 20,
   },
   title: {
     marginBottom: 10,
   },
   subtitle: {
+    marginBottom: 0,
+  },
+  phoneNumberContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 16,
+    marginLeft: 4
+  },
+  editIcon: {
+    marginLeft: 2,
+    padding: 4,
+  },
+  changeText: {
+    fontSize: 14,
+    color: '#07624C',
+    textDecorationLine: 'underline',
+    textDecorationColor: '#07624C',
+    fontWeight: '500',
   },
   otpContainer: {
     flexDirection: 'row',

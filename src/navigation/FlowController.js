@@ -4,12 +4,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Storage keys used elsewhere:
 // - 'splashShownOnce': set in Splash screen after video ends
 // - 'onboardingDone': set to 'true' when onboarding is completed
+// - 'reachedGetStarted': set to 'true' when user completes OTP and reaches GetStarted screen
 
 export const navigateNext = async (navigation, step, extra = {}) => {
   const splashShownOnce = await AsyncStorage.getItem('splashShownOnce');
   const onboardingDone = await AsyncStorage.getItem('onboardingDone');
   const authToken = await AsyncStorage.getItem('authToken');
   const loggedOut = await AsyncStorage.getItem('loggedOut');
+  const reachedGetStarted = await AsyncStorage.getItem('reachedGetStarted');
 
   switch (step) {
     case 'APP_START': {
@@ -19,7 +21,14 @@ export const navigateNext = async (navigation, step, extra = {}) => {
       if (loggedOut === 'true') {
         return navigation.replace('login');
       }
-      // If onboarding is done AND token exists → MainTabs, else login
+      // ✅ PRIORITY: If user reached GetStarted from OTP → always return to GetStarted
+      // This flag is set when OTP completes and user has no profile name
+      // It persists until user completes GetStarted form
+      if (reachedGetStarted === 'true') {
+        console.log('🚩 [FlowController] reachedGetStarted flag found - navigating to GetStarted');
+        return navigation.replace('getStarted');
+      }
+      // If onboarding is done AND token exists → MainTabs
       if (onboardingDone === 'true' && authToken) {
         return navigation.replace('MainTabs');
       }
@@ -31,16 +40,25 @@ export const navigateNext = async (navigation, step, extra = {}) => {
       const authTokenAfterSplash = await AsyncStorage.getItem('authToken');
       const loggedOutAfterSplash = await AsyncStorage.getItem('loggedOut');
       const onboardingAfterSplash = await AsyncStorage.getItem('onboardingDone');
+      const reachedGetStartedAfterSplash = await AsyncStorage.getItem('reachedGetStarted');
 
-      if (loggedOutAfterSplash === 'true' || !authTokenAfterSplash) {
+      if (loggedOutAfterSplash === 'true') {
         return navigation.replace('login');
       }
 
-      if (onboardingAfterSplash === 'true') {
+      // ✅ PRIORITY: If user reached GetStarted from OTP → return to GetStarted
+      if (reachedGetStartedAfterSplash === 'true') {
+        console.log('🚩 [FlowController] reachedGetStarted flag found after splash - navigating to GetStarted');
+        return navigation.replace('getStarted');
+      }
+
+      // If onboarding done and has token → MainTabs
+      if (onboardingAfterSplash === 'true' && authTokenAfterSplash) {
         return navigation.replace('MainTabs');
       }
 
-      return navigation.replace('getStarted');
+      // No token → Login
+      return navigation.replace('login');
     }
 
     case 'AFTER_LOGIN':
@@ -65,6 +83,8 @@ export const navigateNext = async (navigation, step, extra = {}) => {
 
     case 'AFTER_GET_STARTED': {
       await AsyncStorage.setItem('onboardingDone', 'true');
+      // Clear the reachedGetStarted flag since user completed GetStarted
+      await AsyncStorage.removeItem('reachedGetStarted');
       return navigation.replace('sync');
     }
 
@@ -75,10 +95,17 @@ export const navigateNext = async (navigation, step, extra = {}) => {
       return navigation.replace('pairNew');
 
     case 'AFTER_PAIR_NEW':
+      // Clear onboarding flow flag when user skips pairing
+      await AsyncStorage.removeItem('isInOnboardingFlow');
       return navigation.replace('MainTabs');
 
     case 'LOGOUT':
-      return navigation.replace('login');
+      // Clear GetStarted flag on logout
+      await AsyncStorage.removeItem('reachedGetStarted');
+      return navigation.reset({
+        index: 0,
+        routes: [{name: 'login'}],
+      });
 
     default:
       return navigation.replace('login');

@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect} from 'react';
+import React, {useState, useCallback, useRef} from 'react';
 import {
   View,
   Text,
@@ -8,12 +8,16 @@ import {
   ScrollView,
   Keyboard,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
+import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
+import { useInputNavigation } from './Components/inputNavigation';
+
 
 const BulkTransferModal = ({visible, onClose, onTransfer}) => {
   const [sourceWarehouse, setSourceWarehouse] = useState('');
@@ -37,9 +41,30 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     'South Regional Warehouse',
   ];
 
-  // Keyboard state
-  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  // Keyboard and scroll management
+  const isKeyboardVisible = useKeyboardVisibility();
+  const scrollViewRef = useRef(null);
   const [transferState, setTransferState] = useState('transfer'); // 'transfer', 'transferring', 'transferred'
+
+  // Field names in order (main fields only, dynamic item fields handled separately)
+  const fieldNames = [
+    'searchQuery',
+    'sourceWarehouse',
+    'sourceRack',
+    'destinationRack',
+    'narration',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   // Available products from TotalStockScreen
   const availableProducts = [
@@ -160,16 +185,23 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
       setTimeout(() => {
         console.log('Bulk transfer data:', transferData);
         onTransfer(); // Parent will close modal, triggering animation
+        
+        // Clear all fields immediately
+        setSourceWarehouse('');
+        setSourceRack('');
+        setDestinationWarehouse('Deltamas Logistics Center');
+        setDestinationRack('');
+        setNarration('');
+        setSelectedItems([]);
+        setSearchQuery('');
+        setShowDestinationDropdown(false);
+        
+        // Clear all input refs
+        clearInputRefs();
+        
         // Reset state after a delay to allow animation to complete
         setTimeout(() => {
           setTransferState('transfer');
-          setSourceWarehouse('');
-          setSourceRack('');
-          setDestinationWarehouse('Deltamas Logistics Center');
-          setDestinationRack('');
-          setNarration('');
-          setSelectedItems([]);
-          setSearchQuery('');
         }, 300);
       }, 1500);
     }, 1500);
@@ -215,26 +247,6 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     setShowDestinationDropdown(false);
   }, []);
 
-  // Keyboard event listeners
-  useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        setIsKeyboardVisible(true);
-      },
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        setIsKeyboardVisible(false);
-      },
-    );
-
-    return () => {
-      keyboardDidShowListener?.remove();
-      keyboardDidHideListener?.remove();
-    };
-  }, []);
 
   return (
     <CustomAnimatedModal
@@ -242,7 +254,8 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
       onClose={handleClose}
       showCloseButton={false}
       scrollable={true}
-      statusBarTranslucent={true}>
+      statusBarTranslucent={true}
+      maxHeight={isKeyboardVisible ? '90%' : '85%'}>
       {/* Header */}
       <View style={ModalStyles.header}>
         <Text style={ModalStyles.headerTitle}>Bulk Transfer</Text>
@@ -255,19 +268,27 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
       </View>
 
       <ScrollView
+        ref={scrollViewRef}
         style={ModalStyles.content}
         contentContainerStyle={ModalStyles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        nestedScrollEnabled={true}
+        scrollEnabled={!showDestinationDropdown}
         bounces={true}
         scrollEventThrottle={32}>
             {/* Item Name (SKU) */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(0)}
+              onLayout={e => handleContainerLayout(0, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Item Name (SKU)</Text>
                 <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
+                    ref={getInputRef(0)}
                     style={ModalStyles.searchInput}
                     value={searchQuery}
                     onChangeText={setSearchQuery}
@@ -276,6 +297,10 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                     autoCorrect={false}
                     autoCapitalize="none"
                     clearButtonMode="while-editing"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(0)}
+                    onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
                   />
                 </View>
 
@@ -444,12 +469,16 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             ))}
 
             {/* Source Warehouse */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Source Warehouse</Text>
                 <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
+                    ref={getInputRef(1)}
                     style={ModalStyles.searchInput}
                     value={sourceWarehouse}
                     onChangeText={handleSourceWarehouseChange}
@@ -458,18 +487,26 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                     autoCorrect={false}
                     autoCapitalize="none"
                     clearButtonMode="while-editing"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(1)}
+                    onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
                   />
                 </View>
               </View>
             </View>
 
             {/* Source Rack */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(2)}
+              onLayout={e => handleContainerLayout(2, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Source Rack</Text>
                 <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
+                    ref={getInputRef(2)}
                     style={ModalStyles.searchInput}
                     value={sourceRack}
                     onChangeText={handleSourceRackChange}
@@ -478,6 +515,10 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                     autoCorrect={false}
                     autoCapitalize="none"
                     clearButtonMode="while-editing"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(2)}
+                    onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                   />
                 </View>
               </View>
@@ -515,7 +556,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
                 {/* Dropdown Options */}
                 {showDestinationDropdown && (
-                  <View style={ModalStyles.dropdownOptions}>
+                  <View style={[ModalStyles.dropdownOptions, {overflow: 'hidden'}]}>
                     {destinationWarehouses.map((warehouse, index) => (
                       <TouchableOpacity
                         key={index}
@@ -523,6 +564,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                           ModalStyles.dropdownOption,
                           destinationWarehouse === warehouse &&
                             ModalStyles.dropdownOptionSelected,
+                          index === destinationWarehouses.length - 1 && styles.lastDropdownOption,
                         ]}
                         onPress={() =>
                           handleDestinationWarehouseSelect(warehouse)
@@ -543,12 +585,16 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             </View>
 
             {/* Destination Rack */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(3)}
+              onLayout={e => handleContainerLayout(3, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Destination Rack</Text>
                 <View style={ModalStyles.searchContainer}>
                   <Feather name="search" size={16} color="#8F939E" />
                   <TextInput
+                    ref={getInputRef(3)}
                     style={ModalStyles.searchInput}
                     value={destinationRack}
                     onChangeText={handleDestinationRackChange}
@@ -557,16 +603,24 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                     autoCorrect={false}
                     autoCapitalize="none"
                     clearButtonMode="while-editing"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(3)}
+                    onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
                   />
                 </View>
               </View>
             </View>
 
             {/* Narration */}
-            <View style={[ModalStyles.section]}>
+            <View 
+              ref={getContainerRef(4)}
+              onLayout={e => handleContainerLayout(4, e)}
+              style={[ModalStyles.section]}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Narration</Text>
                 <TextInput
+                  ref={getInputRef(4)}
                   style={[ModalStyles.textInput, ModalStyles.narrationInput]}
                   value={narration}
                   onChangeText={setNarration}
@@ -574,6 +628,12 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                   placeholderTextColor="#8F939E"
                   multiline
                   numberOfLines={3}
+                  returnKeyType="done"
+                  blurOnSubmit={true}
+                  onFocus={() => handleInputFocus(4)}
+                  onSubmitEditing={() => {
+                    Keyboard.dismiss();
+                  }}
                 />
               </View>
             </View>
@@ -634,6 +694,9 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: 16,
     fontWeight: '600',
+  },
+  lastDropdownOption: {
+    borderBottomWidth: 0,
   },
 });
 

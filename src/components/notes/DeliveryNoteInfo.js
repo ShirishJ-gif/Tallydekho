@@ -1,10 +1,11 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
@@ -17,7 +18,7 @@ import AddDispatchSection from './AddDispatchSection';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 
-const DeliveryNoteInfo = () => {
+const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
   const [deliveryNoteNumber, setDeliveryNoteNumber] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchDocumentQuery, setSearchDocumentQuery] = useState('');
@@ -31,6 +32,32 @@ const DeliveryNoteInfo = () => {
     dueDate: new Date(),
     expectedDate: new Date(),
   });
+
+  // Refs for input navigation
+  const noteNumberInputRef = useRef(null);
+  const customerInputRef = useRef(null);
+  const documentInputRef = useRef(null);
+  const documentContainerRef = useRef(null);
+  const trackingNoRef = useRef(null); // Ref for Tracking No in DispatchInfo
+  const [documentContainerY, setDocumentContainerY] = useState(0);
+
+  const handleDocumentFocus = () => {
+    // Only scroll if field is below threshold
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && documentContainerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: documentContainerY - 100,
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleDocumentLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setDocumentContainerY(y);
+  };
 
   const document = [
     'Document 1',
@@ -78,11 +105,22 @@ const DeliveryNoteInfo = () => {
         <View style={styles.inputBox}>
           <Text style={styles.label}>Delivery Note Number</Text>
           <TextInput
+            ref={noteNumberInputRef}
             value={deliveryNoteNumber}
             onChangeText={setDeliveryNoteNumber}
             placeholder="DN-0045"
             placeholderTextColor="#8F939E"
             style={styles.input}
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => {
+              // Date field is not a TextInput, so skip to customer
+              if (customerInputRef?.current) {
+                setTimeout(() => {
+                  customerInputRef.current?.focus();
+                }, 50);
+              }
+            }}
           />
         </View>
 
@@ -110,10 +148,14 @@ const DeliveryNoteInfo = () => {
         onCustomerSelect={customer => console.log('Selected:', customer)}
         vendorModalHeader="Add New Customer"
         enableAddCustomer={false}
+        scrollViewRef={scrollViewRef}
+        inputRef={customerInputRef}
+        nextInputRef={documentInputRef}
+        returnKeyType="next"
       />
 
       {/* Linked Document */}
-      <View style={styles.section}>
+      <View ref={documentContainerRef} onLayout={handleDocumentLayout} style={styles.section}>
         <Text style={styles.label}>Linked Document</Text>
         <View style={styles.searchContainer}>
           <Icon
@@ -123,6 +165,7 @@ const DeliveryNoteInfo = () => {
             style={styles.iconLeft}
           />
           <TextInput
+            ref={documentInputRef}
             value={searchDocumentQuery}
             onChangeText={text => {
               setSearchDocumentQuery(text);
@@ -131,6 +174,17 @@ const DeliveryNoteInfo = () => {
             placeholder="Search Document"
             placeholderTextColor="#8F939E"
             style={styles.input1}
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => {
+              // Focus tracking number in DispatchInfo
+              if (trackingNoRef?.current) {
+                setTimeout(() => {
+                  trackingNoRef.current?.focus();
+                }, 50);
+              }
+            }}
+            onFocus={handleDocumentFocus}
           />
         </View>
 
@@ -148,6 +202,8 @@ const DeliveryNoteInfo = () => {
                     setSelectedDocument(doc);
                     setSearchDocumentQuery(doc);
                     setShowDocumentDropdown(false);
+                    // Close keyboard after selection since there's no next field
+                    Keyboard.dismiss();
                   }}>
                   <Icon
                     name="document-outline"
@@ -179,7 +235,12 @@ const DeliveryNoteInfo = () => {
           ))}
       </View>
 
-      <DispatchInfo />
+      <DispatchInfo 
+        scrollViewRef={scrollViewRef}
+        previousInputRef={documentInputRef}
+        trackingNoRef={trackingNoRef}
+        onDropdownToggle={onDispatchDropdownToggle}
+      />
 
       <View style={{marginTop: 10}}>
         <AddDispatchSection stockButtonText="Add Dispatch Items ＋" />

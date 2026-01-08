@@ -35,7 +35,7 @@ const PurchaseInvoice = ({navigation}) => {
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={commonScreenStyles.scrollContent}>
-        <PurchaseInvoiceInfo />
+        <PurchaseInvoiceInfo scrollViewRef={scrollViewRef} />
         <AddOrderSection stockButtonText="Add Product ＋" />
         <View ref={summaryRef}>
           <Summary showPaymentDropdown={true} onExpand={handleSummaryExpand} />

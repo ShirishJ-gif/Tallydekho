@@ -143,7 +143,7 @@
 
 // export default PairTallywithPasskey;
 
-import React, {useRef, useState, useContext} from 'react';
+import React, {useRef, useState, useContext, useCallback} from 'react';
 import {
   View,
   Text,
@@ -152,7 +152,9 @@ import {
   Image,
   TextInput,
   Keyboard,
+  BackHandler,
 } from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import {globalStyles, Icons} from '../utils/Constants';
 import {TextMedium, TextRegular, TextSemibold} from '../utils/CustomText';
 import Colors from '../utils/Colors';
@@ -169,6 +171,24 @@ const PairTallywithPasskey = ({navigation}) => {
   const inputRefs = [useRef(), useRef(), useRef(), useRef()];
   const backspaceRef = useRef(false);
   const {fetchCompaniesData} = useContext(AuthContext);
+
+  // Handle back button - navigate back to SyncTally
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
+        // Replace current screen with SyncTally to prevent going back to PairTallyWithPasskey
+        navigation.replace('sync');
+        return true; // Prevent default behavior
+      };
+
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+
+      return () => backHandler.remove();
+    }, [navigation]),
+  );
 
   const handleChange = (text, index) => {
     if (text.length > 1) return;

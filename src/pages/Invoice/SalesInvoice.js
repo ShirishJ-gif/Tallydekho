@@ -35,7 +35,7 @@ const SalesInvoiceScreen = ({navigation}) => {
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={commonScreenStyles.scrollContent}>
-        <SalesInvoiceInfo />
+        <SalesInvoiceInfo scrollViewRef={scrollViewRef} />
         <AddSection
           stockHeading="Item/Services"
           stockButtonText="Add Product ＋"

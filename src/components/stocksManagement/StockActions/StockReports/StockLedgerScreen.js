@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useMemo, useCallback} from 'react';
 import {
   View,
   Text,
@@ -12,18 +12,118 @@ import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
-import StockLedgerFilterModal from './StockLedgerFilterModal';
+import {FilterDrawer} from '../../../filterdrawer';
+import {useStockFilters} from '../../../../hooks/useStockFilters';
 
 const StockLedgerScreen = () => {
   const navigation = useNavigation();
+  // Use custom hook for stock filters
+  const {warehouseNames: warehouseOptions} = useStockFilters();
   const [activeFilter, setActiveFilter] = useState('chronological');
   const [expandedChronological, setExpandedChronological] = useState(new Set());
   const [expandedByItem, setExpandedByItem] = useState(new Set());
   const [expandedByDocument, setExpandedByDocument] = useState(new Set());
-  const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
   const [selectedChronological, setSelectedChronological] = useState([]);
   const [selectedByItem, setSelectedByItem] = useState([]);
   const [selectedByDocument, setSelectedByDocument] = useState([]);
+
+  // Filter states
+  const [dateRange, setDateRange] = useState({startDate: '', endDate: ''});
+  const [selectedWarehouses, setSelectedWarehouses] = useState([]);
+  const [selectedItemSku, setSelectedItemSku] = useState([]);
+  const [selectedBatchSerial, setSelectedBatchSerial] = useState([]);
+  const [selectedTxnTypes, setSelectedTxnTypes] = useState([]);
+  const txnTypeOptions = ['Sales', 'Purchase', 'Transfer', 'Adjustment', 'Other'];
+  const itemSkuOptions = [
+    'PRD-1002-ABC - Black JBL Speaker',
+    'PRD-1003-DEF - White JBL Speaker',
+    'PRD-1004-GHI - Red JBL Speaker',
+    'PRD-1005-JKL - Blue JBL Speaker',
+    'PRD-1016-QRS - iPhone 14 Pro Max',
+    'PRD-1017-TUV - Samsung Galaxy S23 Ultra',
+    'PRD-1018-WXY - MacBook Pro M2',
+    'PRD-1027-XYZ - Logitech MX Master 3 Mouse',
+  ];
+  const batchSerialOptions = [
+    '#BS-2407',
+    '#BS-2408',
+    '#BS-2409',
+    '#BS-2410',
+    '#BS-2411',
+    '#BS-2412',
+    '#BS-2413',
+    '#BS-2414',
+  ];
+
+  // Filter handlers
+  const handleWarehouseSelect = useCallback((value) => {
+    setSelectedWarehouses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleWarehouseDeselect = useCallback((value) => {
+    setSelectedWarehouses(prev => prev.filter(w => w !== value));
+  }, []);
+
+  const handleWarehouseDeselectAll = useCallback(() => {
+    setSelectedWarehouses([]);
+  }, []);
+
+  const handleTxnTypeSelect = useCallback((value) => {
+    setSelectedTxnTypes(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleTxnTypeDeselect = useCallback((value) => {
+    setSelectedTxnTypes(prev => prev.filter(t => t !== value));
+  }, []);
+
+  const handleTxnTypeDeselectAll = useCallback(() => {
+    setSelectedTxnTypes([]);
+  }, []);
+
+  const handleItemSkuSelect = useCallback((value) => {
+    setSelectedItemSku(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleItemSkuDeselect = useCallback((value) => {
+    setSelectedItemSku(prev => prev.filter(item => item !== value));
+  }, []);
+
+  const handleItemSkuDeselectAll = useCallback(() => {
+    setSelectedItemSku([]);
+  }, []);
+
+  const handleBatchSerialSelect = useCallback((value) => {
+    setSelectedBatchSerial(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleBatchSerialDeselect = useCallback((value) => {
+    setSelectedBatchSerial(prev => prev.filter(item => item !== value));
+  }, []);
+
+  const handleBatchSerialDeselectAll = useCallback(() => {
+    setSelectedBatchSerial([]);
+  }, []);
 
   // Get current selection based on active filter
   const getSelectedItems = () => {
@@ -360,7 +460,7 @@ const StockLedgerScreen = () => {
               <TouchableOpacity
                 style={styles.expandButton}
                 onPress={() => toggleChronological(item.id)}>
-                <Feather name="chevron-down" size={20} color="#8F939E" />
+                <Feather name={isExpanded ? "chevron-up" : "chevron-down"} size={20} color="#8F939E" />
               </TouchableOpacity>
             )}
           </View>
@@ -440,7 +540,7 @@ const StockLedgerScreen = () => {
               <TouchableOpacity
                 style={styles.expandButton}
                 onPress={() => toggleByItem(item.id)}>
-                <Feather name="chevron-down" size={20} color="#8F939E" />
+                <Feather name={isExpanded ? "chevron-up" : "chevron-down"} size={20} color="#8F939E" />
               </TouchableOpacity>
             )}
           </View>
@@ -526,7 +626,7 @@ const StockLedgerScreen = () => {
               <TouchableOpacity
                 style={styles.expandButton}
                 onPress={() => toggleByDocument(item.id)}>
-                <Feather name="chevron-down" size={20} color="#8F939E" />
+                <Feather name={isExpanded ? "chevron-up" : "chevron-down"} size={20} color="#8F939E" />
               </TouchableOpacity>
             )}
           </View>
@@ -581,7 +681,7 @@ const StockLedgerScreen = () => {
         onLeftPress={() => navigation.goBack()}
         rightIcon="filter"
         rightIconType="Ionicons"
-        onRightPress={() => setIsFilterModalVisible(true)}
+        onRightPress={() => setShowFilterDrawer(true)}
       />
 
       {/* Filter Buttons */}
@@ -625,11 +725,53 @@ const StockLedgerScreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* Filter Modal */}
-      <StockLedgerFilterModal
-        visible={isFilterModalVisible}
-        onClose={() => setIsFilterModalVisible(false)}
-        onSave={() => setIsFilterModalVisible(false)}
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={() => setShowFilterDrawer(false)}
+        slideDirection="left"
+        customFilters={useMemo(() => {
+          return {
+            dateRange: {
+              label: 'Date Range',
+              type: 'dateRange',
+              value: dateRange,
+              onChange: setDateRange,
+            },
+            warehouse: {
+              label: 'Warehouse',
+              options: warehouseOptions.map(opt => ({key: opt, label: opt})),
+              selected: selectedWarehouses,
+              onSelect: handleWarehouseSelect,
+              onDeselect: handleWarehouseDeselect,
+              onDeselectAll: handleWarehouseDeselectAll,
+            },
+            itemSku: {
+              label: 'Item/SKU',
+              options: itemSkuOptions.map(opt => ({key: opt, label: opt})),
+              selected: selectedItemSku,
+              onSelect: handleItemSkuSelect,
+              onDeselect: handleItemSkuDeselect,
+              onDeselectAll: handleItemSkuDeselectAll,
+            },
+            batchSerial: {
+              label: 'Batch/Serial',
+              options: batchSerialOptions.map(opt => ({key: opt, label: opt})),
+              selected: selectedBatchSerial,
+              onSelect: handleBatchSerialSelect,
+              onDeselect: handleBatchSerialDeselect,
+              onDeselectAll: handleBatchSerialDeselectAll,
+            },
+            txnType: {
+              label: 'Txn Type',
+              options: txnTypeOptions.map(opt => ({key: opt, label: opt})),
+              selected: selectedTxnTypes,
+              onSelect: handleTxnTypeSelect,
+              onDeselect: handleTxnTypeDeselect,
+              onDeselectAll: handleTxnTypeDeselectAll,
+            },
+          };
+        }, [dateRange, selectedWarehouses, selectedItemSku, selectedBatchSerial, selectedTxnTypes, warehouseOptions, txnTypeOptions, itemSkuOptions, batchSerialOptions, handleWarehouseSelect, handleWarehouseDeselect, handleWarehouseDeselectAll, handleTxnTypeSelect, handleTxnTypeDeselect, handleTxnTypeDeselectAll, handleItemSkuSelect, handleItemSkuDeselect, handleItemSkuDeselectAll, handleBatchSerialSelect, handleBatchSerialDeselect, handleBatchSerialDeselectAll])}
       />
     </View>
   );
@@ -639,17 +781,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
-  },
-  selectButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    backgroundColor: '#07624C',
-  },
-  selectButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '500',
   },
   filterContainer: {
     flexDirection: 'row',

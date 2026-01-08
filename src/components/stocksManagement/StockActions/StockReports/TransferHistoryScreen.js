@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useMemo} from 'react';
 import {
   View,
   Text,
@@ -12,15 +12,37 @@ import {
 import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
-import TransferHistoryFilterModal from './TransferHistoryFilterModal';
+import {FilterDrawer} from '../../../filterdrawer';
 import Header from '../../../common/Header';
 import {Icons} from '../../../../utils/Icons';
+import {useStockFilters} from '../../../../hooks/useStockFilters';
 
 const TransferHistoryScreen = () => {
   const navigation = useNavigation();
+  // Use custom hook for stock filters
+  const {warehouseNames: warehouseOptions} = useStockFilters();
   const [searchQuery, setSearchQuery] = useState('');
-  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
   const [activeFilters, setActiveFilters] = useState({});
+  
+  // Actual filter state (applied filters)
+  const [dateRange, setDateRange] = useState({startDate: '', endDate: ''});
+  const [selectedSourceWarehouses, setSelectedSourceWarehouses] = useState([]);
+  const [selectedDestinationWarehouses, setSelectedDestinationWarehouses] = useState([]);
+  const [selectedStatuses, setSelectedStatuses] = useState([]);
+  
+  // Temporary filter state (for drawer - not applied until Apply is clicked)
+  const [tempDateRange, setTempDateRange] = useState({startDate: '', endDate: ''});
+  const [tempSourceWarehouses, setTempSourceWarehouses] = useState([]);
+  const [tempDestinationWarehouses, setTempDestinationWarehouses] = useState([]);
+  const [tempStatuses, setTempStatuses] = useState([]);
+  
+  const statusOptions = [
+    {id: 'draft', label: 'Draft'},
+    {id: 'in-transit', label: 'In Transit'},
+    {id: 'received', label: 'Received'},
+    {id: 'cancelled', label: 'Cancelled'},
+  ];
 
   // Mock data for transfer history
   const transferHistory = [
@@ -328,13 +350,75 @@ const TransferHistoryScreen = () => {
   }, [navigation]);
 
   const handleFilterPress = useCallback(() => {
-    setShowFilterModal(true);
+    // Initialize temporary states with current applied filters
+    setTempDateRange({...dateRange});
+    setTempSourceWarehouses([...selectedSourceWarehouses]);
+    setTempDestinationWarehouses([...selectedDestinationWarehouses]);
+    setTempStatuses([...selectedStatuses]);
+    setShowFilterDrawer(true);
+  }, [dateRange, selectedSourceWarehouses, selectedDestinationWarehouses, selectedStatuses]);
+
+  // Source warehouse handlers (work with temporary state)
+  const handleSourceWarehouseSelect = useCallback((value) => {
+    setTempSourceWarehouses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
   }, []);
 
-  const handleApplyFilters = useCallback(filters => {
-    setActiveFilters(filters);
-    console.log('Applied filters:', filters);
+  const handleSourceWarehouseDeselect = useCallback((value) => {
+    setTempSourceWarehouses(prev => prev.filter(w => w !== value));
   }, []);
+
+  const handleSourceWarehouseDeselectAll = useCallback(() => {
+    setTempSourceWarehouses([]);
+  }, []);
+
+  // Destination warehouse handlers (work with temporary state)
+  const handleDestinationWarehouseSelect = useCallback((value) => {
+    setTempDestinationWarehouses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleDestinationWarehouseDeselect = useCallback((value) => {
+    setTempDestinationWarehouses(prev => prev.filter(w => w !== value));
+  }, []);
+
+  const handleDestinationWarehouseDeselectAll = useCallback(() => {
+    setTempDestinationWarehouses([]);
+  }, []);
+
+  // Status handlers (work with temporary state)
+  const handleStatusSelect = useCallback((value) => {
+    setTempStatuses(prev => {
+      if (!prev.includes(value)) {
+        return [...prev, value];
+      }
+      return prev;
+    });
+  }, []);
+
+  const handleStatusDeselect = useCallback((value) => {
+    setTempStatuses(prev => prev.filter(s => s !== value));
+  }, []);
+
+  const handleStatusDeselectAll = useCallback(() => {
+    setTempStatuses([]);
+  }, []);
+
+  // Apply filters when Apply button is clicked
+  const handleApplyFilters = useCallback(() => {
+    setDateRange({...tempDateRange});
+    setSelectedSourceWarehouses([...tempSourceWarehouses]);
+    setSelectedDestinationWarehouses([...tempDestinationWarehouses]);
+    setSelectedStatuses([...tempStatuses]);
+  }, [tempDateRange, tempSourceWarehouses, tempDestinationWarehouses, tempStatuses]);
 
   const handleReset = useCallback(() => {
     setActiveFilters({});
@@ -448,11 +532,46 @@ const TransferHistoryScreen = () => {
         </ScrollView>
       </View>
 
-      {/* Filter Modal */}
-      <TransferHistoryFilterModal
-        visible={showFilterModal}
-        onClose={() => setShowFilterModal(false)}
-        onApplyFilters={handleApplyFilters}
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={() => setShowFilterDrawer(false)}
+        slideDirection="left"
+        customFilters={useMemo(() => {
+          return {
+            dateRange: {
+              label: 'Date Range',
+              type: 'dateRange',
+              value: tempDateRange,
+              onChange: setTempDateRange,
+            },
+            sourceWarehouse: {
+              label: 'Source Warehouse',
+              options: warehouseOptions.map(opt => ({key: opt, label: opt})),
+              selected: tempSourceWarehouses,
+              onSelect: handleSourceWarehouseSelect,
+              onDeselect: handleSourceWarehouseDeselect,
+              onDeselectAll: handleSourceWarehouseDeselectAll,
+            },
+            destinationWarehouse: {
+              label: 'Destination Warehouse',
+              options: warehouseOptions.map(opt => ({key: opt, label: opt})),
+              selected: tempDestinationWarehouses,
+              onSelect: handleDestinationWarehouseSelect,
+              onDeselect: handleDestinationWarehouseDeselect,
+              onDeselectAll: handleDestinationWarehouseDeselectAll,
+            },
+            status: {
+              label: 'Status',
+              options: statusOptions.map(opt => ({key: opt.label, label: opt.label})),
+              selected: tempStatuses,
+              onSelect: handleStatusSelect,
+              onDeselect: handleStatusDeselect,
+              onDeselectAll: handleStatusDeselectAll,
+            },
+          };
+        }, [tempDateRange, tempSourceWarehouses, tempDestinationWarehouses, tempStatuses, warehouseOptions, statusOptions, handleSourceWarehouseSelect, handleSourceWarehouseDeselect, handleSourceWarehouseDeselectAll, handleDestinationWarehouseSelect, handleDestinationWarehouseDeselect, handleDestinationWarehouseDeselectAll, handleStatusSelect, handleStatusDeselect, handleStatusDeselectAll])}
+        onApply={handleApplyFilters}
       />
     </>
   );

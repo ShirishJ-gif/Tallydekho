@@ -71,40 +71,40 @@ const Receivables = () => {
       id: 1,
       name: 'ABC Traders',
       reference: 'RC-1578',
-      date: '10 Jul',
-      fullDate: '2024-07-10',
+      date: '10 Nov',
+      fullDate: '2025-11-10',
       amount: '₹54,000',
     },
     {
       id: 2,
       name: 'XYZ Retail',
       reference: 'RC-1579',
-      date: '12 Jul',
-      fullDate: '2024-07-12',
+      date: '12 Dec',
+      fullDate: '2025-12-12',
       amount: '₹54,000',
     },
     {
       id: 3,
       name: 'ABC Traders',
       reference: 'RC-1580',
-      date: '15 Jul',
-      fullDate: '2024-07-15',
+      date: '15 Dec',
+      fullDate: '2025-11-15',
       amount: '₹54,000',
     },
     {
       id: 4,
       name: 'XYZ Retail',
       reference: 'RC-1581',
-      date: '18 Jul',
-      fullDate: '2024-07-18',
+      date: '18 Dec',
+      fullDate: '2025-12-18',
       amount: '₹54,000',
     },
     {
       id: 5,
       name: 'ABC Traders',
       reference: 'RC-1582',
-      date: '20 Jul',
-      fullDate: '2024-07-20',
+      date: '20 Sep',
+      fullDate: '2025-09-20',
       amount: '₹54,000',
     },
     {
@@ -112,30 +112,30 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1583',
       date: '22 Jul',
-      fullDate: '2024-07-22',
+      fullDate: '2025-07-22',
       amount: '₹54,000',
     },
     {
       id: 7,
       name: 'DEF Corp',
       reference: 'RC-1584',
-      date: '25 Jun',
-      fullDate: '2024-06-25',
+      date: '25 Aug',
+      fullDate: '2025-08-25',
       amount: '₹32,000',
     },
     {
       id: 8,
       name: 'GHI Ltd',
       reference: 'RC-1585',
-      date: '25 Jun',
-      fullDate: '2024-06-25',
+      date: '25 Jul',
+      fullDate: '2025-07-25',
       amount: '₹28,000',
     },
   ];
 
   // Filter data based on selected period using the helper function
-  console.log('Receivables - selectedPeriod:', selectedPeriod);
-  console.log('Receivables - allRecentOutstandings:', allRecentOutstandings);
+  // console.log('Receivables - selectedPeriod:', selectedPeriod);
+  // console.log('Receivables - allRecentOutstandings:', allRecentOutstandings);
 
   const filteredRecentOutstandings = filterDataByStatusAndPeriod(
     allRecentOutstandings,

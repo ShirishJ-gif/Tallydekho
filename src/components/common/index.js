@@ -34,3 +34,7 @@ export {default as FinancialMetricsCards} from './FinancialMetricsCards';
 
 // Error Handling
 export {default as ErrorBoundary} from './ErrorBoundary';
+
+// Filters
+export {default as FilterDrawer} from '../filterdrawer/FilterDrawer';
+export {default as FilterButton} from '../filterdrawer/FilterButton';

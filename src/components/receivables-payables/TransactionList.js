@@ -12,50 +12,70 @@ const TransactionList = ({
   recentTabLabel = 'Recent Outstandings',
   overdueTabLabel = 'Overdue Parties',
 }) => {
-  const renderRecentOutstandings = () => (
-    <ScrollView showsVerticalScrollIndicator={false}>
-      {(recentOutstandings || []).map((item, index) => (
-        <View key={item.id} style={styles.listItem}>
-          <View style={styles.itemLeft}>
-            <View style={styles.itemIcon}>
-              <Feather name="home" size={20} color={'#16C47F'} />
-            </View>
-            <View style={styles.itemDetails}>
-              <View style={{flexDirection: 'row', gap: 10}}>
-                <Text style={styles.itemName}>{item.name}</Text>
-                <Text style={styles.itemReference}>{item.reference}</Text>
-              </View>
-              <Text style={styles.itemDate}>{item.date}</Text>
-            </View>
-          </View>
-          <View style={styles.itemRight}>
-            <Text style={styles.itemAmount}>{item.amount}</Text>
-          </View>
+  const renderRecentOutstandings = () => {
+    if (!recentOutstandings || recentOutstandings.length === 0) {
+      return (
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyText}>No data</Text>
         </View>
-      ))}
-    </ScrollView>
-  );
+      );
+    }
 
-  const renderOverdueParties = () => (
-    <ScrollView showsVerticalScrollIndicator={false}>
-      {(overdueParties || []).map((item, index) => (
-        <View key={item.id} style={styles.listItem}>
-          <View style={styles.itemLeft}>
-            <View style={styles.itemIcon}>
-              <Feather name="home" size={16} color={'#16C47F'} />
+    return (
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {recentOutstandings.map((item, index) => (
+          <View key={item.id} style={styles.listItem}>
+            <View style={styles.itemLeft}>
+              <View style={styles.itemIcon}>
+                <Feather name="home" size={20} color={'#16C47F'} />
+              </View>
+              <View style={styles.itemDetails}>
+                <View style={{flexDirection: 'row', gap: 10}}>
+                  <Text style={styles.itemName}>{item.name}</Text>
+                  <Text style={styles.itemReference}>{item.reference}</Text>
+                </View>
+                <Text style={styles.itemDate}>{item.date}</Text>
+              </View>
             </View>
-            <View style={styles.itemDetails}>
-              <Text style={styles.itemName}>{item.name}</Text>
-              <Text style={styles.itemDaysOverdue}>{item.daysOverdue}</Text>
+            <View style={styles.itemRight}>
+              <Text style={styles.itemAmount}>{item.amount}</Text>
             </View>
           </View>
-          <View style={styles.itemRight}>
-            <Text style={styles.itemAmount}>{item.amount}</Text>
-          </View>
+        ))}
+      </ScrollView>
+    );
+  };
+
+  const renderOverdueParties = () => {
+    if (!overdueParties || overdueParties.length === 0) {
+      return (
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyText}>No data</Text>
         </View>
-      ))}
-    </ScrollView>
-  );
+      );
+    }
+
+    return (
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {overdueParties.map((item, index) => (
+          <View key={item.id} style={styles.listItem}>
+            <View style={styles.itemLeft}>
+              <View style={styles.itemIcon}>
+                <Feather name="home" size={16} color={'#16C47F'} />
+              </View>
+              <View style={styles.itemDetails}>
+                <Text style={styles.itemName}>{item.name}</Text>
+                <Text style={styles.itemDaysOverdue}>{item.daysOverdue}</Text>
+              </View>
+            </View>
+            <View style={styles.itemRight}>
+              <Text style={styles.itemAmount}>{item.amount}</Text>
+            </View>
+          </View>
+        ))}
+      </ScrollView>
+    );
+  };
 
   return (
     <>
@@ -134,6 +154,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#494D58',
+  },
+  emptyContainer: {
+    flex: 1,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.white,
+  },
+  emptyText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#8F939E',
+    textAlign: 'center',
   },
 });
 

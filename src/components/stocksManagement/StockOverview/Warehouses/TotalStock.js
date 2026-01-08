@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,16 +8,18 @@ import {
   FlatList,
   TextInput,
   Platform,
+  TouchableWithoutFeedback,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
+import CustomCalendar from '../../../common/Calender';
 
 const TotalStock = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {warehouse} = route.params || {};
+  const { warehouse } = route.params || {};
 
   // Dummy data for total stock items
   const totalStockItems = [
@@ -61,6 +63,9 @@ const TotalStock = () => {
   // Search state
   const [searchText, setSearchText] = useState('');
 
+  // Date range state
+  const [selectedPeriod, setSelectedPeriod] = useState('');
+
   // Filter items based on search text
   const filteredItems = totalStockItems.filter(
     item =>
@@ -68,7 +73,7 @@ const TotalStock = () => {
       item.sku.toLowerCase().includes(searchText.toLowerCase()),
   );
 
-  const renderStockItem = ({item}) => (
+  const renderStockItem = ({ item }) => (
     <View style={styles.stockItem}>
       <View style={styles.itemLeft}>
         <View style={styles.itemIcon}>
@@ -93,8 +98,28 @@ const TotalStock = () => {
         title="Total Stock"
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'calendar'}
       />
+
+      {/* Calendar Filter Section - like SalesScreen */}
+      <View style={styles.filterSection}>
+        <View style={styles.filterButton}>
+          <CustomCalendar
+            label="Period"
+            style={{ paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent' }}
+            containerStyle={{ backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0 }}
+            width="auto"
+            onDateRangeChange={({ startDate, endDate }) => {
+              if (startDate && endDate) {
+                setSelectedPeriod(`${startDate} to ${endDate}`);
+              } else if (startDate && !endDate) {
+                setSelectedPeriod(startDate);
+              } else if (!startDate && !endDate) {
+                setSelectedPeriod('');
+              }
+            }}
+          />
+        </View>
+      </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Summary Card */}
@@ -218,7 +243,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 4,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 12,
     borderWidth: 1,
     borderColor: Colors.border,
     minHeight: Platform.OS === 'ios' ? 50 : undefined,
@@ -289,6 +314,22 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#667085',
     fontWeight: '400',
+  },
+  filterSection: {
+    paddingTop: 10
+  },
+  filterButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 20,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'space-between',
+    marginLeft: 12,
+    alignSelf: 'flex-start',
   },
 });
 

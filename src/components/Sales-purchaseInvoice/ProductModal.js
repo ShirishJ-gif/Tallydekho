@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -11,7 +11,7 @@ import {
   FlatList,
   Keyboard,
 } from 'react-native';
-import {useNavigation, useFocusEffect} from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomSwitch from '../common/CustomSwitch';
@@ -131,7 +131,7 @@ const AddProductModal = ({
         const scannedCode = currentRoute.params.scannedBarcode;
         setProductSearch(scannedCode);
         // Clear the param
-        navigation.setParams({scannedBarcode: undefined});
+        navigation.setParams({ scannedBarcode: undefined });
       }
     });
     return unsubscribe;
@@ -142,10 +142,10 @@ const AddProductModal = ({
     if (visible && editingItem) {
       // Set product name
       setProductSearch(editingItem.productName || '');
-      
+
       // Set logistics center
       setSelectedWarehouse(editingItem.logisticsCenter || '');
-      
+
       // Parse qty and unit from "10KG" format
       const qtyString = editingItem.qty || '';
       const unitMatch = qtyString.match(/(KG|Litre|Box)$/i);
@@ -158,7 +158,7 @@ const AddProductModal = ({
         setQty(qtyString);
         setUnit('KG');
       }
-      
+
       // Parse discount (can be "10%" or "10" or flat amount)
       const discountStr = (editingItem.discount || '').toString();
       if (discountStr.includes('%')) {
@@ -171,7 +171,7 @@ const AddProductModal = ({
         setDiscount('');
         setIsFlatDiscount(true);
       }
-      
+
       // Parse tax (can be "10%" or "10" or flat amount)
       const taxStr = (editingItem.tax || '').toString();
       if (taxStr.includes('%')) {
@@ -184,7 +184,7 @@ const AddProductModal = ({
         setTaxAmount('');
         setIsFlatTax(true);
       }
-      
+
       // Set unit price
       setUnitPrice(editingItem.unitPrice || '');
     } else if (!visible) {
@@ -305,7 +305,7 @@ const AddProductModal = ({
               style={[
                 styles.modernDropdownItem,
                 index !== dropdownItems.length - 1 &&
-                  styles.modernDropdownItemBorder,
+                styles.modernDropdownItemBorder,
               ]}
               onPress={() => {
                 onDropdownSelect(item);
@@ -316,7 +316,7 @@ const AddProductModal = ({
                 style={[
                   styles.modernDropdownItemText,
                   selectedDropdown === item &&
-                    styles.modernDropdownItemTextSelected,
+                  styles.modernDropdownItemTextSelected,
                 ]}>
                 {item}
               </Text>
@@ -345,7 +345,7 @@ const AddProductModal = ({
         </Text>
 
         <ScrollView
-          style={[InvoicesModalStyles.content, {marginTop: 4}]}
+          style={[InvoicesModalStyles.content, { marginTop: 4 }]}
           contentContainerStyle={InvoicesModalStyles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
@@ -366,195 +366,195 @@ const AddProductModal = ({
 
           <Text style={InvoicesModalStyles.label}>{label1}</Text>
 
-              <View style={InvoicesModalStyles.inputWithIcon}>
-                <Icon
-                  name="home-outline"
-                  size={20}
-                  style={InvoicesModalStyles.iconLeft}
-                />
-                <TextInput
-                  value={selectedWarehouse}
-                  placeholder="Search Warehouse"
-                  style={[
-                    InvoicesModalStyles.input1,
-                    {paddingLeft: 20},
-                  ]}
-                  placeholderTextColor="#8F939E"
-                  onChangeText={text => {
-                    setSelectedWarehouse(text);
-                    if (text.length >= 2) {
-                      setWarehouseDropdownVisible(true);
-                    } else {
-                      setWarehouseDropdownVisible(false);
-                    }
-                  }}
-                />
-                <Icon
-                  name="search-outline"
-                  size={20}
-                  style={InvoicesModalStyles.iconRight}
-                />
-              </View>
+          <View style={InvoicesModalStyles.inputWithIcon}>
+            <Icon
+              name="home-outline"
+              size={20}
+              style={InvoicesModalStyles.iconLeft}
+            />
+            <TextInput
+              value={selectedWarehouse}
+              placeholder="Search Warehouse"
+              style={[
+                InvoicesModalStyles.input1,
+                { paddingLeft: 20 },
+              ]}
+              placeholderTextColor="#8F939E"
+              onChangeText={text => {
+                setSelectedWarehouse(text);
+                if (text.length >= 2) {
+                  setWarehouseDropdownVisible(true);
+                } else {
+                  setWarehouseDropdownVisible(false);
+                }
+              }}
+            />
+            <Icon
+              name="search-outline"
+              size={20}
+              style={InvoicesModalStyles.iconRight}
+            />
+          </View>
 
-              {warehouseDropdownVisible && selectedWarehouse.length >= 2 && filteredWarehouses.length > 0 && (
-                <View style={InvoicesModalStyles.dropdownList}>
-                  {filteredWarehouses.map((item, index) => (
-                    <TouchableOpacity
-                      key={index}
-                      onPress={() => {
-                        setSelectedWarehouse(item);
-                        setWarehouseDropdownVisible(false);
-                      }}
-                      style={InvoicesModalStyles.dropdownItem}>
-                      <Text style={InvoicesModalStyles.dropdownText}>
-                        {item}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-
-              <View>
-                <Text style={InvoicesModalStyles.label}>Product Name</Text>
-                <View style={InvoicesModalStyles.inputWithIcon}>
-                  <Icon
-                    name="search-outline"
-                    size={20}
-                    style={InvoicesModalStyles.iconLeft}
-                  />
-                  <TextInput
-                    value={productSearch}
-                    placeholder="Search Product"
-                    placeholderTextColor="#8F939E"
-                    style={[InvoicesModalStyles.input1, {paddingLeft: 20}]}
-                    onChangeText={text => {
-                      setProductSearch(text);
-
-                      if (text.length >= 2) {
-                        const filtered = productList.filter(item =>
-                          item.toLowerCase().includes(text.toLowerCase()),
-                        );
-                        setFilteredProducts(filtered);
-                        setShowProductDropdown(true);
-                      } else {
-                        setShowProductDropdown(false);
-                      }
-                    }}
-                  />
-                </View>
-
-                {/* Search Suggestions Dropdown */}
-                {showProductDropdown && filteredProducts.length > 0 && (
-                  <View style={InvoicesModalStyles.dropdownList}>
-                    {filteredProducts.map((item, index) => (
-                      <TouchableOpacity
-                        key={index}
-                        onPress={() => {
-                          setProductSearch(item);
-                          setShowProductDropdown(false);
-                        }}
-                        style={InvoicesModalStyles.dropdownItem}>
-                        <Text style={InvoicesModalStyles.dropdownText}>
-                          {item}
-                        </Text>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                )}
-              </View>
-
-              <View style={InvoicesModalStyles.row}>
-                {renderInputWithDropdown(
-                  'QTY. & Unit',
-                  '199',
-                  qty,
-                  setQty,
-                  units,
-                  unit,
-                  setUnit,
-                  showUnitDropdown,
-                  setShowUnitDropdown,
-                )}
-
-                {renderInputWithDropdown(
-                  'Unit Price',
-                  '₹5,000',
-                  unitPrice,
-                  setUnitPrice,
-                  currencies,
-                  currency,
-                  setCurrency,
-                  showCurrencyDropdown,
-                  setShowCurrencyDropdown,
-                )}
-              </View>
-
-              <Text style={InvoicesModalStyles.label}>Discounts</Text>
-              <View style={styles.discountRow}>
-                <TextInput
-                  style={[InvoicesModalStyles.input2, {flex: 1}]}
-                  keyboardType="numeric"
-                  placeholder="20"
-                  placeholderTextColor="#8F939E"
-                  value={discount}
-                  onChangeText={setDiscount}
-                />
-                <View style={styles.discountDivider} />
-                <Text style={styles.percentText}>%</Text>
-                <CustomSwitch
-                  value={isFlatDiscount}
-                  onValueChange={setIsFlatDiscount}
-                />
-                <Text style={styles.discountLabel}>
-                  {isFlatDiscount ? 'Flat' : 'Percentage'}
-                </Text>
-              </View>
-
-              <Text style={InvoicesModalStyles.label}>Tax</Text>
-              <View style={styles.discountRow}>
-                <TextInput
-                  style={[InvoicesModalStyles.input2, {flex: 1}]}
-                  keyboardType="numeric"
-                  placeholder="20"
-                  placeholderTextColor="#8F939E"
-                  value={taxAmount}
-                  onChangeText={setTaxAmount}
-                />
-                <View style={styles.discountDivider} />
-                <Text style={styles.percentText}>%</Text>
-                <CustomSwitch
-                  value={isFlatTax}
-                  onValueChange={setIsFlatTax}
-                />
-                <Text style={styles.discountLabel}>
-                  {isFlatTax ? 'Flat' : 'Percentage'}
-                </Text>
-              </View>
-
-              <View style={styles.subtotalRow}>
-                <Text style={InvoicesModalStyles.label2}>Subtotal</Text>
-                <Text style={styles.subtotalValue}>{calculateSubtotal()}</Text>
-              </View>
-
-              {showBarcodeBelow && (
+          {warehouseDropdownVisible && selectedWarehouse.length >= 2 && filteredWarehouses.length > 0 && (
+            <View style={InvoicesModalStyles.dropdownList}>
+              {filteredWarehouses.map((item, index) => (
                 <TouchableOpacity
-                  style={styles.barcodeBtn}
+                  key={index}
                   onPress={() => {
-                    navigation.navigate('scanner', {
-                      onScanComplete: (scannedCode) => {
-                        setProductSearch(scannedCode);
-                      },
-                    });
-                  }}>
-                  <Text style={styles.scanText}>Scan Barcode</Text>
-                  <Icon name="scan" size={20} />
+                    setSelectedWarehouse(item);
+                    setWarehouseDropdownVisible(false);
+                  }}
+                  style={InvoicesModalStyles.dropdownItem}>
+                  <Text style={InvoicesModalStyles.dropdownText}>
+                    {item}
+                  </Text>
                 </TouchableOpacity>
-              )}
+              ))}
+            </View>
+          )}
+
+          <View>
+            <Text style={InvoicesModalStyles.label}>Product Name</Text>
+            <View style={InvoicesModalStyles.inputWithIcon}>
+              <Icon
+                name="search-outline"
+                size={20}
+                style={InvoicesModalStyles.iconLeft}
+              />
+              <TextInput
+                value={productSearch}
+                placeholder="Search Product"
+                placeholderTextColor="#8F939E"
+                style={[InvoicesModalStyles.input1, { paddingLeft: 20 }]}
+                onChangeText={text => {
+                  setProductSearch(text);
+
+                  if (text.length >= 2) {
+                    const filtered = productList.filter(item =>
+                      item.toLowerCase().includes(text.toLowerCase()),
+                    );
+                    setFilteredProducts(filtered);
+                    setShowProductDropdown(true);
+                  } else {
+                    setShowProductDropdown(false);
+                  }
+                }}
+              />
+            </View>
+
+            {/* Search Suggestions Dropdown */}
+            {showProductDropdown && filteredProducts.length > 0 && (
+              <View style={InvoicesModalStyles.dropdownList}>
+                {filteredProducts.map((item, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      setProductSearch(item);
+                      setShowProductDropdown(false);
+                    }}
+                    style={InvoicesModalStyles.dropdownItem}>
+                    <Text style={InvoicesModalStyles.dropdownText}>
+                      {item}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+          </View>
+
+          <View style={InvoicesModalStyles.row}>
+            {renderInputWithDropdown(
+              'QTY. & Unit',
+              '199',
+              qty,
+              setQty,
+              units,
+              unit,
+              setUnit,
+              showUnitDropdown,
+              setShowUnitDropdown,
+            )}
+
+            {renderInputWithDropdown(
+              'Unit Price',
+              '₹5,000',
+              unitPrice,
+              setUnitPrice,
+              currencies,
+              currency,
+              setCurrency,
+              showCurrencyDropdown,
+              setShowCurrencyDropdown,
+            )}
+          </View>
+
+          <Text style={InvoicesModalStyles.label}>Discounts</Text>
+          <View style={styles.discountRow}>
+            <TextInput
+              style={[InvoicesModalStyles.input2, { flex: 1 }]}
+              keyboardType="numeric"
+              placeholder="20"
+              placeholderTextColor="#8F939E"
+              value={discount}
+              onChangeText={setDiscount}
+            />
+            <View style={styles.discountDivider} />
+            <Text style={styles.percentText}>%</Text>
+            <CustomSwitch
+              value={isFlatDiscount}
+              onValueChange={setIsFlatDiscount}
+            />
+            <Text style={styles.discountLabel}>
+              {isFlatDiscount ? 'Flat' : 'Percentage'}
+            </Text>
+          </View>
+
+          <Text style={InvoicesModalStyles.label}>Tax</Text>
+          <View style={styles.discountRow}>
+            <TextInput
+              style={[InvoicesModalStyles.input2, { flex: 1 }]}
+              keyboardType="numeric"
+              placeholder="20"
+              placeholderTextColor="#8F939E"
+              value={taxAmount}
+              onChangeText={setTaxAmount}
+            />
+            <View style={styles.discountDivider} />
+            <Text style={styles.percentText}>%</Text>
+            <CustomSwitch
+              value={isFlatTax}
+              onValueChange={setIsFlatTax}
+            />
+            <Text style={styles.discountLabel}>
+              {isFlatTax ? 'Flat' : 'Percentage'}
+            </Text>
+          </View>
+
+          <View style={styles.subtotalRow}>
+            <Text style={InvoicesModalStyles.label2}>Subtotal</Text>
+            <Text style={styles.subtotalValue}>{calculateSubtotal()}</Text>
+          </View>
+
+          {showBarcodeBelow && (
+            <TouchableOpacity
+              style={styles.barcodeBtn}
+              onPress={() => {
+                navigation.navigate('scanner', {
+                  onScanComplete: (scannedCode) => {
+                    setProductSearch(scannedCode);
+                  },
+                });
+              }}>
+              <Text style={styles.scanText}>Scan Barcode</Text>
+              <Icon name="scan" size={20} />
+            </TouchableOpacity>
+          )}
         </ScrollView>
 
         {!isKeyboardVisible && (
           <TouchableOpacity
-            style={styles.primaryButton}
+            style={[styles.primaryButton, Platform.OS === 'ios' && { marginBottom: 16 },]}
             activeOpacity={0.8}
             onPress={() => {
               const productData = {
@@ -624,17 +624,17 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   chevronIcon: {
-    transform: [{rotate: '0deg'}],
+    transform: [{ rotate: '0deg' }],
   },
   chevronRotated: {
-    transform: [{rotate: '180deg'}],
+    transform: [{ rotate: '180deg' }],
   },
   primaryButton: {
     backgroundColor: '#07624C',
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
-    marginBottom:4
+    marginBottom: 4
   },
   primaryButtonText: {
     color: '#FFFFFF',

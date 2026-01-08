@@ -17,6 +17,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomSwitch from '../../common/CustomSwitch';
+import { Icons } from '../../../utils/Icons';
 
 const VoucherConfiguration = () => {
   const navigation = useNavigation();
@@ -106,6 +107,7 @@ const VoucherConfiguration = () => {
 
   const [showBankDropdown, setShowBankDropdown] = useState(false);
   const [selectedVoucherType, setSelectedVoucherType] = useState(null);
+  const [isUploadingQR, setIsUploadingQR] = useState(false);
 
   // Load saved voucher configurations when component mounts
   useEffect(() => {
@@ -175,7 +177,14 @@ const VoucherConfiguration = () => {
   };
 
   const handleQRCodeImageSelect = async voucherType => {
+    // Prevent multiple clicks
+    if (isUploadingQR) {
+      return;
+    }
+
     try {
+      setIsUploadingQR(true);
+      
       const result = await launchImageLibrary({
         mediaType: 'photo',
         includeBase64: false,
@@ -190,6 +199,8 @@ const VoucherConfiguration = () => {
     } catch (err) {
       console.warn(err);
       Alert.alert('Error', 'Failed to pick QR code image');
+    } finally {
+      setIsUploadingQR(false);
     }
   };
 
@@ -243,7 +254,7 @@ const VoucherConfiguration = () => {
         </View>
         {isSelected && (
           <View style={styles.checkmarkContainer}>
-            <Ionicons name="checkmark" size={16} color={Colors.white} />
+            <Ionicons name="checkmark" size={18} color='#07624C' />
           </View>
         )}
       </TouchableOpacity>
@@ -331,7 +342,7 @@ const VoucherConfiguration = () => {
             {/* QR Code Toggle */}
             <View style={styles.inputGroup}>
               <View style={styles.toggleContainer}>
-                <Text style={styles.inputLabel}>QR Code</Text>
+                <Text style={styles.inputLabel1}>QR Code</Text>
                 <CustomSwitch
                   value={config.qrCode}
                   onValueChange={value =>
@@ -343,10 +354,22 @@ const VoucherConfiguration = () => {
               {config.qrCode && (
                 <View style={styles.qrCodeSection}>
                   <TouchableOpacity
-                    style={styles.uploadButton}
-                    onPress={() => handleQRCodeImageSelect(voucherType)}>
-                    <Ionicons name="arrow-up" size={20} color="#6B7280" />
-                    <Text style={styles.uploadButtonText}>Upload QR Code</Text>
+                    style={[styles.uploadButton, isUploadingQR && styles.uploadButtonDisabled]}
+                    onPress={() => handleQRCodeImageSelect(voucherType)}
+                    disabled={isUploadingQR}
+                    activeOpacity={0.7}>
+                    {isUploadingQR ? (
+                      <Ionicons 
+                        name="hourglass-outline" 
+                        size={20} 
+                        color="#9CA3AF" 
+                      />
+                    ) : (
+                      <Icons.UploadLight width={20} height={20} />
+                    )}
+                    <Text style={[styles.uploadButtonText, isUploadingQR && styles.uploadButtonTextDisabled]}>
+                      {isUploadingQR ? 'Uploading...' : 'Upload QR Code'}
+                    </Text>
                   </TouchableOpacity>
 
                   {config.qrCodeImage && (
@@ -427,11 +450,11 @@ const VoucherConfiguration = () => {
         </ScrollView>
       </View>
 
-      <CustomBottomButtons
+      {/* <CustomBottomButtons
         onSave={handleSave}
         onCancel={handleCancel}
         saveState={saveStatus}
-      />
+      /> */}
     </>
   );
 };
@@ -462,7 +485,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    padding: 12,
     backgroundColor: Colors.white,
   },
   sectionTitle: {
@@ -484,6 +507,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     color: '#8F939E',
+    marginBottom: 8,
+  },
+  inputLabel1: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111',
     marginBottom: 8,
   },
 
@@ -509,7 +538,7 @@ const styles = StyleSheet.create({
     activeOpacity: 0.7,
   },
   selectedFormatCard: {
-    borderColor: '#10B981',
+    borderColor: '#07624C',
   },
   formatContent: {
     alignItems: 'center',
@@ -541,7 +570,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: '#10B981',
+    backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -623,9 +652,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     width: '100%',
   },
+  uploadButtonDisabled: {
+    backgroundColor: '#F3F4F6',
+    opacity: 0.6,
+  },
   uploadButtonText: {
     fontSize: 14,
     color: '#6B7280',
+  },
+  uploadButtonTextDisabled: {
+    color: '#9CA3AF',
   },
 
   // QR Code specific styles
@@ -639,18 +675,29 @@ const styles = StyleSheet.create({
     width: 130,
     height: 130,
     borderRadius: 8,
-    overflow: 'hidden',
+    overflow: 'visible',
   },
   qrCodeImage: {
     width: '100%',
     height: '100%',
+    borderRadius: 8,
   },
   removeQRCodeButton: {
     position: 'absolute',
-    top: 4,
-    right: 4,
-    padding: 4,
+    top: -8,
+    right: -8,
+    backgroundColor: Colors.white,
+    borderRadius: 20,
+    padding: 2,
     zIndex: 1,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
 
   // Terms & Conditions styles

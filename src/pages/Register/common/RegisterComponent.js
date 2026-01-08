@@ -1,17 +1,16 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   StyleSheet,
   Text,
   TouchableOpacity,
-  ScrollView,
   TextInput,
   Pressable,
   Platform,
 } from 'react-native';
 import Colors from '../../../utils/Colors';
 import Feather from 'react-native-vector-icons/Feather';
-import {SwipeRow} from 'react-native-swipe-list-view';
+import {SwipeListView} from 'react-native-swipe-list-view';
 import CustomCalendar from '../../../components/common/Calender';
 import {Icons} from '../../../utils/Icons';
 
@@ -39,6 +38,8 @@ const RegisterComponent = ({
   const [selectedPeriod, setSelectedPeriod] = useState('Period');
   const [selectedStatus, setSelectedStatus] = useState('Status');
   const [dateRange, setDateRange] = useState({startDate: null, endDate: null});
+  const [shouldCloseCalendar, setShouldCloseCalendar] = useState(false);
+  const swipeListRef = useRef(null);
 
   // Filter data based on search, type, and date range
   const filteredData = data.filter(item => {
@@ -56,10 +57,11 @@ const RegisterComponent = ({
       (selectedType === 'Direct' && item.type === 'Direct') ||
       (selectedType === 'Indirect' && item.type === 'Indirect');
 
-    // Filter by status if not "Status"
+    // Filter by status if not "Status" or "All"
     const matchesStatus =
       selectedStatus === 'Status' ||
       selectedStatus === 'All' ||
+      !selectedStatus ||
       (selectedStatus === 'Paid' && item.status === 'Paid') ||
       (selectedStatus === 'Unpaid' && item.status === 'Unpaid');
 
@@ -92,24 +94,31 @@ const RegisterComponent = ({
 
         const month = monthMap[monthName];
         if (month !== undefined) {
-          // Create date object for comparison (using current year)
-          const currentYear = new Date().getFullYear();
-          const itemDate = new Date(currentYear, month, day);
+          // Try to get year from fullDate field if available, otherwise use current year
+          let itemYear = new Date().getFullYear();
+          if (item.fullDate) {
+            // Parse fullDate format: "DD/MM/YYYY" or "D/M/YYYY"
+            const fullDateParts = item.fullDate.split('/');
+            if (fullDateParts.length === 3) {
+              itemYear = parseInt(fullDateParts[2]);
+            }
+          }
+
           const startDate = new Date(dateRange.startDate);
 
           if (dateRange.endDate) {
             // Date range selection - inclusive of both start and end dates
             const endDate = new Date(dateRange.endDate);
 
-            // Create date objects for comparison using the same year
-            const itemDateForRange = new Date(currentYear, month, day);
+            // Create date objects for comparison using actual years from data
+            const itemDateForRange = new Date(itemYear, month, day);
             const startDateForRange = new Date(
-              currentYear,
+              startDate.getFullYear(),
               startDate.getMonth(),
               startDate.getDate(),
             );
             const endDateForRange = new Date(
-              currentYear,
+              endDate.getFullYear(),
               endDate.getMonth(),
               endDate.getDate(),
             );
@@ -119,12 +128,16 @@ const RegisterComponent = ({
               itemDateForRange >= startDateForRange &&
               itemDateForRange <= endDateForRange;
           } else {
-            // Single date selection - compare day and month directly
+            // Single date selection - compare day, month, and year
             const selectedDay = startDate.getDate();
             const selectedMonth = startDate.getMonth();
+            const selectedYear = startDate.getFullYear();
 
-            // Compare day and month numbers directly
-            matchesDateRange = day === selectedDay && month === selectedMonth;
+            // Compare day, month, and year
+            matchesDateRange =
+              day === selectedDay &&
+              month === selectedMonth &&
+              itemYear === selectedYear;
           }
         }
       }
@@ -148,6 +161,11 @@ const RegisterComponent = ({
                     style={{paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent'}}
                     containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
                     width="auto"
+                    onOpen={() => {
+                      setShowTypeDropdown(false);
+                      setShowStatusDropdown(false);
+                    }}
+                    shouldClose={shouldCloseCalendar}
                     onDateRangeChange={({startDate, endDate}) => {
                     setDateRange({startDate, endDate});
                     if (startDate && endDate) {
@@ -181,9 +199,19 @@ const RegisterComponent = ({
                   style={styles.filterButton}
                   onPress={() => {
                     if (filter === 'Type') {
+                      if (!showTypeDropdown) {
+                        // Opening Type dropdown, close calendar
+                        setShouldCloseCalendar(true);
+                        setTimeout(() => setShouldCloseCalendar(false), 100);
+                      }
                       setShowTypeDropdown(!showTypeDropdown);
                       setShowStatusDropdown(false);
                     } else if (filter === 'Status') {
+                      if (!showStatusDropdown) {
+                        // Opening Status dropdown, close calendar
+                        setShouldCloseCalendar(true);
+                        setTimeout(() => setShouldCloseCalendar(false), 100);
+                      }
                       setShowStatusDropdown(!showStatusDropdown);
                       setShowTypeDropdown(false);
                     }
@@ -211,10 +239,13 @@ const RegisterComponent = ({
               {/* Type Dropdown */}
               {filter === 'Type' && showTypeDropdown && (
                 <View style={styles.dropdownContainer}>
-                  {typeOptions.map(option => (
+                  {typeOptions.map((option, idx) => (
                     <TouchableOpacity
                       key={option}
-                      style={styles.dropdownItem}
+                      style={[
+                        styles.dropdownItem,
+                        idx === typeOptions.length - 1 && styles.lastDropdownItem,
+                      ]}
                       onPress={() => {
                         setSelectedType(option);
                         setShowTypeDropdown(false);
@@ -235,10 +266,13 @@ const RegisterComponent = ({
               {/* Status Dropdown */}
               {filter === 'Status' && showStatusDropdown && (
                 <View style={styles.dropdownContainer}>
-                  {['All', 'Paid', 'Unpaid'].map(option => (
+                  {['All', 'Paid', 'Unpaid'].map((option, idx) => (
                     <TouchableOpacity
                       key={option}
-                      style={styles.dropdownItem}
+                      style={[
+                        styles.dropdownItem,
+                        idx === 2 && styles.lastDropdownItem,
+                      ]}
                       onPress={() => {
                         setSelectedStatus(option);
                         setShowStatusDropdown(false);
@@ -270,6 +304,11 @@ const RegisterComponent = ({
                   style={styles.filterButton}
                   onPress={() => {
                     if (filter === 'Status') {
+                      if (!showStatusDropdown) {
+                        // Opening Status dropdown, close calendar
+                        setShouldCloseCalendar(true);
+                        setTimeout(() => setShouldCloseCalendar(false), 100);
+                      }
                       setShowStatusDropdown(!showStatusDropdown);
                       setShowTypeDropdown(false);
                     }
@@ -291,10 +330,13 @@ const RegisterComponent = ({
                 {/* Status Dropdown for Additional Filters */}
                 {filter === 'Status' && showStatusDropdown && (
                   <View style={styles.dropdownContainer}>
-                    {['All', 'Paid', 'Unpaid'].map(option => (
+                    {['All', 'Paid', 'Unpaid'].map((option, idx) => (
                       <TouchableOpacity
                         key={option}
-                        style={styles.dropdownItem}
+                        style={[
+                          styles.dropdownItem,
+                          idx === 2 && styles.lastDropdownItem,
+                        ]}
                         onPress={() => {
                           setSelectedStatus(option);
                           setShowStatusDropdown(false);
@@ -355,8 +397,31 @@ const RegisterComponent = ({
       </View>
 
       {/* Data List */}
-      <ScrollView
-        style={styles.scrollView}
+      <SwipeListView
+        ref={swipeListRef}
+        data={filteredData}
+        removeClippedSubviews={false}
+        keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+        renderItem={({item}) => renderCard(item)}
+        renderHiddenItem={({item}) => (
+          <View style={styles.rowBack}>
+            <TouchableOpacity
+              style={styles.editActionContainer}
+              onPress={() =>
+                console.log('Share PDF for:', item.reference || item.id)
+              }>
+              <View style={styles.editIconContainer}>
+                <Icons.ShareGreen height={20} width={20} />
+              </View>
+              <Text style={styles.editActionText}>Share PDF</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+        rightOpenValue={-100}
+        disableRightSwipe
+        closeOnRowOpen={true}
+        closeOnRowBeginSwipe={false}
+        closeOnScroll={true}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
@@ -365,15 +430,13 @@ const RegisterComponent = ({
             justifyContent: 'center',
             alignItems: 'center',
           },
-        ]}>
-        {filteredData.length > 0 ? (
-          filteredData.map(renderCard)
-        ) : (
+        ]}
+        ListEmptyComponent={
           <View style={styles.noDataContainer}>
             <Text style={styles.noDataText}>No vouchers found</Text>
           </View>
-        )}
-      </ScrollView>
+        }
+      />
 
       {/* Share Button */}
       {selectedItems.length > 0 && (
@@ -401,46 +464,14 @@ export const CommonCardRenderer = ({
   renderHiddenRow,
   children,
 }) => {
-  const [showBackRow, setShowBackRow] = useState(false);
   return (
-    <SwipeRow
-      key={item.id}
-      rightOpenValue={-100}
-      disableRightSwipe
-      onRowOpen={() => setShowBackRow(true)}
-      onRowClose={() => setShowBackRow(false)}>
-      {/* Hidden row (only visible while swiping) */}
-      {showBackRow ? (
-        renderHiddenRow ? (
-          renderHiddenRow(item)
-        ) : (
-          <View style={styles.rowBack}>
-            <TouchableOpacity
-              style={styles.editActionContainer}
-              onPress={() =>
-                console.log('Share PDF for:', item.reference || item.id)
-              }>
-              <View style={styles.editIconContainer}>
-                <Icons.ShareGreen height={20} width={20} />
-                {/* <Feather name="share-2" size={20} color="red" /> */}
-              </View>
-              <Text style={styles.editActionText}>Share PDF</Text>
-            </TouchableOpacity>
-          </View>
-        )
-      ) : (
-        <View style={{flex: 1, backgroundColor: 'transparent'}} />
-      )}
-
-      {/* Visible row (card) */}
-      <TouchableOpacity
-        style={[styles.card, isSelected && styles.selectedCard]}
-        onPress={() => onPress(item.id)}
-        onLongPress={() => onLongPress(item.id)}
-        activeOpacity={0.8}>
-        {children}
-      </TouchableOpacity>
-    </SwipeRow>
+    <TouchableOpacity
+      style={[styles.card, isSelected && styles.selectedCard]}
+      onPress={() => onPress(item.id)}
+      onLongPress={() => onLongPress(item.id)}
+      activeOpacity={1}>
+      {children}
+    </TouchableOpacity>
   );
 };
 
@@ -497,7 +528,7 @@ const styles = StyleSheet.create({
   },
   filtersContainer: {
     flexDirection: 'row',
-    gap: 6,
+    gap: 4,
     marginBottom: 6,
   },
   filterItemContainer: {
@@ -689,6 +720,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
   },
   dropdownText: {
     fontSize: 12,

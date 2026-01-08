@@ -34,7 +34,7 @@ const SaleOrders = ({navigation}) => {
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={commonScreenStyles.scrollContent}>
-        <SalesOrderInfo />
+        <SalesOrderInfo scrollViewRef={scrollViewRef} />
 
         <AddOrderSection
           stockHeading="Item/Products"

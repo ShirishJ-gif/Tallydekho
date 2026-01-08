@@ -1,4 +1,4 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useRef} from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,16 @@ import {
   TextInput,
   ScrollView,
   ActivityIndicator,
+  Platform,
+  Keyboard,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
+import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
+import { useInputNavigation } from './Components/inputNavigation';
 
 const AddNewItemModal = ({visible, onClose, onSave}) => {
   const [group, setGroup] = useState('');
@@ -38,6 +42,31 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
   const [showUnitDropdown, setShowUnitDropdown] = useState(false);
   const [showTaxDropdown, setShowTaxDropdown] = useState(false);
   const [showWarehouseDropdown, setShowWarehouseDropdown] = useState(false);
+
+  // Keyboard and scroll management
+  const isKeyboardVisible = useKeyboardVisibility();
+  const scrollViewRef = useRef(null);
+
+  // Field names in order (only text inputs, not dropdowns)
+  const fieldNames = [
+    'productName',
+    'purchasePrice',
+    'quantity',
+    'defaultSalePrice',
+    'expiryDate',
+    'batchNumber',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   // Dummy data for dropdowns
   const groupOptions = ['Electronics', 'Clothing', 'Books', 'Home & Garden'];
@@ -78,24 +107,33 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
       setTimeout(() => {
         console.log('New item data:', newItemData);
         onSave(); // Parent will close modal, triggering animation
+        
+        // Clear all fields immediately
+        setGroup('');
+        setProductName('');
+        setUnitOfMeasure('');
+        setTaxRate('');
+        setPurchasePrice('');
+        setWarehousePlacement('Deltamas Logistics Center');
+        setQuantity('');
+        setDefaultSalePrice('');
+        setExpiryDate('01/02/2025');
+        setBatchNumber('');
+        setGenerateBarcode(true);
+        setItemNameChecked(true);
+        setSkuChecked(false);
+        setSalePriceChecked(false);
+        setShowGroupDropdown(false);
+        setShowUnitDropdown(false);
+        setShowTaxDropdown(false);
+        setShowWarehouseDropdown(false);
+        
+        // Clear all input refs
+        clearInputRefs();
+        
         // Reset state after a delay to allow animation to complete
         setTimeout(() => {
           setSaveState('save');
-          // Reset form
-          setGroup('');
-          setProductName('');
-          setUnitOfMeasure('');
-          setTaxRate('');
-          setPurchasePrice('');
-          setWarehousePlacement('Deltamas Logistics Center');
-          setQuantity('');
-          setDefaultSalePrice('');
-          setExpiryDate('01/02/2025');
-          setBatchNumber('');
-          setGenerateBarcode(true);
-          setItemNameChecked(true);
-          setSkuChecked(false);
-          setSalePriceChecked(false);
         }, 300);
       }, 1500);
     }, 1500);
@@ -145,7 +183,8 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
       onClose={handleClose}
       showCloseButton={false}
       scrollable={true}
-      statusBarTranslucent={true}>
+      statusBarTranslucent={true}
+      maxHeight={isKeyboardVisible ? '90%' : '84%'}>
       {/* Header */}
       <View style={ModalStyles.header}>
         <Text style={ModalStyles.headerTitle}>Add New Item</Text>
@@ -158,10 +197,19 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
       </View>
 
       <ScrollView
+        ref={scrollViewRef}
         style={ModalStyles.content}
         contentContainerStyle={ModalStyles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        nestedScrollEnabled={true}
+        scrollEnabled={
+          !showGroupDropdown &&
+          !showUnitDropdown &&
+          !showTaxDropdown &&
+          !showWarehouseDropdown
+        }
         bounces={true}
         scrollEventThrottle={32}>
             {/* Group */}
@@ -202,17 +250,25 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Product Name */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(0)}
+              onLayout={e => handleContainerLayout(0, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>
                   Product name <Text style={ModalStyles.required}>*</Text>
                 </Text>
                 <TextInput
+                  ref={getInputRef(0)}
                   style={ModalStyles.textInput}
                   value={productName}
                   onChangeText={setProductName}
                   placeholder="Enter product name"
                   placeholderTextColor="#8F939E"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onFocus={() => handleInputFocus(0)}
+                    onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
                 />
               </View>
             </View>
@@ -293,17 +349,25 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Purchase Price */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Purchase Price</Text>
                 <View style={ModalStyles.priceContainer}>
                   <TextInput
+                    ref={getInputRef(1)}
                     style={ModalStyles.priceInput}
                     value={purchasePrice}
                     onChangeText={setPurchasePrice}
                     placeholder="Enter price"
                     placeholderTextColor="#8F939E"
-                    keyboardType="numeric"
+                    keyboardType={getKeyboardType('numeric')}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(1)}
+                    onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
                   />
                   <View style={ModalStyles.currencyLabel}>
                     <Text style={ModalStyles.currencyText}>INR</Text>
@@ -348,29 +412,42 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Quantity and Default Sale Price in same row */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(2)}
+              onLayout={e => handleContainerLayout(2, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.rowGroup}>
                 <View style={ModalStyles.halfInputGroup}>
                   <Text style={ModalStyles.inputLabel}>Quantity</Text>
                   <TextInput
+                    ref={getInputRef(2)}
                     style={ModalStyles.textInput}
                     value={quantity}
                     onChangeText={setQuantity}
                     placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
-                    keyboardType="numeric"
+                    keyboardType={getKeyboardType('numeric')}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(2)}
+                    onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                   />
                 </View>
                 <View style={[ModalStyles.halfInputGroup, {marginRight: 0}]}>
                   <Text style={ModalStyles.inputLabel}>Default Sale Price</Text>
                   <View style={ModalStyles.priceContainer}>
                     <TextInput
+                      ref={getInputRef(3)}
                       style={ModalStyles.priceInput}
                       value={defaultSalePrice}
                       onChangeText={setDefaultSalePrice}
                       placeholder="Enter sale price"
                       placeholderTextColor="#8F939E"
-                      keyboardType="numeric"
+                      keyboardType={getKeyboardType('numeric')}
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onFocus={() => handleInputFocus(2)}
+                      onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
                     />
                     <View style={ModalStyles.currencyLabel}>
                       <Text style={ModalStyles.currencyText}>INR</Text>
@@ -381,26 +458,41 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             </View>
 
             {/* Expiry Date and Batch Number in same row */}
-            <View style={ModalStyles.section}>
+            <View 
+              ref={getContainerRef(3)}
+              onLayout={e => handleContainerLayout(3, e)}
+              style={ModalStyles.section}>
               <View style={ModalStyles.rowGroup}>
                 <View style={ModalStyles.halfInputGroup}>
                   <Text style={ModalStyles.inputLabel}>Expiry Date</Text>
                   <TextInput
+                    ref={getInputRef(4)}
                     style={ModalStyles.textInput}
                     value={expiryDate}
                     onChangeText={setExpiryDate}
                     placeholder="DD/MM/YYYY"
                     placeholderTextColor="#8F939E"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(3)}
+                    onSubmitEditing={() => handleSubmitEditing(4, 5, 'next')}
                   />
                 </View>
                 <View style={[ModalStyles.halfInputGroup, {marginRight: 0}]}>
                   <Text style={ModalStyles.inputLabel}>Batch Number</Text>
                   <TextInput
+                    ref={getInputRef(5)}
                     style={ModalStyles.textInput}
                     value={batchNumber}
                     onChangeText={setBatchNumber}
                     placeholder="Enter batch number"
                     placeholderTextColor="#8F939E"
+                    returnKeyType="done"
+                    blurOnSubmit={true}
+                    onFocus={() => handleInputFocus(3)}
+                    onSubmitEditing={() => {
+                      Keyboard.dismiss();
+                    }}
                   />
                 </View>
               </View>

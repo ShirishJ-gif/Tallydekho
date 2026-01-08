@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,8 @@ import {
   TextInput,
   Image,
   Alert,
+  Platform,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
@@ -17,6 +19,8 @@ import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import {Checkbox} from '../../Helper/HelperComponents';
+import useKeyboardVisibility from '../../../hooks/useKeyboardVisibility';
+import { useInputNavigation } from '../../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const CompanyInformation = () => {
   const navigation = useNavigation();
@@ -24,23 +28,48 @@ const CompanyInformation = () => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   const [formData, setFormData] = useState({
-    companyName: 'Maaruji Technologies Pvt. Ltd.',
-    address:
-      "Flat 12B, Mat House, 88 King's Road, London, Greater London, SW3 4RY, United Kingdom",
-    gstin: '08AAFCM1234G1Z5',
-    registrationType: 'Regular',
-    pan: 'AAFCM1234G',
-    fyStartMonth: 'April',
+    companyName: '',
+    address: '',
+    gstin: '',
+    registrationType: '',
+    pan: '',
+    fyStartMonth: '',
     booksLockDate: true,
-    phone: '+91 141-1234567',
-    email: 'accounts@maarujitech.in',
-    website: 'www.maaruji.in',
+    phone: '',
+    email: '',
+    website: '',
     companyLogo: null, // Add logo field to formData
   });
 
   const [showFyMonthDropdown, setShowFyMonthDropdown] = useState(false);
   const [showRegistrationTypeDropdown, setShowRegistrationTypeDropdown] =
     useState(false);
+
+  // Keyboard and scroll management
+  const isKeyboardVisible = useKeyboardVisibility();
+  const scrollViewRef = useRef(null);
+
+  // Field names in order (text inputs only)
+  const fieldNames = [
+    'companyName',
+    'address',
+    'gstin',
+    'pan',
+    'phone',
+    'email',
+    'website',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   const months = [
     'January',
@@ -174,8 +203,18 @@ const CompanyInformation = () => {
         <Header title="Company Information" leftIcon="chevron-left" />
 
         <ScrollView
+          ref={scrollViewRef}
           style={styles.scrollView}
-          showsVerticalScrollIndicator={false}>
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          nestedScrollEnabled={true}
+          scrollEnabled={
+            !showFyMonthDropdown && !showRegistrationTypeDropdown
+          }
+          contentContainerStyle={
+            isKeyboardVisible && Platform.OS === 'ios' && {paddingBottom: 200}
+          }>
           {/* Form Section */}
           <View style={styles.formContainer}>
             {/* Company Logo Section */}
@@ -201,37 +240,64 @@ const CompanyInformation = () => {
             </View>
 
             {/* Company Name */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(0)}
+              onLayout={e => handleContainerLayout(0, e)}>
               <Text style={styles.label}>Company Name</Text>
               <TextInput
+                ref={getInputRef(0)}
                 style={styles.textInput}
                 value={formData.companyName}
                 onChangeText={text => updateFormData('companyName', text)}
                 placeholder="Enter company name"
+                placeholderTextColor="#8F939E"
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
+                onFocus={() => handleInputFocus(0)}
               />
             </View>
 
             {/* Address */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}>
               <Text style={styles.label}>Address</Text>
               <TextInput
+                ref={getInputRef(1)}
                 style={[styles.textInput, styles.multilineInput]}
                 value={formData.address}
                 onChangeText={text => updateFormData('address', text)}
                 placeholder="Enter company address"
+                placeholderTextColor="#8F939E"
                 multiline
                 numberOfLines={3}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
+                onFocus={() => handleInputFocus(1)}
               />
             </View>
 
             {/* GSTIN */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(2)}
+              onLayout={e => handleContainerLayout(2, e)}>
               <Text style={styles.label}>GSTIN*</Text>
               <TextInput
+                ref={getInputRef(2)}
                 style={styles.textInput}
                 value={formData.gstin}
                 onChangeText={text => updateFormData('gstin', text)}
                 placeholder="Enter GSTIN"
+                placeholderTextColor="#8F939E"
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                onFocus={() => handleInputFocus(2)}
               />
             </View>
 
@@ -243,8 +309,12 @@ const CompanyInformation = () => {
                 onPress={() =>
                   setShowRegistrationTypeDropdown(!showRegistrationTypeDropdown)
                 }>
-                <Text style={styles.dropdownText}>
-                  {formData.registrationType}
+                <Text
+                  style={[
+                    styles.dropdownText,
+                    !formData.registrationType && styles.placeholderText,
+                  ]}>
+                  {formData.registrationType || 'Select registration type'}
                 </Text>
                 <Icon
                   name={
@@ -287,13 +357,22 @@ const CompanyInformation = () => {
             </View>
 
             {/* PAN */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(3)}
+              onLayout={e => handleContainerLayout(3, e)}>
               <Text style={styles.label}>PAN</Text>
               <TextInput
+                ref={getInputRef(3)}
                 style={styles.textInput}
                 value={formData.pan}
                 onChangeText={text => updateFormData('pan', text)}
                 placeholder="Enter PAN"
+                placeholderTextColor="#8F939E"
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
+                onFocus={() => handleInputFocus(3)}
               />
             </View>
 
@@ -303,7 +382,13 @@ const CompanyInformation = () => {
               <TouchableOpacity
                 style={styles.dropdownInput}
                 onPress={() => setShowFyMonthDropdown(!showFyMonthDropdown)}>
-                <Text style={styles.dropdownText}>{formData.fyStartMonth}</Text>
+                <Text
+                  style={[
+                    styles.dropdownText,
+                    !formData.fyStartMonth && styles.placeholderText,
+                  ]}>
+                  {formData.fyStartMonth || 'Select FY start month'}
+                </Text>
                 <Icon
                   name={showFyMonthDropdown ? 'chevron-up' : 'chevron-down'}
                   size={20}
@@ -355,41 +440,89 @@ const CompanyInformation = () => {
             />
 
             {/* Phone */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(4)}
+              onLayout={e => handleContainerLayout(4, e)}>
               <Text style={styles.label}>Phone</Text>
               <TextInput
+                ref={getInputRef(4)}
                 style={styles.textInput}
                 value={formData.phone}
                 onChangeText={text => updateFormData('phone', text)}
                 placeholder="Enter phone number"
-                keyboardType="phone-pad"
+                placeholderTextColor="#8F939E"
+                keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'phone-pad'}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(4, 5, 'next')}
+                onFocus={() => handleInputFocus(4)}
               />
             </View>
 
             {/* Email */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(5)}
+              onLayout={e => handleContainerLayout(5, e)}>
               <Text style={styles.label}>Email</Text>
               <TextInput
+                ref={getInputRef(5)}
                 style={styles.textInput}
                 value={formData.email}
                 onChangeText={text => updateFormData('email', text)}
                 placeholder="Enter email address"
+                placeholderTextColor="#8F939E"
                 keyboardType="email-address"
                 autoCapitalize="none"
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  // Pre-scroll to end when moving to last field
+                  if (scrollViewRef?.current) {
+                    scrollViewRef.current.scrollToEnd({animated: true});
+                  }
+                  setTimeout(() => {
+                    handleSubmitEditing(5, 6, 'next');
+                  }, 100);
+                }}
+                onFocus={() => handleInputFocus(5)}
               />
             </View>
 
             {/* Website */}
-            <View style={styles.inputGroup}>
+            <View 
+              style={styles.inputGroup}
+              ref={getContainerRef(6)}
+              onLayout={e => handleContainerLayout(6, e)}>
               <Text style={styles.label}>Website</Text>
               <TextInput
+                ref={getInputRef(6)}
                 style={styles.textInput}
                 value={formData.website}
                 onChangeText={text => updateFormData('website', text)}
                 placeholder="Enter website URL"
+                placeholderTextColor="#8F939E"
                 autoCapitalize="none"
+                returnKeyType="done"
+                blurOnSubmit={true}
+                onSubmitEditing={() => handleSubmitEditing(6, null, 'done')}
+                onFocus={() => {
+                  // For last field, scroll to end to ensure visibility
+                  setTimeout(() => {
+                    if (scrollViewRef?.current) {
+                      scrollViewRef.current.scrollToEnd({animated: true});
+                    }
+                  }, 300);
+                  handleInputFocus(6);
+                }}
               />
             </View>
+
+            {/* Bottom spacer for iOS keyboard */}
+            {isKeyboardVisible && Platform.OS === 'ios' && (
+              <View style={{height: 20}} />
+            )}
           </View>
         </ScrollView>
       </View>
@@ -472,7 +605,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 14,
     color: '#111827',
     backgroundColor: '#FFFFFF',
@@ -495,6 +628,9 @@ const styles = StyleSheet.create({
   dropdownText: {
     fontSize: 14,
     color: '#111827',
+  },
+  placeholderText: {
+    color: '#8F939E',
   },
   dropdownOptions: {
     backgroundColor: Colors.white,

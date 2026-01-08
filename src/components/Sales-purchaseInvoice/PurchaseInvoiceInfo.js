@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -15,6 +15,7 @@ import AddVendorModal from './VendorModal';
 import ToolTip from './ToolTip';
 import CustomCalendarnew from '../orders/Calender';
 import { peopleList } from '../../utils/Constants';
+import SearchCustomer from '../common/SearchCustomer';
  
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -25,10 +26,9 @@ const ledgerOptions = [
 ];
  
  
-const PurchaseInvoiceInfo = () => {
+const PurchaseInvoiceInfo = ({scrollViewRef}) => {
   const navigation = useNavigation();
   const [ledger, setLedger] = useState('');
-  const [selectedVendor, setSelectedVendor] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [scannedBarcode, setScannedBarcode] = useState('');
   const [invoiceNumber, setInvoiceNumber] = useState('');
@@ -38,11 +38,15 @@ const PurchaseInvoiceInfo = () => {
   const [dateValues, setDateValues] = useState({
     order: null,
   });
-  const [searchQuery, setSearchQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+
+  // Refs for input navigation
+  const vendorInputRef = useRef(null);
+  const referenceNumberInputRef = useRef(null);
+
+  const handleVendorSelect = vendor => {
+    console.log('Selected vendor:', vendor);
+  };
  
   const todayPlaceholder = new Date().toLocaleDateString();
   const handleDatePress = fieldKey => {
@@ -148,67 +152,19 @@ const PurchaseInvoiceInfo = () => {
  
       </View>
  
-      {/* Search People */}
-      <View style={{marginTop: 12}}>
-        <Text style={styles.label}>Vendor Selection</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={{marginRight: 8}}
-          />
- 
-          <TextInput
-            value={selectedVendor || searchQuery}
-            onChangeText={text => {
-              setSearchQuery(text);
-              setSelectedVendor('');
-            }}
-            placeholder="Search Vendor"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
- 
-          <View
-            style={{
-              width: 1,
-              height: 20,
-              backgroundColor: '#ccc',
-              marginRight: 8,
-            }}
-          />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon
-              name="add-outline"
-              size={24}
-              color="#8F939E"
-              style={{marginRight: 8}}
-            />
-          </TouchableOpacity>
-        </View>
- 
-        {searchQuery.trim().length > 1 ? (
-          filteredPeople.length > 0 ? (
-            <TouchableOpacity
-              style={styles.resultItem}
-              onPress={() => {
-                setSelectedVendor(filteredPeople[0]);
-                setSearchQuery('');
-              }}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={{marginRight: 8}}
-              />
-              <Text style={styles.resultText}>{filteredPeople[0]}</Text>
-            </TouchableOpacity>
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          )
-        ) : null}
-      </View>
+      {/* Vendor Selection */}
+      <SearchCustomer
+        label="Vendor Selection"
+        peopleList={peopleList}
+        onCustomerSelect={handleVendorSelect}
+        vendorModalHeader="Add New Vendor"
+        enableAddCustomer={true}
+        showShippingAddress={true}
+        scrollViewRef={scrollViewRef}
+        inputRef={vendorInputRef}
+        nextInputRef={referenceNumberInputRef}
+        returnKeyType="next"
+      />
  
       {showCalendar && (
         <CustomCalendarnew
@@ -229,11 +185,13 @@ const PurchaseInvoiceInfo = () => {
       <View style={{marginTop: 12}}>
         <Text style={styles.label}>Purchase Reference Number</Text>
         <TextInput
+          ref={referenceNumberInputRef}
           value={referenceNumber}
           onChangeText={setReferenceNumber}
           placeholder="e.g. PRN-001"
           placeholderTextColor={'#8F939E'}
           style={styles.input}
+          returnKeyType="done"
         />
       </View>
     </View>
@@ -311,40 +269,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderColor: Colors.border,
     borderWidth: 1,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-    marginTop: 6,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  resultText: {
-    fontSize: 14,
-    color: '#333',
-  },
-  noResult: {
-    marginTop: 10,
-    textAlign: 'center',
-    color: '#999',
-    fontStyle: 'italic',
   },
   dateInputBox: {
     flexDirection: 'row',

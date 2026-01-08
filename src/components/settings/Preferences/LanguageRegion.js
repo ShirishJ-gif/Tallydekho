@@ -170,7 +170,12 @@ const LanguageRegion = () => {
               <Text style={styles.settingLabel}>Language</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() => setShowLanguageDropdown(!showLanguageDropdown)}>
+                onPress={() => {
+                  setShowLanguageDropdown(!showLanguageDropdown);
+                  setShowCountryDropdown(false);
+                  setShowTimeZoneDropdown(false);
+                  setShowFirstDayDropdown(false);
+                }}>
                 <Text style={styles.dropdownText}>{formData.language}</Text>
                 <Icon
                   name={showLanguageDropdown ? 'chevron-up' : 'chevron-down'}
@@ -218,7 +223,12 @@ const LanguageRegion = () => {
               <Text style={styles.settingLabel}>Country</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() => setShowCountryDropdown(!showCountryDropdown)}>
+                onPress={() => {
+                  setShowCountryDropdown(!showCountryDropdown);
+                  setShowLanguageDropdown(false);
+                  setShowTimeZoneDropdown(false);
+                  setShowFirstDayDropdown(false);
+                }}>
                 <Text style={styles.dropdownText}>{formData.country}</Text>
                 <Icon
                   name={showCountryDropdown ? 'chevron-up' : 'chevron-down'}
@@ -265,7 +275,12 @@ const LanguageRegion = () => {
               <Text style={styles.settingLabel}>Time Zone</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() => setShowTimeZoneDropdown(!showTimeZoneDropdown)}>
+                onPress={() => {
+                  setShowTimeZoneDropdown(!showTimeZoneDropdown);
+                  setShowLanguageDropdown(false);
+                  setShowCountryDropdown(false);
+                  setShowFirstDayDropdown(false);
+                }}>
                 <Text style={styles.dropdownText}>{formData.timeZone}</Text>
                 <Icon
                   name={showTimeZoneDropdown ? 'chevron-up' : 'chevron-down'}
@@ -313,7 +328,12 @@ const LanguageRegion = () => {
               <Text style={styles.settingLabel}>First Day of Week</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() => setShowFirstDayDropdown(!showFirstDayDropdown)}>
+                onPress={() => {
+                  setShowFirstDayDropdown(!showFirstDayDropdown);
+                  setShowLanguageDropdown(false);
+                  setShowCountryDropdown(false);
+                  setShowTimeZoneDropdown(false);
+                }}>
                 <Text style={styles.dropdownText}>
                   {formData.firstDayOfWeek}
                 </Text>

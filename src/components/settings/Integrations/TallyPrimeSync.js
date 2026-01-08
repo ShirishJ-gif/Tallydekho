@@ -151,7 +151,7 @@ const TallyERPSync = () => {
   };
 
   const handleKeyPressWrapper = (e, index) => {
-    handleKeyPress(e, index, code, inputRefs);
+    handleKeyPress(e, index, code, setCode, inputRefs);
   };
 
   const handleCancelPairingWrapper = () => {

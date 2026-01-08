@@ -15,31 +15,25 @@ import {TextSemibold} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
-import ShareNew from '../../../../assets/icons/sharenew';
+// import ShareNew from '../../../../assets/icons/sharenew';
+import {useAuth} from '../../../../hooks/useAuth';
 
 const {width} = Dimensions.get('window');
 
 const GSTScreen = () => {
   const navigation = useNavigation();
+  const {selectedFY} = useAuth(); 
   const [selectedTab, setSelectedTab] = useState('GSTR-1');
-  const [selectedItems, setSelectedItems] = useState([]); // 👈 track selected cards
+  const [selectedItems, setSelectedItems] = useState([]);
   
-  // Dropdown states
-  const [showFYDropdown, setShowFYDropdown] = useState(false);
+  // Dropdown states - FY dropdown is now locked
   const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
-  const [selectedFY, setSelectedFY] = useState('FY 2025-26');
   const [selectedPeriod, setSelectedPeriod] = useState('Period');
 
   // Dropdown options
-  const fyOptions = ['FY 2024-25', 'FY 2025-26', 'FY 2026-27'];
   const periodOptions = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
 
-  // Handlers
-  const handleFYSelect = (fy) => {
-    setSelectedFY(fy);
-    setShowFYDropdown(false);
-  };
-
+  // Handler
   const handlePeriodSelect = (period) => {
     setSelectedPeriod(period);
     setShowPeriodDropdown(false);
@@ -204,8 +198,8 @@ const GSTScreen = () => {
       <Header
         title={'GST'}
         leftIcon={'chevron-left'}
-        rightIcon={ShareNew}
-        rightIconColor="#111"
+        // rightIcon={ShareNew}
+        // rightIconColor="#111"
       />
 
       <View style={styles.container}>
@@ -215,33 +209,11 @@ const GSTScreen = () => {
           {/* Filters */}
           <View style={styles.filtersContainer}>
             <View style={styles.filterItemContainer}>
-              <TouchableOpacity
-                style={styles.filterDropdown}
-                onPress={() => setShowFYDropdown(!showFYDropdown)}>
-                <Text style={styles.filterText}>{selectedFY}</Text>
-                <Feather name={showFYDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
-              </TouchableOpacity>
-
-              {showFYDropdown && (
-                <View style={styles.dropdownContainer}>
-                  {fyOptions.map((option, index) => (
-                    <TouchableOpacity
-                      key={option}
-                      style={[
-                        styles.dropdownItem,
-                        index === fyOptions.length - 1 && styles.lastDropdownItem,
-                      ]}
-                      onPress={() => handleFYSelect(option)}>
-                      <Text style={[
-                        styles.dropdownText,
-                        selectedFY === option && styles.dropdownTextSelected,
-                      ]}>
-                        {option}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+              {/* Read-only FY display - locked to Dashboard selection */}
+              <View style={[styles.filterDropdown, styles.lockedDropdown]}>
+                <Feather name="calendar" size={16} color="#9CA3AF" style={{marginRight: 1}} />
+                <Text style={styles.filterText}>FY {selectedFY?.name || '2025-26'}</Text>
+              </View>
             </View>
 
             <View style={styles.filterItemContainer}>
@@ -321,10 +293,13 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     gap: 6,
   },
+  lockedDropdown: {
+    backgroundColor: '#fff',
+  },
   filterText: {
-    fontSize: 12,
-    color: '#6F7C97',
-    fontWeight: '400',
+    fontSize: 14,
+    color: '#374151',
+    fontWeight: '500',
   },
   dropdownContainer: {
     position: 'absolute',
@@ -427,7 +402,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   tabText: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#6B7280',
     fontWeight: '500',
   },

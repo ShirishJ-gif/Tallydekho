@@ -22,6 +22,7 @@ import CustomSwitch from '../../common/CustomSwitch';
 import biometricService from '../../../services/security/biometricService';
 import passkeyService from '../../../services/security/passkeyService';
 import screenLockService from '../../../services/security/screenLockService';
+import ReactNativeBiometrics from 'react-native-biometrics';
 
 const Profile = () => {
   const navigation = useNavigation();
@@ -50,9 +51,27 @@ const Profile = () => {
   }, []);
 
   const checkBiometricAvailability = async () => {
-    const {available, type} = await biometricService.isAvailable();
-    setBiometricAvailable(available);
-    setBiometricType(type);
+    try {
+      const {available, type} = await biometricService.isAvailable();
+      // For iOS: always show (don't hide anything)
+      // For Android: only show if biometric is available
+      if (Platform.OS === 'ios') {
+        setBiometricAvailable(true);
+        setBiometricType(type);
+      } else {
+        // Android: only show if biometric is available
+        setBiometricAvailable(available && type !== null);
+        setBiometricType(type);
+      }
+    } catch (error) {
+      console.log('Error checking biometric availability:', error);
+      if (Platform.OS === 'ios') {
+        setBiometricAvailable(true);
+      } else {
+        setBiometricAvailable(false);
+      }
+      setBiometricType(null);
+    }
   };
 
   const loadProfileData = async () => {
@@ -436,6 +455,12 @@ const Profile = () => {
                     onPress={handleEditPhone}
                     style={styles.editButton}>
                     <Text style={styles.editText}>Edit</Text>
+                    <Icon
+                      name="chevron-right"
+                      size={18}
+                      color="#8F939E"
+                      style={styles.chevronIcon}
+                    />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -462,42 +487,54 @@ const Profile = () => {
                     onPress={handleEditEmail}
                     style={styles.editButton}>
                     <Text style={styles.editText}>Edit</Text>
+                    <Icon
+                      name="chevron-right"
+                      size={18}
+                      color="#8F939E"
+                      style={styles.chevronIcon}
+                    />
                   </TouchableOpacity>
                 </View>
               </View>
             </View>
-            <View style={styles.settingRow}>
-              <View style={styles.settingLabelContainer}>
-                <Text style={styles.settingLabel}>Biometric & screen lock</Text>
-                {biometricAvailable && (
-                  <Text style={styles.settingSubLabel}>
-                    ({biometricService.getBiometricTypeName(biometricType)})
-                  </Text>
-                )}
-              </View>
-              <CustomSwitch
-                value={biometricEnabled}
-                onValueChange={handleBiometricToggle}
-                disabled={!biometricAvailable}
-              />
-            </View>
+            
+            {/* Only show biometric and passkey options if device supports them */}
+            {/* For iOS: always show (don't hide anything), for Android: only if available */}
+            {biometricAvailable && (
+              <>
+                <View style={styles.settingRow}>
+                  <View style={styles.settingLabelContainer}>
+                    <Text style={styles.settingLabel}>Biometric & screen lock</Text>
+                    {biometricType && (
+                      <Text style={styles.settingSubLabel}>
+                        ({biometricService.getBiometricTypeName(biometricType)})
+                      </Text>
+                    )}
+                  </View>
+                  <CustomSwitch
+                    value={biometricEnabled}
+                    onValueChange={handleBiometricToggle}
+                  />
+                </View>
 
-            <View style={styles.settingRow}>
-              <Text style={styles.settingLabel}>PassKey (2FA)</Text>
-              <CustomSwitch
-                value={passkeyEnabled}
-                onValueChange={value => {
-                  handlePasskeyToggle(value);
-                  // Save passkey setting immediately
-                  AsyncStorage.setItem(
-                    'profile_passkeyEnabled',
-                    value.toString(),
-                  ).catch(error => {
-                    console.log('Error saving passkey setting:', error);
-                  });
-                }}
-              />
-            </View>
+                <View style={styles.settingRow}>
+                  <Text style={styles.settingLabel}>PassKey (2FA)</Text>
+                  <CustomSwitch
+                    value={passkeyEnabled}
+                    onValueChange={value => {
+                      handlePasskeyToggle(value);
+                      // Save passkey setting immediately
+                      AsyncStorage.setItem(
+                        'profile_passkeyEnabled',
+                        value.toString(),
+                      ).catch(error => {
+                        console.log('Error saving passkey setting:', error);
+                      });
+                    }}
+                  />
+                </View>
+              </>
+            )}
           </View>
         </View>
 
@@ -510,6 +547,7 @@ const Profile = () => {
           emailText={phoneNumber}
           primaryButtonText="Delete Account"
           primaryButtonColor="#EF4444"
+          keepButtonStyleEnabled={true}
           onPrimaryPress={otp => {
             console.log('Delete account with OTP:', otp);
             setShowDeleteModal(false);
@@ -664,11 +702,16 @@ const styles = StyleSheet.create({
   },
   editButton: {
     marginLeft: 'auto',
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   editText: {
     fontSize: 14,
     color: '#8F939E',
     fontWeight: '500',
+  },
+  chevronIcon: {
+    marginLeft: 4,
   },
   settingRow: {
     flexDirection: 'row',

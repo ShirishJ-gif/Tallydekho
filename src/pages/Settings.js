@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,13 +8,14 @@ import {
   Image,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import Header from '../components/common/Header';
 import Colors from '../utils/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {navigateNext} from '../navigation/FlowController';
+import { navigateNext } from '../navigation/FlowController';
 import wsService from '../services/websocket/websocketService';
-import {clearSession} from '../utils/sessionManager';
+import { clearSession } from '../utils/sessionManager';
+import { Icons } from '../utils/Icons';
 
 
 const SettingsScreen = () => {
@@ -25,19 +26,19 @@ const SettingsScreen = () => {
     {
       id: 'account',
       title: 'Account & Organizations',
-      icon: 'user',
+      icon: Icons.Account,
       subOptions: [
-        {id: '1', name: 'Profile', icon: 'user', screen: 'profile'},
+        { id: '1', name: 'Profile', icon: Icons.Profile, screen: 'profile' },
         {
           id: '2',
           name: 'Company Information',
-          icon: 'home',
+          icon: Icons.CompanyInformation,
           screen: 'companyInformation',
         },
         {
           id: '3',
           name: 'License',
-          icon: 'key',
+          icon: Icons.License,
           screen: 'license',
           // screen: 'scanner',
         },
@@ -46,24 +47,24 @@ const SettingsScreen = () => {
     {
       id: 'preferences',
       title: 'Preferences',
-      icon: 'settings',
+      icon: Icons.Preferences,
       subOptions: [
         {
           id: '5',
           name: 'Language & Region',
-          icon: 'globe',
+          icon: Icons.Language,
           screen: 'languageRegion',
         },
         {
           id: '6',
           name: 'Currency & Number Format',
-          icon: 'dollar-sign',
+          icon: Icons.Currency,
           screen: 'currencyNumberFormat',
         },
         {
           id: '7',
           name: 'Voucher Configuration',
-          icon: 'file-text',
+          icon: Icons.Voucher,
           screen: 'VoucherConfig',
         },
       ],
@@ -71,30 +72,30 @@ const SettingsScreen = () => {
     {
       id: 'notifications',
       title: 'Notifications',
-      icon: 'bell',
+      icon: Icons.Notification,
       subOptions: [
         {
           id: '9',
           name: 'Channels & Quiet Hours',
-          icon: 'smartphone',
+          icon: Icons.QuietHours,
           screen: 'NotificationChannels',
         },
         {
           id: '10',
           name: 'Low Stock & Expiry Alerts',
-          icon: 'alert-triangle',
+          icon: Icons.ExpiryAlert,
           screen: 'StockAlerts',
         },
         {
           id: '11',
           name: 'Compliance Reminders',
-          icon: 'check-circle',
+          icon: Icons.ComplianceReminder,
           screen: 'ComplianceReminders',
         },
         {
           id: '12',
           name: 'Payment Reminder',
-          icon: 'clock',
+          icon: Icons.PaymentReminder,
           screen: 'PaymentReminders',
         },
       ],
@@ -102,30 +103,30 @@ const SettingsScreen = () => {
     {
       id: 'integrations',
       title: 'Integrations',
-      icon: 'link',
+      icon: Icons.Integration,
       subOptions: [
         {
           id: '13',
           name: 'Tally Prime Sync',
-          icon: 'refresh-cw',
+          icon: Icons.TallyerpSync,
           screen: 'tallyerp',
         },
         {
           id: '14',
           name: 'Bank Feeds',
-          icon: 'credit-card',
+          icon: Icons.BankFeeds,
           screen: 'BankFeeds',
         },
         {
           id: '15',
           name: 'E-way Bill',
-          icon: 'truck',
+          icon: Icons.EwayBill2,
           screen: 'eWayBill',
         },
         {
           id: '16',
           name: 'E-invoicing',
-          icon: 'file-text',
+          icon: Icons.EInvoicing2,
           screen: 'EInvoice',
         },
       ],
@@ -133,21 +134,21 @@ const SettingsScreen = () => {
     {
       id: 'contact',
       title: 'Contact & Information',
-      icon: 'mail',
+      icon: Icons.Contact,
       subOptions: [
         {
           id: '17',
           name: 'About & Versions',
-          icon: 'info',
+          icon: Icons.Version,
           screen: 'AboutVersions',
         },
         {
           id: '18',
           name: 'Data Security',
-          icon: 'shield',
+          icon: Icons.Security,
           screen: 'DataSecurity',
         },
-        {id: '19', name: 'Support', icon: 'headphones', screen: 'Support'},
+        { id: '19', name: 'Support', icon: Icons.Support, screen: 'Support' },
       ],
     },
   ];
@@ -165,26 +166,41 @@ const SettingsScreen = () => {
     });
   };
 
- const handleNavigation = screenName => {
-   if (screenName) {
-     navigation.navigate(screenName);
-   } else {
-     console.warn('No screen defined for this option');
-   }
- };
+  const handleNavigation = screenName => {
+    if (screenName) {
+      navigation.navigate(screenName);
+    } else {
+      console.warn('No screen defined for this option');
+    }
+  };
 
   const handleLogout = async () => {
     try {
       // Disconnect WebSocket and notify server that this was a manual logout
-      wsService.disconnect({reason: 'manual'});
-      
+      wsService.disconnect({ reason: 'manual' });
+
       // Clear session
       await clearSession();
       await AsyncStorage.setItem('loggedOut', 'true');
       await navigateNext(navigation, 'LOGOUT');
     } catch (e) {
-      navigation.replace('login');
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'login' }],
+      });
     }
+  };
+
+  // Helper function to render icon (supports both SVG and string icon names)
+  const renderIcon = (icon, size = 20, color = "#8797C3") => {
+    // Check if icon is an SVG component (has a render method or is a function/component)
+    if (typeof icon === 'function' || (icon && typeof icon !== 'string')) {
+      // It's an SVG component, render it directly
+      const SvgIcon = icon;
+      return <SvgIcon width={size} height={size} />;
+    }
+    // It's a string icon name, use Feather icon
+    return <Icon name={icon} size={size} color={color} />;
   };
 
   const renderSectionHeader = section => (
@@ -194,7 +210,7 @@ const SettingsScreen = () => {
       activeOpacity={0.7}>
       <View style={styles.sectionLeft}>
         <View style={styles.iconContainer}>
-          <Icon name={section.icon} size={20} color="#6F7C97" />
+          {renderIcon(section.icon)}
         </View>
         <Text style={styles.sectionTitle}>{section.title}</Text>
       </View>
@@ -217,7 +233,7 @@ const SettingsScreen = () => {
       activeOpacity={0.7}>
       <View style={styles.subOptionLeft}>
         <View style={styles.subOptionIcon}>
-          <Icon name={option.icon} size={16} color="#6F7C97" />
+          {renderIcon(option.icon, 16)}
         </View>
         <Text style={styles.subOptionText}>{option.name}</Text>
       </View>
@@ -259,7 +275,7 @@ const SettingsScreen = () => {
           <View style={styles.flagContainer}>
             <Image
               source={require('../assets/Flag.png')}
-              style={{height: 25, width: 40, borderRadius: 3}}
+              style={{ height: 25, width: 40, borderRadius: 3 }}
             />
             {/* <Flag width={70} height={45} /> */}
           </View>
@@ -267,7 +283,7 @@ const SettingsScreen = () => {
           <View style={styles.dividerContainer}>
             <View style={styles.dividerLine} />
             <Text style={styles.madeInIndiaText}>
-              Made in <Text style={{fontWeight: 800}}>India</Text> with Love
+              Made in <Text style={{ fontWeight: 800 }}>India</Text> with Love
             </Text>
             <View style={styles.dividerLine} />
           </View>
@@ -403,6 +419,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#FCA5A5',
+    marginBottom: 10
   },
   logoutText: {
     fontSize: 14,

@@ -5,15 +5,12 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  StatusBar,
-  Modal,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
 import {TextSemibold} from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
-import {Calendar} from 'react-native-calendars';
 
 const Financial = () => {
   const navigation = useNavigation();
@@ -24,27 +21,12 @@ const Financial = () => {
   });
 
   const [selectedTab, setSelectedTab] = useState('Liability');
-  const [showCalendar, setShowCalendar] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(
-    new Date().toISOString().split('T')[0],
-  );
 
   const toggleSection = section => {
     setExpandedSections(prev => ({
       ...prev,
       [section]: !prev[section],
     }));
-  };
-
-  const handleDateSelect = day => {
-    setSelectedDate(day.dateString);
-    setShowCalendar(false);
-    // You can add logic here to filter financial data based on selected date
-    console.log('Selected date:', day.dateString);
-  };
-
-  const openCalendar = () => {
-    setShowCalendar(true);
   };
 
   // Style combinations for cleaner code
@@ -337,11 +319,8 @@ const Financial = () => {
         title={'Financial'}
         leftIcon={'chevron-left'}
         onLeftPress={() => navigation.goBack()}
-        rightIcon={'calendar'}
-        onRightPress={openCalendar}
       />
       <View style={styles.container}>
-        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}
@@ -357,55 +336,6 @@ const Financial = () => {
           </View>
         </ScrollView>
       </View>
-
-      {/* Calendar Modal */}
-      <Modal
-        transparent
-        visible={showCalendar}
-        animationType="slide"
-        onRequestClose={() => setShowCalendar(false)}>
-        <View style={styles.modalOverlay}>
-          <View style={styles.calendarContainer}>
-            <View style={styles.calendarHeader}>
-              <Text style={styles.calendarTitle}>Select Date</Text>
-              <TouchableOpacity
-                onPress={() => setShowCalendar(false)}
-                style={styles.closeButton}>
-                <Ionicons name="close" size={24} color="#666" />
-              </TouchableOpacity>
-            </View>
-
-            <Calendar
-              current={selectedDate}
-              onDayPress={handleDateSelect}
-              markedDates={{
-                [selectedDate]: {
-                  selected: true,
-                  selectedColor: '#16C47F',
-                  selectedTextColor: 'white',
-                },
-              }}
-              theme={{
-                backgroundColor: Colors.white,
-                calendarBackground: Colors.white,
-                textSectionTitleColor: '#8F939E',
-                todayTextColor: '#16C47F',
-                dayTextColor: '#494D58',
-                textDisabledColor: '#E5E7EB',
-                dotColor: '#16C47F',
-                selectedDayBackgroundColor: '#16C47F',
-                selectedDayTextColor: 'white',
-                arrowColor: '#16C47F',
-                monthTextColor: '#111827',
-                indicatorColor: '#16C47F',
-                textDayFontWeight: '500',
-                textMonthFontWeight: '600',
-                textDayHeaderFontWeight: '500',
-              }}
-            />
-          </View>
-        </View>
-      </Modal>
     </>
   );
 };
@@ -568,48 +498,7 @@ const styles = StyleSheet.create({
   },
   currentPeriodColumn: {
     flex: 0, // Takes less space
-  },
-  // Calendar Modal Styles
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  calendarContainer: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    padding: 16,
-    width: '90%',
-    maxWidth: 400,
-    elevation: 10,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-  },
-  calendarHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  calendarTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#111827',
-  },
-  closeButton: {
-    padding: 4,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-  },
+  },  
 });
 
 export default Financial;

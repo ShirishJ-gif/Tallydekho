@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,14 +8,16 @@ import {
   Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {useNavigation} from '@react-navigation/native';
-import {SwipeRow} from 'react-native-swipe-list-view';
+import { useNavigation } from '@react-navigation/native';
+import { SwipeRow } from 'react-native-swipe-list-view';
 import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import LinearGradient from 'react-native-linear-gradient';
 import CustomBottomButton from '../../common/BottomButton';
 import EditBankModal from './Components/EditBankModal';
 import AddBankModal from './Components/AddBankModal';
+import CustomAnimatedModal from '../../common/CustomAnimatedModal';
+import { Icons } from '../../../utils/Icons';
 
 const BankFeeds = () => {
   const navigation = useNavigation();
@@ -24,6 +26,8 @@ const BankFeeds = () => {
   const [isEditModalVisible, setIsEditModalVisible] = useState(false);
   const [selectedAccount, setSelectedAccount] = useState(null);
   const [isAddBankModalVisible, setIsAddBankModalVisible] = useState(false);
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [accountToDelete, setAccountToDelete] = useState(null);
   const [bankAccounts, setBankAccounts] = useState([
     {
       id: 1,
@@ -66,6 +70,9 @@ const BankFeeds = () => {
   const handleEdit = accountId => {
     setSelectedAccount(bankAccounts.find(acc => acc.id === accountId));
     setIsEditModalVisible(true);
+    // Reset delete modal state when opening edit modal
+    setIsDeleteModalVisible(false);
+    setAccountToDelete(null);
 
     if (rowRefs.current[accountId]) {
       rowRefs.current[accountId].closeRow();
@@ -92,7 +99,25 @@ const BankFeeds = () => {
       prevAccounts.filter(acc => acc.id !== accountToDelete.id),
     );
     setIsEditModalVisible(false);
+    setIsDeleteModalVisible(false);
     setSelectedAccount(null);
+    setAccountToDelete(null);
+  };
+
+  const handleDeleteClick = (account) => {
+    // Close edit modal first
+    setIsEditModalVisible(false);
+    setSelectedAccount(null);
+    // Set account to delete and open delete modal after delay
+    setAccountToDelete(account);
+    setTimeout(() => {
+      setIsDeleteModalVisible(true);
+    }, 500);
+  };
+
+  const handleCancelDelete = () => {
+    setIsDeleteModalVisible(false);
+    setAccountToDelete(null);
   };
 
   const renderBankCard = (account, index) => (
@@ -103,7 +128,7 @@ const BankFeeds = () => {
       ref={ref => {
         if (ref) rowRefs.current[account.id] = ref;
       }}
-      style={{overflow: 'hidden'}}   // FIX for iOS row spacing
+      style={{ overflow: 'hidden' }}   // FIX for iOS row spacing
       onRowOpen={() => {
         if (
           openRowKey &&
@@ -117,14 +142,14 @@ const BankFeeds = () => {
       onRowClose={() => {
         if (openRowKey === account.id) setOpenRowKey(null);
       }}>
-      
+
       {/* Hidden row */}
       <View style={styles.rowBack}>
         <TouchableOpacity
           style={styles.editActionContainer}
           onPress={() => handleEdit(account.id)}>
           <View style={styles.editIconContainer}>
-            <Ionicons name="create-outline" size={20} color="#6B7280" />
+            <Icons.Pencil height={18} width={18} />
           </View>
           <Text style={styles.editActionText}>Edit Detail</Text>
         </TouchableOpacity>
@@ -135,9 +160,9 @@ const BankFeeds = () => {
         <LinearGradient
           colors={account.gradientColors}
           style={styles.bankCard}
-          start={{x: 0, y: 0}}
-          end={{x: 1, y: 1}}>
-          
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}>
+
           <View style={styles.cardContent}>
             <View style={styles.cardHeader}>
               <View style={styles.bankLabelContainer}>
@@ -209,6 +234,7 @@ const BankFeeds = () => {
         bankAccount={selectedAccount}
         onSave={handleSaveAccount}
         onDelete={handleDeleteAccount}
+        onDeleteClick={handleDeleteClick}
       />
 
       <AddBankModal
@@ -216,6 +242,46 @@ const BankFeeds = () => {
         onClose={() => setIsAddBankModalVisible(false)}
         onSave={handleSaveNewBank}
       />
+
+      {/* Delete Confirmation Modal */}
+      <CustomAnimatedModal
+        visible={isDeleteModalVisible}
+        onClose={handleCancelDelete}
+        showCloseButton={false}
+        statusBarTranslucent={true}>
+        <View style={styles.deleteModalContainer}>
+          {/* Icon */}
+          <View style={styles.deleteIconContainer}>
+            <Ionicons name="trash" size={32} color="#EF4444" />
+          </View>
+
+          {/* Title */}
+          <Text style={styles.deleteModalTitle}>Delete Bank Account</Text>
+
+          {/* Message */}
+
+          <Text style={styles.deleteModalMessage}>
+            Are you sure you want to delete this bank account? This action
+            will permanently remove the account and its related transaction
+            history from the system.
+          </Text>
+
+          {/* Action Buttons */}
+          <View style={styles.deleteButtonContainer}>
+            <TouchableOpacity
+              style={styles.deleteConfirmButton}
+              onPress={() => accountToDelete && handleDeleteAccount(accountToDelete)}>
+              <Text style={styles.deleteConfirmButtonText}>Delete</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.deleteCancelButton}
+              onPress={handleCancelDelete}>
+              <Text style={styles.deleteCancelButtonText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </CustomAnimatedModal>
     </>
   );
 };
@@ -231,32 +297,25 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: 12,
     paddingBottom: 20,
-   
   },
-
   /* FIXED — only this controls spacing */
   cardContainer: {
-   
   },
-
   bankCard: {
-    marginTop:10,
+    marginTop: 10,
     borderRadius: 16,
     padding: 12,
     height: 160,   // unified height for iOS & Android
   },
-
   cardContent: {
     flex: 1,
     justifyContent: 'space-between',
   },
-
   bankLabelContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-
   bankLabel: {
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -266,14 +325,12 @@ const styles = StyleSheet.create({
     includeFontPadding: false,    // FIX for iOS
     textAlignVertical: 'center',
   },
-
   separator: {
     width: 4,
     height: 4,
     borderRadius: 2,
     backgroundColor: 'rgba(255,255,255,0.8)',
   },
-
   accountNumber: {
     fontSize: 14,
     fontWeight: '600',
@@ -281,7 +338,6 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
     textAlignVertical: 'center',
   },
-
   identifier: {
     fontSize: 13,
     fontWeight: '500',
@@ -289,14 +345,12 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     includeFontPadding: false,
   },
-
   branch: {
     fontSize: 13,
     fontWeight: '500',
     color: 'rgba(255,255,255,0.9)',
     includeFontPadding: false,
   },
-
   accountType: {
     fontSize: 13,
     fontWeight: '600',
@@ -304,16 +358,13 @@ const styles = StyleSheet.create({
     marginRight: Platform.OS === 'ios' ? 24 : 0,
     borderRadius: 12,
     includeFontPadding: false,
-
   },
-
   bottomSection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: Platform.OS === 'ios' ? 20 : 0
   },
-
   rowBack: {
     flex: 1,
     flexDirection: 'row',
@@ -322,9 +373,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F5FA',
     borderRadius: 16,
     paddingRight: 8,
-    marginTop:10
+    marginTop: 10
   },
-
   editActionContainer: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -332,13 +382,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-
   editActionText: {
     fontSize: 12,
     fontWeight: '600',
     color: '#6B7280',
   },
-
   editIconContainer: {
     width: 40,
     height: 40,
@@ -346,6 +394,59 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#E5E7EB',
+  },
+  deleteModalContainer: {
+    borderRadius: 16,
+    width: '100%',
+  },
+  deleteIconContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    padding: 8,
+    marginBottom: 12,
+    alignSelf: 'flex-start',
+  },
+  deleteModalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 12,
+    textAlign: 'left',
+  },
+  deleteModalMessage: {
+    fontSize: 12,
+    color: '#8F939E',
+    textAlign: 'left',
+    marginBottom: 20,
+    paddingBottom: 2
+  },
+  deleteButtonContainer: {
+    flexDirection: 'column',
+    gap: 10,
+  },
+  deleteConfirmButton: {
+    width: '100%',
+    backgroundColor: '#EF4444',
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  deleteConfirmButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  deleteCancelButton: {
+    width: '100%',
+    backgroundColor: '#E5E7EB',
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  deleteCancelButtonText: {
+    color: '#374151',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

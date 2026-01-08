@@ -23,15 +23,15 @@ const SalesRegister = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedInvoices, setSelectedInvoices] = useState([]);
 
-  // Mock data for sales invoices with full date information
+  // Mock data for sales invoices with full date information (includes dates from Nov 2025 to Jan 2026)
   const salesInvoices = [
     {
       id: 1,
       status: 'Paid',
       reference: 'INV-30975',
       customer: 'ABC Traders',
-      date: '10 Jul',
-      fullDate: '10/07/2025', // DD/MM/YYYY format for display
+      date: '1 Jan',
+      fullDate: '01/01/2026', // DD/MM/YYYY format for display
       time: '09:00 AM',
       amount: '₹42,500',
       isPaid: true,
@@ -42,8 +42,8 @@ const SalesRegister = () => {
       status: 'Unpaid',
       reference: 'INV-30976',
       customer: 'PQR Exports',
-      date: '11 Jul',
-      fullDate: '11/07/2025',
+      date: '31 Dec',
+      fullDate: '31/12/2025',
       time: '08:30 AM',
       amount: '₹38,200',
       isPaid: false,
@@ -54,8 +54,8 @@ const SalesRegister = () => {
       status: 'Paid',
       reference: 'INV-30977',
       customer: 'XYZ Retail',
-      date: '12 Jul',
-      fullDate: '12/07/2025',
+      date: '30 Dec',
+      fullDate: '30/12/2025',
       time: '08:00 AM',
       amount: '₹55,800',
       isPaid: true,
@@ -66,8 +66,8 @@ const SalesRegister = () => {
       status: 'Unpaid',
       reference: 'INV-30978',
       customer: 'LMN Industries',
-      date: '13 Jul',
-      fullDate: '13/07/2025',
+      date: '15 Dec',
+      fullDate: '15/12/2025',
       time: '07:30 PM',
       amount: '₹28,900',
       isPaid: false,
@@ -78,8 +78,8 @@ const SalesRegister = () => {
       status: 'Paid',
       reference: 'INV-30979',
       customer: 'DEF Corporation',
-      date: '14 Jul',
-      fullDate: '14/07/2025',
+      date: '10 Dec',
+      fullDate: '10/12/2025',
       time: '06:45 PM',
       amount: '₹67,300',
       isPaid: true,
@@ -90,8 +90,8 @@ const SalesRegister = () => {
       status: 'Unpaid',
       reference: 'INV-30980',
       customer: 'GHI Solutions',
-      date: '15 Jul',
-      fullDate: '15/07/2025',
+      date: '25 Nov',
+      fullDate: '25/11/2025',
       time: '05:15 PM',
       amount: '₹23,400',
       isPaid: false,

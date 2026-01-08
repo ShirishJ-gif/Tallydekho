@@ -66,78 +66,69 @@ const Payables = () => {
   ];
 
   // Mock data for recent payables with full date information
-  const allRecentPayables = [
-    {
-      id: 1,
-      name: 'Tech Solutions Ltd',
-      reference: 'PC-2578',
-      date: '8 Jul',
-      fullDate: '2024-07-08',
-      amount: '₹85,000',
+  const allRecentPayables = [{
+    id: 1,
+      name: 'ABC Traders',
+      reference: 'RC-1578',
+      date: '10 Nov',
+      fullDate: '2025-11-10',
+      amount: '₹54,000',
     },
     {
       id: 2,
-      name: 'Global Suppliers',
-      reference: 'PC-2579',
-      date: '10 Jul',
-      fullDate: '2024-07-10',
-      amount: '₹65,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1579',
+      date: '12 Dec',
+      fullDate: '2025-12-12',
+      amount: '₹54,000',
     },
     {
       id: 3,
-      name: 'Innovation Corp',
-      reference: 'PC-2580',
-      date: '12 Jul',
-      fullDate: '2024-07-12',
-      amount: '₹95,000',
+      name: 'ABC Traders',
+      reference: 'RC-1580',
+      date: '15 Dec',
+      fullDate: '2025-11-15',
+      amount: '₹54,000',
     },
     {
       id: 4,
-      name: 'Quality Imports',
-      reference: 'PC-2581',
-      date: '15 Jul',
-      fullDate: '2024-07-15',
-      amount: '₹75,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1581',
+      date: '18 Dec',
+      fullDate: '2025-12-18',
+      amount: '₹54,000',
     },
     {
       id: 5,
-      name: 'Smart Systems',
-      reference: 'PC-2582',
-      date: '18 Jul',
-      fullDate: '2024-07-18',
-      amount: '₹55,000',
+      name: 'ABC Traders',
+      reference: 'RC-1582',
+      date: '20 Sep',
+      fullDate: '2025-09-20',
+      amount: '₹54,000',
     },
     {
       id: 6,
-      name: 'Elite Trading',
-      reference: 'PC-2583',
-      date: '20 Jul',
-      fullDate: '2024-07-20',
-      amount: '₹45,000',
+      name: 'XYZ Retail',
+      reference: 'RC-1583',
+      date: '22 Jul',
+      fullDate: '2025-07-22',
+      amount: '₹54,000',
     },
     {
       id: 7,
-      name: 'Premium Services',
-      reference: 'PC-2584',
-      date: '22 Jul',
-      fullDate: '2024-07-22',
-      amount: '₹35,000',
+      name: 'DEF Corp',
+      reference: 'RC-1584',
+      date: '25 Aug',
+      fullDate: '2025-08-25',
+      amount: '₹32,000',
     },
     {
       id: 8,
-      name: 'Advanced Systems',
-      reference: 'PC-2585',
-      date: '25 Jun',
-      fullDate: '2024-06-25',
+      name: 'GHI Ltd',
+      reference: 'RC-1585',
+      date: '25 Jul',
+      fullDate: '2025-07-25',
       amount: '₹28,000',
-    },
-    {
-      id: 9,
-      name: 'Digital Solutions',
-      reference: 'PC-2586',
-      date: '25 Jun',
-      fullDate: '2024-06-25',
-      amount: '₹32,000',
     },
   ];
 
@@ -183,6 +174,7 @@ const Payables = () => {
           setSelectedFilter={setSelectedFilter}
           selectedPeriod={selectedPeriod}
           setSelectedPeriod={setSelectedPeriod}
+          filters={['Period', 'Overdue', 'Payments']}
         />
         <View style={{paddingBottom:10}}>
           <FinancialMetricsSection

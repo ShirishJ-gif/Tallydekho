@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -12,10 +12,12 @@ import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import {CustomBottomButton} from '../../../common';
 import CustomCalendar from '../../../common/Calender';
+import { Icons } from '../../../../utils/Icons';
 
 const StockSnapshotScreen = ({navigation}) => {
   const [selectedView, setSelectedView] = useState('Average');
   const [showViewDropdown, setShowViewDropdown] = useState(false);
+  const [shouldCloseCalendar, setShouldCloseCalendar] = useState(false);
   const [dateRange, setDateRange] = useState({
     startDate: null,
     endDate: null,
@@ -87,6 +89,30 @@ const StockSnapshotScreen = ({navigation}) => {
     setSelectedView(view);
     setShowViewDropdown(false);
   };
+
+  const handleCalendarOpen = () => {
+    // Close view dropdown when calendar opens
+    setShowViewDropdown(false);
+    setShouldCloseCalendar(false);
+  };
+
+  const handleViewDropdownToggle = () => {
+    // Close calendar when view dropdown opens
+    if (!showViewDropdown) {
+      setShouldCloseCalendar(true);
+    }
+    setShowViewDropdown(!showViewDropdown);
+  };
+
+  // Reset shouldCloseCalendar after a brief delay to allow it to be used again
+  useEffect(() => {
+    if (shouldCloseCalendar) {
+      const timer = setTimeout(() => {
+        setShouldCloseCalendar(false);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [shouldCloseCalendar]);
 
   const handleDateSelect = (startDate, endDate) => {
     // Handle date selection logic here
@@ -187,6 +213,8 @@ const StockSnapshotScreen = ({navigation}) => {
             <CustomCalendar
               label="Today"
               onApply={handleDateSelect}
+              onOpen={handleCalendarOpen}
+              shouldClose={shouldCloseCalendar}
               style={{paddingHorizontal: 0, paddingVertical: 0}}
               containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
             />
@@ -195,10 +223,11 @@ const StockSnapshotScreen = ({navigation}) => {
           <View style={styles.viewDropdownWrapper}>
             <TouchableOpacity 
               style={styles.filterButton}
-              onPress={() => setShowViewDropdown(!showViewDropdown)}>
-              <Feather name="refresh-cw" size={16} color="#8F939E" />
+              onPress={handleViewDropdownToggle}>
+              {/* <Feather name="refresh -cw" size={16} color="#8F939E" /> */}
+              <Icons.Average height={20} width={20}/>
               <Text style={styles.filterText}>{selectedView}</Text>
-              <Feather name={showViewDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
+              <Feather name={showViewDropdown ? "chevron-up" : "chevron-down"} size={20} color="#898E9A" />
             </TouchableOpacity>
 
             {showViewDropdown && (
@@ -274,7 +303,7 @@ const styles = StyleSheet.create({
   filterText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#6B7280',
+    color: '#000',
   },
   viewDropdownWrapper: {
     position: 'relative',

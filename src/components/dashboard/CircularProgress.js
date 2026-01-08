@@ -2,7 +2,28 @@ import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Svg, {Circle, G} from 'react-native-svg';
 
-const BalanceIndicator = ({progress, amount, updatedTime}) => {
+/**
+ * BalanceIndicator - Circular progress indicator for net cash
+ * @param {Object} data - JSON data object from API
+ * @param {Object} data.netCash - Net cash information
+ * @param {number} data.netCash.x - Current value (part of y)
+ * @param {number} data.netCash.y - Total value (larger value)
+ * @param {string} data.netCash.amount - Amount to display (formatted string)
+ * @param {string} data.netCash.updatedTime - Time since last update
+ * @param {number} data.netCash.progress - Optional: Direct progress percentage (0-100). If not provided, calculated from x/y
+ */
+const BalanceIndicator = ({data}) => {
+  // Extract values from data object with fallbacks
+  const x = data?.netCash?.x ?? 0;
+  const y = data?.netCash?.y ?? 100;
+  const amount = data?.netCash?.amount ?? '0';
+  const updatedTime = data?.netCash?.updatedTime ?? 'just now';
+  
+  // Calculate progress: if direct progress is provided, use it; otherwise calculate from x/y ratio
+  const directProgress = data?.netCash?.progress;
+  const calculatedProgress = y > 0 ? Math.min((x / y) * 100, 100) : 0;
+  const progress = directProgress !== undefined ? directProgress : calculatedProgress;
+
   const size = 180;
   const strokeWidth = 8;
   const center = size / 2;

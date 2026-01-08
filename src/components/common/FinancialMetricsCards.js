@@ -204,7 +204,7 @@
 
 // export default FinancialMetricsCards;
 
-import React from 'react';
+import React, {useRef} from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
@@ -213,6 +213,7 @@ import {Icons} from '../../utils/Icons';
 
 const FinancialMetricsCards = ({onCardPress, selectedRange}) => {
   const navigation = useNavigation();
+  const isNavigatingRef = useRef(false);
 
   // Static Demo Data Based on Selected Range
   const metricsData = {
@@ -349,6 +350,14 @@ const FinancialMetricsCards = ({onCardPress, selectedRange}) => {
   // Pick correct metrics based on selectedRange
   const metrics = metricsData[selectedRange] || metricsData['7D'];
   const handleCardPress = metric => {
+    // Prevent multiple simultaneous navigations
+    if (isNavigatingRef.current) {
+      return;
+    }
+
+    // Set flag to prevent other navigations
+    isNavigatingRef.current = true;
+
     if (onCardPress) {
       onCardPress(metric);
     } else {
@@ -356,6 +365,11 @@ const FinancialMetricsCards = ({onCardPress, selectedRange}) => {
       navigation.navigate(metric.screen);
     }
     console.log(`Navigating to ${metric.screen}`);
+
+    // Reset flag after navigation completes (allow new navigation after 500ms)
+    setTimeout(() => {
+      isNavigatingRef.current = false;
+    }, 500);
   };
 
   return (

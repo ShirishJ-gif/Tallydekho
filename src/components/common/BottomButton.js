@@ -1,80 +1,5 @@
-// import React from 'react';
-// import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
-// import Colors from '../../utils/Colors';
-
-// const CustomBottomButton = ({
-//   // Primary button props
-//   onPress,
-//   buttonText = 'Next',
-//   buttonColor = '#07624C',
-//   textColor = '#FFFFFF',
-//   buttonStyle = {},
-//   textStyle = {},
-
-//   // Optional second button props
-//   showSecondButton = false,
-//   onSecondPress,
-//   secondButtonText = 'Back',
-//   secondButtonColor = '#EEEEEE',
-//   secondTextColor = '#000000',
-//   secondButtonStyle = {},
-//   secondTextStyle = {},
-
-//   // Container style
-//   containerStyle = {},
-// }) => {
-//   return (
-//     <View style={[styles.bottomcontainer, containerStyle]}>
-//       <TouchableOpacity
-//         style={[styles.button, {backgroundColor: buttonColor}, buttonStyle]}
-//         onPress={onPress}>
-//         <Text style={[styles.text, {color: textColor}, textStyle]}>
-//           {buttonText}
-//         </Text>
-//       </TouchableOpacity>
-
-//       {showSecondButton && (
-//         <TouchableOpacity
-//           style={[
-//             styles.button,
-//             {backgroundColor: secondButtonColor},
-//             secondButtonStyle,
-//           ]}
-//           onPress={onSecondPress}>
-//           <Text
-//             style={[styles.text, {color: secondTextColor}, secondTextStyle]}>
-//             {secondButtonText}
-//           </Text>
-//         </TouchableOpacity>
-//       )}
-//     </View>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   bottomcontainer: {
-//     padding: 16,
-//     backgroundColor: '#FFFFFF',
-//     borderTopWidth: 1,
-//     borderTopColor: Colors.border,
-//   },
-//   button: {
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//     paddingVertical: 12,
-//     borderRadius: 8,
-//     marginVertical: 6, // Adds spacing between buttons
-//   },
-//   text: {
-//     fontSize: 16,
-//   },
-// });
-
-// export default CustomBottomButton;
-
 import React from 'react';
-import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
+import {View, TouchableOpacity, Text, StyleSheet, Platform} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../utils/Colors';
 
@@ -102,7 +27,13 @@ const CustomBottomButton = ({
   containerStyle = {},
 }) => {
   return (
-    <View style={[styles.bottomcontainer, containerStyle]}>
+    <View
+      style={[
+        styles.bottomcontainer,
+        Platform.OS === 'ios' && {paddingBottom: 18},
+        containerStyle,
+      ]}
+    >
       {/* Primary Button */}
       <TouchableOpacity
         style={[
@@ -111,7 +42,8 @@ const CustomBottomButton = ({
           buttonStyle,
         ]}
         onPress={onPress}
-        disabled={disabled}>
+        disabled={disabled}
+      >
         {icon && (
           <Icon
             name={icon}
@@ -125,7 +57,8 @@ const CustomBottomButton = ({
             styles.text,
             {color: disabled ? '#9CA3AF' : textColor},
             textStyle,
-          ]}>
+          ]}
+        >
           {buttonText}
         </Text>
       </TouchableOpacity>
@@ -138,9 +71,11 @@ const CustomBottomButton = ({
             {backgroundColor: secondButtonColor},
             secondButtonStyle,
           ]}
-          onPress={onSecondPress}>
+          onPress={onSecondPress}
+        >
           <Text
-            style={[styles.text, {color: secondTextColor}, secondTextStyle]}>
+            style={[styles.text, {color: secondTextColor}, secondTextStyle]}
+          >
             {secondButtonText}
           </Text>
         </TouchableOpacity>

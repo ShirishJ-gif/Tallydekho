@@ -11,10 +11,24 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 
-const SearchReferenceDropdown = ({label, data = [], placeholder, onSelect}) => {
+const SearchReferenceDropdown = ({
+  label,
+  data = [],
+  placeholder,
+  onSelect,
+  scrollViewRef,
+  inputRef: externalInputRef,
+  nextInputRef,
+  returnKeyType = 'next',
+}) => {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState('');
-  const inputRef = useRef(null);
+  const internalInputRef = useRef(null);
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+  
+  // Use external ref if provided, otherwise use internal
+  const inputRef = externalInputRef || internalInputRef;
 
   const filtered = useMemo(
     () => data.filter(item => item.toLowerCase().includes(query.toLowerCase())),
@@ -25,14 +39,38 @@ const SearchReferenceDropdown = ({label, data = [], placeholder, onSelect}) => {
     setSelected(item);
     setQuery('');
     onSelect(item);
-    Keyboard.dismiss();
-    // or inputRef.current?.blur();
+    // Move to next input after selection - keep keyboard open
+    if (nextInputRef?.current) {
+      setTimeout(() => {
+        nextInputRef.current?.focus();
+      }, 50);
+    } else {
+      Keyboard.dismiss();
+    }
+  };
+
+  const handleFocus = () => {
+    // Only scroll if field is below threshold (not at top of screen)
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY - 100,
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
   };
 
   const iconName = selected ? 'document-text-outline' : 'search-outline';
 
   return (
-    <View style={styles.section}>
+    <View ref={containerRef} onLayout={handleContainerLayout} style={styles.section}>
       {label && <Text style={styles.label}>{label}</Text>}
       <View style={styles.searchContainer}>
         <Icon
@@ -51,6 +89,16 @@ const SearchReferenceDropdown = ({label, data = [], placeholder, onSelect}) => {
           placeholder={placeholder}
           placeholderTextColor="#8F939E"
           style={styles.input}
+          returnKeyType={returnKeyType}
+          blurOnSubmit={false}
+          onSubmitEditing={() => {
+            if (nextInputRef?.current) {
+              setTimeout(() => {
+                nextInputRef.current?.focus();
+              }, 50);
+            }
+          }}
+          onFocus={handleFocus}
         />
       </View>
 

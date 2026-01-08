@@ -18,7 +18,9 @@ const {width} = Dimensions.get('window');
 
 const FinancialCard = ({onPress}) => {
   const [selectedIndex, setSelectedIndex] = useState(3); // Default to April (index 3)
-  const [isInteracting, setIsInteracting] = useState(true);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const [tooltipVisible, setTooltipVisible] = useState(true); // Visible on first entry
+  const hasInteractedRef = useRef(false); // Track if user has interacted before
 
   // Enhanced mock data for the line graph
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
@@ -117,7 +119,18 @@ const FinancialCard = ({onPress}) => {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: evt => {
-        // Check if touch is within graph bounds
+        // Check if touch is within graph bounds - capture immediately on iOS
+        const touchX = evt.nativeEvent.locationX;
+        const touchY = evt.nativeEvent.locationY;
+        const isInBounds =
+          touchX >= leftPadding &&
+          touchX <= graphWidth + leftPadding &&
+          touchY >= topPadding &&
+          touchY <= graphHeight + topPadding;
+        return isInBounds;
+      },
+      onStartShouldSetPanResponderCapture: evt => {
+        // Capture the gesture immediately to prevent ScrollView from taking over
         const touchX = evt.nativeEvent.locationX;
         const touchY = evt.nativeEvent.locationY;
         const isInBounds =
@@ -130,7 +143,17 @@ const FinancialCard = ({onPress}) => {
       onMoveShouldSetPanResponder: (evt, gestureState) => {
         // Only capture if movement is primarily horizontal (prevents vertical scrolling on iOS)
         const {dx, dy} = gestureState;
-        return Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 5;
+        // Be more lenient - if horizontal movement exists, capture it
+        return Math.abs(dx) > 3 || (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 2);
+      },
+      onMoveShouldSetPanResponderCapture: (evt, gestureState) => {
+        // Capture horizontal movements to prevent ScrollView interference
+        const {dx, dy} = gestureState;
+        return Math.abs(dx) > 3 || (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 2);
+      },
+      onPanResponderTerminationRequest: () => {
+        // Don't allow ScrollView to terminate our gesture when interacting
+        return false;
       },
       onPanResponderGrant: evt => {
         const touchX = evt.nativeEvent.locationX;
@@ -144,6 +167,8 @@ const FinancialCard = ({onPress}) => {
           touchY <= graphHeight + topPadding
         ) {
           setIsInteracting(true);
+          setTooltipVisible(true); // Show tooltip on interaction
+          hasInteractedRef.current = true; // Mark that user has interacted
           const normalizedX = touchX - leftPadding;
           const index = Math.round(
             (normalizedX / graphWidth) * (months.length - 1),
@@ -184,10 +209,18 @@ const FinancialCard = ({onPress}) => {
         }
       },
       onPanResponderRelease: () => {
-        setIsInteracting(false);
+        setIsInteracting(false); // just end interaction
+        // Hide tooltip after release if user has interacted before
+        if (hasInteractedRef.current) {
+          setTooltipVisible(false);
+        }
       },
       onPanResponderTerminate: () => {
-        setIsInteracting(false);
+        setIsInteracting(false); // just end interaction
+        // Hide tooltip after termination if user has interacted before
+        if (hasInteractedRef.current) {
+          setTooltipVisible(false);
+        }
       },
     }),
   ).current;
@@ -211,19 +244,22 @@ const FinancialCard = ({onPress}) => {
         <Icon name="chevron-right" size={16} color="#6B7280" />
       </View>
 
-      <View style={styles.graphContainer} {...panResponder.panHandlers}>
+      <View 
+        style={styles.graphContainer} 
+        {...panResponder.panHandlers}
+        collapsable={false}>
         {/* Enhanced Interactive Tooltip */}
-
-        <View
-          style={[
-            styles.tooltip,
-            {
-              left: Math.min(
-                Math.max(xScale(selectedIndex) - 80, 0),
-                graphWidth + leftPadding - 160,
-              ),
-            },
-          ]}>
+        {tooltipVisible && (
+          <View
+            style={[
+              styles.tooltip,
+              {
+                left: Math.min(
+                  Math.max(xScale(selectedIndex) - 80, 0),
+                  graphWidth + leftPadding - 160,
+                ),
+              },
+            ]}>
           {/* <Text style={styles.tooltipTitle}>
               {months[selectedIndex]} 2024
             </Text> */}
@@ -258,7 +294,8 @@ const FinancialCard = ({onPress}) => {
                 {profitPercentage.toFixed(1)}%)
               </Text> */}
           </View>
-        </View>
+          </View>
+        )}
 
         <Svg
           width={graphWidth + leftPadding + rightPadding}

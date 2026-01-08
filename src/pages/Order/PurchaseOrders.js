@@ -7,9 +7,12 @@ import AddOrderSection from '../../components/orders/AddOrders';
 import BottomArea from '../../components/common/BottomArea';
 import {commonScreenStyles} from '../Invoice/ScreenStyles';
 
-const PurchaseOrders = ({navigation}) => {
+const PurchaseOrders = ({navigation, route}) => {
   const scrollViewRef = useRef(null);
   const summaryRef = useRef(null);
+  
+  // Get initial products from route params (if navigating from reorder queue)
+  const initialProducts = route?.params?.initialProducts || [];
 
   const handleSummaryExpand = () => {
     // Auto-scroll to summary when expanded
@@ -34,13 +37,14 @@ const PurchaseOrders = ({navigation}) => {
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={commonScreenStyles.scrollContent}>
-        <PurchaseOrderInfo />
+        <PurchaseOrderInfo scrollViewRef={scrollViewRef} />
         <AddOrderSection
           stockHeading="Item/Services"
           stockButtonText="Add Product ＋"
           showBarcodeAbove={false}
           showBarcodeBelow={false}
           label1="Receiving Warehouse"
+          initialProducts={initialProducts}
         />
         <View ref={summaryRef}>
           <Summary showPaymentDropdown={true} onExpand={handleSummaryExpand} />

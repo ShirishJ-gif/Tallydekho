@@ -1,5 +1,6 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
 import Header from '../components/common/Header';
 import LedgerBody from '../components/ledger/LedgerBody';
 import LedgerCreationModal from '../components/ledger/LedgerCreationModal';
@@ -11,7 +12,16 @@ const Ledger = ({navigation, route}) => {
   const [showCreation, setShowCreation] = React.useState(false);
   const [showFilter, setShowFilter] = React.useState(false);
   const [filterData, setFilterData] = React.useState(null);
+  const [resetKey, setResetKey] = React.useState(0);
   const initialFilterType = route?.params?.filterType || null;
+
+  // Reset filters when screen comes into focus
+  useFocusEffect(
+    useCallback(() => {
+      setFilterData(null);
+      setResetKey(prev => prev + 1);
+    }, []),
+  );
 
   return (
     <>
@@ -27,7 +37,11 @@ const Ledger = ({navigation, route}) => {
         showBackgroundContainer
       />
       <View style={styles.container}>
-        <LedgerBody filterData={filterData} filterType={initialFilterType} />
+        <LedgerBody 
+          key={resetKey}
+          filterData={filterData} 
+          filterType={initialFilterType} 
+        />
       </View>
 
     

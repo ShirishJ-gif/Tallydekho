@@ -25,7 +25,7 @@ const SwipeableCards = ({
   autoScrollInterval = 3000,
   pauseOnTouch = true,
   loop = true,
-  showIcon = true, // ✅ new prop for showing/hiding icons
+  showIcon = true, 
 }) => {
   const navigation = useNavigation();
   const [activeIndex, setActiveIndex] = useState(1); // Start from index 1 (first real item)
@@ -34,7 +34,6 @@ const SwipeableCards = ({
   const [isUserScrolling, setIsUserScrolling] = useState(false);
   const autoScrollRef = useRef(null);
 
-  // Use provided cards or fallback to default cards
   const originalCards = cards || [
     {
       id: 1,
@@ -60,7 +59,7 @@ const SwipeableCards = ({
       id: 3,
       title: 'Receipts',
       value: '₹18,75,000',
-      icon: Icons.Receipt, //
+      icon: Icons.Receipt,
       screen: 'CashDetailScreen',
       label: 'Receipts',
       amount: '₹18,75,000',
@@ -70,7 +69,7 @@ const SwipeableCards = ({
       id: 4,
       title: 'Payables',
       value: '₹12,30,000',
-      icon: Icons.Payment, //
+      icon: Icons.Payment,
       screen: 'CashDetailScreen',
       label: 'Payables',
       amount: '₹12,30,000',
@@ -80,7 +79,7 @@ const SwipeableCards = ({
       id: 5,
       title: 'Bank Balances',
       value: '₹45,20,000',
-      icon: Icons.CashStack, //
+      icon: Icons.CashStack,
       screen: 'CashDetailScreen',
       label: 'Bank Balances',
       amount: '₹45,20,000',
@@ -90,7 +89,7 @@ const SwipeableCards = ({
       id: 6,
       title: 'Cash in Hand',
       value: '₹85,00,000',
-      icon: Icons.Payment, //
+      icon: Icons.Payment,
       screen: 'CashDetailScreen',
       label: 'Cash in Hand',
       amount: '₹85,00,000',
@@ -305,7 +304,6 @@ const SwipeableCards = ({
 
   return (
     <View style={styles.container}>
-      {/* Cards Container */}
       <ScrollView
         ref={scrollViewRef}
         horizontal
@@ -347,7 +345,7 @@ const SwipeableCards = ({
                       {
                         backgroundColor: card.change.startsWith('+')
                           ? '#ECFDF5'
-                          : '#FEE2E2', // lighter red background
+                          : '#FEE2E2',
                       },
                     ]}>
                     <Feather

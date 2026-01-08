@@ -4,10 +4,12 @@ import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../utils/Colors';
 import {useAuth} from '../../../hooks/useAuth';
 
-const FinancialYearDropdown = () => {
+const FinancialYearDropdown = ({openDropdown, onDropdownToggle}) => {
   const {companies, selectedCompany, selectedFY, setSelectedFY} = useAuth();
-  const [fyDropdownVisible, setFyDropdownVisible] = useState(false);
   const [availableYears, setAvailableYears] = useState([]);
+  
+  // Use shared dropdown state
+  const fyDropdownVisible = openDropdown === 'fy';
 
   useEffect(() => {
     if (selectedCompany?.years?.length > 0) {
@@ -25,11 +27,13 @@ const FinancialYearDropdown = () => {
     }
   }, [selectedCompany]);
 
-  const toggleFYDropdown = () => setFyDropdownVisible(prev => !prev);
+  const toggleFYDropdown = () => {
+    onDropdownToggle?.('fy');
+  };
 
   const selectFY = fy => {
     setSelectedFY(fy);
-    setFyDropdownVisible(false);
+    onDropdownToggle?.(null); // Close dropdown after selection
   };
 
   if (!selectedFY) return null;

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -21,6 +21,8 @@ import {
   TwoColumnRow,
 } from './ledgerModalhelper';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
+import useKeyboardVisibility from '../../hooks/useKeyboardVisibility';
+import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const natureOptions = ['Assets', 'Liabilities', 'Income', 'Expense'];
 
@@ -50,20 +52,41 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
     },
     duties: {gstin: '', pan: '', vat: '', rate: ''},
   });
-  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const isKeyboardVisible = useKeyboardVisibility();
+  const scrollViewRef = useRef(null);
 
-  useEffect(() => {
-    const showSub = Keyboard.addListener('keyboardDidShow', () =>
-      setIsKeyboardVisible(true),
-    );
-    const hideSub = Keyboard.addListener('keyboardDidHide', () =>
-      setIsKeyboardVisible(false),
-    );
-    return () => {
-      showSub?.remove();
-      hideSub?.remove();
-    };
-  }, []);
+  // Field names in order
+  const fieldNames = [
+    'ledgerName',
+    'groupSearch',
+    'openingBalance',
+    'narration',
+    'partyName',
+    'partyContact',
+    'partyEmail',
+    'partyAddress',
+    'partyCreditLimit',
+    'bankBeneficiary',
+    'bankAccount',
+    'bankIfsc',
+    'bankSwift',
+    'bankBranch',
+    'bankName',
+    'dutiesGstin',
+    'dutiesPan',
+    'dutiesVat',
+    'dutiesRate',
+  ];
+
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   const toggleSection = section => {
     setExpandedSections(prev => ({...prev, [section]: !prev[section]}));
@@ -74,6 +97,39 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
       ...prev,
       [section]: {...prev[section], [field]: value},
     }));
+  };
+
+  const clearAllFields = () => {
+    setLedgerName('');
+    setSelectedNature('Assets');
+    setGroupSearch('');
+    setOpeningBalance('');
+    setIsCredit(true);
+    setNarration('');
+    setFormData({
+      party: {name: '', contact: '', email: '', address: '', creditLimit: ''},
+      bank: {
+        beneficiaryName: '',
+        accountNumber: '',
+        ifsc: '',
+        swift: '',
+        branch: '',
+        bankName: '',
+      },
+      duties: {gstin: '', pan: '', vat: '', rate: ''},
+    });
+    setExpandedSections({
+      nature: false,
+      party: false,
+      bank: false,
+      duties: false,
+    });
+    clearInputRefs();
+  };
+
+  const handleClose = () => {
+    clearAllFields();
+    onClose();
   };
 
   const handleSave = async () => {
@@ -88,13 +144,15 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
         ...formData,
       });
     }
+    
+    clearAllFields();
     onClose();
   };
 
   return (
     <CustomAnimatedModal
       visible={visible}
-      onClose={onClose}
+      onClose={handleClose}
       title="Ledger Creation"
       scrollable={false}
       statusBarTranslucent={true}
@@ -103,6 +161,7 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         style={{}}>
         <ScrollView
+          ref={scrollViewRef}
           style={styles.content}
           contentContainerStyle={[
             styles.scrollContent,
@@ -117,6 +176,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
           value={ledgerName}
           onChangeText={setLedgerName}
           placeholder="Enter ledger name"
+          inputRef={getInputRef(0)}
+          nextInputRef={getInputRef(1)}
+          scrollViewRef={scrollViewRef}
+          returnKeyType="next"
         />
 
         <CustomDropdown
@@ -140,23 +203,31 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
             style={{marginRight: 8}}
           />
           <TextInput
+            ref={getInputRef(1)}
             style={styles.groupInput}
             placeholder="Search Group"
             value={groupSearch}
             onChangeText={setGroupSearch}
             placeholderTextColor={Colors.secondaryText}
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
           />
         </View>
 
         <Text style={styles.label}>Opening Balance</Text>
         <View style={styles.openingRow}>
           <TextInput
+            ref={getInputRef(2)}
             style={styles.openingInput}
             placeholder="Enter Amount"
             value={openingBalance}
             onChangeText={setOpeningBalance}
-            keyboardType="numeric"
+            keyboardType={getKeyboardType('numeric')}
             placeholderTextColor={Colors.secondaryText}
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
           />
           <Text style={[styles.drLabel, {marginRight: 10}]}>Dr</Text>
           <CustomSwitch />
@@ -169,6 +240,9 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
           onChangeText={setNarration}
           placeholder="Enter Notes"
           multiline={true}
+          inputRef={getInputRef(3)}
+          scrollViewRef={scrollViewRef}
+          returnKeyType="done"
         />
 
         <CollapsibleCard
@@ -180,6 +254,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
             value={formData.party.name}
             onChangeText={text => updateFormData('party', 'name', text)}
             placeholder="Party A"
+            inputRef={getInputRef(4)}
+            nextInputRef={getInputRef(5)}
+            scrollViewRef={scrollViewRef}
+            returnKeyType="next"
           />
           <TwoColumnRow
             leftChild={
@@ -189,6 +267,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 onChangeText={text => updateFormData('party', 'contact', text)}
                 placeholder="Enter phone"
                 keyboardType="phone-pad"
+                inputRef={getInputRef(5)}
+                nextInputRef={getInputRef(6)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
             rightChild={
@@ -198,6 +280,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 onChangeText={text => updateFormData('party', 'email', text)}
                 placeholder="Enter email"
                 keyboardType="email-address"
+                inputRef={getInputRef(6)}
+                nextInputRef={getInputRef(7)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
           />
@@ -206,13 +292,20 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
             value={formData.party.address}
             onChangeText={text => updateFormData('party', 'address', text)}
             placeholder="Enter address"
+            inputRef={getInputRef(7)}
+            nextInputRef={getInputRef(8)}
+            scrollViewRef={scrollViewRef}
+            returnKeyType="next"
           />
           <PartyInput
             label="Credit Limit"
             value={formData.party.creditLimit}
             onChangeText={text => updateFormData('party', 'creditLimit', text)}
-            keyboardType="numeric"
+            keyboardType={getKeyboardType('numeric')}
             placeholder="Enter Amount"
+            inputRef={getInputRef(8)}
+            scrollViewRef={scrollViewRef}
+            returnKeyType="done"
           />
         </CollapsibleCard>
 
@@ -227,13 +320,21 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
               updateFormData('bank', 'beneficiaryName', text)
             }
             placeholder="Enter beneficiary name"
+            inputRef={getInputRef(9)}
+            nextInputRef={getInputRef(10)}
+            scrollViewRef={scrollViewRef}
+            returnKeyType="next"
           />
           <PartyInput
             label="A/C Number"
             value={formData.bank.accountNumber}
             onChangeText={text => updateFormData('bank', 'accountNumber', text)}
             placeholder="Enter A/C number"
-            keyboardType="numeric"
+            keyboardType={getKeyboardType('numeric')}
+            inputRef={getInputRef(10)}
+            nextInputRef={getInputRef(11)}
+            scrollViewRef={scrollViewRef}
+            returnKeyType="next"
           />
           <TwoColumnRow
             leftChild={
@@ -242,6 +343,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 value={formData.bank.ifsc}
                 onChangeText={text => updateFormData('bank', 'ifsc', text)}
                 placeholder="Enter IFSC number"
+                inputRef={getInputRef(11)}
+                nextInputRef={getInputRef(12)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
             rightChild={
@@ -250,6 +355,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 value={formData.bank.swift}
                 onChangeText={text => updateFormData('bank', 'swift', text)}
                 placeholder="Enter SWIFT code"
+                inputRef={getInputRef(12)}
+                nextInputRef={getInputRef(13)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
           />
@@ -259,6 +368,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 label="Branch"
                 value={formData.bank.branch}
                 onChangeText={text => updateFormData('bank', 'branch', text)}
+                inputRef={getInputRef(13)}
+                nextInputRef={getInputRef(14)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
             rightChild={
@@ -266,6 +379,9 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 label="Bank Name"
                 value={formData.bank.bankName}
                 onChangeText={text => updateFormData('bank', 'bankName', text)}
+                inputRef={getInputRef(14)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="done"
               />
             }
           />
@@ -282,6 +398,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 value={formData.duties.gstin}
                 onChangeText={text => updateFormData('duties', 'gstin', text)}
                 placeholder="Enter GST"
+                inputRef={getInputRef(15)}
+                nextInputRef={getInputRef(16)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
             rightChild={
@@ -290,6 +410,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 value={formData.duties.pan}
                 onChangeText={text => updateFormData('duties', 'pan', text)}
                 placeholder="Enter PAN"
+                inputRef={getInputRef(16)}
+                nextInputRef={getInputRef(17)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
           />
@@ -300,6 +424,11 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 value={formData.duties.vat}
                 onChangeText={text => updateFormData('duties', 'vat', text)}
                 placeholder="Enter VAT"
+                keyboardType={getKeyboardType('numeric')}
+                inputRef={getInputRef(17)}
+                nextInputRef={getInputRef(18)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="next"
               />
             }
             rightChild={
@@ -307,7 +436,10 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
                 label="Rate %"
                 value={formData.duties.rate}
                 onChangeText={text => updateFormData('duties', 'rate', text)}
-                keyboardType="numeric"
+                keyboardType={getKeyboardType('numeric')}
+                inputRef={getInputRef(18)}
+                scrollViewRef={scrollViewRef}
+                returnKeyType="done"
               />
             }
           />
@@ -316,7 +448,7 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
           <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
             <Text style={styles.saveBtnText}>Save</Text>
           </TouchableOpacity>
-          <View style={styles.bottomSpacer} />
+          {isKeyboardVisible && <View style={styles.bottomSpacer} />}
         </ScrollView>
       </KeyboardAvoidingView>
     </CustomAnimatedModal>
@@ -399,7 +531,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 4,
+    marginBottom: 18,
   },
   saveBtnText: {
     color: '#fff',

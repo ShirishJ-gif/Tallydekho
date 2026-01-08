@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -16,7 +16,7 @@ import SearchCustomer from '../common/SearchCustomer';
 import {peopleList} from '../../utils/Constants';
 import OrderStyles from './css/OrderStyles';
 
-const PurchaseOrderInfo = () => {
+const PurchaseOrderInfo = ({scrollViewRef}) => {
   const [poNumber, setPoNumber] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -26,6 +26,9 @@ const PurchaseOrderInfo = () => {
     dueDate: new Date(),
     expectedDate: new Date(),
   });
+
+  // Refs for input navigation
+  const customerInputRef = useRef(null);
 
   const handleDatePress = fieldKey => {
     setSelectedDateField(fieldKey);
@@ -107,6 +110,9 @@ const PurchaseOrderInfo = () => {
           onCustomerSelect={customer => console.log('Selected:', customer)}
           vendorModalHeader="Add New Customer"
           enableAddCustomer={true}
+          scrollViewRef={scrollViewRef}
+          inputRef={customerInputRef}
+          returnKeyType="next"
         />
       </View>
 

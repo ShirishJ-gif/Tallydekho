@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   logoRow: {
     paddingTop: 20,
     flexDirection: 'row',
-    alignItems: 'center', // Ensures vertical alignment
+    alignItems: 'center',
   },
   logo: {
     width: 32,

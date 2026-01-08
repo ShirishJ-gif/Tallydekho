@@ -15,7 +15,7 @@ import apiService from '../../services/api/apiService';
 import {Logger} from '../../services/utils/logger';
 import ShimmerPlaceholder from '../common/ShimmerPlaceholder';
 
-const DashboardHeader = () => {
+const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
   const {
     companies,
     loading,
@@ -26,8 +26,10 @@ const DashboardHeader = () => {
     setCompanies,
   } = useAuth();
 
-  const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigation = useNavigation();
+  
+  // Use shared dropdown state
+  const dropdownVisible = openDropdown === 'company';
 
   useEffect(() => {
     if (companies.length > 0 && !selectedCompany) {
@@ -126,12 +128,14 @@ const DashboardHeader = () => {
     fetchPairing();
   }, [setCompanies]);
 
-  const toggleDropdown = () => setDropdownVisible(prev => !prev);
+  const toggleDropdown = () => {
+    onDropdownToggle?.('company');
+  };
 
   const selectCompany = company => {
     setSelectedCompany(company);
     saveGuid(company.id);
-    setDropdownVisible(false);
+    onDropdownToggle?.(null); // Close dropdown after selection
   };
 
   return (

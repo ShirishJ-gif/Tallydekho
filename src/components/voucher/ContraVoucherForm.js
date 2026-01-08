@@ -1,22 +1,28 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {View, Text} from 'react-native';
 import {
   SearchableDropdown,
   LabeledInput,
   PaymentMethodDropdown,
-  VoucherTypeHeader,
   dummyLedgers,
 } from './shared/VoucherComponents';
 import {voucherFormStyles} from './shared/VoucherStyles';
 
 // Main Contra Voucher Form
-const ContraVoucherForm = () => {
+const ContraVoucherForm = ({scrollViewRef, isKeyboardVisible}) => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('Bank');
   const [showPaymentDropdown, setShowPaymentDropdown] = useState(false);
 
   // Inputs
   const [fromLedgerSearch, setFromLedgerSearch] = useState('');
   const [toLedgerSearch, setToLedgerSearch] = useState('');
+
+  // Refs for input navigation
+  const fromLedgerInputRef = useRef(null);
+  const toLedgerInputRef = useRef(null);
+  const amountInputRef = useRef(null);
+  const refNoInputRef = useRef(null);
+  const narrationInputRef = useRef(null);
 
   const togglePaymentDropdown = () =>
     setShowPaymentDropdown(!showPaymentDropdown);
@@ -36,6 +42,10 @@ const ContraVoucherForm = () => {
         value={fromLedgerSearch}
         onChange={setFromLedgerSearch}
         data={dummyLedgers}
+        scrollViewRef={scrollViewRef}
+        inputRef={fromLedgerInputRef}
+        nextInputRef={toLedgerInputRef}
+        returnKeyType="next"
       />
 
       <Text style={voucherFormStyles.label}>To Ledger</Text>
@@ -44,6 +54,10 @@ const ContraVoucherForm = () => {
         value={toLedgerSearch}
         onChange={setToLedgerSearch}
         data={dummyLedgers}
+        scrollViewRef={scrollViewRef}
+        inputRef={toLedgerInputRef}
+        nextInputRef={amountInputRef}
+        returnKeyType="next"
       />
 
       <View style={voucherFormStyles.row}>
@@ -53,6 +67,11 @@ const ContraVoucherForm = () => {
             label="Amount"
             placeholder="Enter amount"
             keyboardType="numeric"
+            inputRef={amountInputRef}
+            nextInputRef={selectedPaymentMethod !== 'Cash' ? refNoInputRef : narrationInputRef}
+            returnKeyType="next"
+            scrollViewRef={scrollViewRef}
+            scrollToNextOnFocus={selectedPaymentMethod === 'Cash'}
           />
         </View>
         <View style={[voucherFormStyles.halfInput, {flex: 0.45}]}>
@@ -71,6 +90,11 @@ const ContraVoucherForm = () => {
         <LabeledInput
           label="Reference No."
           placeholder="Enter reference number"
+          inputRef={refNoInputRef}
+          nextInputRef={narrationInputRef}
+          returnKeyType="next"
+          scrollViewRef={scrollViewRef}
+          scrollToNextOnFocus={true}
         />
       )}
 
@@ -79,6 +103,9 @@ const ContraVoucherForm = () => {
         placeholder="Enter Notes"
         multiline
         style={{height: 50}}
+        inputRef={narrationInputRef}
+        returnKeyType="done"
+        scrollViewRef={scrollViewRef}
       />
     </View>
   );

@@ -1,10 +1,11 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Keyboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
@@ -17,7 +18,7 @@ import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import SearchReferenceDropdown from './ReferenceSearch';
 
-const CreditNoteInfo = () => {
+const CreditNoteInfo = ({scrollViewRef}) => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -25,6 +26,32 @@ const CreditNoteInfo = () => {
   const [dateValues, setDateValues] = useState({
     dueDate: new Date(),
   });
+
+  // Refs for input navigation
+  const noteNumberInputRef = useRef(null);
+  const customerInputRef = useRef(null);
+  const referenceInputRef = useRef(null);
+  const notesInputRef = useRef(null);
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+
+  const handleNotesFocus = () => {
+    // Only scroll if field is below threshold
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY - 100,
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
+  };
 
   const handleInvoiceSelect = invoice => {
     console.log('Selected invoice:', invoice);
@@ -57,11 +84,22 @@ const CreditNoteInfo = () => {
         <View style={styles.inputBox}>
           <Text style={styles.label}>Credit Note Number</Text>
           <TextInput
+            ref={noteNumberInputRef}
             value={debitNoteNumber}
             onChangeText={setDebitNoteNumber}
             placeholder="DN-0045"
             placeholderTextColor="#8F939E"
             style={styles.input}
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => {
+              // Date field is not a TextInput, so skip to customer
+              if (customerInputRef?.current) {
+                setTimeout(() => {
+                  customerInputRef.current?.focus();
+                }, 50);
+              }
+            }}
           />
         </View>
 
@@ -89,6 +127,10 @@ const CreditNoteInfo = () => {
         onCustomerSelect={customer => console.log('Selected:', customer)}
         vendorModalHeader="Add New Customer"
         enableAddCustomer={false}
+        scrollViewRef={scrollViewRef}
+        inputRef={customerInputRef}
+        nextInputRef={referenceInputRef}
+        returnKeyType="next"
       />
 
       <SearchReferenceDropdown
@@ -97,15 +139,26 @@ const CreditNoteInfo = () => {
         placeholder="Search Reference Invoice"
         iconName="document-text-outline"
         onSelect={handleInvoiceSelect}
+        scrollViewRef={scrollViewRef}
+        inputRef={referenceInputRef}
+        nextInputRef={notesInputRef}
+        returnKeyType="next"
       />
       {/* Notes */}
-      <View style={styles.field}>
+      <View ref={containerRef} onLayout={handleContainerLayout} style={styles.field}>
         <Text style={styles.label}>Narration/Notes</Text>
         <TextInput
+          ref={notesInputRef}
           style={[styles.input, {height: 50}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor="#8F939E"
+          returnKeyType="done"
+          blurOnSubmit={true}
+          onSubmitEditing={() => {
+            Keyboard.dismiss();
+          }}
+          onFocus={handleNotesFocus}
         />
       </View>
 

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -14,10 +14,12 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
+import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const AddDispatchModal = ({visible, onClose, onSave}) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const scrollViewRef = useRef(null);
 
   // Product and Warehouse States
   const [productSearchQuery, setProductSearchQuery] = useState('');
@@ -34,6 +36,20 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
   // Dropdown Visibility States
   const [isUnitDropdownOpen, setIsUnitDropdownOpen] = useState(false);
   const [isCurrencyDropdownOpen, setIsCurrencyDropdownOpen] = useState(false);
+
+  // Field names in order (text inputs only)
+  const fieldNames = ['productName', 'quantity', 'unitPrice', 'narration'];
+
+  // Use input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   const productOptions = [
     'Apple iPhone 14 Pro',
@@ -116,10 +132,14 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
 
   const selectProduct = product => {
     setProductSearchQuery(product);
-    setTimeout(() => {
-      setIsProductDropdownOpen(false);
-      Keyboard.dismiss();
-    }, 50); // allows UI to process input update
+    setIsProductDropdownOpen(false);
+    // Move to next input after selection - keep keyboard open
+    const nextRef = getInputRef(1);
+    if (nextRef?.current) {
+      setTimeout(() => {
+        nextRef.current?.focus();
+      }, 100);
+    }
   };
 
   const renderDropdownTrigger = (selectedValue, isOpen, setOpen) => (
@@ -149,17 +169,41 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     onSelect,
     isOpen,
     setOpen,
+    inputIndex,
+    nextIndex,
+    isLast = false,
   ) => (
     <View style={InvoicesModalStyles.smallInput}>
       <Text style={InvoicesModalStyles.label}>{label}</Text>
-      <View style={InvoicesModalStyles.qtyUnitBox}>
+      <View 
+        style={InvoicesModalStyles.qtyUnitBox}
+        ref={getContainerRef(inputIndex)}
+        onLayout={e => handleContainerLayout(inputIndex, e)}>
         <TextInput
+          ref={getInputRef(inputIndex)}
           style={InvoicesModalStyles.qtyInput}
           placeholder={placeholder}
           placeholderTextColor="#8F939E"
-          keyboardType="numeric"
+          keyboardType={getKeyboardType('numeric')}
           value={value}
           onChangeText={onChange}
+          returnKeyType={isLast ? 'done' : 'next'}
+          blurOnSubmit={false}
+          onSubmitEditing={() => {
+            if (isLast) {
+              Keyboard.dismiss();
+            } else {
+              // Use minimal delay to prevent keyboard closing/reopening
+              const nextRef = getInputRef(nextIndex);
+              if (nextRef?.current) {
+                // Very small delay to ensure smooth transition
+                setTimeout(() => {
+                  nextRef.current?.focus();
+                }, 10);
+              }
+            }
+          }}
+          onFocus={() => handleInputFocus(inputIndex)}
         />
         <View style={InvoicesModalStyles.verticalDivider} />
         {renderDropdownTrigger(selectedValue, isOpen, setOpen)}
@@ -206,6 +250,7 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
         </Text>
 
         <ScrollView
+          ref={scrollViewRef}
           style={[InvoicesModalStyles.content, {marginTop: 4}]}
           contentContainerStyle={[
             InvoicesModalStyles.scrollContent,
@@ -216,7 +261,9 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
           keyboardShouldPersistTaps="handled"
           nestedScrollEnabled={true}>
           {/* Product Search */}
-          <View>
+          <View
+            ref={getContainerRef(0)}
+            onLayout={e => handleContainerLayout(0, e)}>
             <Text style={InvoicesModalStyles.label}>Product Name</Text>
             <View style={InvoicesModalStyles.inputWithIcon}>
               <Icon
@@ -225,11 +272,25 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
                 style={InvoicesModalStyles.iconLeft}
               />
               <TextInput
+                ref={getInputRef(0)}
                 value={productSearchQuery}
                 placeholder="Search Product"
                 placeholderTextColor="#8F939E"
                 style={[InvoicesModalStyles.input1, {paddingLeft: 24}]}
                 onChangeText={handleProductSearch}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  // Use minimal delay to prevent keyboard closing/reopening
+                  const nextRef = getInputRef(1);
+                  if (nextRef?.current) {
+                    // Very small delay to ensure smooth transition
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 10);
+                  }
+                }}
+                onFocus={() => handleInputFocus(0)}
               />
             </View>
             {isProductDropdownOpen && filteredProducts.length > 0 && (
@@ -261,6 +322,9 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
               setSelectedUnit,
               isUnitDropdownOpen,
               setIsUnitDropdownOpen,
+              1, // inputIndex
+              2, // nextIndex (Unit Price)
+              false, // isLast
             )}
             {renderInputWithDropdown(
               'Unit Price',
@@ -272,21 +336,32 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
               setSelectedCurrency,
               isCurrencyDropdownOpen,
               setIsCurrencyDropdownOpen,
+              2, // inputIndex
+              3, // nextIndex (Narration)
+              false, // isLast
             )}
           </View>
 
           {/* Narration */}
-          <View style={InvoicesModalStyles.formGroup}>
+          <View 
+            style={InvoicesModalStyles.formGroup}
+            ref={getContainerRef(3)}
+            onLayout={e => handleContainerLayout(3, e)}>
             <Text style={InvoicesModalStyles.label}>
               Narration/Notes
             </Text>
             <TextInput
+              ref={getInputRef(3)}
               style={[InvoicesModalStyles.input, {height: 100, textAlignVertical: 'top', paddingTop: 12}]}
               multiline
               placeholder="Enter Notes"
               placeholderTextColor="#8F939E"
               value={narration}
               onChangeText={setNarration}
+              returnKeyType="done"
+              blurOnSubmit={true}
+              onSubmitEditing={() => Keyboard.dismiss()}
+              onFocus={() => handleInputFocus(3)}
             />
           </View>
           <View style={styles.bottomSpacer} />

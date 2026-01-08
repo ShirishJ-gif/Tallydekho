@@ -1,14 +1,16 @@
 import React, {useRef} from 'react';
-import {ScrollView, View} from 'react-native';
+import {ScrollView, View, StyleSheet, Platform} from 'react-native';
 import Header from '../../components/common/Header';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
 import DebitNoteInfo from '../../components/notes/DebitNoteInfo';
 import BottomArea from '../../components/common/BottomArea';
 import {commonScreenStyles} from '../Invoice/ScreenStyles';
+import useKeyboardVisibility from '../../hooks/useKeyboardVisibility';
 
 const DebitNote = ({navigation}) => {
   const scrollViewRef = useRef(null);
   const summaryRef = useRef(null);
+  const isKeyboardVisible = useKeyboardVisibility();
 
   const handleSummaryExpand = () => {
     // Auto-scroll to summary when expanded
@@ -32,8 +34,13 @@ const DebitNote = ({navigation}) => {
       <ScrollView
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={commonScreenStyles.scrollContent}>
-        <DebitNoteInfo />
+        contentContainerStyle={[
+          commonScreenStyles.scrollContent,
+          isKeyboardVisible && styles.keyboardPadding,
+        ]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive">
+        <DebitNoteInfo scrollViewRef={scrollViewRef} />
         <View ref={summaryRef}>
           <Summary showPaymentDropdown={false} onExpand={handleSummaryExpand} />
         </View>
@@ -43,5 +50,11 @@ const DebitNote = ({navigation}) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 250 : 150,
+  },
+});
 
 export default DebitNote;

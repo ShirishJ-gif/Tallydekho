@@ -3,7 +3,6 @@ import {
   View,
   Text,
   TextInput,
-  FlatList,
   TouchableOpacity,
   StyleSheet,
   TouchableWithoutFeedback,
@@ -15,131 +14,23 @@ import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {SwipeRow} from 'react-native-swipe-list-view';
+import {SwipeListView} from 'react-native-swipe-list-view';
 import Colors from '../../utils/Colors';
 import {Icons} from '../../utils/Icons';
 import {makePhoneCall, openWhatsAppChat} from '../Helper/CommunicationUtils';
 import {useAuth} from '../../hooks/useAuth';
 import apiService from '../../services/api/apiService';
 import {Logger} from '../../services/utils/logger';
+import { useDebounce } from './helper';
 
-// ✅ Debounce Hook
-const useDebounce = (value, delay = 1000) => {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedValue(value), delay);
-    return () => clearTimeout(timeout);
-  }, [value, delay]);
-  return debouncedValue;
-};
-
-// ✅ Ledger Row Component
-
-const LEDGER_COLORS = ['#f4f5f7'];
-
-const LedgerRow = React.memo(
-  ({item, index, rowRefs, openRowKey, setOpenRowKey, navigation}) => {
-    // ---- MEMOIZED HANDLERS ----
-    const onCall = useCallback(() => makePhoneCall(item.phone), [item.phone]);
-
-    const onWhatsApp = useCallback(
-      () => openWhatsAppChat(item.phone),
-      [item.phone],
-    );
-
-    const onOpenLedger = useCallback(
-      () => navigation.navigate('ledgerDetails', {ledger: item}),
-      [navigation, item],
-    );
-
-    const setRowRef = useCallback(
-      ref => {
-        if (ref) rowRefs.current[item.id] = ref;
-      },
-      [item.id, rowRefs],
-    );
-
-    // ---- THE RETURN UI ----
-    return (
-      <SwipeRow
-        rightOpenValue={-110}
-        disableRightSwipe
-        ref={setRowRef}
-        onRowOpen={() => {
-          if (
-            openRowKey &&
-            openRowKey !== item.id &&
-            rowRefs.current[openRowKey]
-          ) {
-            rowRefs.current[openRowKey].closeRow();
-          }
-          setOpenRowKey(item.id);
-        }}
-        onRowClose={() => {
-          if (openRowKey === item.id) setOpenRowKey(null);
-        }}>
-        {/* Hidden Buttons */}
-        <View style={styles.rowBack}>
-          <TouchableOpacity
-            style={[styles.actionButton, {backgroundColor: '#fff'}]}
-            onPress={onCall}>
-            <MaterialIcons name="phone" size={22} color="#6F7C97" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.actionButton, {backgroundColor: '#fff'}]}
-            onPress={onWhatsApp}>
-            <FontAwesome name="whatsapp" size={22} color="#25D366" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Visible Ledger Row */}
-        <TouchableWithoutFeedback onPress={onOpenLedger}>
-          <View style={styles.card}>
-            <View
-              style={[
-                styles.iconCircle,
-                // {backgroundColor: LEDGER_COLORS[index % LEDGER_COLORS.length]},
-              ]}>
-              {/* <FontAwesome name="database" size={18} color="#fff" /> */}
-              {/* <Icons.LedgerIconnew height={27} width={27}/> */}
-              {/* <FontAwesome name="database" size={18} color="#07624c" /> */}
-            </View>
-
-            <View style={styles.ledgerInfo}>
-              <Text style={styles.ledgerName}>{item.name}</Text>
-              <Text style={styles.ledgerType}>{item.parent}</Text>
-            </View>
-
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Text style={styles.amount}>
-                ₹ {Math.abs(item.closingBalance).toLocaleString()}
-              </Text>
-
-              {item.closingBalance !== 0 && (
-                <Text
-                  style={[styles.crdr, item.isCredit ? styles.cr : styles.dr]}>
-                  {item.isCredit ? ' Cr.' : ' Dr.'}
-                </Text>
-              )}
-            </View>
-          </View>
-        </TouchableWithoutFeedback>
-      </SwipeRow>
-    );
-  },
-);
-
-// ✅ Main Component
 const LedgerBody = ({filterData, filterType}) => {
   const [searchText, setSearchText] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const [sortType, setSortType] = useState(null);
   const [sortValue, setSortValue] = useState(1);
-  const [openRowKey, setOpenRowKey] = useState(null);
   const [ledgerList, setLedgerList] = useState([]);
   const [page, setPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [sortBy, setSortBy] = useState('name');
@@ -147,7 +38,7 @@ const LedgerBody = ({filterData, filterType}) => {
   const {selectedGuid, companies, selectedFY} = useAuth();
   const navigation = useNavigation();
   const debouncedSearchText = useDebounce(searchText, 1000);
-  const rowRefs = useRef({});
+  const swipeListRef = useRef(null);
   const requestInProgress = useRef(false); // ✅ Prevent duplicate requests
   const previousFYRef = useRef(null);
   const Shimmer = useMemo(() => createShimmerPlaceholder(LinearGradient), []);
@@ -284,8 +175,10 @@ const LedgerBody = ({filterData, filterType}) => {
   useFocusEffect(
     useCallback(() => {
       return () => {
-        Object.values(rowRefs.current).forEach(ref => ref?.closeRow?.());
-        setOpenRowKey(null);
+        // Close all open rows when navigating away
+        if (swipeListRef.current) {
+          swipeListRef.current.closeAllOpenRows();
+        }
       };
     }, []),
   );
@@ -312,33 +205,62 @@ const LedgerBody = ({filterData, filterType}) => {
     }
   };
 
-  // const renderItem = useCallback(
-  //   ({item, index}) => (
-  //     <LedgerRow
-  //       item={item}
-  //       index={index}
-  //       rowRefs={rowRefs}
-  //       openRowKey={openRowKey}
-  //       setOpenRowKey={setOpenRowKey}
-  //       navigation={navigation}
-  //     />
-  //   ),
-  //   [openRowKey, navigation],
-  // );
-
+  // Render visible row (front)
   const renderItem = useCallback(
-    ({item, index}) => (
-      <LedgerRow
-        item={item}
-        index={index}
-        rowRefs={rowRefs}
-        openRowKey={openRowKey}
-        setOpenRowKey={setOpenRowKey}
-        navigation={navigation}
-      />
-    ),
-    [rowRefs, setOpenRowKey],
+    ({item, index}) => {
+      const onOpenLedger = () =>
+        navigation.navigate('ledgerDetails', {ledger: item});
+
+      return (
+        <TouchableWithoutFeedback onPress={onOpenLedger}>
+          <View style={styles.card}>
+            <View style={[styles.iconCircle]} />
+
+            <View style={styles.ledgerInfo}>
+              <Text style={styles.ledgerName}>{item.name}</Text>
+              <Text style={styles.ledgerType}>{item.parent}</Text>
+            </View>
+
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <Text style={styles.amount}>
+                ₹ {Math.abs(item.closingBalance).toLocaleString()}
+              </Text>
+
+              {item.closingBalance !== 0 && (
+                <Text
+                  style={[styles.crdr, item.isCredit ? styles.cr : styles.dr]}>
+                  {item.isCredit ? ' Cr.' : ' Dr.'}
+                </Text>
+              )}
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
+      );
+    },
+    [navigation],
   );
+
+  // Render hidden row (back with action buttons)
+  const renderHiddenItem = useCallback(({item}) => {
+    const onCall = () => makePhoneCall(item.phone);
+    const onWhatsApp = () => openWhatsAppChat(item.phone);
+
+    return (
+      <View style={styles.rowBack}>
+        <TouchableOpacity
+          style={[styles.actionButton, {backgroundColor: '#fff'}]}
+          onPress={onCall}>
+          <MaterialIcons name="phone" size={22} color="#6F7C97" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.actionButton, {backgroundColor: '#fff'}]}
+          onPress={onWhatsApp}>
+          <FontAwesome name="whatsapp" size={22} color="#25D366" />
+        </TouchableOpacity>
+      </View>
+    );
+  }, []);
 
   const renderShimmerRow = key => (
     <View key={key} style={styles.card}>
@@ -460,13 +382,20 @@ const LedgerBody = ({filterData, filterType}) => {
       </View>
 
       {/* 📋 Ledger List */}
-      <FlatList
+      <SwipeListView
+        ref={swipeListRef}
         data={ledgerList}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={renderHeaderLoader()}
         removeClippedSubviews={false}
         keyExtractor={(item, index) => item.id?.toString() || index.toString()}
         renderItem={renderItem}
+        renderHiddenItem={renderHiddenItem}
+        rightOpenValue={-110}
+        disableRightSwipe
+        closeOnRowOpen={true}
+        closeOnRowBeginSwipe={false}
+        closeOnScroll={true}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={0.5}
         ListEmptyComponent={

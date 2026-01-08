@@ -74,6 +74,7 @@ const OTPModal = ({
   resendTimer = 30,
   isResendDisabled = false,
   otpLength = 4,
+  keepButtonStyleEnabled = false, // New prop to keep button style enabled even when disabled
 }) => {
   const [otp, setOtp] = useState(Array(otpLength).fill(''));
   const [focusedIndex, setFocusedIndex] = useState(0);
@@ -188,6 +189,19 @@ const OTPModal = ({
   const isPrimaryButtonDisabled =
     isPrimaryDisabled || otp.some(digit => digit === '');
 
+  // Determine button styling - if keepButtonStyleEnabled is true, always use enabled style
+  const buttonBackgroundColor = keepButtonStyleEnabled
+    ? primaryButtonColor
+    : isPrimaryButtonDisabled
+    ? '#D1D5DB'
+    : primaryButtonColor;
+  
+  const buttonTextColor = keepButtonStyleEnabled
+    ? primaryButtonTextColor
+    : isPrimaryButtonDisabled
+    ? '#9CA3AF'
+    : primaryButtonTextColor;
+
   if (!isModalVisible) return null;
 
   return (
@@ -252,9 +266,8 @@ const OTPModal = ({
               style={[
                 styles.primaryButton,
                 {
-                  backgroundColor: isPrimaryButtonDisabled
-                    ? '#D1D5DB'
-                    : primaryButtonColor,
+                  backgroundColor: buttonBackgroundColor,
+                  opacity: isPrimaryButtonDisabled && !keepButtonStyleEnabled ? 0.6 : 1,
                 },
               ]}
               onPress={handlePrimaryPress}
@@ -263,9 +276,7 @@ const OTPModal = ({
                 style={[
                   styles.primaryButtonText,
                   {
-                    color: isPrimaryButtonDisabled
-                      ? '#9CA3AF'
-                      : primaryButtonTextColor,
+                    color: buttonTextColor,
                   },
                 ]}>
                 {primaryButtonText}
@@ -419,10 +430,10 @@ const styles = StyleSheet.create({
   keypadRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: 3,
   },
   keypadButton: {
-    width: 122,
+    width: 121,
     height: 45,
     borderRadius: 10,
     backgroundColor: '#fff',
@@ -441,8 +452,9 @@ const styles = StyleSheet.create({
     borderWidth: 0,
   },
   emptyButton: {
-    width: 125,
+    width: 121,
     height: 45,
+    marginBottom:10
   },
 });
 

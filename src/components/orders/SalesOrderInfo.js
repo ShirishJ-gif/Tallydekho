@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -24,7 +24,7 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const SalesOrderInfo = () => {
+const SalesOrderInfo = ({scrollViewRef}) => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
@@ -36,6 +36,9 @@ const SalesOrderInfo = () => {
     due: null,
     validity: null,
   });
+
+  // Refs for input navigation
+  const customerInputRef = useRef(null);
 
   const todayPlaceholder = new Date().toLocaleDateString();
 
@@ -135,6 +138,9 @@ const SalesOrderInfo = () => {
         onCustomerSelect={customer => console.log('Selected:', customer)}
         vendorModalHeader="Add New Customer"
         enableAddCustomer={true}
+        scrollViewRef={scrollViewRef}
+        inputRef={customerInputRef}
+        returnKeyType="next"
       />
 
       {/* Due Date + Validity Period */}

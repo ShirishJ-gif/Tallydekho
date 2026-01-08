@@ -334,7 +334,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 8 : 4,
+    paddingVertical: Platform.OS === 'ios' ? 8 : 12,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     fontSize: Platform.OS === 'ios' ? 13 : 14,
     color: '#111827',
-    paddingVertical: Platform.OS === 'ios' ? 8 : 0,
+    paddingVertical: Platform.OS === 'ios' ? 8 : 2,
   },
   reorderSection: {marginBottom: 12},
   reorderLabel: {

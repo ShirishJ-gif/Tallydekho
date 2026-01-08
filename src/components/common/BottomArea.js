@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet, Platform} from 'react-native';
 import Colors from '../../utils/Colors';
 import CustomBottomButtonTwo from './CustomBottomButtonTwo';
 
@@ -12,7 +12,7 @@ const BottomArea = ({
   onSecondPress,
 }) => {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, Platform.OS === 'ios' && {paddingBottom: 16}]}>
       <CustomBottomButtonTwo
         onPress={onPress}
         buttonText={buttonText}

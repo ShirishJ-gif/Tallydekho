@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -12,12 +12,20 @@ const AddOrderSection = ({
   logisticsButtonText = 'Add Logistics ＋',
   showBarcodeBelow ,// 👈 add default value
   showBarcodeAbove ,// 👈 add default value
-  label1
+  label1,
+  initialProducts = []
 }) => {
   const [showProductModal, setShowProductModal] = useState(false);
   const [showVendorModal, setShowVendorModal] = useState(false);
-  const [stocks, setStocks] = useState([]);
+  const [stocks, setStocks] = useState(initialProducts);
   const [logistics, setLogistics] = useState([]);
+
+  // Update stocks when initialProducts change (e.g., when navigating with params)
+  useEffect(() => {
+    if (initialProducts && initialProducts.length > 0) {
+      setStocks(initialProducts);
+    }
+  }, [initialProducts]);
 
   const handleProductSave = productData => {
     setStocks(prev => [...prev, productData]);
@@ -258,13 +266,13 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   labelText: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
     fontWeight: '400',
     marginBottom: 4,
   },
   valueText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '500',
     color: '#494D58',
   },

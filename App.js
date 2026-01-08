@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
-import {Platform} from 'react-native';
+import {Platform, Text, TextInput} from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
@@ -11,16 +11,32 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AppNavigator from './src/navigation/AppNavigator';
 import {AuthProvider} from './src/context/AuthContext';
+import {FilterProvider} from './src/contexts/FilterContext';
 import NoInternetOverlay from './src/utils/NoInternet';
 import LockScreen from './src/components/security/LockScreen';
 import screenLockService from './src/services/security/screenLockService';
 // import {WebSocketProvider} from './src/context/WebSocketProvider';
+
+/* =====================================================
+   🔒 Disable system font scaling globally
+   ===================================================== */
+if (Text.defaultProps == null) {
+  Text.defaultProps = {};
+}
+Text.defaultProps.allowFontScaling = false;
+
+if (TextInput.defaultProps == null) {
+  TextInput.defaultProps = {};
+}
+TextInput.defaultProps.allowFontScaling = false;
+/* ===================================================== */
 
 export default function App() {
   const [initialRoute, setInitialRoute] = useState(null);
   const [isConnected, setIsConnected] = useState(null);
   const [isLocked, setIsLocked] = useState(true); // Start locked by default
   const [isCheckingLock, setIsCheckingLock] = useState(true);
+  const [hasInitialized, setHasInitialized] = useState(false);
 
   useEffect(() => {
     Ionicons.loadFont?.();
@@ -30,23 +46,48 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // Only initialize once, don't re-run when internet reconnects
+    if (hasInitialized) return;
+
     const init = async () => {
       const splashShown = await AsyncStorage.getItem('splashShownOnce');
       const onboarded = await AsyncStorage.getItem('onboardingDone');
       const authToken = await AsyncStorage.getItem('authToken');
       const loggedOut = await AsyncStorage.getItem('loggedOut');
+      const isInOnboardingFlow = await AsyncStorage.getItem('isInOnboardingFlow');
+      const reachedGetStarted = await AsyncStorage.getItem('reachedGetStarted');
+
+      console.log('🚀 [App.js] Initialization flags:', {
+        splashShown,
+        onboarded,
+        hasAuthToken: !!authToken,
+        loggedOut,
+        isInOnboardingFlow,
+        reachedGetStarted,
+      });
+
       if (!splashShown) {
         setInitialRoute('Splash');
       } else if (loggedOut === 'true') {
         setInitialRoute('login');
+      } else if (reachedGetStarted === 'true') {
+        // ✅ PRIORITY: User completed OTP and reached GetStarted screen
+        // They must complete GetStarted before proceeding
+        console.log('🚩 [App.js] reachedGetStarted flag found - setting initial route to getStarted');
+        setInitialRoute('getStarted');
+      } else if (isInOnboardingFlow === 'true') {
+        // User is in onboarding flow, preserve SyncTally screen
+        setInitialRoute('sync');
       } else if (onboarded === 'true' && authToken) {
         setInitialRoute('MainTabs');
       } else {
         setInitialRoute('login');
       }
+      setHasInitialized(true);
     };
+
     init();
-  }, []);
+  }, [hasInitialized]);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
@@ -55,25 +96,18 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  // Check screen lock status on app startup (before rendering)
+  // Check screen lock status on app startup
   useEffect(() => {
     const checkScreenLock = async () => {
       try {
-        // Only check if user is logged in
         const authToken = await AsyncStorage.getItem('authToken');
         const loggedOut = await AsyncStorage.getItem('loggedOut');
-        
+
         if (authToken && loggedOut !== 'true') {
           const isEnabled = await screenLockService.isScreenLockEnabled();
           console.log('🔒 Initial screen lock check - enabled:', isEnabled);
-          
-          if (isEnabled) {
-            setIsLocked(true);
-            console.log('🔒 App locked on startup');
-          } else {
-            setIsLocked(false);
-            console.log('🔓 Screen lock not enabled');
-          }
+
+          setIsLocked(!!isEnabled);
         } else {
           setIsLocked(false);
         }
@@ -94,17 +128,14 @@ export default function App() {
       try {
         const isEnabled = await screenLockService.isScreenLockEnabled();
         console.log('🔒 Screen lock service initialization - enabled:', isEnabled);
-        
+
         if (isEnabled) {
-          // Initialize screen lock service with callbacks
           screenLockService.initialize(
             () => {
-              // On lock callback
               console.log('🔒 App locked via callback');
               setIsLocked(true);
             },
             () => {
-              // On unlock callback
               console.log('🔓 App unlocked via callback');
               setIsLocked(false);
             },
@@ -115,9 +146,7 @@ export default function App() {
       }
     };
 
-    // Only initialize after initial route is set and user is logged in
     if (initialRoute && initialRoute !== 'login' && initialRoute !== 'Splash') {
-      // Add a delay to ensure AsyncStorage is ready
       const timer = setTimeout(() => {
         initializeScreenLock();
       }, Platform.OS === 'ios' ? 500 : 200);
@@ -129,19 +158,18 @@ export default function App() {
     }
   }, [initialRoute]);
 
-  // App state listener removed - we only lock on app startup, not on background/foreground
-
   const handleRetry = () => {
     NetInfo.fetch().then(state => {
       setIsConnected(state.isConnected);
     });
   };
 
-  if (isConnected === false) {
-    return <NoInternetOverlay onRetry={handleRetry} />;
-  }
-
-  if (!initialRoute || isCheckingLock) {
+  // Don't render anything until we've initialized
+  if (!hasInitialized || !initialRoute || isCheckingLock) {
+    // Show NoInternetOverlay if internet is disconnected during initialization
+    if (isConnected === false && hasInitialized) {
+      return <NoInternetOverlay onRetry={handleRetry} />;
+    }
     return null;
   }
 
@@ -151,22 +179,28 @@ export default function App() {
 
   return (
     <AuthProvider>
-      {/* <WebSocketProvider> */}
-      <SafeAreaProvider>
-        <SafeAreaView edges={['top']} style={{flex: 1}}>
-          {isLocked ? (
-            <LockScreen onUnlock={handleUnlock} />
-          ) : (
-            <>
-              <NavigationContainer>
-                <AppNavigator initialRoute={initialRoute} />
-              </NavigationContainer>
-              <Toast />
-            </>
-          )}
-        </SafeAreaView>
-      </SafeAreaProvider>
-      {/* </WebSocketProvider> */}
+      <FilterProvider>
+        {/* <WebSocketProvider> */}
+        <SafeAreaProvider>
+          <SafeAreaView edges={['top']} style={{flex: 1}}>
+            {isLocked ? (
+              <LockScreen onUnlock={handleUnlock} />
+            ) : (
+              <>
+                <NavigationContainer>
+                  <AppNavigator initialRoute={initialRoute} />
+                </NavigationContainer>
+                <Toast />
+              </>
+            )}
+          </SafeAreaView>
+        </SafeAreaProvider>
+        {/* </WebSocketProvider> */}
+        {/* Show NoInternetOverlay as overlay when internet is disconnected, but keep NavigationContainer mounted */}
+        {isConnected === false && (
+          <NoInternetOverlay onRetry={handleRetry} />
+        )}
+      </FilterProvider>
     </AuthProvider>
   );
 }

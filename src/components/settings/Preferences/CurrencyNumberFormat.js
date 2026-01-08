@@ -112,6 +112,39 @@ const CurrencyNumberFormat = () => {
     setShowNegativeStyleDropdown(false);
   };
 
+  // Close all dropdowns
+  const closeAllDropdowns = () => {
+    setShowCurrencyDropdown(false);
+    setShowDateStyleDropdown(false);
+    setShowTimeStyleDropdown(false);
+    setShowThousandsSeparatorDropdown(false);
+    setShowNegativeStyleDropdown(false);
+  };
+
+  // Toggle dropdown with exclusive behavior (only one open at a time)
+  const toggleDropdown = (dropdownType) => {
+    closeAllDropdowns();
+    switch (dropdownType) {
+      case 'currency':
+        setShowCurrencyDropdown(true);
+        break;
+      case 'dateStyle':
+        setShowDateStyleDropdown(true);
+        break;
+      case 'timeStyle':
+        setShowTimeStyleDropdown(true);
+        break;
+      case 'thousandsSeparator':
+        setShowThousandsSeparatorDropdown(true);
+        break;
+      case 'negativeStyle':
+        setShowNegativeStyleDropdown(true);
+        break;
+      default:
+        break;
+    }
+  };
+
   const handleDecimalPlacementChange = increment => {
     const newValue = Math.max(
       0,
@@ -172,7 +205,13 @@ const CurrencyNumberFormat = () => {
               <Text style={styles.settingLabel}>Currency</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() => setShowCurrencyDropdown(!showCurrencyDropdown)}>
+                onPress={() => {
+                  if (showCurrencyDropdown) {
+                    setShowCurrencyDropdown(false);
+                  } else {
+                    toggleDropdown('currency');
+                  }
+                }}>
                 <Text style={styles.dropdownText}>{formData.currency}</Text>
                 <Icon
                   name={showCurrencyDropdown ? 'chevron-up' : 'chevron-down'}
@@ -220,9 +259,13 @@ const CurrencyNumberFormat = () => {
               <Text style={styles.settingLabel}>Date Style</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() =>
-                  setShowDateStyleDropdown(!showDateStyleDropdown)
-                }>
+                onPress={() => {
+                  if (showDateStyleDropdown) {
+                    setShowDateStyleDropdown(false);
+                  } else {
+                    toggleDropdown('dateStyle');
+                  }
+                }}>
                 <Text style={styles.dropdownText}>{formData.dateStyle}</Text>
                 <Icon
                   name={showDateStyleDropdown ? 'chevron-up' : 'chevron-down'}
@@ -270,9 +313,13 @@ const CurrencyNumberFormat = () => {
               <Text style={styles.settingLabel}>Time Style</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() =>
-                  setShowTimeStyleDropdown(!showTimeStyleDropdown)
-                }>
+                onPress={() => {
+                  if (showTimeStyleDropdown) {
+                    setShowTimeStyleDropdown(false);
+                  } else {
+                    toggleDropdown('timeStyle');
+                  }
+                }}>
                 <Text style={styles.dropdownText}>{formData.timeStyle}</Text>
                 <Icon
                   name={showTimeStyleDropdown ? 'chevron-up' : 'chevron-down'}
@@ -320,11 +367,13 @@ const CurrencyNumberFormat = () => {
               <Text style={styles.settingLabel}>Thousands Separator</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() =>
-                  setShowThousandsSeparatorDropdown(
-                    !showThousandsSeparatorDropdown,
-                  )
-                }>
+                onPress={() => {
+                  if (showThousandsSeparatorDropdown) {
+                    setShowThousandsSeparatorDropdown(false);
+                  } else {
+                    toggleDropdown('thousandsSeparator');
+                  }
+                }}>
                 <Text style={styles.dropdownText}>
                   {formData.thousandsSeparator}
                 </Text>
@@ -380,9 +429,13 @@ const CurrencyNumberFormat = () => {
               <Text style={styles.settingLabel}>Negative Style</Text>
               <TouchableOpacity
                 style={styles.dropdownInput}
-                onPress={() =>
-                  setShowNegativeStyleDropdown(!showNegativeStyleDropdown)
-                }>
+                onPress={() => {
+                  if (showNegativeStyleDropdown) {
+                    setShowNegativeStyleDropdown(false);
+                  } else {
+                    toggleDropdown('negativeStyle');
+                  }
+                }}>
                 <Text style={styles.dropdownText}>
                   {formData.negativeStyle}
                 </Text>

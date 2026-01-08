@@ -10,35 +10,30 @@ import {
   Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import Svg, {Circle, Path, Rect, Text as SvgText} from 'react-native-svg';
 import CustomBottomButton from '../../../common/BottomButton';
 import { Icons } from '../../../../utils/Icons';
+import {useAuth} from '../../../../hooks/useAuth';
 
 const AuditTrail = () => {
   const navigation = useNavigation();
+  const {selectedFY} = useAuth(); // Get FY from global state
   const scrollViewRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const animatedWidth = useRef(new Animated.Value(0)).current;
 
-  // Dropdown states
-  const [showFYDropdown, setShowFYDropdown] = useState(false);
+  // Dropdown states - FY dropdown is now locked
   const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
-  const [selectedFY, setSelectedFY] = useState('FY 2025-26');
   const [selectedPeriod, setSelectedPeriod] = useState('Period');
 
   // Dropdown options
-  const fyOptions = ['FY 2024-25', 'FY 2025-26', 'FY 2026-27'];
-  const periodOptions = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
+  const periodOptions = ['Monthly', 'Quarterly', 'Half Yearly', 'Yearly'];
 
-  // Handlers
-  const handleFYSelect = (fy) => {
-    setSelectedFY(fy);
-    setShowFYDropdown(false);
-  };
-
+  // Handler
   const handlePeriodSelect = (period) => {
     setSelectedPeriod(period);
     setShowPeriodDropdown(false);
@@ -264,33 +259,12 @@ const AuditTrail = () => {
           {/* Filters */}
           <View style={styles.filterContainer}>
             <View style={styles.filterItemContainer}>
-              <TouchableOpacity
-                style={styles.filterItem}
-                onPress={() => setShowFYDropdown(!showFYDropdown)}>
-                <Text style={styles.filterLabel}>{selectedFY}</Text>
-                <Ionicons name={showFYDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
-              </TouchableOpacity>
-
-              {showFYDropdown && (
-                <View style={styles.dropdownContainer}>
-                  {fyOptions.map((option, index) => (
-                    <TouchableOpacity
-                      key={option}
-                      style={[
-                        styles.dropdownItem,
-                        index === fyOptions.length - 1 && styles.lastDropdownItem,
-                      ]}
-                      onPress={() => handleFYSelect(option)}>
-                      <Text style={[
-                        styles.dropdownText,
-                        selectedFY === option && styles.dropdownTextSelected,
-                      ]}>
-                        {option}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+              {/* Read-only FY display - locked to Dashboard selection */}
+              <View style={[styles.filterItem, styles.lockedFilter]}>
+                <Feather name="calendar" size={16} color="#9CA3AF" style={{marginRight: 1}} />
+                <Text style={styles.filterLabel}>FY {selectedFY?.name || '2025-26'}</Text>
+               
+              </View>
             </View>
 
             <View style={styles.filterItemContainer}>
@@ -440,6 +414,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 8,
+  },
+  lockedFilter: {
+    backgroundColor: '#fff',
   },
   filterLabel: {
     fontSize: 14,

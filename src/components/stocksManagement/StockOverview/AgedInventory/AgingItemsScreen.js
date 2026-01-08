@@ -272,9 +272,9 @@ const AgingItemsScreen = () => {
     <View style={styles.itemCard}>
       {/* Left Side - Icon and Product Info */}
       <View style={styles.leftSection}>
-        <View style={styles.itemIcon}>
+        {/* <View style={styles.itemIcon}>
           <Feather name="box" size={20} color="#16C47F" />
-        </View>
+        </View> */}
         <View style={styles.productInfo}>
           <Text style={styles.productName}>{item.name}</Text>
           <Text style={styles.stockText}>{item.stock} Stock</Text>
@@ -405,6 +405,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
+    marginLeft:4
   },
   itemIcon: {
     width: 44,

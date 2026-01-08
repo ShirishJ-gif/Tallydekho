@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useState, useRef} from 'react';
 import {
   View,
   TextInput,
@@ -11,6 +11,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
+// import Feather from 'react-native-vector-icons/Feather';
 import debounce from 'lodash.debounce';
 import {
   startListening,
@@ -18,6 +19,7 @@ import {
   addEventListener,
 } from '@ascendtis/react-native-voice-to-text';
 import type {EmitterSubscription} from 'react-native';
+import { Icons } from '../../utils/Icons';
 
 interface SearchVoiceFieldProps {
   onSearch: (query: string) => void;
@@ -37,6 +39,8 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
   const [search, setSearch] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [loading, setLoading] = useState(false);
+  const isMountedRef = useRef(true);
+  const isRecordingRef = useRef(false);
 
   // 🔵 Debounce API calls
   const debouncedSearch = useCallback(
@@ -78,12 +82,21 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
     return isGranted;
   }, []);
 
+  // Track component mount status
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   // 🎧 Subscribe to native speech events
   useEffect(() => {
     const subs: EmitterSubscription[] = [];
 
-    subs.push(
+      subs.push(
       addEventListener('onSpeechResults', (event: any) => {
+        if (!isMountedRef.current) return;
         const finalText = event?.value ?? '';
         if (finalText) {
           setSearch(finalText);
@@ -91,11 +104,13 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
         }
         setLoading(false);
         setIsRecording(false);
+        isRecordingRef.current = false;
       }),
     );
 
     subs.push(
       addEventListener('onSpeechPartialResults', (event: any) => {
+        if (!isMountedRef.current) return;
         const partial = event?.value ?? '';
         if (partial) {
           setSearch(partial);
@@ -105,42 +120,81 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
 
     subs.push(
       addEventListener('onSpeechError', (event: any) => {
+        if (!isMountedRef.current) return;
         console.log('Voice error:', event);
+        const errorMessage = event?.message ?? '';
+        
+        // Filter out expected/acceptable errors that shouldn't show alerts
+        const isExpectedError = 
+          errorMessage.toLowerCase().includes('cancelled') ||
+          errorMessage.toLowerCase().includes('recognition request was cancelled') ||
+          errorMessage.toLowerCase().includes('no match') ||
+          errorMessage.toLowerCase().includes('timeout') ||
+          errorMessage.toLowerCase().includes('client disconnected');
+        
         setIsRecording(false);
+        isRecordingRef.current = false;
         setLoading(false);
-        Alert.alert(
-          'Voice recognition error',
-          event?.message ?? 'Please try again.',
-        );
+        // Cancel any pending debounced searches on error
+        debouncedSearch.cancel();
+        
+        // Clear search field if it was a cancellation
+        if (isExpectedError) {
+          setSearch('');
+        }
+        
+        // Only show alert for unexpected errors
+        if (!isExpectedError && errorMessage) {
+          Alert.alert(
+            'Voice recognition error',
+            errorMessage,
+          );
+        }
       }),
     );
 
     subs.push(
       addEventListener('onSpeechEnd', () => {
+        if (!isMountedRef.current) return;
         setIsRecording(false);
+        isRecordingRef.current = false;
         setLoading(false);
+        // Cancel any pending debounced searches when speech ends
+        debouncedSearch.cancel();
       }),
     );
 
+    // Cleanup: Stop listening if component unmounts while recording
     return () => {
       subs.forEach(sub => sub.remove());
+      // Cancel any pending debounced searches
+      debouncedSearch.cancel();
+      // Stop listening if still recording when component unmounts
+      if (isRecordingRef.current) {
+        stopListening().catch(err => {
+          console.log('Error stopping voice on unmount:', err);
+        });
+        isRecordingRef.current = false;
+      }
     };
   }, [debouncedSearch]);
 
   // 🎤 Start Listening
   const handleStart = async () => {
-    console.log(startListening);
     try {
       const hasPermission = await requestMicrophonePermission();
       if (!hasPermission || isRecording) {
         return;
       }
-      setLoading(false);
+      setLoading(true);
       setIsRecording(true);
+      isRecordingRef.current = true;
       await startListening();
     } catch (e) {
       console.log('Voice start error:', e);
       setIsRecording(false);
+      isRecordingRef.current = false;
+      setLoading(false);
     }
   };
 
@@ -148,11 +202,18 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
   const handleStop = async () => {
     try {
       setLoading(true);
+      isRecordingRef.current = false;
+      setIsRecording(false);
+      // Cancel any pending debounced searches when user stops
+      debouncedSearch.cancel();
+      // Clear search field when user cancels
+      setSearch('');
       await stopListening();
     } catch (e) {
       console.log('Voice stop error:', e);
       setLoading(false);
       setIsRecording(false);
+      isRecordingRef.current = false;
     }
   };
 
@@ -169,12 +230,16 @@ const SearchVoiceField: React.FC<SearchVoiceFieldProps> = ({
       />
 
       <TouchableOpacity
-        style={[styles.micButton, micStyle]}
+        style={[styles.micButton, micStyle, isRecording && styles.micButtonRecording]}
         onPress={isRecording ? handleStop : handleStart}>
         {loading ? (
           <ActivityIndicator size="small" color="#fff" />
         ) : (
-         <></>
+          <Icons.Account
+            name={isRecording ? "square" : "mic"} 
+            size={20} 
+            color="#fff" 
+          />
         )}
       </TouchableOpacity>
     </View>
@@ -197,7 +262,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: Platform.OS === 'ios' ? 16 : 14,
     paddingVertical: Platform.OS === 'ios' ? 12 : 8,
-    fontSize: 16,
     color: '#000',
   },
   micButton: {
@@ -208,5 +272,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
+  },
+  micButtonRecording: {
+    backgroundColor: '#EF4444',
   },
 });

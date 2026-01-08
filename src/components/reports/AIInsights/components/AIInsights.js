@@ -1,47 +1,56 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
-  StatusBar,
   TouchableOpacity,
-  Dimensions,
-  Animated,
   PanResponder,
   Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Feather from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import Svg, {Circle, Path, Rect, Text as SvgText, Line} from 'react-native-svg';
 import CustomBottomButton from '../../../common/BottomButton';
+import {useAuth} from '../../../../hooks/useAuth';
 
 const AIInsights = () => {
   const navigation = useNavigation();
-  const [tooltipVisible, setTooltipVisible] = useState(false);
-  const [tooltipData, setTooltipData] = useState({});
-  const [tooltipPosition, setTooltipPosition] = useState({x: 0, y: 0});
+  const {selectedFY} = useAuth(); // Get FY from global state
   
-  // Dropdown states
-  const [showFYDropdown, setShowFYDropdown] = useState(false);
+  // Define revenueData before using it in useState
+  const revenueData = [
+    {week: 'Week 1', value: 200},
+    {week: 'Week 2', value: 700},
+    {week: 'Week 3', value: 1800},
+    {week: 'Week 4', value: 1300},
+  ];
+
+  const [tooltipVisible, setTooltipVisible] = useState(true); // Visible on first entry
+  const [tooltipData, setTooltipData] = useState(() => {
+    // Set initial tooltip data for first entry
+    if (revenueData && revenueData.length > 0) {
+      const initialIndex = Math.floor(revenueData.length / 2);
+      const item = revenueData[initialIndex];
+      return {week: item.week, value: `₹${item.value}`};
+    }
+    return {};
+  });
+  const [tooltipPosition, setTooltipPosition] = useState({x: 0, y: 0});
+  const hasInteractedRef = useRef(false); // Track if user has interacted before
+  const initialTooltipSetRef = useRef(false); // Track if initial tooltip has been set
+  
   const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
   const [showSensitivityDropdown, setShowSensitivityDropdown] = useState(false);
-  const [selectedFY, setSelectedFY] = useState('FY 2025-26');
   const [selectedPeriod, setSelectedPeriod] = useState('Period');
   const [selectedSensitivity, setSelectedSensitivity] = useState('Sensitivity');
 
   // Dropdown options
-  const fyOptions = ['FY 2024-25', 'FY 2025-26', 'FY 2026-27'];
-  const periodOptions = ['Daily', 'Weekly', 'Monthly', 'Quarterly'];
+  const periodOptions = ['Monthly', 'Quarterly', 'Half Yearly', 'Yearly'];
   const sensitivityOptions = ['Low', 'Medium', 'High'];
-
-  // Handlers
-  const handleFYSelect = (fy) => {
-    setSelectedFY(fy);
-    setShowFYDropdown(false);
-  };
 
   const handlePeriodSelect = (period) => {
     setSelectedPeriod(period);
@@ -53,19 +62,52 @@ const AIInsights = () => {
     setShowSensitivityDropdown(false);
   };
 
-  // Mock data
-  const revenueData = [
-    {week: 'Week 1', value: 200},
-    {week: 'Week 2', value: 700},
-    {week: 'Week 3', value: 1800},
-    {week: 'Week 4', value: 1300},
-  ];
+  // Set initial tooltip position on mount
+  useEffect(() => {
+    if (!initialTooltipSetRef.current && tooltipVisible && revenueData && revenueData.length > 0) {
+      const chartHeight = 140;
+      const chartWidth = 280;
+      const padding = 20;
+      const graphWidth = chartWidth - 3 * padding;
+      const graphHeight = chartHeight - 1.8 * padding;
+
+      const maxValue = Math.max(...revenueData.map(d => d.value));
+      const minValue = 0;
+
+      const getY = value =>
+        chartHeight -
+        padding -
+        ((value - minValue) / (maxValue - minValue)) * graphHeight;
+
+      const getX = index =>
+        padding + (index / (revenueData.length - 1)) * graphWidth + 16;
+
+      const initialIndex = Math.floor(revenueData.length / 2);
+      const item = revenueData[initialIndex];
+      const x = getX(initialIndex);
+      const y = getY(item.value);
+
+      const tooltipWidth = 80;
+      const tooltipHeight = 30;
+
+      let clampedX = x - tooltipWidth / 2;
+      if (clampedX < 0) clampedX = 0;
+      if (clampedX > chartWidth - tooltipWidth)
+        clampedX = chartWidth - tooltipWidth;
+
+      let clampedY = y - tooltipHeight - 5;
+      if (clampedY < 0) clampedY = 0;
+
+      setTooltipPosition({x: clampedX, y: clampedY});
+      initialTooltipSetRef.current = true;
+    }
+  }, [tooltipVisible]);
 
   const expenseData = [
     {month: 'Jan', value: 1500},
     {month: 'Feb', value: 1200},
     {month: 'Mar', value: 1000},
-    {month: 'Apr', value: 4500}, // Spike
+    {month: 'Apr', value: 4500},
     {month: 'May', value: 2000},
   ];
 
@@ -124,10 +166,32 @@ const AIInsights = () => {
     // Tooltip handler
     const panResponder = PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponderCapture: () => {
+        // Capture the gesture immediately to prevent ScrollView from taking over
+        return true;
+      },
+      onMoveShouldSetPanResponder: (evt, gestureState) => {
+        // Capture horizontal movements to prevent ScrollView interference
+        const {dx, dy} = gestureState;
+        return Math.abs(dx) > 3 || (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 2);
+      },
+      onMoveShouldSetPanResponderCapture: (evt, gestureState) => {
+        // Capture horizontal movements in capture phase
+        const {dx, dy} = gestureState;
+        return Math.abs(dx) > 3 || (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 2);
+      },
+      onPanResponderTerminationRequest: () => {
+        // Don't allow ScrollView to terminate our gesture when interacting
+        return false;
+      },
       onPanResponderGrant: handlePan,
       onPanResponderMove: handlePan,
-      onPanResponderRelease: () => setTooltipVisible(false),
+      onPanResponderRelease: () => {
+        // Hide tooltip after release if user has interacted before
+        if (hasInteractedRef.current) {
+          setTooltipVisible(false);
+        }
+      },
     });
 
     function handlePan(evt) {
@@ -156,7 +220,8 @@ const AIInsights = () => {
 
         setTooltipData({week: item.week, value: `₹${item.value}`});
         setTooltipPosition({x: clampedX, y: clampedY});
-        setTooltipVisible(true);
+        setTooltipVisible(true); // Show tooltip on interaction
+        hasInteractedRef.current = true; // Mark that user has interacted
       }
     }
 
@@ -167,7 +232,10 @@ const AIInsights = () => {
           <Text style={styles.forecastSummary}>₹7.8 M next 30 days (+12%)</Text>
         </View>
 
-        <View style={styles.chartContainer} {...panResponder.panHandlers}>
+        <View 
+          style={styles.chartContainer} 
+          {...panResponder.panHandlers}
+          collapsable={false}>
           <Svg width={chartWidth} height={chartHeight}>
             {/* Grid lines and Y-axis labels */}
             {yAxisValues.map((val, i) => {
@@ -306,7 +374,7 @@ const AIInsights = () => {
           <Text style={styles.cardTitle}>Expense Spike Alert</Text>
           <View style={styles.alertBadge}>
             <Ionicons name="warning" size={16} color="#EF4444" />
-            <Text style={styles.alertText}>▲ Utilities up 42% vs avg</Text>
+            <Text style={styles.alertText}>Utilities up 42% vs avg</Text>
           </View>
         </View>
 
@@ -553,40 +621,17 @@ const AIInsights = () => {
         onLeftPress={() => navigation.goBack()}
       />
       <View style={styles.container}>
-        {/* <StatusBar barStyle="dark-content" backgroundColor={Colors.white} /> */}
         <ScrollView
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
           {/* Header Info */}
           <View style={styles.headerInfo}>
             <View style={styles.filterItemContainer}>
-              <TouchableOpacity
-                style={styles.filterItem}
-                onPress={() => setShowFYDropdown(!showFYDropdown)}>
-                <Text style={styles.filterLabel}>{selectedFY}</Text>
-                <Ionicons name={showFYDropdown ? "chevron-up" : "chevron-down"} size={16} color="#6B7280" />
-              </TouchableOpacity>
-
-              {showFYDropdown && (
-                <View style={styles.dropdownContainer}>
-                  {fyOptions.map((option, index) => (
-                    <TouchableOpacity
-                      key={option}
-                      style={[
-                        styles.dropdownItem,
-                        index === fyOptions.length - 1 && styles.lastDropdownItem,
-                      ]}
-                      onPress={() => handleFYSelect(option)}>
-                      <Text style={[
-                        styles.dropdownText,
-                        selectedFY === option && styles.dropdownTextSelected,
-                      ]}>
-                        {option}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+              <View style={[styles.filterItem, styles.lockedFilter]}>
+                <Feather name="calendar" size={16} color="#9CA3AF" style={{marginRight: 1}} />
+                <Text style={styles.filterLabel}>FY {selectedFY?.name || '2025-26'}</Text>
+               
+              </View>
             </View>
             <Text style={styles.updateTime}>Updated 10 Jul 25 10:41</Text>
           </View>
@@ -654,25 +699,18 @@ const AIInsights = () => {
             </View>
           </View>
 
-          {/* Revenue Forecast */}
           {renderRevenueForecast()}
-
-          {/* Cash Flow Projection */}
+         
           {renderCashFlowProjection()}
 
-          {/* Stock Out Risk */}
           {renderStockOutRisk()}
 
-          {/* Expense Spike Alert */}
           {renderExpenseSpikeAlert()}
 
-          {/* Receivables Risk */}
           {renderReceivablesRisk()}
 
-          {/* Top 3 Suppliers */}
           {renderTopSuppliers()}
 
-          {/* Bottom spacing */}
           <View style={{height: 20}} />
         </ScrollView>
       </View>
@@ -717,6 +755,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 8,
+  },
+  lockedFilter: {
+    backgroundColor: '#fff',
   },
   filterLabel: {
     fontSize: 14,

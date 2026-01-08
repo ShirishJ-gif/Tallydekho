@@ -58,6 +58,10 @@ import LedgerLight from '../assets/icons/ledgerlight.svg';
 import LedgerDark from '../assets/icons/ledgerdarks.svg';
 import ReportLight from '../assets/icons/reportlight.svg';
 import ReportDark from '../assets/icons/reportdark.svg';
+// import NinetoOneLight from '../assets/icons/9-1lightreverse.svg';
+// import NinetoOneDark from '../assets/icons/9-1darkreverse.svg';
+// import ZToALight from '../assets/icons/Z-Alightreverse.svg';
+// import ZToADark from '../assets/icons/Z-Adarkreverse.svg';
 import OnetoNineLight from '../assets/icons/1-9light.svg';
 import OnetoNineDark from '../assets/icons/1-9dark.svg';
 import AToZLight from '../assets/icons/A-Zlight.svg';
@@ -80,6 +84,32 @@ import Box from '../assets/icons/box.svg';
 import Home2 from '../assets/icons/home2.svg';
 import ShareGreen from '../assets/icons/sharegreen.svg';
 import LedgerIconnew from '../assets/icons/ledgericon.svg';
+import Voucher from '../assets/icons/Voucher.svg';
+import Currency from '../assets/icons/Currency.svg';
+import Integration from '../assets/icons/Integration.svg';
+import Language from '../assets/icons/Language.svg';
+import License from '../assets/icons/License.svg';
+import Security from '../assets/icons/Security.svg';
+import Support from '../assets/icons/Support.svg';
+import Version from '../assets/icons/Version.svg';
+import ExpiryAlert from '../assets/icons/Expiryalert.svg';
+import Preferences from '../assets/icons/Preferences.svg';
+import ComplianceReminder from '../assets/icons/Compliancereminder.svg';
+import QuietHours from '../assets/icons/Quiethours.svg';
+import TallyerpSync from '../assets/icons/tallyerpsync.svg';
+import BankFeeds from '../assets/icons/bankfeeds.svg';
+import Profile from '../assets/icons/profile.svg';
+import CompanyInformation from '../assets/icons/companyinformation.svg';
+import PaymentReminder from '../assets/icons/paymentreminder.svg';
+import EInvoicing2 from '../assets/icons/einvoicing2.svg';
+import Notification from '../assets/icons/notification.svg';
+import Account from '../assets/icons/account.svg';
+import Contact from '../assets/icons/contact.svg';
+import UploadDark from '../assets/icons/uploadDark.svg';
+import UploadLight from '../assets/icons/uploadLight.svg';
+import Average from '../assets/icons/average.svg';
+import Check from '../assets/icons/checksmall.svg';
+import Pencil from '../assets/icons/pencil.svg';
 
 export const Icons = {
   BankNote,
@@ -146,6 +176,10 @@ export const Icons = {
   OnetoNineDark,
   AToZLight,
   AToZDark,
+  // NinetoOneLight,
+  // NinetoOneDark,
+  // ZToALight,
+  // ZToADark,
   ShareNew,
   OtherTaxes,
   Gst,
@@ -163,5 +197,31 @@ export const Icons = {
   Box,
   Home2,
   ShareGreen,
-  LedgerIconnew
+  LedgerIconnew,
+  Voucher,
+  Currency,
+  Integration,
+  Language,
+  License,
+  Security,
+  Support,
+  Preferences,
+  Version,
+  ExpiryAlert,
+  ComplianceReminder,
+  QuietHours,
+  TallyerpSync,
+  BankFeeds,
+  Profile,
+  CompanyInformation,
+  PaymentReminder,
+  EInvoicing2,
+  Notification,
+  Account,
+  Contact,
+  UploadDark,
+  UploadLight,
+  Average,
+  Check,
+  Pencil,
 };

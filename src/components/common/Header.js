@@ -30,13 +30,11 @@ const Header = ({
   rightIcon2Color = '#8F939E',
   rightText = false,
   rightTextStyle,
-
-  // 🔹 new size props with defaults
   leftIconSize = 24,
   rightIconSize = 24,
   rightIcon2Size = 24,
 
-  showBackgroundContainer = false, // 🔹 default = false
+  showBackgroundContainer = false,
 }) => {
   const navigation = useNavigation();
 
@@ -90,7 +88,7 @@ const Header = ({
                 }
           }>
           <LeftIconComponent
-            name={leftIcon}
+            name={leftIcon} 
             size={leftIconSize}
             color={leftIconColor}
           />
@@ -165,13 +163,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconTouchable: {
-    marginLeft: 1, // 🔹 consistent space between icons
+    marginLeft: 1,
   },
   iconBackground: {
     width: 32,
     height: 32,
     borderRadius: 18,
-    backgroundColor: '#F6F8FA', // or pass another prop if needed
+    backgroundColor: '#F6F8FA',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -39,7 +39,14 @@ export const filterDataByStatusAndPeriod = (
 
     // Filter by period
     let matchesPeriod = true;
-    if (selectedPeriod && selectedPeriod !== 'Period') {
+    // Only filter if selectedPeriod is a valid date format
+    // Valid formats: 'YYYY-MM-DD' or 'YYYY-MM-DD to YYYY-MM-DD'
+    // Invalid/empty: '', 'Period', or any text without '-' or ' to '
+    if (
+      selectedPeriod &&
+      selectedPeriod !== 'Period' &&
+      (selectedPeriod.includes('-') || selectedPeriod.includes(' to '))
+    ) {
       const currentYear = new Date().getFullYear();
 
       // Handle date range selection
@@ -103,8 +110,15 @@ export const filterDataByStatusAndPeriod = (
 
             const itemMonth = monthMap[monthName];
             if (itemMonth !== undefined) {
-              // Check if item date is within range (inclusive)
-              const itemYear = currentYear;
+              // Try to get year from fullDate field if available, otherwise use current year
+              let itemYear = currentYear;
+              if (item.fullDate) {
+                // Parse fullDate format: "DD/MM/YYYY" or "D/M/YYYY"
+                const fullDateParts = item.fullDate.split('/');
+                if (fullDateParts.length === 3) {
+                  itemYear = parseInt(fullDateParts[2]);
+                }
+              }
 
               const isAfterStart =
                 itemYear > startYear ||
@@ -121,9 +135,18 @@ export const filterDataByStatusAndPeriod = (
                   itemDay <= endDay);
 
               matchesPeriod = isAfterStart && isBeforeEnd;
-              console.log('Matches Period (Range):', matchesPeriod);
+              console.log('Matches Period (Range):', matchesPeriod, 'Item Year:', itemYear);
+            } else {
+              // If month name not found in map, don't filter out the item
+              matchesPeriod = true;
             }
+          } else {
+            // If dateMatch fails, don't filter out the item
+            matchesPeriod = true;
           }
+        } else {
+          // If date parts are not valid, show all data
+          matchesPeriod = true;
         }
       } else {
         // Single date selection (format: "YYYY-MM-DD")
@@ -171,17 +194,37 @@ export const filterDataByStatusAndPeriod = (
 
             const itemMonth = monthMap[monthName];
             if (itemMonth !== undefined) {
-              // For single date comparison, we should also check the year
-              // But since item.date doesn't include year, we'll assume current year
+              // Try to get year from fullDate field if available, otherwise use current year
+              let itemYear = currentYear;
+              if (item.fullDate) {
+                // Parse fullDate format: "DD/MM/YYYY" or "D/M/YYYY"
+                const fullDateParts = item.fullDate.split('/');
+                if (fullDateParts.length === 3) {
+                  itemYear = parseInt(fullDateParts[2]);
+                }
+              }
+
               matchesPeriod =
                 itemDay === selectedDay &&
                 itemMonth === selectedMonth &&
-                selectedYear === currentYear;
-              console.log('Matches Period (Single):', matchesPeriod);
+                selectedYear === itemYear;
+              console.log('Matches Period (Single):', matchesPeriod, 'Item Year:', itemYear);
+            } else {
+              // If date parsing fails, don't filter out the item
+              matchesPeriod = true;
             }
+          } else {
+            // If dateMatch fails, don't filter out the item
+            matchesPeriod = true;
           }
+        } else {
+          // If selectedDateParts is not valid format, show all data
+          matchesPeriod = true;
         }
       }
+    } else {
+      // If selectedPeriod is empty, 'Period', or invalid format, show all data
+      matchesPeriod = true;
     }
 
     return matchesStatus && matchesPeriod;

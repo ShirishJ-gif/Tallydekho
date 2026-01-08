@@ -1,10 +1,12 @@
-import React from 'react';
+import React, {useRef, useState} from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Keyboard,
+  Platform,
 } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Colors from '../../utils/Colors';
@@ -18,25 +20,73 @@ export const CustomTextInput = ({
   multiline = false,
   keyboardType = 'default',
   style = {},
-}) => (
-  <>
-    <Text style={styles.label}>{label}</Text>
-    <TextInput
-      style={[
-        styles.input,
-        multiline && {minHeight: 110, textAlignVertical: 'top'},
-        style,
-      ]}
-      placeholder={placeholder}
-      value={value}
-      onChangeText={onChangeText}
-      placeholderTextColor={Colors.secondaryText}
-      multiline={multiline}
-      numberOfLines={multiline ? 3 : 1}
-      keyboardType={keyboardType}
-    />
-  </>
-);
+  inputRef,
+  nextInputRef,
+  scrollViewRef,
+  returnKeyType = 'next',
+}) => {
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+  const internalInputRef = useRef(null);
+  const textInputRef = inputRef || internalInputRef;
+
+  const handleFocus = () => {
+    const SCROLL_THRESHOLD = 200;
+    if (scrollViewRef?.current && containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({
+          y: containerY - 100,
+          animated: true,
+        });
+      }, 150);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
+  };
+
+  const handleSubmit = () => {
+    if (returnKeyType === 'done') {
+      Keyboard.dismiss();
+    } else if (nextInputRef?.current) {
+      setTimeout(() => {
+        nextInputRef.current?.focus();
+      }, 50);
+    }
+  };
+
+  const effectiveKeyboardType =
+    Platform.OS === 'ios' && keyboardType === 'numeric'
+      ? 'numbers-and-punctuation'
+      : keyboardType;
+
+  return (
+    <View ref={containerRef} onLayout={handleContainerLayout}>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput
+        ref={textInputRef}
+        style={[
+          styles.input,
+          multiline && {minHeight: 110, textAlignVertical: 'top'},
+          style,
+        ]}
+        placeholder={placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        placeholderTextColor={Colors.secondaryText}
+        multiline={multiline}
+        numberOfLines={multiline ? 3 : 1}
+        keyboardType={effectiveKeyboardType}
+        returnKeyType={returnKeyType}
+        blurOnSubmit={returnKeyType === 'done'}
+        onSubmitEditing={handleSubmit}
+        onFocus={handleFocus}
+      />
+    </View>
+  );
+};
 
 export const CustomDropdown = ({
   label,
@@ -100,21 +150,88 @@ export const PartyInput = ({
   onChangeText,
   placeholder = '-',
   keyboardType = 'default',
-}) => (
-  <>
-    <Text style={styles.partyFieldLabel}>{label}</Text>
-    <View style={styles.partyInputBox}>
-      <TextInput
-        style={styles.partyInput}
-        placeholder={placeholder}
-        value={value}
-        onChangeText={onChangeText}
-        placeholderTextColor={Colors.secondaryText}
-        keyboardType={keyboardType}
-      />
+  inputRef,
+  nextInputRef,
+  scrollViewRef,
+  returnKeyType = 'next',
+}) => {
+  const containerRef = useRef(null);
+  const [containerY, setContainerY] = useState(0);
+  const internalInputRef = useRef(null);
+  const textInputRef = inputRef || internalInputRef;
+
+  const handleFocus = () => {
+    // Skip auto-scroll for "done" fields (last field in section) to prevent unwanted scrolling
+    if (returnKeyType === 'done') {
+      return; // Don't auto-scroll for the last field
+    }
+    
+    // Only scroll if field is actually below the visible area
+    if (!scrollViewRef?.current) return;
+    
+    const SCROLL_THRESHOLD = 400; // Very high threshold - only scroll if field is very far down
+    const KEYBOARD_OFFSET = 180; // Space above keyboard
+    
+    // Only scroll if containerY is significantly below threshold
+    // This prevents scrolling when navigating between adjacent fields in same section
+    if (containerY > SCROLL_THRESHOLD) {
+      setTimeout(() => {
+        if (scrollViewRef?.current) {
+          scrollViewRef.current.scrollTo({
+            y: Math.max(0, containerY - KEYBOARD_OFFSET),
+            animated: true,
+          });
+        }
+      }, 200);
+    }
+  };
+
+  const handleContainerLayout = event => {
+    const {y} = event.nativeEvent.layout;
+    setContainerY(y);
+  };
+
+  const handleSubmit = () => {
+    if (returnKeyType === 'done') {
+      Keyboard.dismiss();
+    } else if (nextInputRef?.current) {
+      // Focus the next field - its onFocus will handle scrolling
+      // Use a small delay to ensure smooth transition
+      setTimeout(() => {
+        if (nextInputRef?.current) {
+          nextInputRef.current.focus();
+        }
+      }, 100);
+    }
+  };
+
+  // For iOS, convert numeric and phone-pad to numbers-and-punctuation to support returnKeyType
+  const effectiveKeyboardType =
+    Platform.OS === 'ios' && (keyboardType === 'numeric' || keyboardType === 'phone-pad')
+      ? 'numbers-and-punctuation'
+      : keyboardType;
+
+  return (
+    <View ref={containerRef} onLayout={handleContainerLayout}>
+      <Text style={styles.partyFieldLabel}>{label}</Text>
+      <View style={styles.partyInputBox}>
+        <TextInput
+          ref={textInputRef}
+          style={styles.partyInput}
+          placeholder={placeholder}
+          value={value}
+          onChangeText={onChangeText}
+          placeholderTextColor={Colors.secondaryText}
+          keyboardType={effectiveKeyboardType}
+          returnKeyType={returnKeyType}
+          blurOnSubmit={returnKeyType === 'done'}
+          onSubmitEditing={handleSubmit}
+          onFocus={handleFocus}
+        />
+      </View>
     </View>
-  </>
-);
+  );
+};
 
 export const TwoColumnRow = ({leftChild, rightChild}) => (
   <View style={styles.partyRow}>

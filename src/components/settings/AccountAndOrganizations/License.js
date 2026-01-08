@@ -1,22 +1,23 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  Image,
   Platform,
   Linking,
   Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useNavigation } from '@react-navigation/native';
 import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import BuyCreditModal from './Components/BuyCreditModal';
 import MultiUserAccessModal from './Components/MultiUserAccessModal';
-import {Checkbox} from '../../Helper/HelperComponents';
+import { Checkbox } from '../../Helper/HelperComponents';
+import { Icons } from '../../../utils/Icons';
 
 const LicenseScreen = () => {
   const navigation = useNavigation();
@@ -33,9 +34,9 @@ const LicenseScreen = () => {
   const togglePreference = key => {
     setCreditPreferences(prev => {
       if (prev[key] === true) {
-        return {...prev, [key]: false};
+        return { ...prev, [key]: false };
       } else {
-        return {...prev, [key]: true};
+        return { ...prev, [key]: true };
       }
     });
   };
@@ -96,10 +97,63 @@ const LicenseScreen = () => {
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
-        <Image
-          source={require('../../../assets/pricing.png')}
-          style={styles.image}
-        />
+        {/* Free Forever Card */}
+        <View style={styles.freeForeverCard}>
+          <Text style={styles.freeForeverTitle}>Free Forever</Text>
+
+          <View style={styles.pricingContainer}>
+            <Text style={styles.pricingSymbol}>₹</Text>
+            <Text style={styles.pricingSymbol}>0</Text>
+            <Text style={styles.pricingSymbol}>/-</Text>
+          </View>
+
+          <View style={styles.featuresContainer}>
+            <View style={styles.featuresColumn}>
+              <View style={styles.featureItem}>
+                <View style={styles.checkmarkContainer}>
+                   <Icons.Check height={18} width={18}/>
+                </View>
+                <Text style={styles.featureText}>All-in-One Data Entry</Text>
+              </View>
+              <View style={styles.featureItem}>
+                <View style={styles.checkmarkContainer}>
+                   <Icons.Check height={18} width={18}/>
+                </View>
+                <Text style={styles.featureText}>AI insight and reports</Text>
+              </View>
+              <View style={styles.featureItem}>
+                <View style={styles.checkmarkContainer}>
+                   <Icons.Check height={18} width={18}/>
+                </View>
+                <Text style={styles.featureText}>E-Way Bill</Text>
+              </View>
+            </View>
+
+            <View style={styles.featuresColumn1}>
+              <View style={{ gap: 8, }}>
+                <View style={styles.featureItem}>
+                  <View style={styles.checkmarkContainer}>
+                      <Icons.Check height={18} width={18}/>
+                  </View>
+                  <Text style={styles.featureText}>Secure Data Backup</Text>
+                </View>
+                <View style={styles.featureItem}>
+                  <View style={styles.checkmarkContainer}>
+                    <Icons.Check height={18} width={18}/>
+                  </View>
+                  <Text style={styles.featureText}>E-Invoicing</Text>
+                </View>
+                <View style={styles.featureItem}>
+                  <View style={styles.checkmarkContainer}>
+                     <Icons.Check height={18} width={18}/>
+                  </View>
+                  <Text style={styles.featureText}>Multi-Warehouse</Text>
+                </View>
+              </View>
+
+            </View>
+          </View>
+        </View>
 
         {/* Outer Container */}
         <View style={styles.outerContainer}>
@@ -223,8 +277,8 @@ const styles = StyleSheet.create({
   outerContainer: {
     backgroundColor: Colors.white,
     padding: 12,
-    marginTop:4,
-    paddingBottom:30
+    marginTop: 4,
+    paddingBottom: 30
   },
   innerBox: {
     backgroundColor: '#fff',
@@ -233,11 +287,60 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  image: {
+  freeForeverCard: {
+    backgroundColor: Colors.white,
+    padding: 16,
+    marginBottom: 4,
+  },
+  freeForeverTitle: {
+    fontSize: 40,
+    fontWeight: '700',
+    color: '#07624C',
+    textAlign: 'center',
+  },
+  pricingContainer: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center',
+    marginBottom: 10,
+  },
+  pricingSymbol: {
+    fontSize: 80,
+    fontWeight: '700',
+    color: '#10B981',
+  },
+  featuresContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 20,
     width: '100%',
-    height: undefined,
-    aspectRatio: 1.1, // Adjust this value based on your image's natural aspect ratio
-    resizeMode: 'contain',
+  },
+  featuresColumn: {
+    flex: 1,
+    gap: 8,
+  },
+  featuresColumn1: {
+    flex: 1,
+  },
+  featureItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  featureText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#111827',
+    flex: 1,
+    marginLeft:6
+  },
+  checkmarkContainer: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#10B981',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   infoRow: {
     flexDirection: 'row',

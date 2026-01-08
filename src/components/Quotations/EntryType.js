@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -14,6 +14,7 @@ import AddProductSection from './AddProduct';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import QuotationStyles from './css/QuotationStyles';
+import SearchCustomer from '../common/SearchCustomer';
 
 const peopleList = [
   'Amit Sharma',
@@ -28,14 +29,17 @@ const peopleList = [
   'Nikhil Bansal',
 ];
 
-const EntryType = () => {
+const EntryType = ({scrollViewRef}) => {
   const [quotationNo, setQuotationNo] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCustomer, setSelectedCustomer] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+
+  // Refs for input navigation
+  const customerInputRef = useRef(null);
+  const referenceNoInputRef = useRef(null);
+
+  const handleCustomerSelect = customer => {
+    console.log('Selected customer:', customer);
+  };
   return (
     <View style={QuotationStyles.container}>
       <View style={QuotationStyles.header}>
@@ -64,66 +68,18 @@ const EntryType = () => {
       </View>
 
       <View style={QuotationStyles.marginTop1}>
-        <Text style={QuotationStyles.label}>Customer Selection</Text>
-        <View style={QuotationStyles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={{marginRight: 8}}
-          />
-
-          <TextInput
-            value={selectedCustomer || searchQuery}
-            onChangeText={text => {
-              setSearchQuery(text);
-              setSelectedCustomer('');
-            }}
-            placeholder="Search Customer"
-            placeholderTextColor="#8F939E"
-            style={QuotationStyles.input1}
-          />
-
-          <View
-            style={{
-              width: 1,
-              height: 20,
-              backgroundColor: '#ccc',
-              marginRight: 8,
-            }}
-          />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon
-              name="add-outline"
-              size={24}
-              color="#8F939E"
-              style={{marginLeft: 8}}
-            />
-          </TouchableOpacity>
-        </View>
-
-        {searchQuery.trim().length > 1 ? (
-          filteredPeople.length > 0 ? (
-            <TouchableOpacity
-              style={QuotationStyles.resultItem}
-              onPress={() => {
-                setSelectedCustomer(filteredPeople[0]);
-                setSearchQuery('');
-              }}>
-              <Icon
-                name="person-outline"
-                size={18}
-                color="#444"
-                style={{marginRight: 8}}
-              />
-              <Text style={QuotationStyles.resultText}>
-                {filteredPeople[0]}
-              </Text>
-            </TouchableOpacity>
-          ) : (
-            <Text style={QuotationStyles.noResult}>No results found</Text>
-          )
-        ) : null}
+        <SearchCustomer
+          label="Customer Selection"
+          peopleList={peopleList}
+          onCustomerSelect={handleCustomerSelect}
+          vendorModalHeader="Add New Customer"
+          enableAddCustomer={true}
+          showShippingAddress={true}
+          scrollViewRef={scrollViewRef}
+          inputRef={customerInputRef}
+          nextInputRef={referenceNoInputRef}
+          returnKeyType="next"
+        />
       </View>
       <View style={QuotationStyles.marginTop12}>
         <View style={QuotationStyles.field}>
@@ -135,9 +91,11 @@ const EntryType = () => {
       <View style={QuotationStyles.field}>
         <Text style={QuotationStyles.label}>Reference No. (Optional)</Text>
         <TextInput
+          ref={referenceNoInputRef}
           style={QuotationStyles.input}
           placeholder="-"
           placeholderTextColor={'#8f939E'}
+          returnKeyType="done"
         />
       </View>
 

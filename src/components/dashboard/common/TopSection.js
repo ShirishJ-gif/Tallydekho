@@ -18,6 +18,16 @@ const TopSection = ({
   setSelectedStatus,
 }) => {
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+  const [shouldCloseCalendar, setShouldCloseCalendar] = useState(false);
+
+  const handleStatusDropdownToggle = () => {
+    if (!showStatusDropdown) {
+      // Opening status dropdown, close calendar
+      setShouldCloseCalendar(true);
+      setTimeout(() => setShouldCloseCalendar(false), 100);
+    }
+    setShowStatusDropdown(!showStatusDropdown);
+  };
 
   return (
     <TouchableWithoutFeedback onPress={() => setShowStatusDropdown(false)}>
@@ -29,6 +39,8 @@ const TopSection = ({
               style={{paddingHorizontal: 0, paddingVertical: 0, backgroundColor: 'transparent'}}
               containerStyle={{backgroundColor: 'transparent', borderRadius: 0, paddingHorizontal: 0}}
               width="auto"
+              onOpen={() => setShowStatusDropdown(false)}
+              shouldClose={shouldCloseCalendar}
               onDateRangeChange={({startDate, endDate}) => {
                 console.log(
                   'Calendar callback - startDate:',
@@ -44,8 +56,8 @@ const TopSection = ({
                   // Single date selection
                   setSelectedPeriod(startDate);
                 } else if (!startDate && !endDate) {
-                  // Reset to default when both dates are null (cancel pressed)
-                  setSelectedPeriod('June 20');
+                  // Reset to empty when both dates are null (cancel pressed) - shows all data
+                  setSelectedPeriod('');
                 }
               }}
             />
@@ -54,7 +66,7 @@ const TopSection = ({
           <View style={styles.statusFilterContainer}>
             <TouchableOpacity
               style={styles.filterButton}
-              onPress={() => setShowStatusDropdown(!showStatusDropdown)}>
+              onPress={handleStatusDropdownToggle}>
               <Text style={styles.filterText}>{selectedStatus}</Text>
               <Feather
                 name={showStatusDropdown ? 'chevron-up' : 'chevron-down'}
@@ -66,10 +78,13 @@ const TopSection = ({
             {/* Status Dropdown */}
             {showStatusDropdown && (
               <View style={styles.dropdownContainer}>
-                {['All', 'Paid', 'Unpaid'].map(option => (
+                {['All', 'Paid', 'Unpaid'].map((option, idx) => (
                   <TouchableOpacity
                     key={option}
-                    style={styles.dropdownItem}
+                    style={[
+                      styles.dropdownItem,
+                      idx === 2 && styles.lastDropdownItem,
+                    ]}
                     onPress={() => {
                       setSelectedStatus(option);
                       setShowStatusDropdown(false);
@@ -144,6 +159,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderBottomWidth: 1,
     borderBottomColor: '#F3F4F6',
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
   },
   dropdownText: {
     fontSize: 14,

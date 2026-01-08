@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useImperativeHandle, forwardRef} from 'react';
 import {
   View,
   FlatList,
@@ -12,22 +12,59 @@ import {countries} from '../../utils/Constants';
 import Colors from '../../utils/Colors';
 import Icon from 'react-native-vector-icons/Feather';
 
-const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
+const CustomTextInput2 = forwardRef(({
+  placeholder,
+  value,
+  onChangeText,
+  leftIcon,
+  inputRef,
+  returnKeyType,
+  onSubmitEditing,
+  onBlur,
+  onFocus,
+  errorMessage,
+}, ref) => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const [selectedIcon, setSelectedIcon] = useState(null);
-  const [searchText, setSearchText] = useState('');
+  const [searchText, setSearchText] = useState(value || '');
+
+  // Expose methods to parent via ref
+  useImperativeHandle(ref, () => ({
+    closeDropdown: () => {
+      setDropdownVisible(false);
+    },
+    openDropdown: () => {
+      setDropdownVisible(true);
+    },
+  }));
+
+  // Sync searchText with value prop
+  useEffect(() => {
+    if (value !== undefined) {
+      setSearchText(value);
+    }
+  }, [value]);
 
   const handleCountrySelect = country => {
     setSelectedIcon(country.flag);
     setDropdownVisible(false);
     setSearchText(country.language);
-    onChangeText(country.language);
+    if (onChangeText) {
+      onChangeText(country.language);
+    }
   };
 
   const handleDropdownToggle = () => {
-    if (!dropdownVisible) {
-      setSearchText('');
+    if (dropdownVisible) {
+      // When closing dropdown, restore the original value if searchText was modified
+      if (value && searchText !== value) {
+        setSearchText(value);
+        if (onChangeText) {
+          onChangeText(value);
+        }
+      }
     }
+    // Don't clear searchText when opening dropdown - preserve the current value
     setDropdownVisible(prev => !prev);
   };
 
@@ -68,13 +105,29 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         )}
 
         <TextInput
+          ref={inputRef}
           value={searchText}
           onChangeText={text => {
             setSearchText(text);
             setDropdownVisible(true);
+            if (onChangeText) {
+              onChangeText(text);
+            }
           }}
+          onFocus={() => {
+            // Open dropdown when input is focused
+            setDropdownVisible(true);
+            // Call parent's onFocus if provided
+            if (onFocus) {
+              onFocus();
+            }
+          }}
+          onBlur={onBlur}
           placeholder={placeholder}
           placeholderTextColor="#8F9393"
+          returnKeyType={returnKeyType}
+          onSubmitEditing={onSubmitEditing}
+          blurOnSubmit={returnKeyType === 'done'}
           style={styles.input}
         />
 
@@ -87,8 +140,13 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
         </TouchableOpacity>
       </View>
 
-      {/* Dropdown List */}
-      {dropdownVisible && (
+      {/* Error Message */}
+      {errorMessage && (
+        <Text style={styles.errorText}>{errorMessage}</Text>
+      )}
+
+      {/* Dropdown List - Hide if there's an error message or no matching results */}
+      {dropdownVisible && !errorMessage && filteredCountries.length > 0 && (
         <View style={styles.dropdownContainer}>
           <FlatList
             data={filteredCountries}
@@ -115,7 +173,7 @@ const CustomTextInput2 = ({placeholder, value, onChangeText, leftIcon}) => {
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   inputWrapper: {
@@ -153,7 +211,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
-    maxHeight: 290,
+    maxHeight: 360,
     zIndex: 999,
   },
   dropdownItem: {
@@ -166,6 +224,12 @@ const styles = StyleSheet.create({
   },
   countryText: {
     fontSize: 14,
+  },
+  errorText: {
+    fontSize: 12,
+    color: '#EF4444',
+    marginTop: 4,
+    marginLeft: 4,
   },
 });
 

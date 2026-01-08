@@ -1,12 +1,16 @@
-import React from 'react';
-import {ScrollView, View} from 'react-native';
+import React, {useRef} from 'react';
+import {ScrollView, View, StyleSheet, Platform} from 'react-native';
 import Header from '../../components/common/Header';
 import VoucherInfo from '../../components/voucher/VoucherInfo';
 import JournalVoucherForm from '../../components/voucher/JournalVoucherForm';
 import BottomArea from '../../components/common/BottomArea';
 import {commonScreenStyles} from '../Invoice/ScreenStyles';
+import useKeyboardVisibility from '../../hooks/useKeyboardVisibility';
 
 const JournalVoucher = ({navigation}) => {
+  const scrollViewRef = useRef(null);
+  const isKeyboardVisible = useKeyboardVisibility();
+
   return (
     <View style={commonScreenStyles.container}>
       <Header
@@ -15,10 +19,19 @@ const JournalVoucher = ({navigation}) => {
         onLeftPress={() => navigation.goBack()}
       />
       <ScrollView
+        ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={commonScreenStyles.scrollContent}>
+        contentContainerStyle={[
+          commonScreenStyles.scrollContent,
+          isKeyboardVisible && styles.keyboardPadding,
+        ]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive">
         <VoucherInfo />
-        <JournalVoucherForm />
+        <JournalVoucherForm
+          scrollViewRef={scrollViewRef}
+          isKeyboardVisible={isKeyboardVisible}
+        />
         <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>
       <BottomArea
@@ -29,5 +42,11 @@ const JournalVoucher = ({navigation}) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 250 : 150,
+  },
+});
 
 export default JournalVoucher;

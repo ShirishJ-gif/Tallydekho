@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -14,7 +14,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
- 
+import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
+
 const logisticTypes = ['Courier', 'Transport', 'Freight', 'Custom'];
 const taxOptions = [
   'Single Tax Rate',
@@ -22,11 +23,12 @@ const taxOptions = [
   'Excluded from Logistics',
   'Included in Total Amount',
 ];
- 
-const AddLogisticModal = ({visible, onClose, onSave}) => {
+
+const AddLogisticModal = ({ visible, onClose, onSave }) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
- 
+  const scrollViewRef = useRef(null);
+
   const [selectedLogisticType, setSelectedLogisticType] = useState('Purchase');
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [amount, setAmount] = useState('');
@@ -34,7 +36,21 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
   const [remarks, setRemarks] = useState('');
   const [selectedTax, setSelectedTax] = useState('');
   const [showTaxDropdown, setShowTaxDropdown] = useState(false);
- 
+
+  // Field names in order (text inputs only)
+  const fieldNames = ['amount', 'trackingNumber', 'remarks'];
+
+  // Use input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
+
   // Keyboard event listeners
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
@@ -49,13 +65,13 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
         setIsKeyboardVisible(false);
       },
     );
- 
+
     return () => {
       keyboardDidHideListener?.remove();
       keyboardDidShowListener?.remove();
     };
   }, []);
- 
+
   const handleSave = () => {
     const logisticsData = {
       logisticsCenter: selectedLogisticType,
@@ -64,11 +80,11 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
       taxRate: selectedTax,
       remarks,
     };
- 
+
     if (onSave) {
       onSave(logisticsData);
     }
- 
+
     // Reset form
     setAmount('');
     setTrackingNumber('');
@@ -77,14 +93,14 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
     setSelectedTax('');
     onClose();
   };
- 
+
   return (
     <CustomAnimatedModal
       visible={visible}
       onClose={onClose}
       title="Add Logistic"
       scrollable={false}
-      maxHeight={isKeyboardVisible ? '90%' : (showTaxDropdown ? '87%' : '66%')}>
+      maxHeight={isKeyboardVisible ? '90%' : (showTaxDropdown ? '87%' : '79%')}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         style={{}}>
@@ -93,7 +109,8 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
         </Text>
 
         <ScrollView
-          style={[InvoicesModalStyles.content, {marginTop: 4}]}
+          ref={scrollViewRef}
+          style={[InvoicesModalStyles.content, { marginTop: 4 }]}
           contentContainerStyle={[
             InvoicesModalStyles.scrollContent,
             isKeyboardVisible && styles.keyboardPadding,
@@ -126,7 +143,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
                     name="cube-outline"
                     size={18}
                     color="#333"
-                    style={{marginRight: 10}}
+                    style={{ marginRight: 10 }}
                   />
                   <Text style={InvoicesModalStyles.dropdownText}>{item}</Text>
                 </TouchableOpacity>
@@ -136,45 +153,82 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
 
           {/* Amount and Tracking */}
           <View style={InvoicesModalStyles.row}>
-            <View style={{flex: 1}}>
+            <View
+              style={{ flex: 1 }}
+              ref={getContainerRef(0)}
+              onLayout={e => handleContainerLayout(0, e)}>
               <Text style={InvoicesModalStyles.label}>Amount</Text>
               <TextInput
+                ref={getInputRef(0)}
                 style={InvoicesModalStyles.input}
                 placeholder="122"
                 placeholderTextColor="#8F939E"
                 value={amount}
-                keyboardType="numeric"
+                keyboardType={getKeyboardType('numeric')}
                 onChangeText={setAmount}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  const nextRef = getInputRef(1);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 50);
+                  }
+                }}
+                onFocus={() => handleInputFocus(0)}
               />
             </View>
-            <View style={{flex: 1}}>
+            <View
+              style={{ flex: 1 }}
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}>
               <Text style={InvoicesModalStyles.label}>
-                Tracking Number <Text style={{color: 'red'}}>*</Text> (Optional)
+                Tracking Number <Text style={{ color: 'red' }}>*</Text> (Optional)
               </Text>
               <TextInput
+                ref={getInputRef(1)}
                 style={InvoicesModalStyles.input}
                 placeholder="108643216874"
-                keyboardType="numeric"
+                keyboardType={getKeyboardType('numeric')}
                 placeholderTextColor="#8F939E"
                 value={trackingNumber}
                 onChangeText={setTrackingNumber}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  const nextRef = getInputRef(2);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 50);
+                  }
+                }}
+                onFocus={() => handleInputFocus(1)}
               />
             </View>
           </View>
 
           {/* Remarks */}
-          <Text style={InvoicesModalStyles.label}>
-            Remarks <Text style={{color: 'red'}}>*</Text> (Optional)
-          </Text>
-          <TextInput
-            style={InvoicesModalStyles.input}
-            placeholder="-"
-            placeholderTextColor="#8F939E"
-            value={remarks}
-            returnKeyType="done"
-            onSubmitEditing={() => Keyboard.dismiss()}
-            onChangeText={setRemarks}
-          />
+          <View
+            ref={getContainerRef(2)}
+            onLayout={e => handleContainerLayout(2, e)}>
+            <Text style={InvoicesModalStyles.label}>
+              Remarks <Text style={{ color: 'red' }}>*</Text> (Optional)
+            </Text>
+            <TextInput
+              ref={getInputRef(2)}
+              style={InvoicesModalStyles.input}
+              placeholder="-"
+              placeholderTextColor="#8F939E"
+              value={remarks}
+              returnKeyType="done"
+              blurOnSubmit={true}
+              onSubmitEditing={() => Keyboard.dismiss()}
+              onChangeText={setRemarks}
+              onFocus={() => handleInputFocus(2)}
+            />
+          </View>
 
           <Text style={InvoicesModalStyles.label}>Tax on Logistics</Text>
           <TouchableOpacity
@@ -191,7 +245,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
               {taxOptions.map((item, index) => (
                 <TouchableOpacity
                   key={index}
-                  style={[InvoicesModalStyles.dropdownItem, {paddingLeft: 12}]}
+                  style={[InvoicesModalStyles.dropdownItem, { paddingLeft: 12 }]}
                   onPress={() => {
                     setSelectedTax(item);
                     setShowTaxDropdown(false);
@@ -212,9 +266,13 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
               <Text style={styles.primaryText}>Save & Use</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.secondaryButton}
+              style={[
+                styles.secondaryButton,
+                Platform.OS === 'ios' && { marginBottom: 16 },
+              ]}
               activeOpacity={0.85}
-              onPress={onClose}>
+              onPress={onClose}
+            >
               <Text style={styles.secondaryText}>Save</Text>
             </TouchableOpacity>
           </View>
@@ -223,7 +281,7 @@ const AddLogisticModal = ({visible, onClose, onSave}) => {
     </CustomAnimatedModal>
   );
 };
- 
+
 const styles = StyleSheet.create({
   buttonsRow: {
     flexDirection: 'column',
@@ -237,12 +295,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   secondaryButton: {
-    backgroundColor: '#F7F9FC',
+    backgroundColor: '#fff',
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: Colors.border,
   },
   primaryText: {
     color: '#FFFFFF',
@@ -263,5 +321,4 @@ const styles = StyleSheet.create({
 });
 
 export default AddLogisticModal;
- 
- 
+

@@ -5,7 +5,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Modal,
   Alert,
   Keyboard,
   Platform,
@@ -18,7 +17,7 @@ import Colors from '../../../../utils/Colors';
 import LinearGradient from 'react-native-linear-gradient';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 
-const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
+const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete, onDeleteClick}) => {
   const [formData, setFormData] = useState({
     accountNumber: '',
     ifsc: '',
@@ -26,13 +25,14 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
     branch: '',
   });
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
 
   useEffect(() => {
     if (bankAccount) {
+      // Strip "A/c " prefix from account number for input field
+      const accountNumberWithoutPrefix = bankAccount.accountNumber.replace(/^A\/c\s*/i, '');
       setFormData({
-        accountNumber: bankAccount.accountNumber,
+        accountNumber: accountNumberWithoutPrefix,
         ifsc: bankAccount.identifier,
         bankName: bankAccount.bankName,
         branch: bankAccount.branch,
@@ -79,7 +79,7 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
 
       const updatedAccount = {
         ...bankAccount,
-        accountNumber: formData.accountNumber,
+        accountNumber: formData.accountNumber ? `A/c ${formData.accountNumber}` : '',
         identifier: formData.ifsc,
         bankName: formData.bankName,
         branch: formData.branch,
@@ -97,20 +97,12 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
   };
 
   const handleDelete = () => {
-    setShowDeleteModal(true);
-  };
-
-  const confirmDelete = () => {
-    if (onDelete) {
-      onDelete(bankAccount);
+    // Call parent's delete click handler which will close edit modal and open delete modal
+    if (onDeleteClick) {
+      onDeleteClick(bankAccount);
     }
-    setShowDeleteModal(false);
-    onClose();
   };
 
-  const cancelDelete = () => {
-    setShowDeleteModal(false);
-  };
 
   const handleClose = useCallback(() => {
     if (saveState !== 'saving') {
@@ -136,7 +128,7 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
             <TouchableOpacity
               style={styles.deleteButton}
               onPress={handleDelete}>
-              <Ionicons name="trash-outline" size={20} color="#EF4444" />
+              <Ionicons name="trash" size={20} color="#EF4444" />
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.closeButton}
@@ -169,7 +161,7 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
                   </Text>
                   <View style={styles.separator} />
                   <Text style={styles.accountNumber}>
-                    {formData.accountNumber}
+                    {formData.accountNumber ? `A/c ${formData.accountNumber}` : ''}
                   </Text>
                 </View>
               </View>
@@ -198,11 +190,14 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
               <TextInput
                 style={styles.textInput}
                 value={formData.accountNumber}
-                onChangeText={text =>
-                  setFormData({...formData, accountNumber: text})
-                }
+                onChangeText={text => {
+                  // Only allow numbers
+                  const numericText = text.replace(/[^0-9]/g, '');
+                  setFormData({...formData, accountNumber: numericText});
+                }}
                 placeholder="Enter account number"
                 placeholderTextColor="#9CA3AF"
+                keyboardType="numeric"
               />
             </View>
           </View>
@@ -284,47 +279,6 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete}) => {
           </View>
         )}
       </CustomAnimatedModal>
-
-      {/* Delete Confirmation Modal */}
-      <Modal
-        visible={showDeleteModal}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={cancelDelete}>
-        <View style={styles.deleteModalOverlay}>
-          <View style={styles.deleteModalContainer}>
-            {/* Icon */}
-            <View style={styles.deleteIconContainer}>
-              <Ionicons name="trash" size={32} color="#EF4444" />
-            </View>
-
-            {/* Title */}
-            <Text style={styles.deleteModalTitle}>Delete Bank Account</Text>
-
-            {/* Message */}
-            <Text style={styles.deleteModalMessage}>
-              Are you sure you want to delete this bank account? This action
-              will permanently remove the account and its related transaction
-              history from the system.
-            </Text>
-
-            {/* Action Buttons */}
-            <View style={styles.deleteButtonContainer}>
-              <TouchableOpacity
-                style={styles.deleteConfirmButton}
-                onPress={confirmDelete}>
-                <Text style={styles.deleteConfirmButtonText}>Delete</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.deleteCancelButton}
-                onPress={cancelDelete}>
-                <Text style={styles.deleteCancelButtonText}>Cancel</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
     </>
   );
 };
@@ -345,16 +299,16 @@ const styles = StyleSheet.create({
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: 10,
   },
   deleteButton: {
-    padding: 8,
+    padding: 1,
   },
   closeButton: {
     padding: 8,
   },
   cardPreview: {
-    marginBottom: 24,
+    marginBottom: 20,
   },
   previewCard: {
     borderRadius: 16,
@@ -448,65 +402,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#111827',
     backgroundColor: Colors.white,
-  },
-  deleteModalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  deleteModalContainer: {
-    backgroundColor: Colors.white,
-    borderRadius: 16,
-    padding: 24,
-    alignItems: 'center',
-    width: '80%',
-  },
-  deleteIconContainer: {
-    backgroundColor: '#FEE2E2',
-    borderRadius: 20,
-    padding: 16,
-    marginBottom: 16,
-  },
-  deleteModalTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111827',
-    marginBottom: 12,
-  },
-  deleteModalMessage: {
-    fontSize: 14,
-    color: '#4B5563',
-    textAlign: 'center',
-    marginBottom: 24,
-  },
-  deleteButtonContainer: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  deleteConfirmButton: {
-    flex: 1,
-    backgroundColor: '#EF4444',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  deleteConfirmButtonText: {
-    color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  deleteCancelButton: {
-    flex: 1,
-    backgroundColor: '#E5E7EB',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  deleteCancelButtonText: {
-    color: '#374151',
-    fontSize: 16,
-    fontWeight: '600',
   },
   buttonContainer: {
     flexDirection: 'column',

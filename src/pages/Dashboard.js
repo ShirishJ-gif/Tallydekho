@@ -35,6 +35,8 @@ import {Alert} from 'react-native';
 import SearchVoiceField from '../components/common/VoiceFeature';
 import {verifySessionToken} from '../utils/sessionManager';
 import FinancialYearDropdown from '../components/dashboard/common/financialyeardropdown';
+import {useFilters} from '../contexts/FilterContext';
+import { FilterButton, FilterDrawer } from '../components/common';
 
 const Dashboard = ({navigation}) => {
   const [selectedRange, setSelectedRange] = useState('7D');
@@ -42,9 +44,36 @@ const Dashboard = ({navigation}) => {
   const [refreshing, setRefreshing] = useState(false);
   const refreshTimeoutRef = useRef(null);
   const {fetchCompaniesData, setCompanies, selectedCompany} = useAuth();
+  
+  // Shared state to manage dropdown visibility
+  const [openDropdown, setOpenDropdown] = useState(null); // 'company' | 'fy' | null
+  
+  // Filter drawer state
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
+  const {filters} = useFilters();
+  
+  // Close dropdowns when company changes
+  useEffect(() => {
+    setOpenDropdown(null);
+  }, [selectedCompany?.id]);
+
+  // Apply filters when they change
+  useEffect(() => {
+    if (filters) {
+      Logger.debug('Dashboard filters updated', {
+        activeFiltersCount: Object.values(filters.transactionTypes).filter(Boolean).length,
+        dateRange: filters.dateRange,
+        sortBy: filters.sortBy,
+      });
+      // Here you can filter your dashboard data based on active filters
+    }
+  }, [filters]);
 
   useFocusEffect(
     useCallback(() => {
+      // Close any open dropdowns when screen comes into focus
+      setOpenDropdown(null);
+
       const onBackPress = () => {
         if (navigation.canGoBack()) {
           navigation.goBack();
@@ -298,7 +327,16 @@ const Dashboard = ({navigation}) => {
     <>
       <View
         style={{backgroundColor: Colors.white, padding: 10, paddingTop: 20}}>
-        {isSearching ? <SearchHeader /> : <DashboardHeader />}
+        {isSearching ? (
+          <SearchHeader />
+        ) : (
+          <DashboardHeader
+            openDropdown={openDropdown}
+            onDropdownToggle={type => {
+              setOpenDropdown(prev => (prev === type ? null : type));
+            }}
+          />
+        )}
 
         <View style={styles.searchContainer}>
           <Icon
@@ -359,8 +397,23 @@ const Dashboard = ({navigation}) => {
             />
           ) : (
             <>
-              <View style={{marginRight: 0, marginBottom: 6}}>
-                <FinancialYearDropdown />
+              <View style={{
+                // flexDirection: 'row',
+                // justifyContent: 'space-between',
+                // alignItems: 'center',
+                // gap: 8,
+                marginRight: 0,
+                marginBottom: 6,
+              
+              }}>
+                {/* <FilterButton onPress={() => setShowFilterDrawer(true)} /> */}
+                <FinancialYearDropdown
+                  openDropdown={openDropdown}
+                  onDropdownToggle={type => {
+                    setOpenDropdown(prev => (prev === type ? null : type));
+                  }}
+                />
+               
               </View>
               {/* <SyncScrollable /> */}
 
@@ -401,7 +454,13 @@ const Dashboard = ({navigation}) => {
                 <FinancialYearDropdown />
               </View> */}
 
-              <DateRangeSelector onRangeChange={setSelectedRange} />
+              <DateRangeSelector
+                onRangeChange={range => {
+                  setSelectedRange(range);
+                  // Close all dropdowns when date range changes
+                  setOpenDropdown(null);
+                }}
+              />
               {/* <SearchVoiceField/> */}
 
               <FinancialMetricsCards selectedRange={selectedRange} />
@@ -413,6 +472,12 @@ const Dashboard = ({navigation}) => {
       </ScrollView>
 
       {!isSearching}
+
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={useCallback(() => setShowFilterDrawer(false), [])}
+      />
     </>
   );
 };

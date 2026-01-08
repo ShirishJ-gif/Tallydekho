@@ -5,6 +5,9 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useNavigation} from '@react-navigation/native';
@@ -14,6 +17,7 @@ import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomTimePicker from '../../common/CustomTimePicker';
 import {Checkbox} from '../../Helper/HelperComponents';
 import DatePicker from 'react-native-date-picker';
+import BuyCreditModal from '../AccountAndOrganizations/Components/BuyCreditModal';
 
 const ChannelsQuietHours = () => {
   const navigation = useNavigation();
@@ -38,6 +42,8 @@ const ChannelsQuietHours = () => {
 
   const [showStartPicker, setShowStartPicker] = useState(false);
   const [showEndPicker, setShowEndPicker] = useState(false);
+  const [isBuyCreditModalVisible, setIsBuyCreditModalVisible] = useState(false);
+  const [selectedCreditOption, setSelectedCreditOption] = useState('500');
 
   const toggleChannel = channel => {
     setDeliveryChannels(prev => ({
@@ -85,6 +91,40 @@ const ChannelsQuietHours = () => {
   const handleEndTimeConfirm = timeString => {
     setQuietHours(prev => ({...prev, endTime: timeString}));
     setShowEndPicker(false);
+  };
+
+  const handleBuyCredit = async () => {
+    if (Platform.OS === 'ios') {
+      // For iOS, open website
+      const url = 'https://www.tallydekho.com/tally-pricing-plans.html';
+      try {
+        const supported = await Linking.canOpenURL(url);
+        if (supported) {
+          await Linking.openURL(url);
+        } else {
+          Alert.alert('Error', 'Cannot open the website');
+        }
+      } catch (error) {
+        Alert.alert('Error', 'Failed to open website');
+      }
+    } else {
+      // For Android, show modal
+      setIsBuyCreditModalVisible(true);
+    }
+  };
+
+  const closeBuyCreditModal = () => {
+    setIsBuyCreditModalVisible(false);
+  };
+
+  const handleCreditOptionSelect = option => {
+    setSelectedCreditOption(option);
+  };
+
+  const handleBuyNow = () => {
+    console.log(`Buying ${selectedCreditOption} credits`);
+    // Handle purchase logic here
+    closeBuyCreditModal();
   };
 
   // Custom Switch Component
@@ -145,7 +185,9 @@ const ChannelsQuietHours = () => {
               <Text style={styles.creditValue}>128</Text>
             </View>
 
-            <TouchableOpacity style={styles.buyCreditButton}>
+            <TouchableOpacity 
+              style={styles.buyCreditButton}
+              onPress={handleBuyCredit}>
               <Text style={styles.buyCreditText}>Buy Credit</Text>
             </TouchableOpacity>
 
@@ -231,6 +273,17 @@ const ChannelsQuietHours = () => {
         initialTime={quietHours.endTime}
         title="End Time"
       />
+
+      {/* Buy Credit Modal - Only show on Android */}
+      {Platform.OS === 'android' && (
+        <BuyCreditModal
+          visible={isBuyCreditModalVisible}
+          onClose={closeBuyCreditModal}
+          selectedCreditOption={selectedCreditOption}
+          onCreditOptionSelect={handleCreditOptionSelect}
+          onBuyNow={handleBuyNow}
+        />
+      )}
     </>
   );
 };

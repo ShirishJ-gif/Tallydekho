@@ -98,3 +98,5 @@ class BiometricService {
 
 export default new BiometricService();
 
+
+

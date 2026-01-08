@@ -1,5 +1,5 @@
 
-import React, {useState, useRef, useCallback, useEffect, useMemo} from 'react';
+import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -12,20 +12,21 @@ import {
   Platform,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
-import {useNavigation} from '@react-navigation/native';
-import {SwipeRow} from 'react-native-swipe-list-view';
+import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder';
+import { useNavigation } from '@react-navigation/native';
+import { SwipeRow } from 'react-native-swipe-list-view';
 import Feather from 'react-native-vector-icons/Feather';
 import StockMovementModal from './StockMovementModal';
 import EditStockModal from './EditStockModal';
 import AddNewItemModal from './AddNewItemModal';
 import BulkTransferModal from './BulkTransferModal';
 import Colors from '../../../../utils/Colors';
-import {Icons} from '../../../../utils/Icons';
-import {Header} from '../../../common';
+import { Icons } from '../../../../utils/Icons';
+import { Header } from '../../../common';
+import { FilterDrawer } from '../../../filterdrawer';
 import apiService from '../../../../services/api/apiService';
-import {Logger} from '../../../../services/utils/logger';
-import {useAuth} from '../../../../hooks/useAuth';
+import { Logger } from '../../../../services/utils/logger';
+import { useAuth } from '../../../../hooks/useAuth';
 
 const TotalStockScreen = () => {
   const navigation = useNavigation();
@@ -34,7 +35,7 @@ const TotalStockScreen = () => {
   const [loadingMore, setLoadingMore] = useState(false);
   const [totalStocks, setTotalStocks] = useState(0);
   const [page, setPage] = useState(1);
-  const {selectedGuid} = useAuth();
+  const { selectedGuid } = useAuth();
 
   const swipeRowRefs = useRef({});
   const searchTimeoutRef = useRef(null);
@@ -50,8 +51,13 @@ const TotalStockScreen = () => {
   // Bulk Transfer Modal state
   const [showBulkTransferModal, setShowBulkTransferModal] = useState(false);
 
+  // Menu dropdown state
+  const [showMenuDropdown, setShowMenuDropdown] = useState(false);
+
   const [stockItems, setStockItems] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [originalStockItems, setOriginalStockItems] = useState([]); // Store original data before search
+  const [originalTotalStocks, setOriginalTotalStocks] = useState(0); // Store original total count
 
   const [movementModalVisible, setMovementModalVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -59,20 +65,15 @@ const TotalStockScreen = () => {
 
   // Stock filters (warehouses, categories, item groups)
   const [stockFilters, setStockFilters] = useState(null);
+  // Actual filter state (applied filters)
   const [selectedWarehouse, setSelectedWarehouse] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
-  const [openDropdown, setOpenDropdown] = useState(null); // 'warehouse' | 'category' | 'group' | null
-
-  // Memoized filtered items to prevent unnecessary recalculations
-  // const filteredItems = useMemo(() => {
-  //   if (!searchQuery.trim()) return stockItems;
-
-  //   const query = searchQuery.toLowerCase();
-  //   return stockItems.filter(item =>
-  //     item.name.toLowerCase().includes(query),
-  //   );
-  // }, [stockItems, searchQuery]);
+  // Temporary filter state (for drawer - not applied until Apply is clicked)
+  const [tempWarehouse, setTempWarehouse] = useState(null);
+  const [tempCategory, setTempCategory] = useState(null);
+  const [tempGroup, setTempGroup] = useState(null);
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
 
   const handleEdit = useCallback(
     itemId => {
@@ -108,7 +109,10 @@ const TotalStockScreen = () => {
 
   const handleCloseMovementModal = () => {
     setMovementModalVisible(false);
-    setSelectedItem(null);
+    // Delay clearing item to allow modal closing animation to complete
+    setTimeout(() => {
+      setSelectedItem(null);
+    }, 300); // Match animation duration
     if (openRowId && swipeRowRefs.current[openRowId]) {
       swipeRowRefs.current[openRowId].closeRow();
       setOpenRowId(null);
@@ -121,7 +125,10 @@ const TotalStockScreen = () => {
 
   const handleCloseEditStockModal = () => {
     setShowEditStockModal(false);
-    setSelectedProduct(null);
+    // Delay clearing product to allow modal closing animation to complete
+    setTimeout(() => {
+      setSelectedProduct(null);
+    }, 300); // Match animation duration
   };
 
   const handleAddNewItem = () => {
@@ -132,7 +139,10 @@ const TotalStockScreen = () => {
   const handleStockTransfer = () => {
     console.log('Stock transfer completed');
     setMovementModalVisible(false);
-    setSelectedItem(null);
+    // Delay clearing item to allow modal closing animation to complete
+    setTimeout(() => {
+      setSelectedItem(null);
+    }, 300); // Match animation duration
   };
 
   const handleBulkTransfer = () => {
@@ -204,7 +214,16 @@ const TotalStockScreen = () => {
 
         if (response?.status && Array.isArray(response?.data?.stocks)) {
           const newStocks = response.data.stocks;
-          setTotalStocks(response.data.totalStocks ?? 0);
+          const total = response.data.totalStocks ?? 0;
+
+          // Store original data when no search is active (first load or cleared search)
+          const isSearchActive = (overrides.searchText ?? searchQuery).trim() !== '';
+          if (pageNumber === 1 && !isSearchActive) {
+            setOriginalStockItems(newStocks);
+            setOriginalTotalStocks(total);
+          }
+
+          setTotalStocks(total);
 
           // ✅ If no stocks returned
           if (newStocks.length === 0 && pageNumber === 1) {
@@ -254,13 +273,21 @@ const TotalStockScreen = () => {
         clearTimeout(searchTimeoutRef.current);
       }
 
+      // If search text is cleared, restore original data without API call
+      if (text.trim() === '') {
+        setPage(1);
+        setStockItems(originalStockItems);
+        setTotalStocks(originalTotalStocks);
+        return;
+      }
+
       // Debounce API call by 500ms
       searchTimeoutRef.current = setTimeout(() => {
         setPage(1);
-        fetchStocks(1, {searchText: text});
+        fetchStocks(1, { searchText: text });
       }, 500);
     },
-    [fetchStocks],
+    [fetchStocks, originalStockItems, originalTotalStocks],
   );
 
   // Handle infinite scroll with optimized conditions
@@ -314,29 +341,27 @@ const TotalStockScreen = () => {
     fetchFilters();
   }, [selectedGuid]);
 
-  const handleSelectWarehouse = item => {
-    console.log('🔽 Selected Warehouse:', item ? JSON.stringify(item) : 'CLEARED');
-    setSelectedWarehouse(item);
-    setOpenDropdown(null);
-    setPage(1);
-    fetchStocks(1, {warehouse: item});
-  };
+  // Initialize temporary states when drawer opens
+  const handleFilterPress = useCallback(() => {
+    setTempWarehouse(selectedWarehouse);
+    setTempCategory(selectedCategory);
+    setTempGroup(selectedGroup);
+    setShowFilterDrawer(true);
+  }, [selectedWarehouse, selectedCategory, selectedGroup]);
 
-  const handleSelectCategory = item => {
-    console.log('🔽 Selected Category:', item ? JSON.stringify(item) : 'CLEARED');
-    setSelectedCategory(item);
-    setOpenDropdown(null);
+  // Apply filters when Apply button is clicked
+  const handleApplyFilters = useCallback(() => {
+    setSelectedWarehouse(tempWarehouse);
+    setSelectedCategory(tempCategory);
+    setSelectedGroup(tempGroup);
     setPage(1);
-    fetchStocks(1, {category: item});
-  };
-
-  const handleSelectGroup = item => {
-    console.log('🔽 Selected Item Group:', item ? JSON.stringify(item) : 'CLEARED');
-    setSelectedGroup(item);
-    setOpenDropdown(null);
-    setPage(1);
-    fetchStocks(1, {group: item});
-  };
+    // Fetch stocks with new filters
+    fetchStocks(1, { 
+      warehouse: tempWarehouse, 
+      category: tempCategory, 
+      group: tempGroup 
+    });
+  }, [tempWarehouse, tempCategory, tempGroup, fetchStocks]);
 
   // Cleanup swipe rows on unmount
   useEffect(() => {
@@ -349,7 +374,7 @@ const TotalStockScreen = () => {
 
   // Memoized render function to prevent unnecessary re-renders
   const renderStockItem = useCallback(
-    ({item}) => (
+    ({ item }) => (
       <SwipeRow
         leftOpenValue={110}
         rightOpenValue={-130}
@@ -365,7 +390,7 @@ const TotalStockScreen = () => {
             <TouchableOpacity
               onPress={() => handleEdit(item.guid)}
               activeOpacity={0.7}
-              style={{flexDirection: 'row', alignItems: 'center'}}>
+              style={{ flexDirection: 'row', alignItems: 'center' }}>
               <View style={styles.actionButton}>
                 <Feather name="edit-2" size={16} color="#444" />
               </View>
@@ -377,7 +402,7 @@ const TotalStockScreen = () => {
             <TouchableOpacity
               onPress={() => handleMovement(item)}
               activeOpacity={0.7}
-              style={{flexDirection: 'row', alignItems: 'center'}}>
+              style={{ flexDirection: 'row', alignItems: 'center' }}>
               <View style={styles.actionButton}>
                 <Feather name="move" size={16} color="#444" />
               </View>
@@ -388,7 +413,7 @@ const TotalStockScreen = () => {
 
         <Pressable
           style={styles.stockCard}
-          onPress={() => navigation.navigate('itemDetail', {item})}
+          onPress={() => navigation.navigate('itemDetail', { item })}
           activeOpacity={0.7}>
           <View style={styles.cardContent}>
             <View style={styles.leftSection}>
@@ -425,18 +450,18 @@ const TotalStockScreen = () => {
           /> */}
           <View style={styles.productInfo}>
             <Shimmer
-              style={{width: 160, height: 12, borderRadius: 6}}
+              style={{ width: 160, height: 12, borderRadius: 6 }}
               shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
             />
           </View>
         </View>
         <View style={styles.rightSection}>
           <Shimmer
-            style={{width: 80, height: 12, borderRadius: 6, marginBottom: 6}}
+            style={{ width: 80, height: 12, borderRadius: 6, marginBottom: 6 }}
             shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
           />
           <Shimmer
-            style={{width: 60, height: 10, borderRadius: 6}}
+            style={{ width: 60, height: 10, borderRadius: 6 }}
             shimmerColors={["#E9EDF3", "#F4F7FB", "#E9EDF3"]}
           />
         </View>
@@ -447,262 +472,108 @@ const TotalStockScreen = () => {
   const renderFooter = useCallback(() => {
     if (!loadingMore) return null;
     return (
-      <View style={{paddingVertical: 8}}>
-        {Array.from({length: 3}).map((_, i) => renderShimmerRow(`footer-${i}`))}
+      <View style={{ paddingVertical: 8 }}>
+        {Array.from({ length: 3 }).map((_, i) => renderShimmerRow(`footer-${i}`))}
       </View>
     );
   }, [loadingMore]);
 
   return (
     <>
-      <Header
-        title={'Total Stock'}
-        leftIcon={'chevron-left'}
-        rightIcon={'plus'}
-        rightIconColor="#6f7c97"
-        onRightPress={() => setShowAddNewItemModal(true)}
-        rightIconType="Feather"
-        rightIcon2={Icons.ArrowUpDown}
-        onRightPress2={() => setShowBulkTransferModal(true)}
-        rightIcon2Size={18}
-        showBackgroundContainer="true"
-      />
+      <View style={styles.headerWrapper}>
+        <Header
+          title={'Total Stock'}
+          leftIcon={'chevron-left'}
+          rightIcon={'more-vertical'}
+          rightIconColor="#6f7c97"
+          onRightPress={() => setShowMenuDropdown(!showMenuDropdown)}
+          rightIconType="Feather"
+          showBackgroundContainer="true"
+        />
+        {showMenuDropdown && (
+          <>
+            <Pressable
+              style={styles.dropdownBackdrop}
+              onPress={() => setShowMenuDropdown(false)}
+            />
+            <View style={styles.menuDropdown}>
+              <TouchableOpacity
+                style={styles.menuItem}
+                onPress={() => {
+                  setShowMenuDropdown(false);
+                  setShowAddNewItemModal(true);
+                }}
+                activeOpacity={0.7}>
+                <Feather name="plus" size={18} color="#6f7c97" />
+                <Text style={styles.menuItemText}>Add New Item</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.menuItem, styles.lastMenuItem]}
+                onPress={() => {
+                  setShowMenuDropdown(false);
+                  setShowBulkTransferModal(true);
+                }}
+                activeOpacity={0.7}>
+                <Icons.ArrowUpDown width={18} height={18} fill="#6f7c97" />
+                <Text style={styles.menuItemText}>Bulk Transfer</Text>
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
+      </View>
       <View style={styles.container}>
         <View style={styles.section2}>
-          <View style={styles.searchContainer}>
-            <View style={styles.searchBar}>
-              <Feather
-                name="search"
-                size={20}
-                color="#666"
-                style={styles.searchIcon}
-              />
-              <TextInput
-                style={styles.searchInput}
-                placeholder="Search"
-                placeholderTextColor="#999"
-                value={searchQuery}
-                onChangeText={handleSearchChange}
-                editable={!loading}
-              />
-              {searchQuery.length > 0 && (
-                <TouchableOpacity
-                  style={styles.clearButton}
-                  onPress={() => {
-                    setSearchQuery('');
-                    if (searchTimeoutRef.current) {
-                      clearTimeout(searchTimeoutRef.current);
-                    }
-                    setPage(1);
-                    fetchStocks(1, {searchText: ''}); // ✅ Fetch fresh data after clearing
-                  }}>
-                  <Feather name="x" size={18} color="#666" />
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-
-          <View style={styles.filterContainer}>
-            <View style={styles.filterButtonWrapper}>
-              <TouchableOpacity
-                style={styles.filterButton}
-                onPress={() =>
-                  setOpenDropdown(prev =>
-                    prev === 'warehouse' ? null : 'warehouse',
-                  )
-                }
-                disabled={!stockFilters}>
-                <Text style={styles.filterText}>
-                  {selectedWarehouse?.name || 'Warehouse'}
-                </Text>
-                <Feather name="chevron-down" size={16} color="#666" />
-              </TouchableOpacity>
-              {openDropdown === 'warehouse' && (
-                <View style={styles.dropdownCard}>
-                  <FlatList
-                    removeClippedSubviews={false}
-                    data={
-                      stockFilters?.warehouses ||
-                      stockFilters?.data?.warehouses ||
-                      []
-                    }
-                    keyExtractor={(item, idx) =>
-                      item.guid?.toString?.() ||
-                      item.id?.toString?.() ||
-                      idx.toString()
-                    }
-                    renderItem={({item, index}) => {
-                      const data =
-                        stockFilters?.warehouses ||
-                        stockFilters?.data?.warehouses ||
-                        [];
-                      const isLastItem = index === data.length - 1;
-                      return (
-                        <TouchableOpacity
-                          style={[
-                            styles.dropdownItem,
-                            isLastItem && styles.lastDropdownItem,
-                          ]}
-                          onPress={() => handleSelectWarehouse(item)}>
-                          <Text style={styles.dropdownText}>{item.name}</Text>
-                        </TouchableOpacity>
-                      );
-                    }}
-                    ListFooterComponent={
-                      <TouchableOpacity
-                        style={[
-                          styles.dropdownItem,
-                          styles.lastDropdownItem,
-                          {borderTopWidth: 1, borderTopColor: '#eee'},
-                        ]}
-                        onPress={() => handleSelectWarehouse(null)}>
-                        <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
-                          Clear
-                        </Text>
-                      </TouchableOpacity>
-                    }
-                  />
-                </View>
-              )}
+          {/* Search and Filter Row */}
+          <View style={styles.searchRow}>
+            <View style={styles.searchSection}>
+              <View style={styles.searchContainer}>
+                <Feather name="search" size={20} color="#666" />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search"
+                  placeholderTextColor="#8F939E"
+                  value={searchQuery}
+                  onChangeText={handleSearchChange}
+                  editable={!loading}
+                />
+                {searchQuery.length > 0 && (
+                  <TouchableOpacity
+                    style={styles.clearButton}
+                    onPress={() => {
+                      setSearchQuery('');
+                      // Clear any pending search timeout
+                      if (searchTimeoutRef.current) {
+                        clearTimeout(searchTimeoutRef.current);
+                      }
+                      // Restore original data without API call
+                      setPage(1);
+                      setStockItems(originalStockItems);
+                      setTotalStocks(originalTotalStocks);
+                    }}>
+                    <Feather name="x" size={16} color="#999" />
+                  </TouchableOpacity>
+                )}
+              </View>
             </View>
 
-            <View style={styles.filterButtonWrapper}>
-              <TouchableOpacity
-                style={styles.filterButton}
-                onPress={() =>
-                  setOpenDropdown(prev =>
-                    prev === 'category' ? null : 'category',
-                  )
-                }
-                disabled={!stockFilters}>
-                <Text style={styles.filterText}>
-                  {selectedCategory?.name || 'Category'}
-                </Text>
-                <Feather name="chevron-down" size={16} color="#666" />
-              </TouchableOpacity>
-              {openDropdown === 'category' && (
-                <View style={styles.dropdownCard}>
-                  <FlatList
-                    removeClippedSubviews={false}
-                    data={
-                      stockFilters?.categories ||
-                      stockFilters?.data?.categories ||
-                      []
-                    }
-                    keyExtractor={(item, idx) =>
-                      item.guid?.toString?.() ||
-                      item.id?.toString?.() ||
-                      idx.toString()
-                    }
-                    renderItem={({item, index}) => {
-                      const data =
-                        stockFilters?.categories ||
-                        stockFilters?.data?.categories ||
-                        [];
-                      const isLastItem = index === data.length - 1;
-                      return (
-                        <TouchableOpacity
-                          style={[
-                            styles.dropdownItem,
-                            isLastItem && styles.lastDropdownItem,
-                          ]}
-                          onPress={() => handleSelectCategory(item)}>
-                          <Text style={styles.dropdownText}>{item.name}</Text>
-                        </TouchableOpacity>
-                      );
-                    }}
-                    ListFooterComponent={
-                      <TouchableOpacity
-                        style={[
-                          styles.dropdownItem,
-                          styles.lastDropdownItem,
-                          {borderTopWidth: 1, borderTopColor: '#eee'},
-                        ]}
-                        onPress={() => handleSelectCategory(null)}>
-                        <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
-                          Clear
-                        </Text>
-                      </TouchableOpacity>
-                    }
-                  />
-                </View>
-              )}
-            </View>
-
-            <View style={styles.filterButtonWrapper}>
-              <TouchableOpacity
-                style={styles.filterButton}
-                onPress={() =>
-                  setOpenDropdown(prev => (prev === 'group' ? null : 'group'))
-                }
-                disabled={!stockFilters}>
-                <Text style={styles.filterText}>
-                  {selectedGroup?.name || 'Item Group'}
-                </Text>
-                <Feather name="chevron-down" size={16} color="#666" />
-              </TouchableOpacity>
-              {openDropdown === 'group' && (
-                <View style={styles.dropdownCard}>
-                  <FlatList
-                    data={
-                      stockFilters?.groups ||
-                      stockFilters?.itemGroups ||
-                      stockFilters?.data?.groups ||
-                      []
-                    }
-                    removeClippedSubviews={false}
-                    keyExtractor={(item, idx) =>
-                      item.guid?.toString?.() ||
-                      item.id?.toString?.() ||
-                      idx.toString()
-                    }
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({item, index}) => {
-                      const data =
-                        stockFilters?.groups ||
-                        stockFilters?.itemGroups ||
-                        stockFilters?.data?.groups ||
-                        [];
-                      const isLastItem = index === data.length - 1;
-                      return (
-                        <TouchableOpacity
-                          style={[
-                            styles.dropdownItem,
-                            isLastItem && styles.lastDropdownItem,
-                          ]}
-                          onPress={() => handleSelectGroup(item)}>
-                          <Text style={styles.dropdownText}>{item.name}</Text>
-                        </TouchableOpacity>
-                      );
-                    }}
-                    ListFooterComponent={
-                      <TouchableOpacity
-                        style={[
-                          styles.dropdownItem,
-                          styles.lastDropdownItem,
-                          {borderTopWidth: 1, borderTopColor: Colors.border},
-                        ]}
-                        onPress={() => handleSelectGroup(null)}>
-                        <Text style={[styles.dropdownText, {color: '#EF4444'}]}>
-                          Clear
-                        </Text>
-                      </TouchableOpacity>
-                    }
-                  />
-                </View>
-              )}
-            </View>
+            <TouchableOpacity
+              style={styles.filterIconButton}
+              onPress={handleFilterPress}
+              activeOpacity={0.7}
+              disabled={!stockFilters}>
+              <Feather name="filter" size={20} color={stockFilters ? "#666" : "#ccc"} />
+            </TouchableOpacity>
           </View>
         </View>
 
         <View style={styles.section}>
           {stockItems.length === 0 && !loading ? (
-            <View style={{paddingTop: 40, alignItems: 'center'}}>
-              <Text style={{fontSize: 16, color: '#666'}}>No Stocks Found</Text>
+            <View style={{ paddingTop: 40, alignItems: 'center' }}>
+              <Text style={{ fontSize: 16, color: '#666' }}>No Stocks Found</Text>
             </View>
           ) : loading ? (
-            <View style={{paddingHorizontal: 8, paddingTop: 12}}>
-              {Array.from({length: 10}).map((_, i) =>
+            <View style={{ paddingHorizontal: 8, paddingTop: 12 }}>
+              {Array.from({ length: 10 }).map((_, i) =>
                 renderShimmerRow(`init-${i}`),
               )}
             </View>
@@ -747,11 +618,142 @@ const TotalStockScreen = () => {
         onClose={() => setShowBulkTransferModal(false)}
         onTransfer={handleBulkTransfer}
       />
+
+      {/* Filter Drawer */}
+      <FilterDrawer
+        visible={showFilterDrawer}
+        onClose={() => setShowFilterDrawer(false)}
+        slideDirection="left"
+        customFilters={useMemo(() => {
+          if (!stockFilters) return null;
+
+          const warehouses = stockFilters?.warehouses || stockFilters?.data?.warehouses || [];
+          const categories = stockFilters?.categories || stockFilters?.data?.categories || [];
+          const groups = stockFilters?.groups || stockFilters?.itemGroups || stockFilters?.data?.groups || [];
+
+          const handleWarehouseSelect = (value) => {
+            const item = warehouses.find(w => (w.guid || w.id || w.name) === value);
+            if (item) {
+              setTempWarehouse(item);
+            }
+          };
+
+          const handleWarehouseDeselect = () => {
+            setTempWarehouse(null);
+          };
+
+          const handleCategorySelect = (value) => {
+            const item = categories.find(c => (c.guid || c.id || c.name) === value);
+            if (item) {
+              setTempCategory(item);
+            }
+          };
+
+          const handleCategoryDeselect = () => {
+            setTempCategory(null);
+          };
+
+          const handleGroupSelect = (value) => {
+            const item = groups.find(g => (g.guid || g.id || g.name) === value);
+            if (item) {
+              setTempGroup(item);
+            }
+          };
+
+          const handleGroupDeselect = () => {
+            setTempGroup(null);
+          };
+
+          return {
+            warehouse: {
+              label: 'Warehouse',
+              options: warehouses.map(item => ({
+                key: item.guid || item.id || item.name,
+                label: item.name,
+              })),
+              selected: tempWarehouse ? [tempWarehouse.guid || tempWarehouse.id || tempWarehouse.name] : [],
+              onSelect: handleWarehouseSelect,
+              onDeselect: handleWarehouseDeselect,
+              onDeselectAll: handleWarehouseDeselect,
+            },
+            category: {
+              label: 'Category',
+              options: categories.map(item => ({
+                key: item.guid || item.id || item.name,
+                label: item.name,
+              })),
+              selected: tempCategory ? [tempCategory.guid || tempCategory.id || tempCategory.name] : [],
+              onSelect: handleCategorySelect,
+              onDeselect: handleCategoryDeselect,
+              onDeselectAll: handleCategoryDeselect,
+            },
+            itemGroup: {
+              label: 'Item Group',
+              options: groups.map(item => ({
+                key: item.guid || item.id || item.name,
+                label: item.name,
+              })),
+              selected: tempGroup ? [tempGroup.guid || tempGroup.id || tempGroup.name] : [],
+              onSelect: handleGroupSelect,
+              onDeselect: handleGroupDeselect,
+              onDeselectAll: handleGroupDeselect,
+            },
+          };
+        }, [stockFilters, tempWarehouse, tempCategory, tempGroup])}
+        onApply={handleApplyFilters}
+      />
     </>
   );
 };
 
 const styles = StyleSheet.create({
+  headerWrapper: {
+    position: 'relative',
+    zIndex: 1000,
+  },
+  dropdownBackdrop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'transparent',
+  },
+  menuDropdown: {
+    position: 'absolute',
+    top: '100%',
+    right: 14,
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 5,
+    minWidth: 180,
+    marginTop: 4,
+    overflow: 'hidden',
+    zIndex: 1001,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastMenuItem: {
+    borderBottomWidth: 0,
+  },
+  menuItemText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#494D58',
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundColorPrimary,
@@ -866,108 +868,48 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#667085',
   },
-  searchContainer: {
-    paddingHorizontal: 12,
-    marginTop: 10,
-    marginHorizontal: 8,
-    backgroundColor: '#FFF',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  searchBar: {
+  searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: Platform.OS === 'ios' ? 12 : 8,
-    minHeight: Platform.OS === 'ios' ? 44 : undefined,
+    marginHorizontal: 8,
+    marginTop: 12,
+    gap: 12,
   },
-  searchIcon: {
-    marginRight: 8,
+  searchSection: {
+    flex: 1,
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 14,
+    minHeight: Platform.OS === 'ios' ? 50 : undefined,
+    gap: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   searchInput: {
     flex: 1,
-    fontSize: 14,
-    color: '#333',
-    ...(Platform.OS === 'ios' && {
-      paddingVertical: 8,
-      fontSize: 16,
-    }),
+    fontSize: Platform.OS === 'ios' ? 16 : 14,
+    color: '#111111',
+    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
+  },
+  filterIconButton: {
+    width: 50,
+    height: Platform.OS === 'ios' ? 50 : 52,
+    borderRadius: 8,
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   clearButton: {
     padding: 4,
-  },
-  filterContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    marginTop: 12,
-    paddingHorizontal: 8,
-    zIndex: 10,
-  },
-  filterButtonWrapper: {
-    flex: 1,
-    position: 'relative',
-    zIndex: 10,
-    marginHorizontal: 4,
-  },
-  filterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-    backgroundColor: '#fff',
-  },
-  filterText: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: '#6F7C97',
-    marginRight: 8,
-  },
-  dropdownCard: {
-    position: 'absolute',
-    top: '100%',
-    left: 0,
-    right: 0,
-    marginTop: 6,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    maxHeight: 280,
-    overflow: 'hidden',
-    zIndex: 10,
-   
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  dropdownPanel: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 12,
-    marginHorizontal: 8,
-    marginTop: 8,
-    maxHeight: 280,
-    overflow: 'hidden',
-  },
-  dropdownItem: {
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-    backgroundColor: '#fff',
-  },
-  lastDropdownItem: {
-    borderBottomWidth: 0,
-  },
-  dropdownText: {
-    fontSize: 13,
-    color: '#111',
   },
 });
 

@@ -9,7 +9,7 @@ const FilterBar = ({
   setSelectedFilter,
   selectedPeriod,
   setSelectedPeriod,
-  filters = ['Period', 'Overdue', 'Receipts'], // Default filters
+  filters = ['Period', 'Overdue', 'Receipts'],
 }) => {
   return (
     <View style={styles.filterBar}>
@@ -75,9 +75,28 @@ const FilterBar = ({
                 styles.filterButtonText,
                 selectedFilter === 'Receipts' && styles.activeFilterButtonText,
               ]}>
-              34 Receipts
+              Receipts
             </Text>
-            <Feather name="chevron-down" size={16} color={Colors.secondaryText} />
+            {/* <Feather name="chevron-down" size={16} color={Colors.secondaryText} /> */}
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {filters.includes('Payments') && (
+        <View style={styles.filterItemContainer}>
+          <TouchableOpacity
+            style={[
+              styles.filterButton,
+              selectedFilter === 'Payments' && styles.activeFilterButton,
+            ]}
+            onPress={() => setSelectedFilter('Payments')}>
+            <Text
+              style={[
+                styles.filterButtonText,
+                selectedFilter === 'Payments' && styles.activeFilterButtonText,
+              ]}>
+              Payments
+            </Text>
           </TouchableOpacity>
         </View>
       )}
@@ -91,7 +110,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 12,
     paddingVertical: 12,
-    gap: 8,
+    gap: 6,
   },
   filterItemContainer: {
     position: 'relative',

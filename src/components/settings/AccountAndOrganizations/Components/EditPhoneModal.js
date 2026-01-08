@@ -468,7 +468,7 @@ const EditPhoneModal = ({visible, onClose, currentPhone, onPhoneUpdate}) => {
         title="We've Sent Code To Your Number"
         instructionText="Code has been sent to"
         emailText={currentPhoneToVerify}
-        primaryButtonText="Confirm"
+        primaryButtonText="Continue"
         onPrimaryPress={handleCurrentPhoneOTPConfirm}
         secondaryButtonText="Resend OTP"
         showResendTimer={currentPhoneTimer > 0}

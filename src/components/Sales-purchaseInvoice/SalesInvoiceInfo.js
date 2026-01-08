@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -12,6 +12,7 @@ import Colors from '../../utils/Colors';
 import CustomCalendarnew from '../orders/Calender';
 import AddVendorModal from './VendorModal';
 import ToolTip from './ToolTip';
+import SearchCustomer from '../common/SearchCustomer';
 
 const ledgerOptions = [
   'Purchase - Raw Materials',
@@ -21,18 +22,19 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const SalesInvoiceInfo = () => {
+const SalesInvoiceInfo = ({scrollViewRef}) => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
-  const [selectedCustomer, setSelectedCustomer] = useState('');
   const [dateValues, setDateValues] = useState({
     order: null,
   });
+
+  // Refs for input navigation
+  const customerInputRef = useRef(null);
 
   const [peopleList, setPeopleList] = useState([
     'Amit Sharma',
@@ -80,9 +82,9 @@ const SalesInvoiceInfo = () => {
     setTimeout(() => setConfirmationMessage(''), 3000);
   };
 
-  const filteredPeople = peopleList.filter(name =>
-    name.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const handleCustomerSelect = customer => {
+    console.log('Selected customer:', customer);
+  };
 
   return (
     <View style={styles.container}>
@@ -163,72 +165,17 @@ const SalesInvoiceInfo = () => {
       </View>
 
       {/* Customer Selection */}
-      {/* {confirmationMessage !== '' && (
-        <Text style={styles.confirmationText}>{confirmationMessage}</Text>
-      )} */}
-
-      <View style={{marginTop: 12}}>
-        <Text style={styles.label}>Customer Selection</Text>
-        <View style={styles.searchContainer}>
-          <Icon
-            name="search-outline"
-            size={20}
-            color="#8F939E"
-            style={{marginRight: 8}}
-          />
-
-          <TextInput
-            value={selectedCustomer || searchQuery}
-            onChangeText={text => {
-              setSearchQuery(text);
-              setSelectedCustomer('');
-            }}
-            placeholder="Search Customer"
-            placeholderTextColor="#8F939E"
-            style={styles.input1}
-          />
-
-          <View
-            style={{
-              width: 1,
-              height: 20,
-              backgroundColor: '#ccc',
-              marginRight: 8,
-            }}
-          />
-          <TouchableOpacity onPress={() => setShowVendorModal(true)}>
-            <Icon
-              name="add-outline"
-              size={24}
-              color="#8F939E"
-              style={{marginRight: 8}}
-            />
-          </TouchableOpacity>
-        </View>
-
-        {searchQuery.trim().length > 0 &&
-          (filteredPeople.length > 0 ? (
-            filteredPeople.slice(0, 3).map((person, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.resultItem}
-                onPress={() => {
-                  setSelectedCustomer(person);
-                  setSearchQuery('');
-                }}>
-                <Icon
-                  name="person-outline"
-                  size={18}
-                  color="#444"
-                  style={{marginRight: 8}}
-                />
-                <Text style={styles.resultText}>{person}</Text>
-              </TouchableOpacity>
-            ))
-          ) : (
-            <Text style={styles.noResult}>No results found</Text>
-          ))}
-      </View>
+      <SearchCustomer
+        label="Customer Selection"
+        peopleList={peopleList}
+        onCustomerSelect={handleCustomerSelect}
+        vendorModalHeader="Add New Customer"
+        enableAddCustomer={true}
+        showShippingAddress={true}
+        scrollViewRef={scrollViewRef}
+        inputRef={customerInputRef}
+        returnKeyType="next"
+      />
 
       {/* Shared Date Picker */}
       {showCalendar && (
@@ -315,41 +262,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderColor: Colors.border,
     borderWidth: 1,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-  },
-  input1: {
-    flex: 1,
-    height: 40,
-    color: '#000',
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: 6,
-    borderRadius: 8,
-  },
-  resultText: {
-    fontSize: 15,
-    color: '#333',
-  },
-  noResult: {
-    marginTop: 6,
-    fontStyle: 'italic',
-    color: '#999',
-    paddingLeft: 8,
   },
   dateInputBox: {
     flexDirection: 'row',

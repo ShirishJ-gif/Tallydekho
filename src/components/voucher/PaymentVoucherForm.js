@@ -1,10 +1,9 @@
-import React, {useState} from 'react';
+import React, {useState, useRef} from 'react';
 import {View, Text} from 'react-native';
 import {
   SearchableDropdown,
   LabeledInput,
   PaymentMethodDropdown,
-  VoucherTypeHeader,
   dummyParties,
   dummyInvoices,
   dummyBanks,
@@ -12,7 +11,7 @@ import {
 import {voucherFormStyles} from './shared/VoucherStyles';
 
 // Main Payment Voucher Form
-const PaymentVoucherForm = () => {
+const PaymentVoucherForm = ({scrollViewRef, isKeyboardVisible}) => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('Bank');
   const [showPaymentDropdown, setShowPaymentDropdown] = useState(false);
 
@@ -20,6 +19,14 @@ const PaymentVoucherForm = () => {
   const [partySearch, setPartySearch] = useState('');
   const [invoiceSearch, setInvoiceSearch] = useState('');
   const [bankSearch, setBankSearch] = useState('');
+
+  // Refs for input navigation
+  const partyInputRef = useRef(null);
+  const invoiceInputRef = useRef(null);
+  const amountInputRef = useRef(null);
+  const bankInputRef = useRef(null);
+  const refNoInputRef = useRef(null);
+  const narrationInputRef = useRef(null);
 
   const togglePaymentDropdown = () =>
     setShowPaymentDropdown(!showPaymentDropdown);
@@ -40,6 +47,10 @@ const PaymentVoucherForm = () => {
         value={partySearch}
         onChange={setPartySearch}
         data={dummyParties}
+        scrollViewRef={scrollViewRef}
+        inputRef={partyInputRef}
+        nextInputRef={invoiceInputRef}
+        returnKeyType="next"
       />
 
       <Text style={voucherFormStyles.label}>Select Invoice</Text>
@@ -48,6 +59,10 @@ const PaymentVoucherForm = () => {
         value={invoiceSearch}
         onChange={setInvoiceSearch}
         data={dummyInvoices}
+        scrollViewRef={scrollViewRef}
+        inputRef={invoiceInputRef}
+        nextInputRef={amountInputRef}
+        returnKeyType="next"
       />
 
       {/* Amount and Payment Method */}
@@ -61,6 +76,11 @@ const PaymentVoucherForm = () => {
             label="Amount"
             placeholder="Enter amount"
             keyboardType="numeric"
+            inputRef={amountInputRef}
+            nextInputRef={selectedPaymentMethod !== 'Cash' ? bankInputRef : narrationInputRef}
+            returnKeyType="next"
+            scrollViewRef={scrollViewRef}
+            scrollToNextOnFocus={selectedPaymentMethod === 'Cash'}
           />
         </View>
 
@@ -84,11 +104,20 @@ const PaymentVoucherForm = () => {
             value={bankSearch}
             onChange={setBankSearch}
             data={dummyBanks}
+            scrollViewRef={scrollViewRef}
+            inputRef={bankInputRef}
+            nextInputRef={refNoInputRef}
+            returnKeyType="next"
           />
 
           <LabeledInput
             label="Reference No."
             placeholder="Enter reference number"
+            inputRef={refNoInputRef}
+            nextInputRef={narrationInputRef}
+            returnKeyType="next"
+            scrollViewRef={scrollViewRef}
+            scrollToNextOnFocus={true}
           />
         </>
       )}
@@ -98,6 +127,12 @@ const PaymentVoucherForm = () => {
         placeholder="Enter Notes"
         multiline
         style={{height: 50}}
+        inputRef={narrationInputRef}
+        returnKeyType="done"
+        scrollViewRef={scrollViewRef}
+        onSubmitEditing={() => {
+          // Keyboard will be dismissed in handleSubmit
+        }}
       />
     </View>
   );
