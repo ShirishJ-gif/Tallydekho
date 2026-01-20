@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import Header from '../../components/common/Header';
 import EntryType from '../../components/Quotations/EntryType';
@@ -10,6 +10,8 @@ import { commonScreenStyles } from '../Invoice/ScreenStyles';
 
 const Quotation = ({ navigation }) => {
   const scrollViewRef = useRef(null);
+  const [products, setProducts] = useState([]);
+  const [logistics, setLogistics] = useState([]);
 
   return (
     <>
@@ -23,14 +25,24 @@ const Quotation = ({ navigation }) => {
           ref={scrollViewRef}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={commonScreenStyles.scrollContent}>
-          <EntryType scrollViewRef={scrollViewRef} />
-          <AddLogisticsSection />
-          <QuotationsSummary />
+          <EntryType 
+            scrollViewRef={scrollViewRef} 
+            products={products}
+            setProducts={setProducts}
+          />
+          <AddLogisticsSection 
+            logistics={logistics}
+            setLogistics={setLogistics}
+          />
+          <QuotationsSummary 
+            products={products}
+            logistics={logistics}
+          />
           <TermsAndConditions />
         </ScrollView>
         <BottomArea
           buttonText="Submit Quotation"
-          secondButtonText="Share PDF"
+          secondButtonText="Submit & Share PDF"
         />
       </View>
     </>

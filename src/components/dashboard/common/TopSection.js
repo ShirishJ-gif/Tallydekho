@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     minWidth: 90,
     justifyContent: 'space-between',
-    height: 41,
+    height: 42,
     marginLeft:12
   },
   filterText: {
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   dropdownContainer: {
     position: 'absolute',
     top: '100%',
-    left: 0,
+    left: 10,
     right: 0,
     backgroundColor: '#fff',
     borderRadius: 8,
@@ -152,13 +152,13 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 5,
-    minWidth: 120,
+    minWidth: 90,
   },
   dropdownItem: {
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: Colors.border,
   },
   lastDropdownItem: {
     borderBottomWidth: 0,

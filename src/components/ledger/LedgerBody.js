@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback, useEffect, useMemo} from 'react';
+import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -10,20 +10,21 @@ import {
   ScrollView,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {createShimmerPlaceholder} from 'react-native-shimmer-placeholder';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import { createShimmerPlaceholder } from 'react-native-shimmer-placeholder';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import {SwipeListView} from 'react-native-swipe-list-view';
+import Feather from 'react-native-vector-icons/Feather';
+import { SwipeListView } from 'react-native-swipe-list-view';
 import Colors from '../../utils/Colors';
-import {Icons} from '../../utils/Icons';
-import {makePhoneCall, openWhatsAppChat} from '../Helper/CommunicationUtils';
-import {useAuth} from '../../hooks/useAuth';
+import { Icons } from '../../utils/Icons';
+import { makePhoneCall, openWhatsAppChat } from '../Helper/CommunicationUtils';
+import { useAuth } from '../../hooks/useAuth';
 import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import { Logger } from '../../services/utils/logger';
 import { useDebounce } from './helper';
 
-const LedgerBody = ({filterData, filterType}) => {
+const LedgerBody = ({ filterData, filterType }) => {
   const [searchText, setSearchText] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const [sortType, setSortType] = useState(null);
@@ -35,7 +36,7 @@ const LedgerBody = ({filterData, filterType}) => {
   const [hasMore, setHasMore] = useState(true);
   const [sortBy, setSortBy] = useState('name');
 
-  const {selectedGuid, companies, selectedFY} = useAuth();
+  const { selectedGuid, companies, selectedFY } = useAuth();
   const navigation = useNavigation();
   const debouncedSearchText = useDebounce(searchText, 1000);
   const swipeListRef = useRef(null);
@@ -71,6 +72,7 @@ const LedgerBody = ({filterData, filterType}) => {
         sortValue,
         hideZero: filterData?.hideZero || false,
         groupText: filterData?.group || '',
+        nature: filterData?.nature || '',
       };
 
       // While filtering Credit/Debit, exclude zero balance ledgers
@@ -162,6 +164,7 @@ const LedgerBody = ({filterData, filterType}) => {
     sortValue,
     filterType,
     filterData?.hideZero,
+    filterData?.nature,
   ]);
 
   // Reset state when selected company changes (e.g., unpaired)
@@ -196,7 +199,13 @@ const LedgerBody = ({filterData, filterType}) => {
   };
 
   const handleSelectType = type => {
-    setSelectedType(prev => (prev === type ? '' : type));
+    // For Credit and Debit, don't toggle off - keep them selected
+    if (type === 'Credit' || type === 'Debit') {
+      setSelectedType(type);
+    } else {
+      // For 'All' (empty string), allow toggle
+      setSelectedType(prev => (prev === type ? '' : type));
+    }
   };
 
   const handleLoadMore = () => {
@@ -207,9 +216,9 @@ const LedgerBody = ({filterData, filterType}) => {
 
   // Render visible row (front)
   const renderItem = useCallback(
-    ({item, index}) => {
+    ({ item, index }) => {
       const onOpenLedger = () =>
-        navigation.navigate('ledgerDetails', {ledger: item});
+        navigation.navigate('ledgerDetails', { ledger: item });
 
       return (
         <TouchableWithoutFeedback onPress={onOpenLedger}>
@@ -221,7 +230,7 @@ const LedgerBody = ({filterData, filterType}) => {
               <Text style={styles.ledgerType}>{item.parent}</Text>
             </View>
 
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={styles.amount}>
                 ₹ {Math.abs(item.closingBalance).toLocaleString()}
               </Text>
@@ -241,20 +250,20 @@ const LedgerBody = ({filterData, filterType}) => {
   );
 
   // Render hidden row (back with action buttons)
-  const renderHiddenItem = useCallback(({item}) => {
+  const renderHiddenItem = useCallback(({ item }) => {
     const onCall = () => makePhoneCall(item.phone);
     const onWhatsApp = () => openWhatsAppChat(item.phone);
 
     return (
       <View style={styles.rowBack}>
         <TouchableOpacity
-          style={[styles.actionButton, {backgroundColor: '#fff'}]}
+          style={[styles.actionButton, { backgroundColor: '#fff' }]}
           onPress={onCall}>
           <MaterialIcons name="phone" size={22} color="#6F7C97" />
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.actionButton, {backgroundColor: '#fff'}]}
+          style={[styles.actionButton, { backgroundColor: '#fff' }]}
           onPress={onWhatsApp}>
           <FontAwesome name="whatsapp" size={22} color="#25D366" />
         </TouchableOpacity>
@@ -270,21 +279,21 @@ const LedgerBody = ({filterData, filterType}) => {
       /> */}
       <View style={[styles.ledgerInfo]}>
         <Shimmer
-          style={{width: '60%', height: 12, borderRadius: 6, marginBottom: 6}}
+          style={{ width: '60%', height: 12, borderRadius: 6, marginBottom: 6 }}
           shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
         <Shimmer
-          style={{width: '40%', height: 10, borderRadius: 6}}
+          style={{ width: '40%', height: 10, borderRadius: 6 }}
           shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
       </View>
-      <View style={{marginLeft: 'auto', alignItems: 'flex-end'}}>
+      <View style={{ marginLeft: 'auto', alignItems: 'flex-end' }}>
         <Shimmer
-          style={{width: 80, height: 12, borderRadius: 6, marginBottom: 6}}
+          style={{ width: 80, height: 12, borderRadius: 6, marginBottom: 6 }}
           shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
         <Shimmer
-          style={{width: 30, height: 10, borderRadius: 6}}
+          style={{ width: 30, height: 10, borderRadius: 6 }}
           shimmerColors={['#E9EDF3', '#F4F7FB', '#E9EDF3']}
         />
       </View>
@@ -293,8 +302,8 @@ const LedgerBody = ({filterData, filterType}) => {
 
   const renderHeaderLoader = () =>
     isLoading ? (
-      <View style={{paddingTop: 12}}>
-        {Array.from({length: 8}).map((_, i) => renderShimmerRow(`header-${i}`))}
+      <View style={{ paddingTop: 12 }}>
+        {Array.from({ length: 8 }).map((_, i) => renderShimmerRow(`header-${i}`))}
       </View>
     ) : null;
 
@@ -302,12 +311,13 @@ const LedgerBody = ({filterData, filterType}) => {
     <View style={styles.container}>
       {/* 🔍 Search Bar */}
       <View style={styles.searchContainer}>
-        <MaterialIcons
+        {/* <MaterialIcons
           name="search"
           size={20}
           color="#999"
-          style={{marginLeft: 10, marginRight: 6}}
-        />
+          style={{ marginLeft: 10, marginRight: 6 }}
+        /> */}
+        <Feather name="search" size={20} color="#999" style={{ marginLeft: 10, marginRight: 6 }} />
         <TextInput
           placeholder="Search Ledgers"
           placeholderTextColor="#999"
@@ -322,15 +332,34 @@ const LedgerBody = ({filterData, filterType}) => {
         <TouchableOpacity
           style={[
             styles.toggleButton,
+            (selectedType === '' || selectedType === 'All') && styles.selectedToggle,
+          ]}
+          onPress={() => handleSelectType('')}>
+          {(selectedType === '' || selectedType === 'All') ? (
+            <Icons.ListIconDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          ) : (
+            <Icons.ListIconLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          )}
+          <Text
+            style={[
+              styles.toggleText,
+              (selectedType === '' || selectedType === 'All') && styles.selectedText,
+            ]}>
+            All
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.toggleButton,
             selectedType === 'Credit' && styles.selectedToggle,
           ]}
           onPress={() => handleSelectType('Credit')}>
-          <MaterialIcons
-            name="credit-card"
-            size={18}
-            color={selectedType === 'Credit' ? Colors.primaryText : '#8F939E'}
-            style={{marginRight: 5}}
-          />
+          {selectedType === 'Credit' ? (
+            <Icons.CreditDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          ) : (
+            <Icons.CreditLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          )}
           <Text
             style={[
               styles.toggleText,
@@ -346,12 +375,11 @@ const LedgerBody = ({filterData, filterType}) => {
             selectedType === 'Debit' && styles.selectedToggle,
           ]}
           onPress={() => handleSelectType('Debit')}>
-          <MaterialIcons
-            name="money"
-            size={18}
-            color={selectedType === 'Debit' ? Colors.primaryText : '#8F939E'}
-            style={{marginRight: 5}}
-          />
+          {selectedType === 'Debit' ? (
+            <Icons.DebitDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          ) : (
+            <Icons.DebitLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+          )}
           <Text
             style={[
               styles.toggleText,
@@ -364,7 +392,7 @@ const LedgerBody = ({filterData, filterType}) => {
         {/* Sort Controls */}
         <TouchableOpacity
           onPress={handleSortAlpha}
-          style={{marginLeft: 'auto', marginRight: 12}}>
+          style={{ marginLeft: 'auto', marginRight: 12 }}>
           {sortType === 'alpha' ? (
             <Icons.AToZDark width={32} height={32} />
           ) : (
@@ -372,7 +400,7 @@ const LedgerBody = ({filterData, filterType}) => {
           )}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={handleSortAmount} style={{marginRight: 12}}>
+        <TouchableOpacity onPress={handleSortAmount} style={{ marginRight: 12 }}>
           {sortType === 'amount' ? (
             <Icons.OnetoNineDark width={32} height={32} />
           ) : (
@@ -401,15 +429,15 @@ const LedgerBody = ({filterData, filterType}) => {
         ListEmptyComponent={
           !isLoading && (
             <Text
-              style={{textAlign: 'center', marginTop: 20, color: Colors.gray}}>
+              style={{ textAlign: 'center', marginTop: 20, color: Colors.gray }}>
               No ledgers found
             </Text>
           )
         }
         ListFooterComponent={
           isLoadingMore && (
-            <View style={{paddingVertical: 8}}>
-              {Array.from({length: 3}).map((_, i) =>
+            <View style={{ paddingVertical: 8 }}>
+              {Array.from({ length: 3 }).map((_, i) =>
                 renderShimmerRow(`footer-${i}`),
               )}
             </View>
@@ -420,9 +448,8 @@ const LedgerBody = ({filterData, filterType}) => {
   );
 };
 
-// ✅ Styles
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#F6F8FA', padding: 4},
+  container: { flex: 1, backgroundColor: '#F6F8FA', padding: 4 },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -432,7 +459,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     marginBottom: 8,
   },
-  searchInput: {flex: 1, fontSize: 16, paddingVertical: 16, color: '#000'},
+  searchInput: { flex: 1, fontSize: 16, paddingVertical: 16, color: '#000' },
   toggleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -448,9 +475,9 @@ const styles = StyleSheet.create({
     marginRight: 10,
     flexDirection: 'row',
   },
-  selectedToggle: {backgroundColor: '#fff', borderColor: Colors.border},
-  toggleText: {fontSize: 14, color: '#666'},
-  selectedText: {color: 'black', fontWeight: '400'},
+  selectedToggle: { backgroundColor: '#fff', borderColor: Colors.border },
+  toggleText: { fontSize: 14, color: '#666' },
+  selectedText: { color: 'black', fontWeight: '400' },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -468,13 +495,13 @@ const styles = StyleSheet.create({
     // justifyContent: 'center',
     // alignItems: 'center',
   },
-  ledgerInfo: {flex: 1},
-  ledgerName: {fontSize: 12, fontWeight: '600'},
-  ledgerType: {fontSize: 10, color: '#888', marginTop: 2},
-  amount: {fontWeight: '600', fontSize: 12, color: '#000'},
-  crdr: {fontWeight: 'bold', fontSize: 14, marginLeft: 2},
-  cr: {color: '#0EA371'},
-  dr: {color: '#F47B6E'},
+  ledgerInfo: { flex: 1 },
+  ledgerName: { fontSize: 14, fontWeight: '600' },
+  ledgerType: { fontSize: 11, color: '#888', marginTop: 2 },
+  amount: { fontWeight: '600', fontSize: 13, color: '#000' },
+  crdr: { fontWeight: 'bold', fontSize: 14, marginLeft: 2 },
+  cr: { color: '#0EA371' },
+  dr: { color: '#F47B6E' },
   rowBack: {
     alignItems: 'center',
     flex: 1,

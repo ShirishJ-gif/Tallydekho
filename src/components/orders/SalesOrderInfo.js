@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -13,7 +13,7 @@ import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
-import {peopleList} from '../../utils/Constants';
+import { peopleList } from '../../utils/Constants';
 import OrderStyles from './css/OrderStyles';
 
 const ledgerOptions = [
@@ -24,7 +24,7 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const SalesOrderInfo = ({scrollViewRef}) => {
+const SalesOrderInfo = ({ scrollViewRef }) => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
@@ -60,10 +60,8 @@ const SalesOrderInfo = ({scrollViewRef}) => {
       {/* Header Row */}
       <View style={OrderStyles.row}>
         <Text style={OrderStyles.heading}>
-          Party Information <Text style={{color: 'red'}}>*</Text>
-          <Text style={{color: '#6F7C97', fontSize: 13}}> mandatory</Text>
+          Party Information
         </Text>
-
         <View style={OrderStyles.marginLeftAuto}>
           <CustomSwitch />
           {/* <Text style={styles.label1}>Regular</Text> */}
@@ -73,12 +71,13 @@ const SalesOrderInfo = ({scrollViewRef}) => {
 
       {/* Ledger Dropdown */}
       <Text style={OrderStyles.label}>Ledger Selection</Text>
-      <View style={{marginBottom: 16}}>
+      <View style={OrderStyles.dropdownContainer}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={OrderStyles.dropdownHeader}>
-          <Text>{ledger || 'Purchase'}</Text>
-          <Icon name="chevron-down-outline" size={20} />
+          {/* <Text>{ledger || 'Purchase'}</Text> */}
+          <Text style={{ color: '#8F939E' }}>{ledger || 'Purchase'}</Text>
+          <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
         </TouchableOpacity>
 
         {ledgerDropdownVisible && (
@@ -86,13 +85,16 @@ const SalesOrderInfo = ({scrollViewRef}) => {
             {ledgerOptions.map((item, index) => (
               <TouchableOpacity
                 key={index}
-                style={OrderStyles.dropdownItem}
+                style={[
+                  OrderStyles.dropdownItem,
+                  index === ledgerOptions.length - 1 && OrderStyles.lastDropdownItem,
+                ]}
                 onPress={() => {
                   setLedger(item);
                   setLedgerDropdownVisible(false);
                 }}>
-                <Icon name="document-text-outline" size={18} color="#333" />
-                <Text style={{marginLeft: 8}}>{item}</Text>
+                <Icon name="people-outline" size={18} color="#333" />
+                <Text style={{ marginLeft: 8 }}>{item}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -196,6 +198,9 @@ const SalesOrderInfo = ({scrollViewRef}) => {
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={
+            selectedDateField === 'due' || selectedDateField === 'validity'
+          }
         />
       )}
 

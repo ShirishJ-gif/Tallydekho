@@ -110,6 +110,17 @@ import UploadLight from '../assets/icons/uploadLight.svg';
 import Average from '../assets/icons/average.svg';
 import Check from '../assets/icons/checksmall.svg';
 import Pencil from '../assets/icons/pencil.svg';
+import CreditLight from '../assets/icons/creditlight.svg';
+import CreditDark from '../assets/icons/creditdark.svg';
+import DebitLight from '../assets/icons/debitlight.svg';
+import DebitDark from '../assets/icons/debitdark.svg';
+import ListIconLight from '../assets/icons/listiconlight.svg';
+import ListIconDark from '../assets/icons/listicondark.svg';
+import Send from '../assets/icons/send.svg';
+import Upload from '../assets/icons/upload.svg';
+import ScanBarcode from '../assets/icons/scanbarcode.svg';
+import InvoiceUpload from '../assets/icons/invoiceupload.svg';
+import Truck from '../assets/icons/truck.svg';
 
 export const Icons = {
   BankNote,
@@ -224,4 +235,15 @@ export const Icons = {
   Average,
   Check,
   Pencil,
+  CreditDark,
+  CreditLight,
+  DebitDark,
+  DebitLight,
+  ListIconLight,
+  ListIconDark,
+  Send,
+  Upload,
+  InvoiceUpload,
+  ScanBarcode,
+  Truck,
 };

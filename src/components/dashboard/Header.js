@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,14 +8,14 @@ import {
   Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import Colors from '../../utils/Colors';
-import {useAuth} from '../../hooks/useAuth';
+import { useAuth } from '../../hooks/useAuth';
 import apiService from '../../services/api/apiService';
-import {Logger} from '../../services/utils/logger';
+import { Logger } from '../../services/utils/logger';
 import ShimmerPlaceholder from '../common/ShimmerPlaceholder';
 
-const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
+const DashboardHeader = ({ openDropdown, onDropdownToggle }) => {
   const {
     companies,
     loading,
@@ -27,7 +27,7 @@ const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
   } = useAuth();
 
   const navigation = useNavigation();
-  
+
   // Use shared dropdown state
   const dropdownVisible = openDropdown === 'company';
 
@@ -102,7 +102,7 @@ const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
                   },
                 },
               ],
-              {cancelable: false},
+              { cancelable: false },
             );
           } else {
             // Alert already shown, just unpair silently
@@ -178,7 +178,7 @@ const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
                   data={companies}
                   keyExtractor={item => item.id}
                   scrollEnabled={false}
-                  renderItem={({item}) => (
+                  renderItem={({ item }) => (
                     <TouchableOpacity
                       style={[
                         styles.dropdownItem,
@@ -189,7 +189,7 @@ const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
                         style={[
                           styles.dropdownText,
                           selectedCompany?.id === item.id &&
-                            styles.selectedText,
+                          styles.selectedText,
                         ]}>
                         {item.name}
                       </Text>
@@ -210,7 +210,8 @@ const DashboardHeader = ({openDropdown, onDropdownToggle}) => {
         <TouchableOpacity
           onPress={() => navigation.navigate('settings')}
           style={styles.iconSpacing}>
-          <Icon name="menu" size={24} color="#898E9A" />
+          {/* <Icon name="menu" size={24} color="#898E9A" /> */}
+          <Icon name="settings" size={24} color="#898E9A" />
         </TouchableOpacity>
       </View>
     </View>

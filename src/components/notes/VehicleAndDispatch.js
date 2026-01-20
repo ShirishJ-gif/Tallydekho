@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,14 @@ import {
   StyleSheet,
   Keyboard,
   Platform,
+  ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Colors from '../../utils/Colors';
 import CustomSwitchTwo from '../common/CustomSwitchTwo';
+import {Icons} from '../../utils/Icons';
 
-const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalTrackingNoRef, onDropdownToggle}) => {
+const DispatchInfo = ({ scrollViewRef, previousInputRef, trackingNoRef: externalTrackingNoRef, onDropdownToggle }) => {
   const [dispatchMethod, setDispatchMethod] = useState('Transport');
   const [trackingNo, setTrackingNo] = useState('');
   const [showVehicleInfo, setShowVehicleInfo] = useState(false);
@@ -89,10 +91,10 @@ const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalT
   };
 
   const dispatchMethods = [
-    {id: 'transport', label: 'Transport', icon: 'car-outline'},
-    {id: 'courier', label: 'Courier', icon: 'cube-outline'},
-    {id: 'pickup', label: 'Self Pickup', icon: 'person-outline'},
-    {id: 'delivery', label: 'Home Delivery', icon: 'home-outline'},
+    { id: 'transport', label: 'Transport', icon: 'transport', customIcon: true },
+    { id: 'courier', label: 'Courier', icon: 'cube-outline', customIcon: false },
+    { id: 'pickup', label: 'Self Pickup', icon: 'person-outline', customIcon: false },
+    { id: 'delivery', label: 'Home Delivery', icon: 'home-outline', customIcon: false },
   ];
 
   const selectedMethod = dispatchMethods.find(
@@ -107,24 +109,31 @@ const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalT
       <TouchableOpacity
         style={styles.dropdown}
         onPress={handleToggleDropdown}>
-        <Icon
-          name={selectedMethod?.icon || 'car-outline'}
-          size={20}
-          color={Colors.darkGray}
-        />
+        {selectedMethod?.customIcon ? (
+          <Icons.Truck width={18} height={18} />
+        ) : (
+          <Icon
+            name={selectedMethod?.icon || 'car-outline'}
+            size={20}
+            color={'#6f7c97'}
+          />
+        )}
         <Text style={styles.dropdownText}>{dispatchMethod}</Text>
         <Icon
           name={
             showDispatchDropdown ? 'chevron-up-outline' : 'chevron-down-outline'
           }
           size={20}
-          color={Colors.darkGray}
+          color="#8F939E"
         />
       </TouchableOpacity>
 
       {/* Dropdown Options */}
       {showDispatchDropdown && (
-        <View style={styles.dropdownList}>
+        <ScrollView 
+          style={styles.dropdownList}
+          nestedScrollEnabled={true}
+          keyboardShouldPersistTaps="handled">
           {dispatchMethods.map((method, index) => (
             <TouchableOpacity
               key={method.id}
@@ -134,16 +143,20 @@ const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalT
                 index === dispatchMethods.length - 1 && styles.lastDropdownItem,
               ]}
               onPress={() => handleDispatchMethodSelect(method)}>
-              <Icon name={method.icon} size={18} color="#444" />
+              {method.customIcon ? (
+                <Icons.Truck width={18} height={18} />
+              ) : (
+                <Icon name={method.icon} size={18} color="#6f7c97" />
+              )}
               <Text style={styles.dropdownItemText}>{method.label}</Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
       )}
 
       {/* Tracking No. */}
       <View ref={trackingContainerRef} onLayout={(e) => {
-        const {y} = e.nativeEvent.layout;
+        const { y } = e.nativeEvent.layout;
         setTrackingContainerY(y);
       }}>
         <Text style={styles.label}>
@@ -184,13 +197,13 @@ const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalT
 
       {/* Vehicle Info Fields (Conditional) */}
       {showVehicleInfo && (
-        <View 
-          ref={vehicleContainerRef} 
+        <View
+          ref={vehicleContainerRef}
           onLayout={(e) => {
-            const {y} = e.nativeEvent.layout;
+            const { y } = e.nativeEvent.layout;
             setVehicleContainerY(y);
           }}
-          style={{marginTop: 12}}>
+          style={{ marginTop: 0 }}>
           <Text style={styles.label}>Name</Text>
           <TextInput
             ref={vehicleNameRef}
@@ -255,12 +268,13 @@ const DispatchInfo = ({scrollViewRef, previousInputRef, trackingNoRef: externalT
 
       {/* Narration */}
       <View ref={narrationContainerRef} onLayout={(e) => {
-        const {y} = e.nativeEvent.layout;
+        const { y } = e.nativeEvent.layout;
         setNarrationContainerY(y);
       }}>
         <Text style={styles.label}>
-          Narration <Text style={styles.mandatoryAsterisk}>*</Text>
-          <Text style={styles.mandatoryText}>Mandatory</Text>
+          Narration
+          {/* <Text style={styles.mandatoryAsterisk}>*</Text>
+          <Text style={styles.mandatoryText}>Mandatory</Text> */}
         </Text>
         <TextInput
           ref={narrationRef}
@@ -326,6 +340,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     marginTop: 4,
+    maxHeight: 200,
     overflow: 'hidden',
   },
   dropdownItem: {
@@ -359,7 +374,7 @@ const styles = StyleSheet.create({
     height: 45,
   },
   notesBox: {
-    height: 75,
+    height: 80,
     textAlignVertical: 'top',
   },
   toggleRow: {

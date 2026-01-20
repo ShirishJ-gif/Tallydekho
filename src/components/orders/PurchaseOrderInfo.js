@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -13,10 +13,10 @@ import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from './Calender';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
-import {peopleList} from '../../utils/Constants';
+import { peopleList } from '../../utils/Constants';
 import OrderStyles from './css/OrderStyles';
 
-const PurchaseOrderInfo = ({scrollViewRef}) => {
+const PurchaseOrderInfo = ({ scrollViewRef }) => {
   const [poNumber, setPoNumber] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -47,7 +47,7 @@ const PurchaseOrderInfo = ({scrollViewRef}) => {
     <View style={OrderStyles.containerWithFlex}>
       <View style={OrderStyles.row}>
         <View style={[OrderStyles.marginLeftAuto, OrderStyles.flexRowGap8]}>
-          <ToolTip label="Regular" />
+          <ToolTip />
           {/* <Text style={styles.label}>Regular</Text> */}
           <CustomSwitch />
         </View>
@@ -107,8 +107,10 @@ const PurchaseOrderInfo = ({scrollViewRef}) => {
       <View style={OrderStyles.marginTop2}>
         <SearchCustomer
           peopleList={peopleList}
+          placeholder='Search Vendor'
+          label='Vendor Name'
           onCustomerSelect={customer => console.log('Selected:', customer)}
-          vendorModalHeader="Add New Customer"
+          vendorModalHeader="Add New Vendor"
           enableAddCustomer={true}
           scrollViewRef={scrollViewRef}
           inputRef={customerInputRef}
@@ -150,6 +152,7 @@ const PurchaseOrderInfo = ({scrollViewRef}) => {
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={true}
         />
       )}
     </View>

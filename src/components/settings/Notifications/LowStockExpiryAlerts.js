@@ -99,15 +99,15 @@ const LowStockExpiryAlerts = () => {
             <View style={styles.radioSection}>
               <Text style={styles.radioLabel}>Category</Text>
               <View style={styles.radioButtons}>
-                <Checkbox
-                  checked={lowStock.category === 'groupWise'}
+                <RadioButton
+                  selected={lowStock.category === 'groupWise'}
                   onPress={() =>
                     setLowStock(prev => ({...prev, category: 'groupWise'}))
                   }
                   label="Group wise"
                 />
-                <Checkbox
-                  checked={lowStock.category === 'itemWise'}
+                <RadioButton
+                  selected={lowStock.category === 'itemWise'}
                   onPress={() =>
                     setLowStock(prev => ({...prev, category: 'itemWise'}))
                   }

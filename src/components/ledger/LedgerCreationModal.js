@@ -9,9 +9,11 @@ import {
   KeyboardAvoidingView,
   ScrollView,
   Keyboard,
+  ActivityIndicator,
 } from 'react-native';
 import Colors from '../../utils/Colors';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Icon from 'react-native-vector-icons/Feather';
 import CustomSwitch from '../common/CustomSwitch';
 import {
   CollapsibleCard,
@@ -33,6 +35,7 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
   const [openingBalance, setOpeningBalance] = useState('');
   const [isCredit, setIsCredit] = useState(true);
   const [narration, setNarration] = useState('');
+  const [saveState, setSaveState] = useState('save');
   const [expandedSections, setExpandedSections] = useState({
     nature: false,
     party: false,
@@ -133,8 +136,13 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
   };
 
   const handleSave = async () => {
-    if (onCreate) {
-      await onCreate({
+    setSaveState('saving');
+    
+    try {
+      // Show saving state for at least 1.5 seconds
+      const minDelay = new Promise(resolve => setTimeout(resolve, 1500));
+      
+      const savePromise = onCreate ? onCreate({
         ledgerName,
         selectedNature,
         groupSearch,
@@ -142,11 +150,24 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
         isCredit,
         narration,
         ...formData,
-      });
+      }) : Promise.resolve();
+      
+      // Wait for both the save operation and minimum delay
+      await Promise.all([savePromise, minDelay]);
+      
+      setSaveState('saved');
+      
+      // Show saved state for 1.5 seconds before closing
+      setTimeout(() => {
+        setSaveState('save');
+        clearAllFields();
+        onClose();
+      }, 1500);
+    } catch (error) {
+      setSaveState('save');
+      // Handle error if needed
+      console.error('Error saving ledger:', error);
     }
-    
-    clearAllFields();
-    onClose();
   };
 
   return (
@@ -445,8 +466,28 @@ const LedgerCreationModal = ({visible, onClose, onCreate}) => {
           />
         </CollapsibleCard>
 
-          <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
-            <Text style={styles.saveBtnText}>Save</Text>
+          <TouchableOpacity 
+            style={[
+              styles.saveBtn,
+              saveState === 'saving' && styles.savingBtn,
+              saveState === 'saved' && styles.savedBtn,
+            ]} 
+            onPress={handleSave}
+            disabled={saveState === 'saving'}
+          >
+            {saveState === 'saving' ? (
+              <View style={styles.buttonContent}>
+                <ActivityIndicator size="small" color={Colors.white} />
+                <Text style={styles.saveBtnText}>Saving...</Text>
+              </View>
+            ) : saveState === 'saved' ? (
+              <View style={styles.buttonContent}>
+                <Icon name="check" size={18} color={Colors.white} />
+                <Text style={styles.saveBtnText}>Saved</Text>
+              </View>
+            ) : (
+              <Text style={styles.saveBtnText}>Save</Text>
+            )}
           </TouchableOpacity>
           {isKeyboardVisible && <View style={styles.bottomSpacer} />}
         </ScrollView>
@@ -533,10 +574,23 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: 18,
   },
+  savingBtn: {
+    backgroundColor: '#07624C',
+  },
+  savedBtn: {
+    backgroundColor: '#07624C',
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
   saveBtnText: {
     color: '#fff',
     fontWeight: 'bold',
     fontSize: 17,
+    marginLeft: 8,
   },
 });
 

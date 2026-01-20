@@ -631,7 +631,8 @@ const Profile = () => {
         textColor={getSaveButtonProps().textColor}
         icon={getSaveButtonProps().icon}
         secondButtonText="Delete Account"
-        secondTextColor="red"
+        secondTextColor="#FFF"
+        secondButtonColor='#EF4444'
         onSecondPress={handleDeleteAccount}
         showSecondButton
       />

@@ -18,7 +18,7 @@ import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 import SearchReferenceDropdown from './ReferenceSearch';
 
-const DebitNoteInfo = ({scrollViewRef}) => {
+const DebitNoteInfo = ({scrollViewRef, products, setProducts, logistics, setLogistics}) => {
   const [debitNoteNumber, setDebitNoteNumber] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [selectedDateField, setSelectedDateField] = useState(null);
@@ -75,7 +75,7 @@ const DebitNoteInfo = ({scrollViewRef}) => {
       <View style={styles.row}>
         <View style={styles.switchRow}>
           {/* <Text style={styles.label}>Regular</Text> */}
-          <ToolTip label="Regular" />
+           <ToolTip/>
           <CustomSwitch />
         </View>
       </View>
@@ -146,11 +146,11 @@ const DebitNoteInfo = ({scrollViewRef}) => {
       />
 
       {/* Notes */}
-      <View ref={containerRef} onLayout={handleContainerLayout} style={styles.field}>
+      <View ref={containerRef} onLayout={handleContainerLayout} style={styles.field2}>
         <Text style={styles.label}>Narration/Notes</Text>
         <TextInput
           ref={notesInputRef}
-          style={[styles.input, {height: 50}]}
+          style={[styles.input, {height: 80 , textAlignVertical:'top'}]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor="#8F939E"
@@ -163,7 +163,11 @@ const DebitNoteInfo = ({scrollViewRef}) => {
         />
       </View>
 
-      <AddProductSection stockButtonText="Add Return Items ＋" />
+      <AddProductSection 
+        stockButtonText="Add Return Items ＋"
+        products={products}
+        setProducts={setProducts}
+      />
 
       <AddVendorModal
         visible={showVendorModal}
@@ -176,6 +180,7 @@ const DebitNoteInfo = ({scrollViewRef}) => {
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={true}
         />
       )}
     </View>
@@ -244,6 +249,10 @@ const styles = StyleSheet.create({
   field: {
     marginTop: 10,
     marginBottom: 16,
+  },
+   field2: {
+    marginTop: 10,
+    marginBottom: 4,
   },
   section: {
     marginTop: 12,

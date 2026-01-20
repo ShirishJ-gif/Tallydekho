@@ -141,7 +141,7 @@ const LedgerDetails = () => {
           />
           <View style={styles.section}>
             <View style={styles.detailHeaderRow}>
-              <Text style={styles.detailTitle}></Text>
+              <Text style={styles.detailTitle}> Detail</Text>
               <TouchableOpacity style={styles.filterRow}>
                 <CustomCalendar label="Select Date Range" />
               </TouchableOpacity>
@@ -162,7 +162,7 @@ const LedgerDetails = () => {
               <PieChart
                 style={{height: 120, marginVertical: 10}}
                 data={pieData}
-                innerRadius={30}
+                innerRadius={3}
                 padAngle={0.05}
               />
               <View style={styles.pieLabelsRow}>
@@ -220,15 +220,15 @@ const LedgerDetails = () => {
 
 const styles = StyleSheet.create({
   section: {
-    marginTop: 8,
+    marginTop: 0,
   },
   detailHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 0,
   },
   detailTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     color: Colors.primaryText,
     flex: 1,
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   pieDot: {
     width: 12,
     height: 12,
-    borderRadius: 6,
+    borderRadius: 3,
     marginRight: 4,
   },
   pieLabelText: {

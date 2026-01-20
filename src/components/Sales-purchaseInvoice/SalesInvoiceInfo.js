@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -22,16 +22,13 @@ const ledgerOptions = [
   'Etc',
 ];
 
-const SalesInvoiceInfo = ({scrollViewRef}) => {
+const SalesInvoiceInfo = ({ scrollViewRef, customerRef }) => {
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
-  const [selectedDateField, setSelectedDateField] = useState(null);
   const [showCalendar, setShowCalendar] = useState(false);
-  const [dateValues, setDateValues] = useState({
-    order: null,
-  });
+  const [invoiceDate, setInvoiceDate] = useState(null);
 
   // Refs for input navigation
   const customerInputRef = useRef(null);
@@ -56,16 +53,12 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
 
   const todayPlaceholder = new Date().toLocaleDateString();
 
-  const handleDatePress = fieldKey => {
-    setSelectedDateField(fieldKey);
+  const handleDatePress = () => {
     setShowCalendar(true);
   };
 
   const handleDateSelected = date => {
-    setDateValues(prev => ({
-      ...prev,
-      [selectedDateField]: date,
-    }));
+    setInvoiceDate(date);
     setShowCalendar(false);
   };
 
@@ -90,26 +83,26 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
     <View style={styles.container}>
       {/* Header Row */}
       <View style={styles.row}>
-        <Text style={styles.heading}>
+        {/* <Text style={styles.heading}>
           Party Information <Text style={{color: 'red'}}>*</Text>
           <Text style={{color: '#6F7C97', fontSize: 13}}> mandatory</Text>
-        </Text>
-
-        <View style={{marginLeft: 'auto'}}>
+        </Text> */}
+        <View style={styles.switchRow}>
+          <ToolTip />
           <CustomSwitch />
         </View>
       </View>
 
-      <ToolTip />
+
 
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
-      <View style={{marginBottom: 16}}>
+      <View style={{ marginBottom: 16 }}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
-          <Text>{ledger || 'Purchase'}</Text>
-          <Icon name="chevron-down-outline" size={20} />
+          <Text style={{color:'#8F939E'}}>{ledger || 'Purchase'}</Text>
+          <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
         </TouchableOpacity>
 
         {ledgerDropdownVisible && (
@@ -122,8 +115,8 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
                   setLedger(item);
                   setLedgerDropdownVisible(false);
                 }}>
-                <Icon name="document-text-outline" size={18} color="#333" />
-                <Text style={{marginLeft: 8}}>{item}</Text>
+                 <Icon name="people-outline" size={18} color="#333" />
+                <Text style={{ marginLeft: 8 }}>{item}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -146,17 +139,17 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
         <View style={styles.inputBox}>
           <Text style={styles.label}>Invoice Date</Text>
           <TouchableOpacity
-            onPress={() => handleDatePress('order')}
+            onPress={handleDatePress}
             style={styles.dateInputBox}>
             <Icon
               name="calendar-outline"
               size={18}
               color="#6F7C97"
-              style={{marginRight: 8}}
+              style={{ marginRight: 8 }}
             />
             <Text style={styles.dateText}>
-              {dateValues.order
-                ? dateValues.order.toLocaleDateString()
+              {invoiceDate
+                ? invoiceDate.toLocaleDateString()
                 : todayPlaceholder}
             </Text>
             <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
@@ -166,6 +159,7 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
 
       {/* Customer Selection */}
       <SearchCustomer
+        ref={customerRef}
         label="Customer Selection"
         peopleList={peopleList}
         onCustomerSelect={handleCustomerSelect}
@@ -175,13 +169,14 @@ const SalesInvoiceInfo = ({scrollViewRef}) => {
         scrollViewRef={scrollViewRef}
         inputRef={customerInputRef}
         returnKeyType="next"
+        required={true}
       />
 
-      {/* Shared Date Picker */}
+      {/* Calendar Modal */}
       {showCalendar && (
         <CustomCalendarnew
           visible={showCalendar}
-          initialDate={dateValues[selectedDateField]}
+          initialDate={invoiceDate || new Date()}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
         />
@@ -215,6 +210,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 16,
+  },
+  switchRow: {
+    marginLeft: 'auto',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   heading: {
     fontSize: 16,

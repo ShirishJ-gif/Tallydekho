@@ -1,14 +1,26 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Colors from '../../utils/Colors';
 
-const DispatchSummary = ({data}) => {
-  // Default values if data is not provided
-  const summaryData = data || {
-    totalItems: 120,
-    totalQuantity: 100,
-    dispatchStatus: 'Pending',
-  };
+const DispatchSummary = ({dispatchItems = []}) => {
+  // Calculate totals from dispatch items
+  const calculations = useMemo(() => {
+    let totalItems = 0;
+    let totalQuantity = 0;
+
+    dispatchItems.forEach(item => {
+      totalItems += 1;
+      const qty = parseFloat(item.quantity?.replace(/[^\d.]/g, '') || 0);
+      totalQuantity += qty;
+    });
+
+    return {
+      totalItems,
+      totalQuantity,
+    };
+  }, [dispatchItems]);
+
+  const hasData = dispatchItems.length > 0;
 
   return (
     <View style={styles.container}>
@@ -20,18 +32,14 @@ const DispatchSummary = ({data}) => {
       {/* Summary Details */}
       <View style={styles.detailsContainer}>
         <View style={{ backgroundColor:'#f6f8fa' , paddingHorizontal:8 ,borderRadius:8}}>
-        <View style={styles.row}>
-          <Text style={styles.label}>Total Items</Text>
-          <Text style={styles.value}>{summaryData.totalItems}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Total Quantity</Text>
-          <Text style={styles.value}>{summaryData.totalQuantity}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Dispatch Status</Text>
-          <Text style={[styles.value, styles.statusText]}>{summaryData.dispatchStatus}</Text>
-        </View>
+          <View style={styles.row}>
+            <Text style={styles.label}>Total Items</Text>
+            <Text style={styles.value}>{hasData ? calculations.totalItems : 0}</Text>
+          </View>
+          <View style={styles.row}>
+            <Text style={styles.label}>Total Quantity</Text>
+            <Text style={styles.value}>{hasData ? calculations.totalQuantity : 0}</Text>
+          </View>
         </View>
       </View>
     </View>

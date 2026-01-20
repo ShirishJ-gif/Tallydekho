@@ -13,6 +13,7 @@ const DeliveryNote = ({ navigation }) => {
   const summaryRef = useRef(null);
   const isKeyboardVisible = useKeyboardVisibility();
   const [isDispatchDropdownOpen, setIsDispatchDropdownOpen] = useState(false);
+  const [dispatchItems, setDispatchItems] = useState([]);
 
   // const handleSummaryExpand = () => {
   //   // Auto-scroll to summary when expanded
@@ -36,25 +37,27 @@ const DeliveryNote = ({ navigation }) => {
       <ScrollView
         ref={scrollViewRef}
         showsVerticalScrollIndicator={false}
-        scrollEnabled={!isDispatchDropdownOpen}
         contentContainerStyle={[
           commonScreenStyles.scrollContent,
           isKeyboardVisible && styles.keyboardPadding,
         ]}
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive">
+        keyboardDismissMode="interactive"
+        nestedScrollEnabled={true}>
         <DeliveryNoteInfo
           scrollViewRef={scrollViewRef}
           onDispatchDropdownToggle={setIsDispatchDropdownOpen}
+          dispatchItems={dispatchItems}
+          setDispatchItems={setDispatchItems}
         />
         <View ref={summaryRef}>
-          {/* <Summary showPaymentDropdown={false} onExpand={handleSummaryExpand} /> */}
-          <DispatchSummary />
+          <DispatchSummary dispatchItems={dispatchItems} />
         </View>
         <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>
       <BottomArea
         buttonText="Submit Delivery Note"
+        secondButtonText='Submit & Share PDF'
         onPress={() => console.log('Delivery Note submitted')}
       />
     </View>

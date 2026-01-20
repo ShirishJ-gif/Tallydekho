@@ -41,6 +41,11 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
     'South Regional Warehouse',
   ];
 
+  // Close all dropdowns helper
+  const closeAllDropdowns = useCallback(() => {
+    setShowDestinationDropdown(false);
+  }, []);
+
   // Keyboard and scroll management
   const isKeyboardVisible = useKeyboardVisibility();
   const scrollViewRef = useRef(null);
@@ -275,7 +280,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         nestedScrollEnabled={true}
-        scrollEnabled={!showDestinationDropdown}
+        scrollEnabled={true}
         bounces={true}
         scrollEventThrottle={32}>
             {/* Item Name (SKU) */}
@@ -358,6 +363,31 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             {/* Dynamic Item Cards based on selected items */}
             {selectedItems.map((item, index) => (
               <View key={item.id} style={ModalStyles.section}>
+                {/* Product Information Card */}
+                <View style={ModalStyles.itemCard}>
+                  <View style={ModalStyles.itemInfo}>
+                    <View style={ModalStyles.itemIcon}>
+                      <Feather name="box" size={20} color="#16C47F" />
+                    </View>
+                    <View style={ModalStyles.itemDetails}>
+                      <Text style={ModalStyles.itemName}>{item.name}</Text>
+                      <Text style={ModalStyles.itemId}>{item.productId}</Text>
+                    </View>
+                  </View>
+                  <View style={ModalStyles.itemStatus}>
+                    <Text
+                      style={[
+                        ModalStyles.statusText,
+                        {color: item.statusColor || '#16C47F'},
+                      ]}>
+                      ▲ {item.status || 'In Stock'}
+                    </Text>
+                    <Text style={ModalStyles.stockQty}>
+                      {item.quantity || '0 Stock'}
+                    </Text>
+                  </View>
+                </View>
+
                 <View style={ModalStyles.itemSection}>
                   <View style={ModalStyles.itemHeader}>
                     <Text style={ModalStyles.itemTitle}>{item.name}</Text>
@@ -405,9 +435,9 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                   <View style={ModalStyles.detailItem}>
                     <Text style={ModalStyles.detailLabel}>
                       Quantity to Transfer{' '}
-                      <Text style={ModalStyles.required}>**required</Text>
+                      <Text style={ModalStyles.required}>*</Text>
                     </Text>
-                    <View style={ModalStyles.quantityInputContainer}>
+                    <View style={ModalStyles.quantityContainer}>
                       <TouchableOpacity
                         style={ModalStyles.quantityButton}
                         onPress={() => {
@@ -469,6 +499,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
             ))}
 
             {/* Source Warehouse */}
+            <View style={{marginTop:10}}>
             <View 
               ref={getContainerRef(1)}
               onLayout={e => handleContainerLayout(1, e)}
@@ -494,6 +525,7 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                   />
                 </View>
               </View>
+            </View>
             </View>
 
             {/* Source Rack */}
@@ -533,17 +565,20 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
                 </Text>
                 <TouchableOpacity
                   style={ModalStyles.dropdownField}
-                  onPress={() =>
-                    setShowDestinationDropdown(!showDestinationDropdown)
-                  }>
+                  onPress={() => {
+                    const newValue = !showDestinationDropdown;
+                    closeAllDropdowns();
+                    setShowDestinationDropdown(newValue);
+                  }}>
                   <View style={ModalStyles.dropdownContent}>
-                    <View style={{flexDirection: 'row'}}>
-                      <Feather name="home" size={16} color="#666" />
-                      <Text
-                        style={[ModalStyles.dropdownText, {marginLeft: 10}]}>
-                        {destinationWarehouse}
-                      </Text>
-                    </View>
+                    <Feather name="home" size={16} color="#666" />
+                    <Text
+                      style={[
+                        ModalStyles.dropdownText,
+                        {marginLeft: 10},
+                      ]}>
+                      {destinationWarehouse}
+                    </Text>
                   </View>
                   <Feather
                     name={
@@ -556,29 +591,35 @@ const BulkTransferModal = ({visible, onClose, onTransfer}) => {
 
                 {/* Dropdown Options */}
                 {showDestinationDropdown && (
-                  <View style={[ModalStyles.dropdownOptions, {overflow: 'hidden'}]}>
-                    {destinationWarehouses.map((warehouse, index) => (
-                      <TouchableOpacity
-                        key={index}
-                        style={[
-                          ModalStyles.dropdownOption,
-                          destinationWarehouse === warehouse &&
-                            ModalStyles.dropdownOptionSelected,
-                          index === destinationWarehouses.length - 1 && styles.lastDropdownOption,
-                        ]}
-                        onPress={() =>
-                          handleDestinationWarehouseSelect(warehouse)
-                        }>
-                        <Text
+                  <View style={ModalStyles.dropdownList}>
+                    <ScrollView
+                      nestedScrollEnabled={true}
+                      showsVerticalScrollIndicator={false}
+                      bounces={false}>
+                      {destinationWarehouses.map((warehouse, index) => (
+                        <TouchableOpacity
+                          key={index}
                           style={[
-                            ModalStyles.dropdownOptionText,
+                            ModalStyles.dropdownItem,
                             destinationWarehouse === warehouse &&
-                              ModalStyles.dropdownOptionTextSelected,
-                          ]}>
-                          {warehouse}
-                        </Text>
-                      </TouchableOpacity>
-                    ))}
+                              ModalStyles.dropdownOptionSelected,
+                            index === destinationWarehouses.length - 1 &&
+                              ModalStyles.lastDropdownOption,
+                          ]}
+                          onPress={() =>
+                            handleDestinationWarehouseSelect(warehouse)
+                          }>
+                          <Text
+                            style={[
+                              ModalStyles.dropdownItemText,
+                              destinationWarehouse === warehouse &&
+                                ModalStyles.dropdownOptionTextSelected,
+                            ]}>
+                            {warehouse}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
                   </View>
                 )}
               </View>

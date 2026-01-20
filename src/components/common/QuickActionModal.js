@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
 import {View, Text, TouchableOpacity, FlatList, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import {useNavigation} from '@react-navigation/native';
@@ -10,6 +10,14 @@ const QuickActionsModal = ({visible, onClose}) => {
   const navigation = useNavigation();
   const [expandedItem, setExpandedItem] = useState(null);
   const [selectedAction, setSelectedAction] = useState(null);
+
+  // Reset state when modal closes
+  useEffect(() => {
+    if (!visible) {
+      setExpandedItem(null);
+      setSelectedAction(null);
+    }
+  }, [visible]);
 
   const handleDirectNavigation = routeName => {
     // reset states right away
@@ -26,35 +34,112 @@ const QuickActionsModal = ({visible, onClose}) => {
   };
 
   const navigationMap = {
-    'Sales Invoice': 'salesInvoice',
-    'Purchase Invoice': 'purchaseInvoice',
-    'Sales Orders': 'salesOrders',
-    'Purchase Orders': 'purchaseOrders',
+    'Create Invoice': 'salesInvoice',
+    'Create Quotation': 'quotation',
+    'Create Sales Orders': 'salesOrders',
+    'Create Delivery Note': 'deliveryNote',
     'Credit Note': 'creditNote',
+    'Purchase Invoice': 'purchaseInvoice',
+    'Purchase Order': 'purchaseOrders',
     'Debit Note': 'debitNote',
-    'Delivery Note': 'deliveryNote',
     'Payment Voucher': 'paymentVoucher',
     'Receipt Voucher': 'receiptVoucher',
     'Contra Voucher': 'contraVoucher',
     'Journal Voucher': 'journalVoucher',
+    'Add Item': 'addItem',
+    'Add Warehouse': 'addWarehouse',
   };
 
-  const toggleExpand = id => {
-    setExpandedItem(expandedItem === id ? null : id);
-    setSelectedAction(expandedItem === id ? null : id);
-  };
+  const toggleExpand = useCallback((id) => {
+    setExpandedItem(prev => prev === id ? null : id);
+    setSelectedAction(prev => prev === id ? null : id);
+  }, []);
+
+  // const handleSubOptionPress = useCallback((sub) => {
+  //   // Special handling for Stock Adjustment and Stock Transfer
+  //   if (sub === 'Stock Adjustment') {
+  //     setExpandedItem(null);
+  //     setSelectedAction(null);
+  //     onClose();
+  //     setTimeout(() => {
+  //       navigation.navigate('warehouseSelection', {action: 'adjustment'});
+  //     }, 200);
+  //     return;
+  //   }
+
+    const handleSubOptionPress = useCallback((sub) => {
+    // Special handling for Stock Adjustment and Stock Transfer
+    if (sub === 'Stock Adjustment') {
+      setExpandedItem(null);
+      setSelectedAction(null);
+      onClose();
+      setTimeout(() => {
+        navigation.navigate('quickStockAccess');
+      }, 200);
+      return;
+    }
+    
+    if (sub === 'Stock Transfer') {
+      setExpandedItem(null);
+      setSelectedAction(null);
+      onClose();
+      setTimeout(() => {
+        navigation.navigate('stockTransfer');
+      }, 200);
+      return;
+    }
+
+    // Special handling for test - navigate to quick stock access
+    // if (sub === 'test') {
+    //   setExpandedItem(null);
+    //   setSelectedAction(null);
+    //   onClose();
+    //   setTimeout(() => {
+    //     navigation.navigate('quickStockAccess');
+    //   }, 200);
+    //   return;
+    // }
+
+    // Special handling for Ledger types
+    if (sub === 'Sundry Creditors' || sub === 'Sundry Debtors' || sub === 'Duties & Taxes' || sub === 'Custom Groups') {
+      setExpandedItem(null);
+      setSelectedAction(null);
+      onClose();
+      setTimeout(() => {
+        navigation.navigate('addLedger', {ledgerType: sub});
+      }, 200);
+      return;
+    }
+
+    const routeName = navigationMap[sub];
+    if (routeName) {
+      // Reset states first
+      setExpandedItem(null);
+      setSelectedAction(null);
+      // Close modal
+      onClose();
+      // Navigate after a shorter delay
+      setTimeout(() => {
+        navigation.navigate(routeName);
+      }, 200);
+    }
+  }, [navigation, onClose]);
 
   return (
     <CustomAnimatedModal
       visible={visible}
       onClose={onClose}
       title="Quick Actions"
-      overlayColor="rgba(0, 0, 0, 0.2)">
+      overlayColor="rgba(0, 0, 0, 0.2)"
+      useSpring={false}
+      animationDuration={200}>
       <FlatList
         data={quickActions}
         removeClippedSubviews={false}
         keyExtractor={item => item.id}
         keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled={true}
+        scrollEnabled={true}
         renderItem={({item}) => (
           <>
             <View
@@ -64,19 +149,8 @@ const QuickActionsModal = ({visible, onClose}) => {
               ]}>
               <TouchableOpacity
                 style={modalStyles.actionItem}
+                activeOpacity={0.7}
                 onPress={() => {
-                  const itemName = item.name.trim();
-
-                  if (itemName === 'Quotations') {
-                    handleDirectNavigation('quotation');
-                    return;
-                  }
-
-                  if (itemName === 'Voucher') {
-                    toggleExpand(item.id);
-                    return;
-                  }
-
                   toggleExpand(item.id);
                 }}>
                 <View
@@ -90,33 +164,24 @@ const QuickActionsModal = ({visible, onClose}) => {
                   <Icon name={item.icon} size={20} color="#fff" />
                 </View>
                 <Text style={modalStyles.actionText}>{item.name}</Text>
-                {item.name !== 'Quotations' && (
-                  <Icon
-                    name={
-                      expandedItem === item.id ? 'chevron-up' : 'chevron-down'
-                    }
-                    size={20}
-                    color="#666"
-                  />
-                )}
+                <Icon
+                  name={
+                    expandedItem === item.id ? 'chevron-up' : 'chevron-down'
+                  }
+                  size={20}
+                  color="#666"
+                />
               </TouchableOpacity>
             </View>
 
-            {expandedItem === item.id && item.name !== 'Quotations' && (
+            {expandedItem === item.id && (
               <View style={modalStyles.subOptionsContainer}>
                 {item.subOptions.map((sub, index) => (
                   <TouchableOpacity
                     key={index}
                     style={modalStyles.subOptionItem}
-                    onPress={() => {
-                      onClose();
-                      const routeName = navigationMap[sub];
-                      if (routeName) {
-                        setTimeout(() => {
-                          navigation.navigate(routeName);
-                        }, 300);
-                      }
-                    }}>
+                    activeOpacity={0.7}
+                    onPress={() => handleSubOptionPress(sub)}>
                     <Text style={modalStyles.subOptionText}>{sub}</Text>
                   </TouchableOpacity>
                 ))}
@@ -125,7 +190,10 @@ const QuickActionsModal = ({visible, onClose}) => {
           </>
         )}
       />
-      <TouchableOpacity style={modalStyles.closeButton} onPress={onClose}>
+      <TouchableOpacity 
+        style={modalStyles.closeButton} 
+        activeOpacity={0.7}
+        onPress={onClose}>
         <Icon name="x" size={24} color="#fff" />
       </TouchableOpacity>
     </CustomAnimatedModal>
@@ -147,7 +215,7 @@ const modalStyles = StyleSheet.create({
   actionItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 15,
+    padding: 12,
   },
   iconContainer: {
     width: 40,
@@ -167,8 +235,8 @@ const modalStyles = StyleSheet.create({
     paddingVertical: 5,
   },
   subOptionItem: {
-    paddingVertical: 10,
-    paddingLeft: 30,
+    paddingVertical: 12,
+    paddingHorizontal: 30,
   },
   subOptionText: {fontSize: 14, color: Colors.secondaryText},
   closeButton: {

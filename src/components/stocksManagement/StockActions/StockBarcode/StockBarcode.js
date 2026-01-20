@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 13,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 14,
     minHeight: Platform.OS === 'ios' ? 50 : undefined,
     gap: 12,
     borderWidth: 1,
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
   },
   filterIconButton: {
     width: 50,
-    height: Platform.OS === 'ios' ? 50 : 48,
+    height: Platform.OS === 'ios' ? 50 : 50,
     borderRadius: 8,
     backgroundColor: Colors.white,
     borderWidth: 1,

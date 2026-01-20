@@ -102,7 +102,7 @@ const ContraVoucherForm = ({scrollViewRef, isKeyboardVisible}) => {
         label="Narration / Notes"
         placeholder="Enter Notes"
         multiline
-        style={{height: 50}}
+        style={{height: 80}}
         inputRef={narrationInputRef}
         returnKeyType="done"
         scrollViewRef={scrollViewRef}

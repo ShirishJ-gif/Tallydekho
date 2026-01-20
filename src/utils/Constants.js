@@ -136,30 +136,28 @@ export const countries = [
 export const quickActions = [
   {
     id: '1',
-    name: 'Quotations',
-    icon: 'file',
-    iconBg: '#F35613',
-    iconBorderColor: '#B93800',
-    subOptions: ['Quotation'],
+    name: 'Sales',
+    icon: 'trending-up',
+    iconBg: '#07624C',
+    iconBorderColor: '#00503D',
+    subOptions: [
+      'Create Invoice',
+      'Create Quotation',
+      'Create Sales Orders',
+      'Create Delivery Note',
+      'Credit Note',
+    ],
   },
   {
     id: '2',
-    name: 'Invoice',
-    icon: 'file-text',
-    iconBg: '#07624C',
-    iconBorderColor: '#00503D',
-    subOptions: ['Sales Invoice', 'Purchase Invoice'],
-  },
-  {
-    id: '3',
-    name: 'Order',
+    name: 'Purchase',
     icon: 'shopping-cart',
     iconBg: '#15439D',
     iconBorderColor: '#001B52',
-    subOptions: ['Sales Orders', 'Purchase Orders'],
+    subOptions: ['Purchase Invoice', 'Purchase Order', 'Debit Note'],
   },
   {
-    id: '4',
+    id: '3',
     name: 'Voucher',
     icon: 'credit-card',
     iconBg: '#FF9900',
@@ -172,12 +170,20 @@ export const quickActions = [
     ],
   },
   {
+    id: '4',
+    name: 'Inventory',
+    icon: 'package',
+    iconBg: '#F35613',
+    iconBorderColor: '#B93800',
+    subOptions: ['Stock Adjustment', 'Stock Transfer', 'Add Item', 'Add Warehouse', /*'test'*/],
+  },
+  {
     id: '5',
-    name: 'Notes',
-    icon: 'clipboard',
+    name: 'Ledgers',
+    icon: 'book',
     iconBg: '#7818C3',
     iconBorderColor: '#3D006D',
-    subOptions: ['Credit Note', 'Debit Note', 'Delivery Note'],
+    subOptions: ['Sundry Creditors', 'Sundry Debtors', 'Duties & Taxes', 'Custom Groups'],
   },
 ];
 
@@ -219,6 +225,68 @@ export const getStatusStyle = status => {
       return {};
   }
 };
+
+// Indian States List
+ export const indianStates = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+];
+
+
+// Standard Tally Groups for Custom Groups
+export const standardTallyGroups = [
+  'Bank Accounts',
+  'Cash-in-Hand',
+  'Capital Account',
+  'Direct Expenses',
+  'Indirect Expenses',
+  'Direct Income',
+  'Indirect Income',
+  'Loans',
+  'Assets',
+  'Liabilities',
+  'Current Assets',
+  'Current Liabilities',
+  'Fixed Assets',
+  'Investments',
+  'Sundry Debtors',
+  'Sundry Creditors',
+  'Duties & Taxes',
+  'Sales Accounts',
+  'Purchase Accounts',
+  'Stock-in-Hand',
+  'Deposits',
+  'Secured Loans',
+  'Unsecured Loans',
+  'Reserves & Surplus',
+  'Provisions',
+];
 
 
 export const peopleList = [

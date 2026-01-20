@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Switch,
   ScrollView,
   TextInput,
   Platform,
@@ -17,6 +16,7 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomSlider from '../../common/CustomSlider';
+import CustomSwitch from '../../common/CustomSwitch';
 import {Checkbox} from '../../Helper/HelperComponents';
 
 // Import DatePicker for time selection
@@ -211,6 +211,10 @@ const PaymentReminder = () => {
     setReminders(prev => [...prev, newReminder]);
   };
 
+  // const deleteReminder = (id) => {
+  //   setReminders(prev => prev.filter(reminder => reminder.id !== id));
+  // };
+
   const handleSave = async () => {
     setSaveStatus('saving');
 
@@ -238,18 +242,6 @@ const PaymentReminder = () => {
     navigation.goBack();
   };
 
-  const renderCustomSwitch = (value, onValueChange) => (
-    <TouchableOpacity
-      style={[styles.customSwitch, value && styles.customSwitchActive]}
-      onPress={onValueChange}>
-      <View
-        style={[
-          styles.customSwitchThumb,
-          value && styles.customSwitchThumbActive,
-        ]}
-      />
-    </TouchableOpacity>
-  );
 
   const renderChannelToggles = reminder => {
     const channelOptions = ['push', 'email', 'whatsapp', 'sms'];
@@ -287,9 +279,23 @@ const PaymentReminder = () => {
             {reminder.name || 'First Reminder -7 Days'}
           </Text>
           <View style={styles.reminderHeaderRight}>
-            {renderCustomSwitch(reminder.enabled, () =>
-              toggleReminder(reminder.id),
-            )}
+            <CustomSwitch
+              value={reminder.enabled}
+              onValueChange={() => toggleReminder(reminder.id)}
+            />
+            {/* <TouchableOpacity
+              onPress={(e) => {
+                e.stopPropagation();
+                deleteReminder(reminder.id);
+              }}
+              style={styles.deleteButton}
+              activeOpacity={0.7}>
+              <Ionicons
+                name="trash-outline"
+                size={20}
+                color="#EF4444"
+              />
+            </TouchableOpacity> */}
             <Ionicons
               name={isExpanded ? 'chevron-up' : 'chevron-down'}
               size={20}
@@ -722,6 +728,10 @@ const styles = StyleSheet.create({
   },
   datePicker: {
     backgroundColor: Colors.white,
+  },
+  deleteButton: {
+    padding: 4,
+    marginRight: 4,
   },
 });
 

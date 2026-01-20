@@ -39,11 +39,16 @@ const OrderStyles = StyleSheet.create({
   },
   label14: {
     marginBottom: 8,
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
   },
 
   // Common dropdown styles
+  dropdownContainer: {
+    position: 'relative',
+    marginBottom: 10,
+    zIndex: 1,
+  },
   dropdownHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -54,16 +59,32 @@ const OrderStyles = StyleSheet.create({
     borderColor: Colors.border,
   },
   dropdown: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
     marginTop: 4,
     backgroundColor: '#fff',
     borderRadius: 8,
     borderWidth: 1,
     borderColor: Colors.border,
+    elevation:1,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    zIndex: 1000,
+    overflow: 'hidden',
   },
   dropdownItem: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
   },
 
   // Common input row styles

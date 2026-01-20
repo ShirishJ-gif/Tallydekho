@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useRef} from 'react';
+import React, {useState, useMemo, useRef, useEffect, useImperativeHandle, forwardRef} from 'react';
 import {
   View,
   Text,
@@ -11,7 +11,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import Colors from '../../utils/Colors';
 
-const SearchCustomer = ({
+const SearchCustomer = forwardRef(({
+  placeholder = 'Search Customer ',
   label = 'Customer Name',
   peopleList = [],
   onCustomerSelect,
@@ -22,16 +23,53 @@ const SearchCustomer = ({
   inputRef: externalInputRef,
   nextInputRef,
   returnKeyType = 'next',
-}) => {
+  required = false,
+  onValidationChange,
+}, ref) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
+  const [customerError, setCustomerError] = useState('');
+  const [isTouched, setIsTouched] = useState(false);
   const internalInputRef = useRef(null);
   const containerRef = useRef(null);
   const [containerY, setContainerY] = useState(0);
   
   // Use external ref if provided, otherwise use internal
   const inputRef = externalInputRef || internalInputRef;
+
+  // Validation function
+  const validateCustomer = (value = null) => {
+    const currentValue = value !== null ? value : (selectedCustomer || searchQuery);
+    // If required, validate that field is not empty
+    if (required && (!currentValue || !currentValue.trim())) {
+      return 'Please enter a valid customer';
+    }
+    return '';
+  };
+
+  // Expose validation method to parent via ref
+  useImperativeHandle(ref, () => ({
+    validate: () => {
+      const error = validateCustomer();
+      setCustomerError(error);
+      setIsTouched(true);
+      return !error; // Return true if valid
+    },
+    getValue: () => selectedCustomer || searchQuery,
+    clearError: () => {
+      setCustomerError('');
+      setIsTouched(false);
+    },
+  }));
+
+  // Notify parent of validation state changes
+  useEffect(() => {
+    if (onValidationChange) {
+      const isValid = !validateCustomer();
+      onValidationChange(isValid);
+    }
+  }, [searchQuery, selectedCustomer, onValidationChange, required]);
   
   const filteredPeople = useMemo(() => {
     return peopleList.filter(person =>
@@ -42,6 +80,8 @@ const SearchCustomer = ({
   const handleSelectCustomer = customer => {
     setSelectedCustomer(customer);
     setSearchQuery('');
+    setCustomerError(''); // Clear error when customer is selected
+    setIsTouched(true);
     onCustomerSelect && onCustomerSelect(customer);
 
     // Move to next input after selection - keep keyboard open
@@ -90,8 +130,18 @@ const SearchCustomer = ({
           onChangeText={text => {
             setSearchQuery(text);
             setSelectedCustomer('');
+            setIsTouched(true);
+            // Validate immediately when user changes the field
+            // Show error if required and field becomes empty/invalid
+            if (required) {
+              const error = validateCustomer(text);
+              setCustomerError(error);
+            } else {
+              // Clear error if not required
+              setCustomerError('');
+            }
           }}
-          placeholder="Search Customer"
+          placeholder={placeholder}
           placeholderTextColor="#8F939E"
           style={styles.input1}
           returnKeyType={returnKeyType}
@@ -104,6 +154,13 @@ const SearchCustomer = ({
             }
           }}
           onFocus={handleFocus}
+          onBlur={() => {
+            // Always validate on blur if required, or if field was touched
+            if (required || isTouched) {
+              const error = validateCustomer();
+              setCustomerError(error);
+            }
+          }}
         />
 
         {enableAddCustomer && (
@@ -143,7 +200,23 @@ const SearchCustomer = ({
       {enableAddCustomer && (
         <AddVendorModal
           visible={showVendorModal}
-          onClose={() => setShowVendorModal(false)}
+          onClose={() => {
+            setShowVendorModal(false);
+            // Validate when modal closes if field is touched or required
+            if (isTouched || required) {
+              const error = validateCustomer();
+              setCustomerError(error);
+            }
+          }}
+          onSaveAndUse={(name) => {
+            // When customer is saved and used, set it as selected
+            setSelectedCustomer(name);
+            setSearchQuery('');
+            setCustomerError('');
+            setIsTouched(true);
+            onCustomerSelect && onCustomerSelect(name);
+            setShowVendorModal(false);
+          }}
           showShippingAddress={showShippingAddress}
           showfirstButton={false}
           showSecondButton={true}
@@ -154,7 +227,7 @@ const SearchCustomer = ({
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   label: {

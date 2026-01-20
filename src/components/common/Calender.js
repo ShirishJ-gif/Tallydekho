@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     overflow: 'hidden',
-    minWidth: 200,
+    minWidth: 160,
   },
   optionItem: {
     flexDirection: 'row',

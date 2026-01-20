@@ -67,8 +67,15 @@ const FilterDrawer = ({visible, onClose, slideDirection = 'bottom', customFilter
           count = (filter.value?.startDate || filter.value?.endDate) ? 1 : 0;
         } else if (filter.type === 'textInput') {
           count = filter.value ? 1 : 0;
+        } else if (filter.type === 'radio') {
+          // For radio buttons, show 0 count (single selection)
+          count = 0;
+        } else if (filter.type === 'checkbox') {
+          // For checkboxes, show count of selected items
+          count = Array.isArray(filter.selected) ? filter.selected.length : 0;
         } else if (filter.selected) {
-          count = filter.selected.length;
+          // Default: if selected is an array, show its length
+          count = Array.isArray(filter.selected) ? filter.selected.length : 0;
         }
         
         return {

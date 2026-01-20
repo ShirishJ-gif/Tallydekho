@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback, useRef} from 'react';
 import {
   View,
   Text,
@@ -7,11 +7,14 @@ import {
   TextInput,
   ScrollView,
   ActivityIndicator,
+  Keyboard,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
+import { useInputNavigation } from '../../StockOverview/TotalStock/Components/inputNavigation';
+import {validatePhoneNumber, validateEmail} from '../../../../utils/Validations';
 
 const AddWarehouseModal = ({visible, onClose, onSave}) => {
   const [warehouseCode, setWarehouseCode] = useState('');
@@ -20,26 +23,84 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [zipCode, setZipCode] = useState('');
-  const [racks, setRacks] = useState(['23 A', 'Bay 12']);
+  const [racks, setRacks] = useState([
+    {rack: '23 A', label: 'Bay 12'},
+  ]);
   const [newRack, setNewRack] = useState('');
   const [newLabel, setNewLabel] = useState('');
   const [narration, setNarration] = useState('');
   const [saveStatus, setSaveStatus] = useState('save'); // 'save', 'saving', 'saved'
+
+  // Validation states - using errors object for consistency
+  const [errors, setErrors] = useState({});
+
+  // Keyboard and scroll management
+  const scrollViewRef = useRef(null);
+
+  // Field names in order (text inputs only, excluding multiline fields)
+  const fieldNames = [
+    'warehouseCode',
+    'name',
+    'phoneNumber',
+    'email',
+    'zipCode',
+    'newRack',
+    'newLabel',
+  ];
+
+  // Use common input navigation hook
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    clearInputRefs,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   // Reset state when modal becomes visible
   useEffect(() => {
     if (visible) {
       resetForm();
       setSaveStatus('save');
+      clearInputRefs();
     }
   }, [visible]);
 
   const handleSave = async () => {
-    // Removed validation for debugging
-    // if (!warehouseCode.trim() || !name.trim()) {
-    //   return;
-    // }
+    // Clear previous errors
+    const newErrors = {};
 
+    // Validation for mandatory fields
+    if (!name.trim()) {
+      newErrors.name = 'Name is required';
+    }
+
+    // Validate phone number using Validations.js (handles empty strings)
+    const phoneValidationError = validatePhoneNumber(phoneNumber);
+    if (phoneValidationError) {
+      newErrors.phoneNumber = phoneValidationError;
+    }
+
+    // Validate email using Validations.js (handles empty strings)
+    const emailValidationError = validateEmail(email);
+    if (emailValidationError) {
+      newErrors.email = emailValidationError;
+    }
+
+    // Set errors and return if validation fails
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    // Clear errors if validation passes
+    setErrors({});
     setSaveStatus('saving');
 
     // Create new warehouse object
@@ -72,6 +133,42 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
     }, 1500);
   };
 
+  const handlePhoneChange = (text) => {
+    setPhoneNumber(text);
+    // Clear error when user starts typing again
+    if (errors.phoneNumber) {
+      setErrors(prev => ({...prev, phoneNumber: ''}));
+    }
+  };
+
+  const handlePhoneBlur = () => {
+    // Validate only when user switches to next field
+    const error = validatePhoneNumber(phoneNumber);
+    if (error) {
+      setErrors(prev => ({...prev, phoneNumber: error}));
+    } else {
+      setErrors(prev => ({...prev, phoneNumber: ''}));
+    }
+  };
+
+  const handleEmailChange = (text) => {
+    setEmail(text);
+    // Clear error when user starts typing again
+    if (errors.email) {
+      setErrors(prev => ({...prev, email: ''}));
+    }
+  };
+
+  const handleEmailBlur = () => {
+    // Validate only when user switches to next field
+    const error = validateEmail(email);
+    if (error) {
+      setErrors(prev => ({...prev, email: error}));
+    } else {
+      setErrors(prev => ({...prev, email: ''}));
+    }
+  };
+
   const resetForm = () => {
     setWarehouseCode('');
     setName('');
@@ -79,15 +176,16 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
     setEmail('');
     setAddress('');
     setZipCode('');
-    setRacks(['23 A', 'Bay 12']);
+    setRacks([{rack: '23 A', label: 'Bay 12'}]);
     setNewRack('');
     setNewLabel('');
     setNarration('');
+    setErrors({});
   };
 
   const addRack = () => {
     if (newRack.trim() && newLabel.trim()) {
-      setRacks([...racks, `${newRack} ${newLabel}`]);
+      setRacks([...racks, {rack: newRack.trim(), label: newLabel.trim()}]);
       setNewRack('');
       setNewLabel('');
     }
@@ -125,6 +223,7 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
 
       {/* Content */}
       <ScrollView
+        ref={scrollViewRef}
         style={styles.content}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -133,50 +232,109 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
         keyboardShouldPersistTaps="handled"
         nestedScrollEnabled={true}>
               <View style={styles.formSection}>
-                <View style={styles.inputGroup}>
+                <View
+                  ref={getContainerRef(0)}
+                  onLayout={e => handleContainerLayout(0, e)}
+                  style={styles.inputGroup}>
                   <Text style={styles.label}>Warehouse Code</Text>
                   <TextInput
+                    ref={getInputRef(0)}
                     style={styles.input}
                     value={warehouseCode}
                     onChangeText={setWarehouseCode}
                     placeholder="Add Code"
                     placeholderTextColor={'#8F939E'}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(0)}
+                    onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
                   />
                 </View>
 
-                <View style={styles.inputGroup}>
-                  <Text style={styles.label}>Name</Text>
+                <View
+                  ref={getContainerRef(1)}
+                  onLayout={e => handleContainerLayout(1, e)}
+                  style={styles.inputGroup}>
+                  <Text style={styles.label}>
+                    Name <Text style={styles.required}>*</Text>
+                  </Text>
                   <TextInput
-                    style={styles.input}
+                    ref={getInputRef(1)}
+                    style={[
+                      styles.input,
+                      errors.name && styles.inputError,
+                    ]}
                     value={name}
-                    onChangeText={setName}
+                    onChangeText={text => {
+                      setName(text);
+                      if (errors.name) {
+                        setErrors(prev => ({...prev, name: ''}));
+                      }
+                    }}
                     placeholder="Add Name"
                     placeholderTextColor={'#8F939E'}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(1)}
+                    onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
                   />
+                  {errors.name && (
+                    <Text style={styles.errorText}>{errors.name}</Text>
+                  )}
                 </View>
 
                 <View style={styles.row}>
-                  <View style={[styles.inputGroup, {flex: 1}]}>
+                  <View
+                    ref={getContainerRef(2)}
+                    onLayout={e => handleContainerLayout(2, e)}
+                    style={[styles.inputGroup, {flex: 1}]}>
                     <Text style={styles.label}>Phone Number</Text>
                     <TextInput
-                      style={styles.input}
+                      ref={getInputRef(2)}
+                      style={[
+                        styles.input,
+                        errors.phoneNumber && styles.inputError,
+                      ]}
                       value={phoneNumber}
-                      onChangeText={setPhoneNumber}
+                      onChangeText={handlePhoneChange}
+                      onBlur={handlePhoneBlur}
                       placeholder="Enter Phone number"
                       placeholderTextColor={'#8F939E'}
                       keyboardType="phone-pad"
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onFocus={() => handleInputFocus(2)}
+                      onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                     />
+                    {errors.phoneNumber && (
+                      <Text style={styles.errorText}>{errors.phoneNumber}</Text>
+                    )}
                   </View>
-                  <View style={[styles.inputGroup, {flex: 1}]}>
+                  <View
+                    ref={getContainerRef(3)}
+                    onLayout={e => handleContainerLayout(3, e)}
+                    style={[styles.inputGroup, {flex: 1}]}>
                     <Text style={styles.label}>Email</Text>
                     <TextInput
-                      style={styles.input}
+                      ref={getInputRef(3)}
+                      style={[
+                        styles.input,
+                        errors.email && styles.inputError,
+                      ]}
                       value={email}
-                      onChangeText={setEmail}
+                      onChangeText={handleEmailChange}
+                      onBlur={handleEmailBlur}
                       placeholder="Enter Email"
                       placeholderTextColor={'#8F939E'}
                       keyboardType="email-address"
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onFocus={() => handleInputFocus(3)}
+                      onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
                     />
+                    {errors.email && (
+                      <Text style={styles.errorText}>{errors.email}</Text>
+                    )}
                   </View>
                 </View>
 
@@ -189,27 +347,44 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
                     placeholder="Enter full address"
                     placeholderTextColor={'#8F939E'}
                     multiline
+                    returnKeyType="next"
+                    blurOnSubmit={false}
                   />
                 </View>
 
-                <View style={styles.inputGroup}>
+                <View
+                  ref={getContainerRef(4)}
+                  onLayout={e => handleContainerLayout(4, e)}
+                  style={styles.inputGroup}>
                   <Text style={styles.label}>Zip Code</Text>
                   <TextInput
+                    ref={getInputRef(4)}
                     style={styles.input}
                     value={zipCode}
                     onChangeText={setZipCode}
                     placeholder="Zip Code"
                     placeholderTextColor={'#8F939E'}
                     keyboardType="numeric"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onFocus={() => handleInputFocus(4)}
+                    onSubmitEditing={() => handleSubmitEditing(4, 5, 'next')}
                   />
                 </View>
               </View>
 
               <View style={styles.formSection}>
+                <Text style={styles.label}>Racks</Text>
+                
                 {/* Existing Racks */}
-                {racks.map((rack, index) => (
+                {racks.map((rackItem, index) => (
                   <View key={index} style={styles.rackItem}>
-                    <Text style={styles.rackText}>{rack}</Text>
+                    <View style={styles.rackBox}>
+                      <Text style={styles.rackText}>{rackItem.rack}</Text>
+                    </View>
+                    <View style={styles.rackBox}>
+                      <Text style={styles.rackLabel}>{rackItem.label}</Text>
+                    </View>
                     <TouchableOpacity
                       style={styles.removeButton}
                       onPress={() => removeRack(index)}>
@@ -220,32 +395,49 @@ const AddWarehouseModal = ({visible, onClose, onSave}) => {
 
                 {/* Add New Rack */}
                 <View style={styles.addRackSection}>
-                  <View style={styles.row}>
-                    <View style={[styles.inputGroup, {flex: 1}]}>
+                  <View style={styles.rackItem}>
+                    <View
+                      ref={getContainerRef(5)}
+                      onLayout={e => handleContainerLayout(5, e)}
+                      style={styles.rackBox}>
                       <TextInput
-                        style={styles.input}
+                        ref={getInputRef(5)}
+                        style={styles.rackInput}
                         value={newRack}
                         onChangeText={setNewRack}
                         placeholder="Enter Racks"
                         placeholderTextColor={'#8F939E'}
+                        returnKeyType="next"
+                        blurOnSubmit={false}
+                        onFocus={() => handleInputFocus(5)}
+                        onSubmitEditing={() => handleSubmitEditing(5, 6, 'next')}
                       />
                     </View>
-                    <View style={[styles.inputGroup, {flex: 1}]}>
-                      <View style={styles.labelInputRow}>
-                        <TextInput
-                          style={styles.input}
-                          value={newLabel}
-                          onChangeText={setNewLabel}
-                          placeholder="Enter Label"
-                          placeholderTextColor={'#8F939E'}
-                        />
-                        <TouchableOpacity
-                          style={styles.addButton}
-                          onPress={addRack}>
-                          <Feather name="plus" size={16} color="#6F7C97" />
-                        </TouchableOpacity>
-                      </View>
+                    <View
+                      ref={getContainerRef(6)}
+                      onLayout={e => handleContainerLayout(6, e)}
+                      style={styles.rackBox}>
+                      <TextInput
+                        ref={getInputRef(6)}
+                        style={styles.rackInput}
+                        value={newLabel}
+                        onChangeText={setNewLabel}
+                        placeholder="Enter Label"
+                        placeholderTextColor={'#8F939E'}
+                        returnKeyType="done"
+                        blurOnSubmit={true}
+                        onFocus={() => handleInputFocus(6)}
+                        onSubmitEditing={() => {
+                          Keyboard.dismiss();
+                          addRack();
+                        }}
+                      />
                     </View>
+                    <TouchableOpacity
+                      style={styles.addButton}
+                      onPress={addRack}>
+                      <Feather name="plus" size={16} color="#6F7C97" />
+                    </TouchableOpacity>
                   </View>
                 </View>
               </View>
@@ -323,17 +515,11 @@ const styles = StyleSheet.create({
   formSection: {
     // marginBottom: 10,
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1A1A1A',
-    marginBottom: 16,
-  },
   inputGroup: {
     marginBottom: 12,
   },
   label: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '400',
     color: '#8F939E',
     marginBottom: 8,
@@ -343,7 +529,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingVertical: 14,
     fontSize: 14,
     color: '#1A1A1A',
     backgroundColor: '#FFFFFF',
@@ -358,16 +544,41 @@ const styles = StyleSheet.create({
   },
   rackItem: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
+    marginBottom: 8,
+    gap: 8,
+  },
+  rackBox: {
+    flex: 1,
     backgroundColor: '#fff',
     borderRadius: 8,
-    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    minHeight: 50,
+    justifyContent: 'center',
+  },
+  rackInput: {
+    paddingHorizontal: 12,
+    paddingVertical: 14,
+    fontSize: 14,
+    color: '#1A1A1A',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    width: '100%',
   },
   rackText: {
     fontSize: 14,
     color: '#1A1A1A',
+    fontWeight: '500',
+    paddingHorizontal: 12,
+    paddingVertical: 14,
+  },
+  rackLabel: {
+    fontSize: 14,
+    color: '#1A1A1A',
+    fontWeight: '500',
+    paddingHorizontal: 12,
+    paddingVertical: 14,
   },
   removeButton: {
     padding: 4,
@@ -375,15 +586,8 @@ const styles = StyleSheet.create({
   addRackSection: {
     marginTop: 8,
   },
-  labelInputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
   addButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    padding: 4,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -401,10 +605,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   savingButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   savedButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   saveButtonText: {
     color: Colors.white,
@@ -423,6 +627,19 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#374151',
+  },
+  inputError: {
+    borderColor: '#EF4444',
+  },
+  errorText: {
+    fontSize: 12,
+    color: '#EF4444',
+    marginTop: 4,
+    marginLeft: 4,
+  },
+  required: {
+    color: '#EF4444',
+    fontWeight: '400',
   },
 });
 

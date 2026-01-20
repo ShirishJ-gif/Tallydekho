@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,13 +12,13 @@ import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import CustomCalendarnew from '../orders/Calender';
-import {peopleList} from '../../utils/Constants';
+import { peopleList } from '../../utils/Constants';
 import DispatchInfo from './VehicleAndDispatch';
 import AddDispatchSection from './AddDispatchSection';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
 import SearchCustomer from '../common/SearchCustomer';
 
-const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
+const DeliveryNoteInfo = ({ scrollViewRef, onDispatchDropdownToggle, dispatchItems, setDispatchItems }) => {
   const [deliveryNoteNumber, setDeliveryNoteNumber] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchDocumentQuery, setSearchDocumentQuery] = useState('');
@@ -55,7 +55,7 @@ const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
   };
 
   const handleDocumentLayout = event => {
-    const {y} = event.nativeEvent.layout;
+    const { y } = event.nativeEvent.layout;
     setDocumentContainerY(y);
   };
 
@@ -96,7 +96,7 @@ const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
       <View style={styles.row}>
         <View style={styles.switchRow}>
           {/* <Text style={styles.label}>Regular</Text> */}
-          <ToolTip label="Regular" />
+          <ToolTip />
           <CustomSwitch />
         </View>
       </View>
@@ -235,15 +235,19 @@ const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
           ))}
       </View>
 
-      <DispatchInfo 
+      <DispatchInfo
         scrollViewRef={scrollViewRef}
         previousInputRef={documentInputRef}
         trackingNoRef={trackingNoRef}
         onDropdownToggle={onDispatchDropdownToggle}
       />
 
-      <View style={{marginTop: 10}}>
-        <AddDispatchSection stockButtonText="Add Dispatch Items ＋" />
+      <View style={{ marginTop: 0 }}>
+        <AddDispatchSection
+          stockButtonText="Add Dispatch Items ＋"
+          dispatchItems={dispatchItems}
+          setDispatchItems={setDispatchItems}
+        />
       </View>
 
       <AddVendorModal
@@ -257,6 +261,7 @@ const DeliveryNoteInfo = ({scrollViewRef, onDispatchDropdownToggle}) => {
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={true}
         />
       )}
     </View>

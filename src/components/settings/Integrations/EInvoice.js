@@ -35,10 +35,8 @@ const EInvoice = () => {
   const [saveState, setSaveState] = useState('save');
   const [showIrpDropdown, setShowIrpDropdown] = useState(false);
   const [isAccountConnected, setIsAccountConnected] = useState(false);
-  const [validationError, setValidationError] = useState('');
+  const [errors, setErrors] = useState({});
   const scrollViewRef = useRef(null);
-  const errorRef = useRef(null);
-  const errorYPosition = useRef(0);
 
   // Keyboard and scroll management
   const isKeyboardVisible = useKeyboardVisibility();
@@ -115,37 +113,42 @@ const EInvoice = () => {
   ];
 
   const handleVerify = async () => {
-    const missingFields = [];
-    
-    if (!formData.irpClientId || formData.irpClientId.trim() === '') {
-      missingFields.push('IRP Client ID');
-    }
-    if (!formData.irpClientSecret || formData.irpClientSecret.trim() === '') {
-      missingFields.push('IRP Client Secret');
-    }
-    if (!formData.irpUsername || formData.irpUsername.trim() === '') {
-      missingFields.push('User Name (IRP)');
-    }
-    if (!formData.irpPassword || formData.irpPassword.trim() === '') {
-      missingFields.push('Password (IRP)');
+    // Clear previous errors
+    const newErrors = {};
+
+    // Validation for mandatory fields
+    if (!formData.gspProvider || formData.gspProvider.trim() === '') {
+      newErrors.gspProvider = 'Fill GSP Provider';
     }
 
-    if (missingFields.length > 0) {
-      const errorMessage = `Please fill the following details: ${missingFields.join(', ')}`;
-      setValidationError(errorMessage);
-      // Scroll to error message after a short delay
+    if (!formData.irpClientId || formData.irpClientId.trim() === '') {
+      newErrors.irpClientId = 'Fill IRP Client ID';
+    }
+
+    if (!formData.irpClientSecret || formData.irpClientSecret.trim() === '') {
+      newErrors.irpClientSecret = 'Fill IRP Client Secret';
+    }
+
+    if (!formData.irpUsername || formData.irpUsername.trim() === '') {
+      newErrors.irpUsername = 'Fill User Name (IRP)';
+    }
+
+    if (!formData.irpPassword || formData.irpPassword.trim() === '') {
+      newErrors.irpPassword = 'Fill Password (IRP)';
+    }
+
+    // Set errors and return if validation fails
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      // Scroll to first error
       setTimeout(() => {
-        if (scrollViewRef.current && errorYPosition.current > 0) {
-          scrollViewRef.current.scrollTo({
-            y: errorYPosition.current - 50,
-            animated: true,
-          });
-        }
-      }, 300);
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
       return;
     }
 
-    setValidationError('');
+    // Clear errors if validation passes
+    setErrors({});
     setSaveState('saving');
 
     // Simulate API verification
@@ -171,7 +174,7 @@ const EInvoice = () => {
       companyName: '',
     });
     setShowIrpDropdown(false);
-    setValidationError('');
+    setErrors({});
     clearInputRefs();
     setSaveState('save');
   };
@@ -179,6 +182,9 @@ const EInvoice = () => {
   const selectGspProvider = provider => {
     setFormData({...formData, gspProvider: provider});
     setShowIrpDropdown(false);
+    if (errors.gspProvider) {
+      setErrors(prev => ({...prev, gspProvider: ''}));
+    }
   };
 
   const handleUnpairIntegration = async () => {
@@ -237,10 +243,20 @@ const EInvoice = () => {
 
               {/* GSP Provider Dropdown */}
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>GSP Provider*</Text>
+                <Text style={styles.label}>
+                  GSP Provider <Text style={styles.required}>*</Text>
+                </Text>
                 <TouchableOpacity
-                  style={styles.dropdownInput}
-                  onPress={() => setShowIrpDropdown(!showIrpDropdown)}>
+                  style={[
+                    styles.dropdownInput,
+                    errors.gspProvider && styles.inputError,
+                  ]}
+                  onPress={() => {
+                    setShowIrpDropdown(!showIrpDropdown);
+                    if (errors.gspProvider) {
+                      setErrors(prev => ({...prev, gspProvider: ''}));
+                    }
+                  }}>
                   <Text
                     style={[
                       styles.dropdownText,
@@ -254,6 +270,9 @@ const EInvoice = () => {
                     color="#667085"
                   />
                 </TouchableOpacity>
+                {errors.gspProvider && (
+                  <Text style={styles.errorText}>{errors.gspProvider}</Text>
+                )}
 
                 {showIrpDropdown && (
                   <View style={styles.dropdownOptions}>
@@ -291,14 +310,21 @@ const EInvoice = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(0)}
                 onLayout={e => handleContainerLayout(0, e)}>
-                <Text style={styles.label}>IRP Client ID*</Text>
+                <Text style={styles.label}>
+                  IRP Client ID <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(0)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.irpClientId && styles.inputError,
+                  ]}
                   value={formData.irpClientId}
                   onChangeText={text => {
                     setFormData({...formData, irpClientId: text});
-                    if (validationError) setValidationError('');
+                    if (errors.irpClientId) {
+                      setErrors(prev => ({...prev, irpClientId: ''}));
+                    }
                   }}
                   placeholder="Enter IRP Client ID"
                   placeholderTextColor="#8F939E"
@@ -307,6 +333,9 @@ const EInvoice = () => {
                   onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
                   onFocus={() => handleInputFocus(0)}
                 />
+                {errors.irpClientId && (
+                  <Text style={styles.errorText}>{errors.irpClientId}</Text>
+                )}
               </View>
 
               {/* IRP Client Secret */}
@@ -314,14 +343,21 @@ const EInvoice = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(1)}
                 onLayout={e => handleContainerLayout(1, e)}>
-                <Text style={styles.label}>IRP Client Secret*</Text>
+                <Text style={styles.label}>
+                  IRP Client Secret <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(1)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.irpClientSecret && styles.inputError,
+                  ]}
                   value={formData.irpClientSecret}
                   onChangeText={text => {
                     setFormData({...formData, irpClientSecret: text});
-                    if (validationError) setValidationError('');
+                    if (errors.irpClientSecret) {
+                      setErrors(prev => ({...prev, irpClientSecret: ''}));
+                    }
                   }}
                   placeholder="Enter IRP Client Secret"
                   placeholderTextColor="#8F939E"
@@ -331,6 +367,9 @@ const EInvoice = () => {
                   onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
                   onFocus={() => handleInputFocus(1)}
                 />
+                {errors.irpClientSecret && (
+                  <Text style={styles.errorText}>{errors.irpClientSecret}</Text>
+                )}
               </View>
 
               {/* User Name (IRP) */}
@@ -338,14 +377,21 @@ const EInvoice = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(2)}
                 onLayout={e => handleContainerLayout(2, e)}>
-                <Text style={styles.label}>User Name (IRP)*</Text>
+                <Text style={styles.label}>
+                  User Name (IRP) <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(2)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.irpUsername && styles.inputError,
+                  ]}
                   value={formData.irpUsername}
                   onChangeText={text => {
                     setFormData({...formData, irpUsername: text});
-                    if (validationError) setValidationError('');
+                    if (errors.irpUsername) {
+                      setErrors(prev => ({...prev, irpUsername: ''}));
+                    }
                   }}
                   placeholder="Enter User Name (IRP)"
                   placeholderTextColor="#8F939E"
@@ -354,6 +400,9 @@ const EInvoice = () => {
                   onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                   onFocus={() => handleInputFocus(2)}
                 />
+                {errors.irpUsername && (
+                  <Text style={styles.errorText}>{errors.irpUsername}</Text>
+                )}
               </View>
 
               {/* Password (IRP) */}
@@ -361,14 +410,21 @@ const EInvoice = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(3)}
                 onLayout={e => handleContainerLayout(3, e)}>
-                <Text style={styles.label}>Password (IRP)*</Text>
+                <Text style={styles.label}>
+                  Password (IRP) <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(3)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.irpPassword && styles.inputError,
+                  ]}
                   value={formData.irpPassword}
                   onChangeText={text => {
                     setFormData({...formData, irpPassword: text});
-                    if (validationError) setValidationError('');
+                    if (errors.irpPassword) {
+                      setErrors(prev => ({...prev, irpPassword: ''}));
+                    }
                   }}
                   placeholder="Enter Password"
                   placeholderTextColor="#8F939E"
@@ -378,6 +434,9 @@ const EInvoice = () => {
                   onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
                   onFocus={() => handleInputFocus(3)}
                 />
+                {errors.irpPassword && (
+                  <Text style={styles.errorText}>{errors.irpPassword}</Text>
+                )}
               </View>
 
               {/* GSTIN */}
@@ -438,18 +497,6 @@ const EInvoice = () => {
                 />
               </View>
 
-              {/* Validation Error Message */}
-              {validationError ? (
-                <View 
-                  ref={errorRef}
-                  onLayout={(event) => {
-                    const {y} = event.nativeEvent.layout;
-                    errorYPosition.current = y;
-                  }}
-                  style={styles.errorContainer}>
-                  <Text style={styles.errorText}>{validationError}</Text>
-                </View>
-              ) : null}
 
               {/* Bottom spacer for iOS keyboard */}
               {isKeyboardVisible && Platform.OS === 'ios' && (
@@ -597,14 +644,15 @@ const styles = StyleSheet.create({
     color: '#EF4444',
     fontSize: 12,
     marginTop: 4,
+    marginLeft: 4,
   },
-  errorContainer: {
-    marginTop: 8,
-    padding: 12,
-    backgroundColor: '#FEF2F2',
-    borderRadius: 8,
+  inputError: {
+    borderColor: '#EF4444',
     borderWidth: 1,
-    borderColor: '#FECACA',
+  },
+  required: {
+    color: '#EF4444',
+    fontWeight: '400',
   },
 });
 

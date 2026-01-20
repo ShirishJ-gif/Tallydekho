@@ -48,6 +48,11 @@ const AddVendorModal = ({
   const [gstin, setGstin] = useState('');
   const [sameAsBilling, setSameAsBilling] = useState(false);
 
+  // Validation states
+  const [phoneError, setPhoneError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [nameError, setNameError] = useState('');
+
   // Field names in order (dynamic based on showShippingAddress)
   const fieldNames = showShippingAddress
     ? ['vendorName', 'contactNumber', 'email', 'billingAddress', 'shippingAddress', 'gstin']
@@ -64,11 +69,62 @@ const AddVendorModal = ({
     handleSubmitEditing,
   } = useInputNavigation(fieldNames.length, scrollViewRef);
 
+  // Validation functions
+  const validatePhoneNumber = (phone) => {
+    if (!phone.trim()) {
+      return ''; // Allow empty if optional
+    }
+    // Remove spaces, dashes, parentheses for validation
+    const cleanedPhone = phone.replace(/[\s\-\(\)]/g, '');
+
+    // Check if it contains only digits and optional + at start
+    const phoneRegex = /^\+?\d{10,15}$/;
+
+    if (!phoneRegex.test(cleanedPhone)) {
+      return 'Please enter a valid phone number (10-15 digits)';
+    }
+    return '';
+  };
+
+  const validateEmail = (emailValue) => {
+    if (!emailValue.trim()) {
+      return ''; // Allow empty if optional
+    }
+    // Standard email regex pattern
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(emailValue)) {
+      return 'Please enter a valid email address';
+    }
+    return '';
+  };
+
   useEffect(() => {
     if (sameAsBilling) {
       setShippingAddress(billingAddress);
     }
   }, [billingAddress, sameAsBilling]);
+
+  // Reset form and errors when modal closes
+  useEffect(() => {
+    if (!visible) {
+      // Reset all form fields
+      setVendorName('');
+      setContactNumber('');
+      setEmail('');
+      setBillingAddress('');
+      setShippingAddress('');
+      setGstin('');
+      setSameAsBilling(false);
+      // Reset all errors
+      setNameError('');
+      setPhoneError('');
+      setEmailError('');
+      // Clear input refs
+      clearInputRefs();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
 
   // Keyboard event listeners
   useEffect(() => {
@@ -92,23 +148,101 @@ const AddVendorModal = ({
   }, []);
 
   const handleSave = () => {
-    onClose();
+    // Clear previous errors
+    const newErrors = {};
+
+    // Validate mandatory name field
+    if (!vendorName.trim()) {
+      newErrors.name = 'Name is required';
+      setNameError('Name is required');
+    } else {
+      setNameError('');
+    }
+
+    // Validate phone and email
+    const phoneValidationError = validatePhoneNumber(contactNumber);
+    const emailValidationError = validateEmail(email);
+
+    if (phoneValidationError) {
+      newErrors.phone = phoneValidationError;
+      setPhoneError(phoneValidationError);
+    } else {
+      setPhoneError('');
+    }
+
+    if (emailValidationError) {
+      newErrors.email = emailValidationError;
+      setEmailError(emailValidationError);
+    } else {
+      setEmailError('');
+    }
+
+    // If there are validation errors, don't save
+    if (Object.keys(newErrors).length > 0) {
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    // onClose();
+    
   };
 
   const handleSaveAndUse = () => {
-    if (vendorName.trim()) {
-      console.log('Saving and using vendor:', vendorName);
-      onClose();
-      onSaveAndUse?.(vendorName.trim());
-      // clear fields
-      setVendorName('');
-      setContactNumber('');
-      setEmail('');
-      setBillingAddress('');
-      setShippingAddress('');
-      setGstin('');
-      setSameAsBilling(false);
+    // Clear previous errors
+    const newErrors = {};
+
+    // Validate mandatory name field
+    if (!vendorName.trim()) {
+      newErrors.name = 'Name is required';
+      setNameError('Name is required');
+    } else {
+      setNameError('');
     }
+
+    // Validate phone and email
+    const phoneValidationError = validatePhoneNumber(contactNumber);
+    const emailValidationError = validateEmail(email);
+
+    if (phoneValidationError) {
+      newErrors.phone = phoneValidationError;
+      setPhoneError(phoneValidationError);
+    } else {
+      setPhoneError('');
+    }
+
+    if (emailValidationError) {
+      newErrors.email = emailValidationError;
+      setEmailError(emailValidationError);
+    } else {
+      setEmailError('');
+    }
+
+    // If there are validation errors, don't save
+    if (Object.keys(newErrors).length > 0) {
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    console.log('Saving and using vendor:', vendorName);
+    onClose();
+    onSaveAndUse?.(vendorName.trim());
+    // clear fields
+    setVendorName('');
+    setContactNumber('');
+    setEmail('');
+    setBillingAddress('');
+    setShippingAddress('');
+    setGstin('');
+    setSameAsBilling(false);
+    setPhoneError('');
+    setEmailError('');
+    setNameError('');
   };
 
   return (
@@ -150,15 +284,27 @@ const AddVendorModal = ({
             ref={getContainerRef(0)}
             onLayout={e => handleContainerLayout(0, e)}>
             <Text style={[InvoicesModalStyles.label, { marginTop: 6 }]}>
-              {vendorNameLabel}
+              {vendorNameLabel} <Text style={styles.required}>*</Text>
             </Text>
             <TextInput
               ref={getInputRef(0)}
-              style={InvoicesModalStyles.input}
+              style={[
+                InvoicesModalStyles.input,
+                nameError && styles.inputError,
+              ]}
               placeholder={placeholderName}
               placeholderTextColor="#8F939E"
+              autoCorrect={false}
+              multiline={false}
+              numberOfLines={1}
               value={vendorName}
-              onChangeText={setVendorName}
+              onChangeText={(text) => {
+                setVendorName(text);
+                // Clear error when user starts typing
+                if (nameError) {
+                  setNameError('');
+                }
+              }}
               returnKeyType="next"
               blurOnSubmit={false}
               onSubmitEditing={() => {
@@ -171,6 +317,9 @@ const AddVendorModal = ({
               }}
               onFocus={() => handleInputFocus(0)}
             />
+            {nameError && (
+              <Text style={styles.errorText}>{nameError}</Text>
+            )}
           </View>
 
           <View style={InvoicesModalStyles.row}>
@@ -183,12 +332,29 @@ const AddVendorModal = ({
               </Text>
               <TextInput
                 ref={getInputRef(1)}
-                style={InvoicesModalStyles.input}
+                style={[
+                  InvoicesModalStyles.input,
+                  phoneError && styles.inputError,
+                ]}
                 placeholder="Phone number"
                 placeholderTextColor="#8F939E"
                 keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'phone-pad'}
+                autoCorrect={false}
+                multiline={false}
+                numberOfLines={1}
                 value={contactNumber}
-                onChangeText={setContactNumber}
+                onChangeText={(text) => {
+                  setContactNumber(text);
+                  // Clear error when user starts typing
+                  if (phoneError) {
+                    setPhoneError('');
+                  }
+                }}
+                onBlur={() => {
+                  // Validate on blur
+                  const error = validatePhoneNumber(contactNumber);
+                  setPhoneError(error);
+                }}
                 returnKeyType="next"
                 blurOnSubmit={false}
                 onSubmitEditing={() => {
@@ -201,6 +367,9 @@ const AddVendorModal = ({
                 }}
                 onFocus={() => handleInputFocus(1)}
               />
+              {phoneError ? (
+                <Text style={styles.errorText}>{phoneError}</Text>
+              ) : null}
             </View>
 
             <View
@@ -210,12 +379,30 @@ const AddVendorModal = ({
               <Text style={InvoicesModalStyles.label}>{emailLabel}</Text>
               <TextInput
                 ref={getInputRef(2)}
-                style={InvoicesModalStyles.input}
+                style={[
+                  InvoicesModalStyles.input,
+                  emailError && styles.inputError,
+                ]}
                 placeholder="Email address"
                 placeholderTextColor="#8F939E"
                 keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                multiline={false}
+                numberOfLines={1}
                 value={email}
-                onChangeText={setEmail}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  // Clear error when user starts typing
+                  if (emailError) {
+                    setEmailError('');
+                  }
+                }}
+                onBlur={() => {
+                  // Validate on blur
+                  const error = validateEmail(email);
+                  setEmailError(error);
+                }}
                 returnKeyType="next"
                 blurOnSubmit={false}
                 onSubmitEditing={() => {
@@ -228,6 +415,9 @@ const AddVendorModal = ({
                 }}
                 onFocus={() => handleInputFocus(2)}
               />
+              {emailError ? (
+                <Text style={styles.errorText}>{emailError}</Text>
+              ) : null}
             </View>
           </View>
 
@@ -262,15 +452,19 @@ const AddVendorModal = ({
           </View>
 
           {showShippingAddress && (
-            <View
-              style={InvoicesModalStyles.formGroup}
-              ref={getContainerRef(4)}
-              onLayout={e => handleContainerLayout(4, e)}>
-              <Checkbox
-                checked={sameAsBilling}
-                onPress={() => setSameAsBilling(!sameAsBilling)}
-                label="Same as billing address"
-              />
+            <View>
+              <View
+                style={[InvoicesModalStyles.formGroup0, { marginTop: 10 }]}
+                ref={getContainerRef(4)}
+                onLayout={e => handleContainerLayout(4, e)}
+              >
+                <Checkbox
+                  checked={sameAsBilling}
+                  onPress={() => setSameAsBilling(!sameAsBilling)}
+                  label="Same as billing address"
+                />
+              </View>
+
 
               <Text style={InvoicesModalStyles.label}>
                 {shippingAddressLabel}
@@ -328,23 +522,29 @@ const AddVendorModal = ({
         </ScrollView>
 
         {/* Bottom Buttons */}
-        {!isKeyboardVisible && showfirstButton && (
-          <View style={styles.buttonsRow}>
+        {showfirstButton && (
+          <View style={[styles.buttonsRow, isKeyboardVisible && styles.buttonsWithKeyboard]}>
             <TouchableOpacity
               style={styles.primaryButton}
               activeOpacity={0.85}
-              onPress={handleSave}>
+              onPress={() => {
+                Keyboard.dismiss();
+                setTimeout(() => handleSave(), 100);
+              }}>
               <Text style={styles.primaryText}>Save</Text>
             </TouchableOpacity>
           </View>
         )}
 
-        {!isKeyboardVisible && showSecondButton && (
-          <View style={styles.buttonsRow}>
+        {showSecondButton && (
+          <View style={[styles.buttonsRow, isKeyboardVisible && styles.buttonsWithKeyboard]}>
             <TouchableOpacity
               style={styles.primaryButton}
               activeOpacity={0.85}
-              onPress={handleSaveAndUse}>
+              onPress={() => {
+                Keyboard.dismiss();
+                setTimeout(() => handleSaveAndUse(), 100);
+              }}>
               <Text style={styles.primaryText}>Save & Use</Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -353,7 +553,10 @@ const AddVendorModal = ({
                 Platform.OS === 'ios' && { marginBottom: 16 },
               ]}
               activeOpacity={0.85}
-              onPress={handleSave}
+              onPress={() => {
+                Keyboard.dismiss();
+                setTimeout(() => handleSave(), 100);
+              }}
             >
               <Text style={styles.secondaryText}>Save Only</Text>
             </TouchableOpacity>
@@ -402,6 +605,23 @@ const styles = StyleSheet.create({
   },
   bottomSpacer: {
     height: Platform.OS === 'ios' ? 60 : 60,
+  },
+  inputError: {
+    borderColor: '#FF3B30',
+    borderWidth: 1.5,
+  },
+  errorText: {
+    color: '#FF3B30',
+    fontSize: 12,
+    marginTop: 4,
+    marginLeft: 4,
+  },
+  buttonsWithKeyboard: {
+    marginBottom: 4,
+  },
+  required: {
+    color: '#EF4444',
+    fontWeight: '400',
   },
 });
 

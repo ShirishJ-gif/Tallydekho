@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -36,7 +36,7 @@ const VoucherInfo = () => {
   return (
     <View style={styles.container}>
       <View style={styles.switchRow}>
-      <ToolTip label='Regular'/>
+        <ToolTip />
         {/* <Text style={styles.label}>Regular</Text> */}
         <CustomSwitch />
       </View>
@@ -78,6 +78,7 @@ const VoucherInfo = () => {
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={true}
         />
       )}
     </View>
@@ -96,13 +97,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 6,
     gap: 8,
   },
   label: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#8F939E',
-    marginBottom:4
+    marginBottom: 4
   },
   inputRow: {
     flexDirection: 'row',

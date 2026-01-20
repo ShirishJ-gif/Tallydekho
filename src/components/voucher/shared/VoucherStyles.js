@@ -4,7 +4,8 @@ import Colors from '../../../utils/Colors';
 export const voucherFormStyles = StyleSheet.create({
   container: {
     marginTop: 10,
-    padding: 12,
+    paddingHorizontal: 12,
+    paddingBottom:12,
     backgroundColor: '#fff',
     borderTopRightRadius: 8,
     borderTopLeftRadius: 8,
@@ -23,9 +24,9 @@ export const voucherFormStyles = StyleSheet.create({
     marginLeft: 10,
   },
   label: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '400',
-    marginTop: 16,
+    marginTop: 10,
     marginBottom: 4,
     color: '#8F939E',
   },

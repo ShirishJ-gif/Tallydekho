@@ -341,6 +341,7 @@ const TotalStockScreen = () => {
     fetchFilters();
   }, [selectedGuid]);
 
+
   // Initialize temporary states when drawer opens
   const handleFilterPress = useCallback(() => {
     setTempWarehouse(selectedWarehouse);
@@ -484,8 +485,8 @@ const TotalStockScreen = () => {
         <Header
           title={'Total Stock'}
           leftIcon={'chevron-left'}
-          rightIcon={'more-vertical'}
-          rightIconColor="#6f7c97"
+          rightIcon={'menu'}
+          rightIconSize={18}
           onRightPress={() => setShowMenuDropdown(!showMenuDropdown)}
           rightIconType="Feather"
           showBackgroundContainer="true"

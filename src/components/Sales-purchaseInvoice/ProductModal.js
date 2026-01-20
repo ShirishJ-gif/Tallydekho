@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -17,6 +17,8 @@ import Colors from '../../utils/Colors';
 import CustomSwitch from '../common/CustomSwitch';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
+import { Icons } from '../../utils/Icons';
+import { useInputNavigation } from '../../components/stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
 const AddProductModal = ({
   visible,
@@ -32,6 +34,27 @@ const AddProductModal = ({
   const navigation = useNavigation();
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  
+  // Input navigation setup
+  const scrollViewRef = useRef(null);
+  // Field names in order (text inputs only, excluding dropdowns)
+  const fieldNames = [
+    'warehouse',
+    'productName',
+    'qty',
+    'unitPrice',
+    'discount',
+    'tax',
+  ];
+  
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    getKeyboardType,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   const [qty, setQty] = useState('');
   const [unit, setUnit] = useState('KG');
@@ -119,6 +142,33 @@ const AddProductModal = ({
     setFilteredProducts([]);
     setIsFlatDiscount(true);
     setIsFlatTax(true);
+  };
+
+  // Handler functions for dropdown selections (like AddDispatchModal)
+  const selectWarehouse = warehouse => {
+    setSelectedWarehouse(warehouse);
+    setWarehouseDropdownVisible(false);
+    // Move to next input after selection - keep keyboard open
+    const nextRef = getInputRef(1);
+    if (nextRef?.current) {
+      // Small delay ensures dropdown closes smoothly while keeping keyboard open
+      setTimeout(() => {
+        nextRef.current?.focus();
+      }, 10);
+    }
+  };
+
+  const selectProduct = product => {
+    setProductSearch(product);
+    setShowProductDropdown(false);
+    // Move to next input after selection - keep keyboard open
+    const nextRef = getInputRef(2);
+    if (nextRef?.current) {
+      // Small delay ensures dropdown closes smoothly while keeping keyboard open
+      setTimeout(() => {
+        nextRef.current?.focus();
+      }, 10);
+    }
   };
 
   // Listen for scanned barcode when returning from scanner
@@ -218,7 +268,7 @@ const AddProductModal = ({
     const discountNum = parseFloat(discount) || 0;
     const taxNum = parseFloat(taxAmount) || 0;
 
-    let subtotalValue = qtyNum * priceNum;
+    const baseAmount = qtyNum * priceNum;
 
     // Calculate discount based on discount toggle (flat or percentage)
     let discountAmount = 0;
@@ -226,21 +276,23 @@ const AddProductModal = ({
       // Flat amount for discount
       discountAmount = discountNum;
     } else {
-      // Percentage for discount
-      discountAmount = (discountNum / 100) * subtotalValue;
+      // Percentage for discount - apply on baseAmount
+      discountAmount = (discountNum / 100) * baseAmount;
     }
-    subtotalValue -= discountAmount;
 
     // Calculate tax based on tax toggle (flat or percentage)
+    // Tax is calculated on baseAmount (qty * unitPrice), not on discounted amount
     let taxAmountCalculated = 0;
     if (isFlatTax) {
       // Flat amount for tax
       taxAmountCalculated = taxNum;
     } else {
-      // Percentage for tax (apply on amount after discount)
-      taxAmountCalculated = (taxNum / 100) * subtotalValue;
+      // Percentage for tax - apply on baseAmount (matching Summary calculation)
+      taxAmountCalculated = (taxNum / 100) * baseAmount;
     }
-    subtotalValue += taxAmountCalculated;
+
+    // Final subtotal: baseAmount - discount + tax
+    const subtotalValue = baseAmount - discountAmount + taxAmountCalculated;
 
     return `₹${subtotalValue.toFixed(2)}`;
   };
@@ -276,17 +328,39 @@ const AddProductModal = ({
     onDropdownSelect,
     showDropdown,
     setShowDropdown,
+    inputIndex,
+    nextIndex,
+    isLast = false,
   ) => (
     <View style={InvoicesModalStyles.smallInput}>
       <Text style={InvoicesModalStyles.label}>{label}</Text>
-      <View style={styles.qtyUnitBox}>
+      <View 
+        style={styles.qtyUnitBox}
+        ref={getContainerRef(inputIndex)}
+        onLayout={e => handleContainerLayout(inputIndex, e)}>
         <TextInput
+          ref={getInputRef(inputIndex)}
           style={styles.qtyInput}
           placeholder={placeholder}
           placeholderTextColor="#8F939E"
-          keyboardType="numeric"
+          keyboardType={getKeyboardType('numeric')}
           value={value}
           onChangeText={onChangeText}
+          returnKeyType={isLast ? 'done' : 'next'}
+          blurOnSubmit={false}
+          onSubmitEditing={() => {
+            if (isLast) {
+              Keyboard.dismiss();
+            } else {
+              const nextRef = getInputRef(nextIndex);
+              if (nextRef?.current) {
+                setTimeout(() => {
+                  nextRef.current?.focus();
+                }, 10);
+              }
+            }
+          }}
+          onFocus={() => handleInputFocus(inputIndex)}
         />
         <View style={styles.verticalDivider} />
         {renderDropdown(
@@ -338,17 +412,23 @@ const AddProductModal = ({
       scrollable={false}
       maxHeight="90%">
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
         style={{}}>
         <Text style={InvoicesModalStyles.subtext}>
           Fill The Form For Information
         </Text>
 
         <ScrollView
+          ref={scrollViewRef}
           style={[InvoicesModalStyles.content, { marginTop: 4 }]}
-          contentContainerStyle={InvoicesModalStyles.scrollContent}
+          contentContainerStyle={[
+            InvoicesModalStyles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+          ]}
           showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled">
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}>
           {showBarcodeAbove && (
             <TouchableOpacity
               style={styles.barcodeBtn}
@@ -360,19 +440,23 @@ const AddProductModal = ({
                 });
               }}>
               <Text style={styles.scanText}>Scan Barcode</Text>
-              <Icon name="scan" size={20} />
+              <Icons.ScanBarcode height={20} width={20}/>
             </TouchableOpacity>
           )}
 
           <Text style={InvoicesModalStyles.label}>{label1}</Text>
 
-          <View style={InvoicesModalStyles.inputWithIcon}>
+          <View 
+            style={InvoicesModalStyles.inputWithIcon}
+            ref={getContainerRef(0)}
+            onLayout={e => handleContainerLayout(0, e)}>
             <Icon
               name="home-outline"
               size={20}
               style={InvoicesModalStyles.iconLeft}
             />
             <TextInput
+              ref={getInputRef(0)}
               value={selectedWarehouse}
               placeholder="Search Warehouse"
               style={[
@@ -380,6 +464,17 @@ const AddProductModal = ({
                 { paddingLeft: 20 },
               ]}
               placeholderTextColor="#8F939E"
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                // Use minimal delay to prevent keyboard closing/reopening
+                const nextRef = getInputRef(1);
+                if (nextRef?.current) {
+                  setTimeout(() => {
+                    nextRef.current?.focus();
+                  }, 10);
+                }
+              }}
               onChangeText={text => {
                 setSelectedWarehouse(text);
                 if (text.length >= 2) {
@@ -388,6 +483,7 @@ const AddProductModal = ({
                   setWarehouseDropdownVisible(false);
                 }
               }}
+              onFocus={() => handleInputFocus(0)}
             />
             <Icon
               name="search-outline"
@@ -401,11 +497,9 @@ const AddProductModal = ({
               {filteredWarehouses.map((item, index) => (
                 <TouchableOpacity
                   key={index}
-                  onPress={() => {
-                    setSelectedWarehouse(item);
-                    setWarehouseDropdownVisible(false);
-                  }}
-                  style={InvoicesModalStyles.dropdownItem}>
+                  onPress={() => selectWarehouse(item)}
+                  style={InvoicesModalStyles.dropdownItem}
+                  activeOpacity={0.6}>
                   <Text style={InvoicesModalStyles.dropdownText}>
                     {item}
                   </Text>
@@ -416,20 +510,34 @@ const AddProductModal = ({
 
           <View>
             <Text style={InvoicesModalStyles.label}>Product Name</Text>
-            <View style={InvoicesModalStyles.inputWithIcon}>
+            <View 
+              style={InvoicesModalStyles.inputWithIcon}
+              ref={getContainerRef(1)}
+              onLayout={e => handleContainerLayout(1, e)}>
               <Icon
                 name="search-outline"
                 size={20}
                 style={InvoicesModalStyles.iconLeft}
               />
               <TextInput
+                ref={getInputRef(1)}
                 value={productSearch}
                 placeholder="Search Product"
                 placeholderTextColor="#8F939E"
                 style={[InvoicesModalStyles.input1, { paddingLeft: 20 }]}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => {
+                  // Use minimal delay to prevent keyboard closing/reopening
+                  const nextRef = getInputRef(2);
+                  if (nextRef?.current) {
+                    setTimeout(() => {
+                      nextRef.current?.focus();
+                    }, 10);
+                  }
+                }}
                 onChangeText={text => {
                   setProductSearch(text);
-
                   if (text.length >= 2) {
                     const filtered = productList.filter(item =>
                       item.toLowerCase().includes(text.toLowerCase()),
@@ -440,6 +548,7 @@ const AddProductModal = ({
                     setShowProductDropdown(false);
                   }
                 }}
+                onFocus={() => handleInputFocus(1)}
               />
             </View>
 
@@ -449,11 +558,9 @@ const AddProductModal = ({
                 {filteredProducts.map((item, index) => (
                   <TouchableOpacity
                     key={index}
-                    onPress={() => {
-                      setProductSearch(item);
-                      setShowProductDropdown(false);
-                    }}
-                    style={InvoicesModalStyles.dropdownItem}>
+                    onPress={() => selectProduct(item)}
+                    style={InvoicesModalStyles.dropdownItem}
+                    activeOpacity={0.6}>
                     <Text style={InvoicesModalStyles.dropdownText}>
                       {item}
                     </Text>
@@ -474,6 +581,8 @@ const AddProductModal = ({
               setUnit,
               showUnitDropdown,
               setShowUnitDropdown,
+              2, // inputIndex for qty
+              3, // nextIndex for unitPrice
             )}
 
             {renderInputWithDropdown(
@@ -486,17 +595,29 @@ const AddProductModal = ({
               setCurrency,
               showCurrencyDropdown,
               setShowCurrencyDropdown,
+              3, // inputIndex for unitPrice
+              4, // nextIndex for discount
             )}
           </View>
 
           <Text style={InvoicesModalStyles.label}>Discounts</Text>
-          <View style={styles.discountRow}>
+          <View 
+            style={styles.discountRow}
+            ref={getContainerRef(4)}
+            onLayout={e => handleContainerLayout(4, e)}>
             <TextInput
+              ref={getInputRef(4)}
               style={[InvoicesModalStyles.input2, { flex: 1 }]}
-              keyboardType="numeric"
+              keyboardType={getKeyboardType('numeric')}
               placeholder="20"
               placeholderTextColor="#8F939E"
               value={discount}
+              returnKeyType="next"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                handleSubmitEditing(4, 5, 'next');
+              }}
+              onFocus={() => handleInputFocus(4)}
               onChangeText={setDiscount}
             />
             <View style={styles.discountDivider} />
@@ -511,13 +632,23 @@ const AddProductModal = ({
           </View>
 
           <Text style={InvoicesModalStyles.label}>Tax</Text>
-          <View style={styles.discountRow}>
+          <View 
+            style={styles.discountRow}
+            ref={getContainerRef(5)}
+            onLayout={e => handleContainerLayout(5, e)}>
             <TextInput
+              ref={getInputRef(5)}
               style={[InvoicesModalStyles.input2, { flex: 1 }]}
-              keyboardType="numeric"
+              keyboardType={getKeyboardType('numeric')}
               placeholder="20"
               placeholderTextColor="#8F939E"
               value={taxAmount}
+              returnKeyType="done"
+              blurOnSubmit={false}
+              onSubmitEditing={() => {
+                Keyboard.dismiss();
+              }}
+              onFocus={() => handleInputFocus(5)}
               onChangeText={setTaxAmount}
             />
             <View style={styles.discountDivider} />
@@ -550,13 +681,20 @@ const AddProductModal = ({
               <Icon name="scan" size={20} />
             </TouchableOpacity>
           )}
+          <View style={styles.bottomSpacer} />
         </ScrollView>
 
-        {!isKeyboardVisible && (
           <TouchableOpacity
-            style={[styles.primaryButton, Platform.OS === 'ios' && { marginBottom: 16 },]}
+          style={[
+            styles.primaryButton, 
+            Platform.OS === 'ios' && { marginBottom: 16 },
+            isKeyboardVisible && styles.buttonWithKeyboard,
+          ]}
             activeOpacity={0.8}
             onPress={() => {
+            // Dismiss keyboard first to prevent double-click issue
+            Keyboard.dismiss();
+            
               const productData = {
                 productName: productSearch,
                 logisticsCenter: selectedWarehouse,
@@ -574,7 +712,6 @@ const AddProductModal = ({
               {editingItem ? 'Update' : 'Save'}
             </Text>
           </TouchableOpacity>
-        )}
       </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
@@ -736,6 +873,15 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 14,
     padding: 14,
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 180 : 1,
+  },
+  bottomSpacer: {
+    height: 1,
+  },
+  buttonWithKeyboard: {
+    marginBottom: Platform.OS === 'ios' ? 4 : 4,
   },
 });
 

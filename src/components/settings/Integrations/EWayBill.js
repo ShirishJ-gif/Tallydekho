@@ -35,10 +35,8 @@ const EWayBill = () => {
   const [saveState, setSaveState] = useState('save');
   const [showGspDropdown, setShowGspDropdown] = useState(false);
   const [isAccountConnected, setIsAccountConnected] = useState(false);
-  const [validationError, setValidationError] = useState('');
+  const [errors, setErrors] = useState({});
   const scrollViewRef = useRef(null);
-  const errorRef = useRef(null);
-  const errorYPosition = useRef(0);
 
   // Keyboard and scroll management
   const isKeyboardVisible = useKeyboardVisibility();
@@ -115,37 +113,42 @@ const EWayBill = () => {
   ];
 
   const handleVerify = async () => {
-    const missingFields = [];
-    
-    if (!formData.apiUsername || formData.apiUsername.trim() === '') {
-      missingFields.push('API Username');
-    }
-    if (!formData.apiPassword || formData.apiPassword.trim() === '') {
-      missingFields.push('API Password');
-    }
-    if (!formData.gspClientId || formData.gspClientId.trim() === '') {
-      missingFields.push('GSP Client ID');
-    }
-    if (!formData.gspClientSecret || formData.gspClientSecret.trim() === '') {
-      missingFields.push('GSP Client Secret');
+    // Clear previous errors
+    const newErrors = {};
+
+    // Validation for mandatory fields
+    if (!formData.gspProvider || formData.gspProvider.trim() === '') {
+      newErrors.gspProvider = 'Fill GSP Provider';
     }
 
-    if (missingFields.length > 0) {
-      const errorMessage = `Please fill the following details: ${missingFields.join(', ')}`;
-      setValidationError(errorMessage);
-      // Scroll to error message after a short delay
+    if (!formData.apiUsername || formData.apiUsername.trim() === '') {
+      newErrors.apiUsername = 'Fill API Username';
+    }
+
+    if (!formData.apiPassword || formData.apiPassword.trim() === '') {
+      newErrors.apiPassword = 'Fill API Password';
+    }
+
+    if (!formData.gspClientId || formData.gspClientId.trim() === '') {
+      newErrors.gspClientId = 'Fill GSP Client ID';
+    }
+
+    if (!formData.gspClientSecret || formData.gspClientSecret.trim() === '') {
+      newErrors.gspClientSecret = 'Fill GSP Client Secret';
+    }
+
+    // Set errors and return if validation fails
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      // Scroll to first error
       setTimeout(() => {
-        if (scrollViewRef.current && errorYPosition.current > 0) {
-          scrollViewRef.current.scrollTo({
-            y: errorYPosition.current - 50,
-            animated: true,
-          });
-        }
-      }, 300);
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
       return;
     }
 
-    setValidationError('');
+    // Clear errors if validation passes
+    setErrors({});
     setSaveState('saving');
 
     // Simulate API verification
@@ -171,7 +174,7 @@ const EWayBill = () => {
       companyName: '',
     });
     setShowGspDropdown(false);
-    setValidationError('');
+    setErrors({});
     clearInputRefs();
     setSaveState('save');
   };
@@ -179,6 +182,9 @@ const EWayBill = () => {
   const selectGspProvider = provider => {
     setFormData({...formData, gspProvider: provider});
     setShowGspDropdown(false);
+    if (errors.gspProvider) {
+      setErrors(prev => ({...prev, gspProvider: ''}));
+    }
   };
 
   const handleUnpairIntegration = async () => {
@@ -233,10 +239,20 @@ const EWayBill = () => {
 
               {/* GSP Provider Dropdown */}
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>GSP Provider*</Text>
+                <Text style={styles.label}>
+                  GSP Provider <Text style={styles.required}>*</Text>
+                </Text>
                 <TouchableOpacity
-                  style={styles.dropdownInput}
-                  onPress={() => setShowGspDropdown(!showGspDropdown)}>
+                  style={[
+                    styles.dropdownInput,
+                    errors.gspProvider && styles.inputError,
+                  ]}
+                  onPress={() => {
+                    setShowGspDropdown(!showGspDropdown);
+                    if (errors.gspProvider) {
+                      setErrors(prev => ({...prev, gspProvider: ''}));
+                    }
+                  }}>
                   <Text
                     style={[
                       styles.dropdownText,
@@ -250,6 +266,9 @@ const EWayBill = () => {
                     color="#667085"
                   />
                 </TouchableOpacity>
+                {errors.gspProvider && (
+                  <Text style={styles.errorText}>{errors.gspProvider}</Text>
+                )}
 
                 {showGspDropdown && (
                   <View style={styles.dropdownOptions}>
@@ -287,14 +306,21 @@ const EWayBill = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(0)}
                 onLayout={e => handleContainerLayout(0, e)}>
-                <Text style={styles.label}>API Username*</Text>
+                <Text style={styles.label}>
+                  API Username <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(0)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.apiUsername && styles.inputError,
+                  ]}
                   value={formData.apiUsername}
                   onChangeText={text => {
                     setFormData({...formData, apiUsername: text});
-                    if (validationError) setValidationError('');
+                    if (errors.apiUsername) {
+                      setErrors(prev => ({...prev, apiUsername: ''}));
+                    }
                   }}
                   placeholder="Enter API Username"
                   placeholderTextColor="#8F939E"
@@ -303,6 +329,9 @@ const EWayBill = () => {
                   onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
                   onFocus={() => handleInputFocus(0)}
                 />
+                {errors.apiUsername && (
+                  <Text style={styles.errorText}>{errors.apiUsername}</Text>
+                )}
               </View>
 
               {/* API Password */}
@@ -310,14 +339,21 @@ const EWayBill = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(1)}
                 onLayout={e => handleContainerLayout(1, e)}>
-                <Text style={styles.label}>API Password*</Text>
+                <Text style={styles.label}>
+                  API Password <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(1)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.apiPassword && styles.inputError,
+                  ]}
                   value={formData.apiPassword}
                   onChangeText={text => {
                     setFormData({...formData, apiPassword: text});
-                    if (validationError) setValidationError('');
+                    if (errors.apiPassword) {
+                      setErrors(prev => ({...prev, apiPassword: ''}));
+                    }
                   }}
                   placeholder="Enter API Password"
                   placeholderTextColor="#8F939E"
@@ -327,6 +363,9 @@ const EWayBill = () => {
                   onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
                   onFocus={() => handleInputFocus(1)}
                 />
+                {errors.apiPassword && (
+                  <Text style={styles.errorText}>{errors.apiPassword}</Text>
+                )}
               </View>
 
               {/* GSP Client ID */}
@@ -334,14 +373,21 @@ const EWayBill = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(2)}
                 onLayout={e => handleContainerLayout(2, e)}>
-                <Text style={styles.label}>GSP Client ID*</Text>
+                <Text style={styles.label}>
+                  GSP Client ID <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(2)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.gspClientId && styles.inputError,
+                  ]}
                   value={formData.gspClientId}
                   onChangeText={text => {
                     setFormData({...formData, gspClientId: text});
-                    if (validationError) setValidationError('');
+                    if (errors.gspClientId) {
+                      setErrors(prev => ({...prev, gspClientId: ''}));
+                    }
                   }}
                   placeholder="Enter GSP Client ID"
                   placeholderTextColor="#8F939E"
@@ -350,6 +396,9 @@ const EWayBill = () => {
                   onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                   onFocus={() => handleInputFocus(2)}
                 />
+                {errors.gspClientId && (
+                  <Text style={styles.errorText}>{errors.gspClientId}</Text>
+                )}
               </View>
 
               {/* GSP Client Secret */}
@@ -357,14 +406,21 @@ const EWayBill = () => {
                 style={styles.inputGroup}
                 ref={getContainerRef(3)}
                 onLayout={e => handleContainerLayout(3, e)}>
-                <Text style={styles.label}>GSP Client Secret*</Text>
+                <Text style={styles.label}>
+                  GSP Client Secret <Text style={styles.required}>*</Text>
+                </Text>
                 <TextInput
                   ref={getInputRef(3)}
-                  style={styles.textInput}
+                  style={[
+                    styles.textInput,
+                    errors.gspClientSecret && styles.inputError,
+                  ]}
                   value={formData.gspClientSecret}
                   onChangeText={text => {
                     setFormData({...formData, gspClientSecret: text});
-                    if (validationError) setValidationError('');
+                    if (errors.gspClientSecret) {
+                      setErrors(prev => ({...prev, gspClientSecret: ''}));
+                    }
                   }}
                   placeholder="Enter GSP Client Secret"
                   placeholderTextColor="#8F939E"
@@ -374,6 +430,9 @@ const EWayBill = () => {
                   onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
                   onFocus={() => handleInputFocus(3)}
                 />
+                {errors.gspClientSecret && (
+                  <Text style={styles.errorText}>{errors.gspClientSecret}</Text>
+                )}
               </View>
 
               {/* GSTIN */}
@@ -434,18 +493,6 @@ const EWayBill = () => {
                 />
               </View>
 
-              {/* Validation Error Message */}
-              {validationError ? (
-                <View 
-                  ref={errorRef}
-                  onLayout={(event) => {
-                    const {y} = event.nativeEvent.layout;
-                    errorYPosition.current = y;
-                  }}
-                  style={styles.errorContainer}>
-                  <Text style={styles.errorText}>{validationError}</Text>
-                </View>
-              ) : null}
 
               {/* Bottom spacer for iOS keyboard */}
               {isKeyboardVisible && Platform.OS === 'ios' && (
@@ -593,36 +640,15 @@ const styles = StyleSheet.create({
     color: '#EF4444',
     fontSize: 12,
     marginTop: 4,
+    marginLeft: 4,
   },
-  errorContainer: {
-    marginTop: 8,
-    padding: 12,
-    backgroundColor: '#FEF2F2',
-    borderRadius: 8,
+  inputError: {
+    borderColor: '#EF4444',
     borderWidth: 1,
-    borderColor: '#FECACA',
   },
-  statusText: {
-    fontSize: 14,
-    color: '#4B5563',
-    marginBottom: 4,
-    textAlign: 'center',
-  },
-  statusRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  statusLabel: {
-    fontSize: 14,
-    color: '#4B5563',
+  required: {
+    color: '#EF4444',
     fontWeight: '400',
-  },
-  statusValue: {
-    fontSize: 14,
-    color: '#111827',
-    fontWeight: '600',
   },
 });
 

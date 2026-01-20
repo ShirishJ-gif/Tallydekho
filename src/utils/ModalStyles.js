@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 import Colors from './Colors';
 
 // Shared modal styles for all stock management modals
@@ -38,7 +38,7 @@ export const ModalStyles = StyleSheet.create({
 
   // Content Styles
   content: {
- 
+
     paddingTop: 1,
   },
   scrollContent: {
@@ -119,14 +119,27 @@ export const ModalStyles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     marginTop: 4,
-    maxHeight: 180,
+    maxHeight: 240,
     zIndex: 1000,
-    elevation: 0.2,
+    overflow: 'hidden',
+  },
+  dropdownList2: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: '#FFF',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 4,
+    maxHeight: 320,
+    zIndex: 1000,
     overflow: 'hidden',
   },
   dropdownItem: {
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
@@ -137,7 +150,6 @@ export const ModalStyles = StyleSheet.create({
     fontSize: 14,
     color: '#111111',
   },
-
   // Item Card Styles
   itemCard: {
     backgroundColor: '#FFF',
@@ -301,15 +313,13 @@ export const ModalStyles = StyleSheet.create({
     alignItems: 'center',
   },
   quantityInputContainer: {
-    flex: 1,
+    marginLeft: 10,
     height: 50,
     justifyContent: 'center',
-    alignItems: 'center',
     backgroundColor: '#FFF',
   },
   quantityInput: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 16,
     color: '#111111',
     textAlign: 'center',
     padding: 0,
@@ -379,7 +389,7 @@ export const ModalStyles = StyleSheet.create({
     borderRadius: 13,
   },
   toggleHandleActive: {
-    transform: [{translateX: 22}],
+    transform: [{ translateX: 22 }],
   },
 
   // Checkbox Styles
@@ -479,10 +489,10 @@ export const ModalStyles = StyleSheet.create({
     fontSize: 14,
     color: '#666',
   },
-  // dropdownOptionTextSelected: {
-  //   color: '#07624C',
-  //   fontWeight: '500',
-  // },
+  dropdownOptionTextSelected: {
+    color: '#07624C',
+    fontWeight: '500',
+  },
 });
 
 export default ModalStyles;

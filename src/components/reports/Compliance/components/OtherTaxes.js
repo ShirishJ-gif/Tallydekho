@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,18 +9,18 @@ import {
   Platform,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import {useNavigation} from '@react-navigation/native';
-import {TextSemibold, TextRegular} from '../../../../utils/CustomText';
+import { useNavigation } from '@react-navigation/native';
+import { TextSemibold, TextRegular } from '../../../../utils/CustomText';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import CustomBottomButton from '../../../common/BottomButton';
-import {useAuth} from '../../../../hooks/useAuth';
+import { useAuth } from '../../../../hooks/useAuth';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 const OtherTaxes = () => {
   const navigation = useNavigation();
-  const {selectedFY} = useAuth();
+  const { selectedFY } = useAuth();
   const [selectedTab, setSelectedTab] = useState('TDS');
 
   // Dropdown states - FY dropdown is now locked
@@ -104,16 +104,16 @@ const OtherTaxes = () => {
   };
 
   const lateChallans = [
-    {id: 1, invoice: 'INV-893', amount: '₹18 K', dueDate: '05 Jul'},
-    {id: 2, invoice: 'INV-918', amount: '₹12 K', dueDate: '09 Jul'},
-    {id: 3, invoice: 'INV-321', amount: '₹11.2 K', dueDate: '09 Jul'},
-    {id: 4, invoice: 'INV-245', amount: '₹15.5 K', dueDate: '09 Jul'},
-    {id: 5, invoice: 'INV-789', amount: '₹9.8 K', dueDate: '09 Jul'},
+    { id: 1, invoice: 'INV-893', amount: '₹18 K', dueDate: '05 Jul' },
+    { id: 2, invoice: 'INV-918', amount: '₹12 K', dueDate: '09 Jul' },
+    { id: 3, invoice: 'INV-321', amount: '₹11.2 K', dueDate: '09 Jul' },
+    { id: 4, invoice: 'INV-245', amount: '₹15.5 K', dueDate: '09 Jul' },
+    { id: 5, invoice: 'INV-789', amount: '₹9.8 K', dueDate: '09 Jul' },
   ];
 
   const recentActivity = [
-    {action: '14 IRNs generated', timestamp: '10 Jul 14:42'},
-    {action: '9 IRNs retry (success 8)', timestamp: '10 Jul 14:42'},
+    { action: '14 IRNs generated', timestamp: '10 Jul 14:42' },
+    { action: '9 IRNs retry (success 8)', timestamp: '10 Jul 14:42' },
     {
       action: '9 IRNs Modified (success 3, Failed 6)',
       timestamp: '10 Jul 14:42',
@@ -230,7 +230,7 @@ const OtherTaxes = () => {
             <View style={styles.filterItemContainer}>
               {/* Read-only FY display - locked to Dashboard selection */}
               <View style={[styles.filterDropdown, styles.lockedDropdown]}>
-                <Feather name="calendar" size={16} color="#9CA3AF" style={{marginRight: 1}} />
+                <Feather name="calendar" size={16} color="#9CA3AF" style={{ marginRight: 1 }} />
                 <Text style={styles.filterText}>FY {selectedFY?.name || '2025-26'}</Text>
               </View>
             </View>
@@ -295,7 +295,12 @@ const OtherTaxes = () => {
           </View>
         </ScrollView>
       </View>
-      <CustomBottomButton buttonText="Export as PDF" />
+      <CustomBottomButton buttonText="Open Register"
+       onPress={() => navigation.navigate('openRegister')}
+        secondButtonText='Export as PDF'
+        showSecondButton
+        secondButtonColor='#F7F9FC'
+      />
     </>
   );
 };
@@ -332,7 +337,7 @@ const styles = StyleSheet.create({
   },
   lockedDropdown: {
     backgroundColor: '#fff',
-   
+
   },
   filterText: {
     fontSize: 14,
@@ -352,7 +357,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     ...(Platform.OS === 'ios' && {
       shadowColor: '#000',
-      shadowOffset: {width: 0, height: 2},
+      shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 4,
     }),

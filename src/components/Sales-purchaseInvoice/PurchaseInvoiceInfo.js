@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
@@ -16,7 +16,8 @@ import ToolTip from './ToolTip';
 import CustomCalendarnew from '../orders/Calender';
 import { peopleList } from '../../utils/Constants';
 import SearchCustomer from '../common/SearchCustomer';
- 
+import { Icons } from '../../utils/Icons';
+
 const ledgerOptions = [
   'Purchase - Raw Materials',
   'Purchase - Finished Goods',
@@ -24,9 +25,9 @@ const ledgerOptions = [
   'Capital Purchases',
   'Etc',
 ];
- 
- 
-const PurchaseInvoiceInfo = ({scrollViewRef}) => {
+
+
+const PurchaseInvoiceInfo = ({ scrollViewRef }) => {
   const navigation = useNavigation();
   const [ledger, setLedger] = useState('');
   const [ledgerDropdownVisible, setLedgerDropdownVisible] = useState(false);
@@ -47,13 +48,13 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
   const handleVendorSelect = vendor => {
     console.log('Selected vendor:', vendor);
   };
- 
+
   const todayPlaceholder = new Date().toLocaleDateString();
   const handleDatePress = fieldKey => {
     setSelectedDateField(fieldKey);
     setShowCalendar(true);
   };
- 
+
   const handleDateSelected = date => {
     setDateValues(prev => ({
       ...prev,
@@ -61,19 +62,19 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
     }));
     setShowCalendar(false);
   };
- 
+
   return (
     <View style={styles.container}>
       <View style={styles.row}>
         <Text style={styles.heading}>Invoice Scanning & Upload</Text>
-        <View style={{marginLeft: 'auto'}}>
+        <View style={{ marginLeft: 'auto' }}>
           <CustomSwitch />
         </View>
       </View>
-      <View style={{marginBottom: 16}}>
+      <View style={{ marginBottom: 16 }}>
         <ToolTip />
       </View>
- 
+
       <TouchableOpacity
         style={styles.scanButton}
         onPress={() => {
@@ -86,37 +87,40 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
           });
         }}>
         <Text style={styles.scanText}>Scan Barcode</Text>
-        <Icon name="scan-outline" size={20} color="#333" />
+        <Icons.ScanBarcode height={20} width={20} />
       </TouchableOpacity>
- 
+
       {/* Ledger Dropdown */}
       <Text style={styles.label}>Ledger Selection</Text>
-      <View style={{marginBottom: 16}}>
+      <View style={{ marginBottom: 16 }}>
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
-          <Text>{ledger || 'Select Ledger'}</Text>
-          <Icon name="chevron-down-outline" size={20} />
+          <Text style={{color:"#8F939E"}}>{ledger || 'Select Ledger'}</Text>
+          <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
         </TouchableOpacity>
- 
+
         {ledgerDropdownVisible && (
           <View style={styles.dropdown}>
             {ledgerOptions.map((item, index) => (
               <TouchableOpacity
                 key={index}
-                style={styles.dropdownItem}
+                style={[
+                  styles.dropdownItem,
+                  index === ledgerOptions.length - 1 && styles.lastDropdownItem,
+                ]}
                 onPress={() => {
                   setLedger(item);
                   setLedgerDropdownVisible(false);
                 }}>
-                <Icon name="document-text-outline" size={18} color="#333" />
-                <Text style={{marginLeft: 8}}>{item}</Text>
+                <Icon name="people-outline" size={18} color="#333" />
+                <Text style={{ marginLeft: 8 }}>{item}</Text>
               </TouchableOpacity>
             ))}
           </View>
         )}
       </View>
- 
+
       {/* Invoice Fields */}
       <View style={styles.inputRow}>
         <View style={styles.inputBox}>
@@ -129,7 +133,7 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
             style={styles.input}
           />
         </View>
- 
+
         <View style={styles.inputBox}>
           <Text style={styles.label}>Invoice Date</Text>
           <TouchableOpacity
@@ -149,11 +153,12 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
             <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
           </TouchableOpacity>
         </View>
- 
+
       </View>
- 
+
       {/* Vendor Selection */}
       <SearchCustomer
+        placeholder='Search Vendor'
         label="Vendor Selection"
         peopleList={peopleList}
         onCustomerSelect={handleVendorSelect}
@@ -165,24 +170,25 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
         nextInputRef={referenceNumberInputRef}
         returnKeyType="next"
       />
- 
+
       {showCalendar && (
         <CustomCalendarnew
           visible={showCalendar}
           initialDate={dateValues[selectedDateField]}
           onSelectDate={handleDateSelected}
           onClose={() => setShowCalendar(false)}
+          allowFutureDates={true}
         />
       )}
- 
+
       <AddVendorModal
         visible={showVendorModal}
         onClose={() => setShowVendorModal(false)}
         placeholderName="Party A"
       />
- 
+
       {/* Reference Number */}
-      <View style={{marginTop: 12}}>
+      <View style={{ marginTop: 12 }}>
         <Text style={styles.label}>Purchase Reference Number</Text>
         <TextInput
           ref={referenceNumberInputRef}
@@ -197,7 +203,7 @@ const PurchaseInvoiceInfo = ({scrollViewRef}) => {
     </View>
   );
 };
- 
+
 const styles = StyleSheet.create({
   container: {
     padding: 12,
@@ -250,6 +256,9 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     borderBottomWidth: 1,
   },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
+  },
   inputRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -284,8 +293,8 @@ const styles = StyleSheet.create({
   dateText: {
     flex: 1,
     color: '#000',
-    marginLeft:8
+    marginLeft: 8
   },
 });
- 
+
 export default PurchaseInvoiceInfo;

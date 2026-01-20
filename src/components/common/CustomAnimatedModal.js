@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   Modal,
   View,
@@ -47,18 +47,24 @@ const CustomAnimatedModal = ({
 }) => {
   // Internal state to control actual Modal visibility
   const [isModalVisible, setIsModalVisible] = useState(visible);
-  const [fadeAnim] = useState(new Animated.Value(0)); // background opacity
-  const [slideAnim] = useState(new Animated.Value(300)); // modal translateY
+  const fadeAnim = useRef(new Animated.Value(0)).current; // background opacity
+  const slideAnim = useRef(new Animated.Value(300)).current; // modal translateY
 
   useEffect(() => {
     if (visible) {
       setIsModalVisible(true); // show modal first
 
+      // Reset animations to initial state immediately
+      fadeAnim.setValue(0);
+      slideAnim.setValue(300);
+
+      // Use a small timeout to ensure Modal is mounted, then start animation immediately
+      const timeoutId = setTimeout(() => {
       const slideAnimation = useSpring
         ? Animated.spring(slideAnim, {
             toValue: 0,
-            tension,
-            friction,
+              tension: tension,
+              friction: friction,
             useNativeDriver: true,
           })
         : Animated.timing(slideAnim, {
@@ -75,6 +81,9 @@ const CustomAnimatedModal = ({
         }),
         slideAnimation,
       ]).start();
+      }, 10); // Minimal delay to ensure Modal is mounted
+
+      return () => clearTimeout(timeoutId);
     } else {
       // animate out first
       Animated.parallel([
@@ -92,7 +101,7 @@ const CustomAnimatedModal = ({
         setIsModalVisible(false); // hide modal after animation
       });
     }
-  }, [visible]);
+  }, [visible, fadeAnim, slideAnim, animationDuration, useSpring, tension, friction]);
 
   if (!isModalVisible) return null;
 

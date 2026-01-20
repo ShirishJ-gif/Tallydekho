@@ -241,6 +241,7 @@ export const LabeledInput = ({
         onFocus={handleFocus}
         blurOnSubmit={returnKeyType === 'done'}
         keyboardType={effectiveKeyboardType}
+        textAlignVertical={props.multiline ? 'top' : 'center'}
         {...props}
       />
     </View>
@@ -290,9 +291,9 @@ export const PaymentMethodDropdown = ({
 
 const styles = StyleSheet.create({
   label: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '400',
-    marginTop: 16,
+    marginTop: 10,
     marginBottom: 4,
     color: '#8F939E',
   },

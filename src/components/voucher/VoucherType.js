@@ -82,7 +82,7 @@ const LabeledInput = ({label, style, ...props}) => (
   <>
     <Text style={styles.label}>{label}</Text>
     <TextInput
-      style={[styles.input, style]} // <--- Merges base and custom styles
+      style={[styles.input, style]}
       placeholderTextColor="#8F939E"
       {...props}
     />

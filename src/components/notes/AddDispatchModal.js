@@ -16,7 +16,7 @@ import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
-const AddDispatchModal = ({visible, onClose, onSave}) => {
+const AddDispatchModal = ({visible, onClose, onSave, editingItem = null, editingIndex = null}) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const scrollViewRef = useRef(null);
@@ -89,6 +89,20 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     };
   }, []);
 
+  // Populate fields when editing
+  useEffect(() => {
+    if (visible && editingItem) {
+      setProductSearchQuery(editingItem.productName || '');
+      setQuantity(editingItem.quantity || '');
+      setSelectedUnit(editingItem.unit || 'KG');
+      setUnitPrice(editingItem.unitPrice || '');
+      setSelectedCurrency(editingItem.currency || 'INR');
+      setNarration(editingItem.narration || '');
+    } else if (visible && !editingItem) {
+      resetForm();
+    }
+  }, [visible, editingItem]);
+
   const resetForm = () => {
     setProductSearchQuery('');
     setQuantity('');
@@ -112,7 +126,7 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
       currency: selectedCurrency,
       narration,
     };
-    onSave?.(data);
+    onSave?.(data, editingIndex);
     resetForm();
     onClose();
   };
@@ -238,7 +252,7 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
     <CustomAnimatedModal
       visible={visible}
       onClose={onClose}
-      title="Add Dispatch Items"
+      title={editingItem ? 'Edit Dispatch Items' : 'Add Dispatch Items'}
       scrollable={false}
       maxHeight={isKeyboardVisible ? '90%' : '60%'}
       statusBarTranslucent={true}>
@@ -367,14 +381,18 @@ const AddDispatchModal = ({visible, onClose, onSave}) => {
           <View style={styles.bottomSpacer} />
         </ScrollView>
 
-        {!isKeyboardVisible && (
-          <TouchableOpacity
-            style={styles.primaryButton}
-            activeOpacity={0.8}
-            onPress={handleSave}>
-            <Text style={styles.primaryButtonText}>Save</Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          style={[
+            styles.primaryButton,
+            isKeyboardVisible && styles.buttonWithKeyboard,
+          ]}
+          activeOpacity={0.8}
+          onPress={() => {
+            Keyboard.dismiss();
+            setTimeout(() => handleSave(), 100);
+          }}>
+          <Text style={styles.primaryButtonText}>Save</Text>
+        </TouchableOpacity>
       </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
@@ -405,6 +423,9 @@ const styles = StyleSheet.create({
   },
   bottomSpacer: {
     height: 1,
+  },
+  buttonWithKeyboard: {
+    marginBottom: 4,
   },
 });
 

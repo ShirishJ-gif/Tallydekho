@@ -24,7 +24,14 @@ const taxOptions = [
   'Included in Total Amount',
 ];
 
-const AddLogisticModal = ({ visible, onClose, onSave }) => {
+const AddLogisticModal = ({ 
+  visible, 
+  onClose, 
+  onSave,
+  editingItem = null,
+  editingIndex = null,
+  header = 'Add Logistic',
+}) => {
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const scrollViewRef = useRef(null);
@@ -50,6 +57,24 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
     getKeyboardType,
     handleSubmitEditing,
   } = useInputNavigation(fieldNames.length, scrollViewRef);
+
+  // Populate fields when editing
+  useEffect(() => {
+    if (visible && editingItem) {
+      setSelectedLogisticType(editingItem.logisticsCenter || 'Purchase');
+      setAmount(editingItem.amount || '');
+      setTrackingNumber(editingItem.trackingNo || '');
+      setSelectedTax(editingItem.taxRate || '');
+      setRemarks(editingItem.remarks || '');
+    } else if (!visible) {
+      // Reset form when modal closes
+      setAmount('');
+      setTrackingNumber('');
+      setRemarks('');
+      setSelectedLogisticType('Purchase');
+      setSelectedTax('');
+    }
+  }, [editingItem, visible]);
 
   // Keyboard event listeners
   useEffect(() => {
@@ -82,7 +107,7 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
     };
 
     if (onSave) {
-      onSave(logisticsData);
+      onSave(logisticsData, editingIndex);
     }
 
     // Reset form
@@ -98,7 +123,7 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
     <CustomAnimatedModal
       visible={visible}
       onClose={onClose}
-      title="Add Logistic"
+      title={header}
       scrollable={false}
       maxHeight={isKeyboardVisible ? '90%' : (showTaxDropdown ? '87%' : '79%')}>
       <KeyboardAvoidingView
@@ -124,10 +149,10 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
           <TouchableOpacity
             style={InvoicesModalStyles.dropdownInput}
             onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
-            <Text style={InvoicesModalStyles.dropdownText}>
+            <Text style={styles.dropdownTriggerText}>
               {selectedLogisticType}
             </Text>
-            <Icon name="chevron-down" size={20} color="#888" />
+            <Icon name="chevron-down" size={20} color="#6f7c97" />
           </TouchableOpacity>
           {showTypeDropdown && (
             <View style={InvoicesModalStyles.dropdownList}>
@@ -184,7 +209,9 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
               ref={getContainerRef(1)}
               onLayout={e => handleContainerLayout(1, e)}>
               <Text style={InvoicesModalStyles.label}>
-                Tracking Number <Text style={{ color: 'red' }}>*</Text> (Optional)
+                Tracking Number{' '}
+                {/* <Text style={{ color: 'red' }}>*</Text>  */}
+                (Optional)
               </Text>
               <TextInput
                 ref={getInputRef(1)}
@@ -214,7 +241,10 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
             ref={getContainerRef(2)}
             onLayout={e => handleContainerLayout(2, e)}>
             <Text style={InvoicesModalStyles.label}>
-              Remarks <Text style={{ color: 'red' }}>*</Text> (Optional)
+              Remarks{' '}
+               {/* <Text style={{ color: 'red' }}>*
+                </Text>  */}
+                (Optional)
             </Text>
             <TextInput
               ref={getInputRef(2)}
@@ -237,7 +267,7 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
             <Text style={InvoicesModalStyles.dropdownText}>
               {selectedTax || 'Applied to All Logistics Entries'}
             </Text>
-            <Icon name="chevron-down" size={20} color="#888" />
+            <Icon name="chevron-down" size={20} color="#6f7c97" />
           </TouchableOpacity>
 
           {showTaxDropdown && (
@@ -257,32 +287,41 @@ const AddLogisticModal = ({ visible, onClose, onSave }) => {
           )}
           <View style={styles.bottomSpacer} />
         </ScrollView>
-        {!isKeyboardVisible && (
-          <View style={styles.buttonsRow}>
-            <TouchableOpacity
-              style={styles.primaryButton}
-              activeOpacity={0.85}
-              onPress={handleSave}>
-              <Text style={styles.primaryText}>Save & Use</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.secondaryButton,
-                Platform.OS === 'ios' && { marginBottom: 16 },
-              ]}
-              activeOpacity={0.85}
-              onPress={onClose}
-            >
-              <Text style={styles.secondaryText}>Save</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+        <View style={[styles.buttonsRow, isKeyboardVisible && styles.buttonsWithKeyboard]}>
+          <TouchableOpacity
+            style={styles.primaryButton}
+            activeOpacity={0.85}
+            onPress={() => {
+              Keyboard.dismiss();
+              setTimeout(() => handleSave(), 100);
+            }}>
+            <Text style={styles.primaryText}>
+              {editingItem ? 'Update' : 'Save & Use'}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.secondaryButton,
+              Platform.OS === 'ios' && { marginBottom: 16 },
+            ]}
+            activeOpacity={0.85}
+            onPress={onClose}
+          >
+            <Text style={styles.secondaryText}>
+              {editingItem ? 'Cancel' : 'Save'}
+            </Text>
+          </TouchableOpacity>
+        </View>
       </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
 };
 
 const styles = StyleSheet.create({
+  dropdownTriggerText: {
+    fontSize: 14,
+    color: '#8F939E', 
+  },
   buttonsRow: {
     flexDirection: 'column',
     gap: 12,
@@ -317,6 +356,9 @@ const styles = StyleSheet.create({
   },
   bottomSpacer: {
     height: 1,
+  },
+  buttonsWithKeyboard: {
+    marginBottom: 4,
   },
 });
 

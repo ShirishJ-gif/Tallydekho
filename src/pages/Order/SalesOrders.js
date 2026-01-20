@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import {ScrollView, View} from 'react-native';
 import Header from '../../components/common/Header';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
@@ -10,6 +10,8 @@ import {commonScreenStyles} from '../Invoice/ScreenStyles';
 const SaleOrders = ({navigation}) => {
   const scrollViewRef = useRef(null);
   const summaryRef = useRef(null);
+  const [products, setProducts] = useState([]);
+  const [logistics, setLogistics] = useState([]);
 
   const handleSummaryExpand = () => {
     // Auto-scroll to summary when expanded
@@ -41,10 +43,19 @@ const SaleOrders = ({navigation}) => {
           stockButtonText="Add Product ＋"
           showBarcodeAbove={true}
           showBarcodeBelow={false}
+          products={products}
+          setProducts={setProducts}
+          logistics={logistics}
+          setLogistics={setLogistics}
         />
 
         <View ref={summaryRef}>
-          <Summary showPaymentDropdown={true} onExpand={handleSummaryExpand} />
+          <Summary 
+            showPaymentDropdown={true} 
+            onExpand={handleSummaryExpand}
+            products={products}
+            logistics={logistics}
+          />
         </View>
         <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>

@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,7 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import CustomSwitch from '../common/CustomSwitch';
 import Colors from '../../utils/Colors';
-import CustomDatePicker from '../Sales-purchaseInvoice/CustomDatePicker';
+import CustomCalendarnew from '../orders/Calender';
 import AddProductSection from './AddProduct';
 import AddVendorModal from '../Sales-purchaseInvoice/VendorModal';
 import ToolTip from '../Sales-purchaseInvoice/ToolTip';
@@ -29,31 +29,56 @@ const peopleList = [
   'Nikhil Bansal',
 ];
 
-const EntryType = ({scrollViewRef}) => {
+const EntryType = ({ scrollViewRef, products, setProducts }) => {
   const [quotationNo, setQuotationNo] = useState('');
   const [showVendorModal, setShowVendorModal] = useState(false);
+  const [showQuotationDateCalendar, setShowQuotationDateCalendar] = useState(false);
+  const [showValidityCalendar, setShowValidityCalendar] = useState(false);
+  const [quotationDate, setQuotationDate] = useState(null);
+  const [validityDate, setValidityDate] = useState(null);
 
   // Refs for input navigation
   const customerInputRef = useRef(null);
   const referenceNoInputRef = useRef(null);
 
+  const todayPlaceholder = new Date().toLocaleDateString();
+
   const handleCustomerSelect = customer => {
     console.log('Selected customer:', customer);
+  };
+
+  const handleQuotationDatePress = () => {
+    setShowQuotationDateCalendar(true);
+  };
+
+  const handleQuotationDateSelected = date => {
+    setQuotationDate(date);
+    setShowQuotationDateCalendar(false);
+  };
+
+  const handleValidityDatePress = () => {
+    setShowValidityCalendar(true);
+  };
+
+  const handleValidityDateSelected = date => {
+    setValidityDate(date);
+    setShowValidityCalendar(false);
   };
   return (
     <View style={QuotationStyles.container}>
       <View style={QuotationStyles.header}>
         <View style={QuotationStyles.marginRight8}>
-          <ToolTip label="Regular" />
+          <ToolTip />
         </View>
         <CustomSwitch />
       </View>
+      
       <View style={QuotationStyles.marginTop10}>
         <View style={QuotationStyles.rowContainer}>
           <View style={QuotationStyles.halfField}>
             <Text style={QuotationStyles.label}>Quotation No.</Text>
             <TextInput
-              style={[QuotationStyles.input, {height: 40}]}
+              style={[QuotationStyles.input, { height: 40 }]}
               placeholder="QTN-TD-0001"
               value={quotationNo}
               onChangeText={setQuotationNo}
@@ -62,7 +87,22 @@ const EntryType = ({scrollViewRef}) => {
           </View>
           <View style={QuotationStyles.halfField}>
             <Text style={QuotationStyles.label}>Quotation Date</Text>
-            <CustomDatePicker />
+            <TouchableOpacity
+              onPress={handleQuotationDatePress}
+              style={styles.dateInputBox}>
+              <Icon
+                name="calendar-outline"
+                size={18}
+                color="#6F7C97"
+                style={{ marginRight: 8 }}
+              />
+              <Text style={styles.dateText}>
+                {quotationDate
+                  ? quotationDate.toLocaleDateString()
+                  : todayPlaceholder}
+              </Text>
+              <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -84,7 +124,22 @@ const EntryType = ({scrollViewRef}) => {
       <View style={QuotationStyles.marginTop12}>
         <View style={QuotationStyles.field}>
           <Text style={QuotationStyles.label}>Quotation Validity</Text>
-          <CustomDatePicker />
+          <TouchableOpacity
+            onPress={handleValidityDatePress}
+            style={styles.dateInputBox}>
+            <Icon
+              name="calendar-outline"
+              size={18}
+              color="#6F7C97"
+              style={{ marginRight: 8 }}
+            />
+            <Text style={styles.dateText}>
+              {validityDate
+                ? validityDate.toLocaleDateString()
+                : todayPlaceholder}
+            </Text>
+            <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -99,17 +154,40 @@ const EntryType = ({scrollViewRef}) => {
         />
       </View>
 
-      <View style={QuotationStyles.field}>
+      <View style={QuotationStyles.field2}>
         <Text style={QuotationStyles.label}>Narration/Notes</Text>
         <TextInput
-          style={[QuotationStyles.input, {height: 50}]}
+          style={[QuotationStyles.input, { height: 55 }]}
           multiline
           placeholder="Enter Notes"
           placeholderTextColor={'#8F939E'}
         />
       </View>
 
-      <AddProductSection />
+      <AddProductSection
+        products={products}
+        setProducts={setProducts}
+      />
+
+      {/* Calendar Modals */}
+      {showQuotationDateCalendar && (
+        <CustomCalendarnew
+          visible={showQuotationDateCalendar}
+          initialDate={quotationDate || new Date()}
+          onSelectDate={handleQuotationDateSelected}
+          onClose={() => setShowQuotationDateCalendar(false)}
+        />
+      )}
+
+      {showValidityCalendar && (
+        <CustomCalendarnew
+          visible={showValidityCalendar}
+          initialDate={validityDate || new Date()}
+          onSelectDate={handleValidityDateSelected}
+          onClose={() => setShowValidityCalendar(false)}
+          allowFutureDates={true}
+        />
+      )}
 
       {/* Vendor Modal */}
       <AddVendorModal
@@ -127,7 +205,23 @@ const EntryType = ({scrollViewRef}) => {
 };
 
 const styles = StyleSheet.create({
-  // All styles moved to QuotationStyles.js
+  dateInputBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderColor: Colors.border,
+    borderWidth: 1,
+    justifyContent: 'space-between',
+
+  },
+  dateText: {
+    flex: 1,
+    color: '#000',
+    fontSize: 14,
+  },
 });
 
 export default EntryType;

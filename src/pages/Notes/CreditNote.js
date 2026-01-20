@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import {ScrollView, View, StyleSheet, Platform} from 'react-native';
 import Header from '../../components/common/Header';
 import Summary from '../../components/Sales-purchaseInvoice/Summary';
@@ -11,6 +11,8 @@ const CreditNote = ({navigation}) => {
   const scrollViewRef = useRef(null);
   const summaryRef = useRef(null);
   const isKeyboardVisible = useKeyboardVisibility();
+  const [products, setProducts] = useState([]);
+  const [logistics, setLogistics] = useState([]);
 
   const handleSummaryExpand = () => {
     // Auto-scroll to summary when expanded
@@ -40,9 +42,20 @@ const CreditNote = ({navigation}) => {
         ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive">
-        <CreditNoteInfo scrollViewRef={scrollViewRef} />
+        <CreditNoteInfo 
+          scrollViewRef={scrollViewRef} 
+          products={products}
+          setProducts={setProducts}
+          logistics={logistics}
+          setLogistics={setLogistics}
+        />
         <View ref={summaryRef}>
-          <Summary showPaymentDropdown={false} onExpand={handleSummaryExpand} />
+          <Summary 
+            showPaymentDropdown={false} 
+            onExpand={handleSummaryExpand}
+            products={products}
+            logistics={logistics}
+          />
         </View>
         <View style={commonScreenStyles.bottomSpacer} />
       </ScrollView>

@@ -13,7 +13,7 @@ const paymentOptions = ['Payment Received', '15 Days', '30 Days', 'Custom'];
 
 const PaymentDropdown = ({onExpand}) => {
   const [selectedOption, setSelectedOption] = useState('Payment Received');
-  const [dropdownVisible, setDropdownVisible] = useState(true); // Open by default
+  const [dropdownVisible, setDropdownVisible] = useState(false); // Open by default
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customDays, setCustomDays] = useState('');
 
@@ -102,9 +102,18 @@ const PaymentDropdown = ({onExpand}) => {
             onSubmitEditing={confirmCustom}
           />
           <TouchableOpacity
-            style={styles.confirmButton}
+            style={[
+              styles.confirmButton,
+              customDays.trim() && styles.confirmButtonActive,
+            ]}
             onPress={confirmCustom}>
-            <Text style={styles.confirmText}>OK</Text>
+            <Text
+              style={[
+                styles.confirmText,
+                customDays.trim() && styles.confirmTextActive,
+              ]}>
+              OK
+            </Text>
           </TouchableOpacity>
         </View>
       )}
@@ -168,7 +177,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingVertical: 12,
     fontSize: 16,
     color: '#333',
   },
@@ -176,12 +185,18 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     backgroundColor: '#f1f1f1',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 8,
+  },
+  confirmButtonActive: {
+    backgroundColor: Colors.primary,
   },
   confirmText: {
     color: '#555',
     fontSize: 16,
+  },
+  confirmTextActive: {
+    color: '#fff',
   },
 });
 

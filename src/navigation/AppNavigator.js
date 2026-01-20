@@ -107,6 +107,12 @@ import SalesInvoiceScreen from '../pages/Invoice/SalesInvoice';
 import Dummy from '../pages/Vouchers-notes-orders-display/Dummy';
 import GSTScreen from '../components/reports/Compliance/components/GST';
 import TallyDekhoWebView from '../components/common/Webview';
+import OpenRegister from '../pages/OpenRegister';
+import StockTransferScreen from '../pages/Stocks/StockTransferScreen';
+import AddItemScreen from '../pages/Stocks/AddItemScreen';
+import AddWarehouseScreen from '../pages/Stocks/AddWarehouseScreen';
+import StockAdjustmentScreen from '../pages/Stocks/StockAdjustmentScreen';
+import AddLedgerScreen from '../pages/Ledgers/AddLedgerScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -204,9 +210,19 @@ export default function AppNavigator({initialRoute}) {
         component={MovementAnalyticsScreen}
       />
 
+      {/* ===== STOCK MANAGEMENT SCREENS ===== */}
+      <Stack.Screen name="stockTransfer" component={StockTransferScreen} />
+      <Stack.Screen name="quickStockAccess" component={StockAdjustmentScreen} />
+      <Stack.Screen name="addItem" component={AddItemScreen} />
+      <Stack.Screen name="addWarehouse" component={AddWarehouseScreen} />
+
+      {/* ===== LEDGER MANAGEMENT ===== */}
+      <Stack.Screen name="addLedger" component={AddLedgerScreen} />
+
       {/* ===== REPORTS & ANALYTICS ===== */}
       <Stack.Screen name="Compliance" component={Compliance} />
       <Stack.Screen name="otherTaxes" component={OtherTaxes} />
+       <Stack.Screen name="openRegister" component={OpenRegister} />
       <Stack.Screen name="gst" component={GSTScreen} />
       <Stack.Screen name="UnmatchedList" component={UnmatchedList} />
       <Stack.Screen name="financial" component={Financial} />

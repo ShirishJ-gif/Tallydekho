@@ -1,4 +1,4 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -8,7 +8,10 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Modal,
+  TouchableWithoutFeedback,
 } from 'react-native';
+import {Calendar} from 'react-native-calendars';
 import Feather from 'react-native-vector-icons/Feather';
 import StockManagementFilters from './StockManagementFilters';
 import {getCategoryOptions} from './FilterUtils';
@@ -230,24 +233,10 @@ const FilterContent = ({
               // Handle date range type
               if (customFilter.type === 'dateRange') {
                 return (
-                  <View style={styles.specialFilterContainer}>
-                    <Text style={styles.filterSectionTitle}>From Date</Text>
-                    <TextInput
-                      style={styles.textInput}
-                      placeholder="From Date"
-                      placeholderTextColor="#64748B"
-                      value={customFilter.value?.startDate || ''}
-                      onChangeText={(text) => customFilter.onChange({...customFilter.value, startDate: text})}
-                    />
-                    <Text style={styles.filterSectionTitle}>To Date</Text>
-                    <TextInput
-                      style={styles.textInput}
-                      placeholder="To Date"
-                      placeholderTextColor="#64748B"
-                      value={customFilter.value?.endDate || ''}
-                      onChangeText={(text) => customFilter.onChange({...customFilter.value, endDate: text})}
-                    />
-                  </View>
+                  <DateRangePicker
+                    value={customFilter.value}
+                    onChange={customFilter.onChange}
+                  />
                 );
               }
               
@@ -267,6 +256,70 @@ const FilterContent = ({
                         autoCorrect={false}
                       />
                     </View>
+                    {/* Show dropdown options if available */}
+                    {customFilter.options && customFilter.options.length > 0 && (
+                      <View style={styles.dropdownList}>
+                        {customFilter.options.map(option => (
+                          <TouchableOpacity
+                            key={option.key}
+                            style={styles.dropdownItem}
+                            onPress={() => customFilter.onSelect?.(option.key)}>
+                            <Text style={styles.dropdownItemText}>{option.label}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+                );
+              }
+              
+              // Handle radio type (single select)
+              if (customFilter.type === 'radio') {
+                return (
+                  <View style={styles.specialFilterContainer}>
+                    {customFilter.options?.map(option => {
+                      const isSelected = customFilter.selected === option.key;
+                      return (
+                        <View key={option.key}>
+                          {renderRadio(
+                            option.label,
+                            isSelected,
+                            () => customFilter.onSelect?.(option.key)
+                          )}
+                        </View>
+                      );
+                    })}
+                  </View>
+                );
+              }
+              
+              // Handle checkbox type (for boolean/switch-like filters)
+              if (customFilter.type === 'checkbox') {
+                return (
+                  <View style={styles.specialFilterContainer}>
+                    {customFilter.options?.map(option => {
+                      const isChecked = customFilter.selected?.includes(option.key) || false;
+                      return (
+                        <TouchableOpacity
+                          key={option.key}
+                          style={styles.filterOption}
+                          onPress={() => {
+                            if (isChecked) {
+                              customFilter.onDeselect?.(option.key);
+                            } else {
+                              customFilter.onSelect?.(option.key);
+                            }
+                          }}
+                          activeOpacity={0.7}>
+                          <View style={[styles.optionCheckbox, isChecked && styles.optionCheckboxChecked]}>
+                            {isChecked && <Feather name="check" size={14} color="#FFF" />}
+                          </View>
+                          <Text style={[styles.optionLabel, isChecked && styles.optionLabelChecked]}>
+                            {option.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
                   </View>
                 );
               }
@@ -467,7 +520,243 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     marginLeft: 8,
   },
+  dropdownList: {
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 8,
+    maxHeight: 200,
+  },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  dropdownItemText: {
+    fontSize: 15,
+    color: '#1A1A1A',
+  },
+  dateInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F0F2F9',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    marginBottom: 8,
+  },
+  dateInputText: {
+    flex: 1,
+    fontSize: 14,
+    color: '#1A1A1A',
+  },
+  dateInputPlaceholder: {
+    flex: 1,
+    fontSize: 14,
+    color: '#64748B',
+  },
+  calendarIcon: {
+    marginRight: 8,
+  },
+  calendarModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  calendarModalContainer: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 16,
+    width: '90%',
+    maxWidth: 400,
+  },
+  calendarModalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 16,
+    gap: 12,
+  },
+  calendarModalButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  calendarModalButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  calendarCloseButton: {
+    backgroundColor: '#F0F2F9',
+  },
+  calendarCloseButtonText: {
+    color: '#1A1A1A',
+  },
+  calendarOkButton: {
+    backgroundColor: '#16C47F',
+  },
+  calendarOkButtonText: {
+    color: '#FFFFFF',
+  },
 });
+
+// Date Range Picker Component
+const DateRangePicker = ({value, onChange}) => {
+  const [showFromCalendar, setShowFromCalendar] = useState(false);
+  const [showToCalendar, setShowToCalendar] = useState(false);
+  const [tempFromDate, setTempFromDate] = useState(value?.startDate || '');
+  const [tempToDate, setTempToDate] = useState(value?.endDate || '');
+
+  // Sync with external value changes
+  useEffect(() => {
+    setTempFromDate(value?.startDate || '');
+    setTempToDate(value?.endDate || '');
+  }, [value]);
+
+  const formatDate = (dateStr) => {
+    if (!dateStr) return '';
+    // Convert YYYY-MM-DD to DD/MM/YYYY
+    const [year, month, day] = dateStr.split('-');
+    return `${day}/${month}/${year}`;
+  };
+
+  const handleFromDateSelect = (day) => {
+    const selectedDate = day.dateString;
+    setTempFromDate(selectedDate);
+    setShowFromCalendar(false);
+    onChange({
+      ...value,
+      startDate: selectedDate,
+      endDate: value?.endDate || '',
+    });
+  };
+
+  const handleToDateSelect = (day) => {
+    const selectedDate = day.dateString;
+    setTempToDate(selectedDate);
+    setShowToCalendar(false);
+    onChange({
+      ...value,
+      startDate: value?.startDate || '',
+      endDate: selectedDate,
+    });
+  };
+
+  const getMarkedDates = (selectedDate) => {
+    if (!selectedDate) return {};
+    return {
+      [selectedDate]: {
+        selected: true,
+        selectedColor: '#16C47F',
+      },
+    };
+  };
+
+  return (
+    <View style={styles.specialFilterContainer}>
+      <Text style={styles.filterSectionTitle}>From Date</Text>
+      <TouchableOpacity
+        style={styles.dateInputContainer}
+        onPress={() => setShowFromCalendar(true)}
+        activeOpacity={0.7}>
+        <Feather name="calendar" size={18} color="#64748B" style={styles.calendarIcon} />
+        {tempFromDate ? (
+          <Text style={styles.dateInputText}>{formatDate(tempFromDate)}</Text>
+        ) : (
+          <Text style={styles.dateInputPlaceholder}>Select From Date</Text>
+        )}
+      </TouchableOpacity>
+
+      <Text style={styles.filterSectionTitle}>To Date</Text>
+      <TouchableOpacity
+        style={styles.dateInputContainer}
+        onPress={() => setShowToCalendar(true)}
+        activeOpacity={0.7}>
+        <Feather name="calendar" size={18} color="#64748B" style={styles.calendarIcon} />
+        {tempToDate ? (
+          <Text style={styles.dateInputText}>{formatDate(tempToDate)}</Text>
+        ) : (
+          <Text style={styles.dateInputPlaceholder}>Select To Date</Text>
+        )}
+      </TouchableOpacity>
+
+      {/* From Date Calendar Modal */}
+      <Modal
+        transparent
+        visible={showFromCalendar}
+        animationType="fade"
+        onRequestClose={() => setShowFromCalendar(false)}>
+        <TouchableWithoutFeedback onPress={() => setShowFromCalendar(false)}>
+          <View style={styles.calendarModalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.calendarModalContainer}>
+                <Calendar
+                  onDayPress={handleFromDateSelect}
+                  markedDates={getMarkedDates(tempFromDate)}
+                  maxDate={new Date().toISOString().split('T')[0]}
+                  theme={{
+                    todayTextColor: '#16C47F',
+                    selectedDayBackgroundColor: '#16C47F',
+                    arrowColor: '#16C47F',
+                  }}
+                />
+                <View style={styles.calendarModalButtons}>
+                  <TouchableOpacity
+                    style={[styles.calendarModalButton, styles.calendarCloseButton]}
+                    onPress={() => setShowFromCalendar(false)}>
+                    <Text style={[styles.calendarModalButtonText, styles.calendarCloseButtonText]}>
+                      Close
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+
+      {/* To Date Calendar Modal */}
+      <Modal
+        transparent
+        visible={showToCalendar}
+        animationType="fade"
+        onRequestClose={() => setShowToCalendar(false)}>
+        <TouchableWithoutFeedback onPress={() => setShowToCalendar(false)}>
+          <View style={styles.calendarModalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.calendarModalContainer}>
+                <Calendar
+                  onDayPress={handleToDateSelect}
+                  markedDates={getMarkedDates(tempToDate)}
+                  maxDate={new Date().toISOString().split('T')[0]}
+                  minDate={tempFromDate || undefined}
+                  theme={{
+                    todayTextColor: '#16C47F',
+                    selectedDayBackgroundColor: '#16C47F',
+                    arrowColor: '#16C47F',
+                  }}
+                />
+                <View style={styles.calendarModalButtons}>
+                  <TouchableOpacity
+                    style={[styles.calendarModalButton, styles.calendarCloseButton]}
+                    onPress={() => setShowToCalendar(false)}>
+                    <Text style={[styles.calendarModalButtonText, styles.calendarCloseButtonText]}>
+                      Close
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+    </View>
+  );
+};
 
 export default FilterContent;
 
