@@ -85,15 +85,6 @@ const Ledger = ({navigation, route}) => {
           if (selected) setTempNature(selected);
         },
       },
-      hideZero: {
-        label: 'Hide Zero',
-        type: 'checkbox',
-        options: [{key: 'hideZero', label: 'Hide Zero Balance'}],
-        selected: tempHideZero ? ['hideZero'] : [],
-        onSelect: () => setTempHideZero(true),
-        onDeselect: () => setTempHideZero(false),
-        onDeselectAll: () => setTempHideZero(false),
-      },
       group: {
         label: 'Group',
         type: 'textInput',

@@ -18,28 +18,32 @@ import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
 import {useInputNavigation} from './Components/inputNavigation';
+import {useAuth} from '../../../../hooks/useAuth';
+import apiService from '../../../../services/api/apiService';
+import {Logger} from '../../../../services/utils/logger';
 
 const EditStockModal = ({visible, onClose, product, onSave}) => {
+  const {selectedGuid} = useAuth();
   const [adjustmentQuantity, setAdjustmentQuantity] = useState('0');
   const [adjustmentReason, setAdjustmentReason] = useState('Damage');
   const [referenceNote, setReferenceNote] = useState('-');
   const [showReasonDropdown, setShowReasonDropdown] = useState(false);
-  const [warehouse, setWarehouse] = useState('Deltamas Logistics Center');
+  const [warehouse, setWarehouse] = useState(null);
+  const [showWarehouseDropdown, setShowWarehouseDropdown] = useState(false);
   const [binRack, setBinRack] = useState('');
   const [batchSerial, setBatchSerial] = useState('');
   const [currentQuantity, setCurrentQuantity] = useState('0');
   const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
+  const [errors, setErrors] = useState({});
 
   // Keyboard and scroll management
   const isKeyboardVisible = useKeyboardVisibility();
   const scrollViewRef = useRef(null);
 
-  // Field names in order (text inputs only)
+  // Field names in order (text inputs only, dropdowns excluded)
   const fieldNames = [
-    'warehouse',
     'binRack',
     'batchSerial',
-    'currentQuantity',
     'adjustmentQuantity',
     'referenceNote',
   ];
@@ -62,51 +66,117 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
     'Count Correction',
   ];
 
+  // Warehouse data from API
+  const [warehouses, setWarehouses] = useState([]);
+  const [loadingWarehouses, setLoadingWarehouses] = useState(false);
+
+  // Fetch warehouses from API
+  useEffect(() => {
+    const fetchWarehouses = async () => {
+      if (!selectedGuid) {
+        setWarehouses([]);
+        return;
+      }
+
+      try {
+        setLoadingWarehouses(true);
+        const res = await apiService.fetchStockFilters(selectedGuid);
+        const payload = res?.data || res;
+        const list =
+          payload?.warehouses ||
+          payload?.data?.warehouses ||
+          payload?.warehousesList ||
+          [];
+        if (Array.isArray(list)) {
+          setWarehouses(list);
+          // Set default warehouse if not already set
+          if (list.length > 0 && !warehouse) {
+            setWarehouse(list[0]);
+          }
+        } else {
+          setWarehouses([]);
+        }
+      } catch (error) {
+        Logger.error('Failed to fetch warehouses', error);
+        setWarehouses([]);
+      } finally {
+        setLoadingWarehouses(false);
+      }
+    };
+
+    if (visible) {
+      fetchWarehouses();
+    }
+  }, [selectedGuid, visible]);
+
   useEffect(() => {
     if (product) {
-      const qty = product.quantity
-        ? product.quantity.replace(' items', '')
-        : '0';
+      console.log('EditStockModal - Product data:', product);
+      console.log('EditStockModal - currentQuantity:', product.currentQuantity);
+      console.log('EditStockModal - warehouse:', product.warehouse);
+      
+      // Use currentQuantity from API data
+      const qty = product.currentQuantity ? String(product.currentQuantity) : '0';
       setCurrentQuantity(qty);
+      
+      // Populate warehouse if available - match by name
+      if (product.warehouse && warehouses.length > 0) {
+        const matchedWarehouse = warehouses.find(
+          w => (w.name || w.displayName) === product.warehouse
+        );
+        if (matchedWarehouse) {
+          setWarehouse(matchedWarehouse);
+        }
+      }
+      
+      // Populate bin/rack if available
+      if (product.binRack) {
+        setBinRack(product.binRack);
+      }
+      
+      // Populate batch/serial if available
+      if (product.batchSerial) {
+        setBatchSerial(product.batchSerial);
+      }
     }
-  }, [product]);
-
-  const incrementQuantity = () => {
-    const currentValue = parseInt(adjustmentQuantity) || 0;
-    setAdjustmentQuantity(String(currentValue + 1));
-  };
-
-  const decrementQuantity = () => {
-    const currentValue = parseInt(adjustmentQuantity) || 0;
-    if (currentValue > 0) {
-      setAdjustmentQuantity(String(currentValue - 1));
-    }
-  };
+  }, [product, warehouses]);
 
   const handleQuantityInputChange = text => {
     // Allow negative numbers for stock reductions
     const numericValue = text.replace(/[^0-9-]/g, '');
-    if (numericValue === '' || numericValue === '-') {
-      setAdjustmentQuantity(numericValue);
-    } else {
-      const parsedValue = parseInt(numericValue);
-      if (!isNaN(parsedValue)) {
-        setAdjustmentQuantity(numericValue);
-      }
+    setAdjustmentQuantity(numericValue);
+    // Clear error when user types
+    if (errors.adjustmentQuantity) {
+      setErrors({...errors, adjustmentQuantity: ''});
     }
   };
 
+  const validateForm = () => {
+    const newErrors = {};
+    
+    if (!adjustmentQuantity || adjustmentQuantity === '' || adjustmentQuantity === '-') {
+      newErrors.adjustmentQuantity = 'Adjustment quantity is required';
+    } else {
+      const quantity = parseInt(adjustmentQuantity);
+      if (isNaN(quantity)) {
+        newErrors.adjustmentQuantity = 'Please enter a valid number';
+      }
+    }
+
+    if (!adjustmentReason) {
+      newErrors.adjustmentReason = 'Adjustment reason is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSave = async () => {
-    if (adjustmentQuantity === '' || adjustmentQuantity === '-') {
-      Alert.alert('Error', 'Please enter a valid adjustment quantity');
+    if (!validateForm()) {
       return;
     }
 
     const quantity = parseInt(adjustmentQuantity);
-    if (isNaN(quantity)) {
-      Alert.alert('Error', 'Please enter a valid adjustment quantity');
-      return;
-    }
 
     setSaveState('saving');
 
@@ -138,6 +208,7 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
         setBatchSerial('');
         setCurrentQuantity('0');
         setShowReasonDropdown(false);
+        setErrors({});
         
         // Clear all input refs
         clearInputRefs();
@@ -156,11 +227,13 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
       setAdjustmentQuantity('0');
       setAdjustmentReason('Damage');
       setReferenceNote('-');
-      setWarehouse('Deltamas Logistics Center');
+      setWarehouse(warehouses.length > 0 ? warehouses[0] : null);
       setBinRack('');
       setBatchSerial('');
       setCurrentQuantity('0');
       setSaveState('save');
+      setShowWarehouseDropdown(false);
+      setErrors({});
       onClose();
     }
   }, [onClose, saveState]);
@@ -195,10 +268,10 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
-        nestedScrollEnabled={true}
-        scrollEnabled={!showReasonDropdown}
-        bounces={true}
-        scrollEventThrottle={32}>
+          nestedScrollEnabled={true}
+          scrollEnabled={!showReasonDropdown && !showWarehouseDropdown}
+          bounces={true}
+          scrollEventThrottle={32}>
             {/* Product Information */}
             {product && (
               <View style={ModalStyles.itemCard}>
@@ -222,7 +295,7 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                     {product.statusIcon || '•'} {product.status || 'Low stock'}
                   </Text>
                   <Text style={ModalStyles.stockQty}>
-                    {product.quantity || '0 items'}
+                    {product.currentQuantity || '0'} {product.unit || 'Nos'}
                   </Text>
                 </View>
               </View>
@@ -230,23 +303,55 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
 
             {/* Warehouse Information */}
             <View style={ModalStyles.section}>
-              <View 
-                style={ModalStyles.inputGroup}
-                ref={getContainerRef(0)}
-                onLayout={e => handleContainerLayout(0, e)}>
+              <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>Warehouse</Text>
-                <TextInput
-                  ref={getInputRef(0)}
-                  style={ModalStyles.textInput}
-                  value={warehouse}
-                  onChangeText={setWarehouse}
-                  placeholder="Enter warehouse name"
-                  placeholderTextColor="#8F939E"
-                  returnKeyType="next"
-                  blurOnSubmit={false}
-                  onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
-                  onFocus={() => handleInputFocus(0)}
-                />
+                <TouchableOpacity
+                  style={ModalStyles.dropdownField}
+                  onPress={() => setShowWarehouseDropdown(!showWarehouseDropdown)}
+                  activeOpacity={0.7}>
+                  <Text style={[
+                    ModalStyles.dropdownText,
+                    !warehouse && ModalStyles.placeholderText
+                  ]}>
+                    {warehouse?.name || warehouse?.displayName || 'Select warehouse'}
+                  </Text>
+                  <Feather
+                    name={showWarehouseDropdown ? 'chevron-up' : 'chevron-down'}
+                    size={16}
+                    color="#666"
+                  />
+                </TouchableOpacity>
+
+                {showWarehouseDropdown && (
+                  <View style={ModalStyles.dropdownList}>
+                    {loadingWarehouses ? (
+                      <View style={styles.loadingContainer}>
+                        <ActivityIndicator size="small" color="#16C47F" />
+                      </View>
+                    ) : warehouses.length > 0 ? (
+                      warehouses.map((wh, index) => (
+                        <TouchableOpacity
+                          key={wh.guid || wh.id || index}
+                          style={[
+                            ModalStyles.dropdownItem,
+                            index === warehouses.length - 1 && ModalStyles.lastDropdownOption,
+                          ]}
+                          onPress={() => {
+                            setWarehouse(wh);
+                            setShowWarehouseDropdown(false);
+                          }}>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {wh.name || wh.displayName || 'Unnamed Warehouse'}
+                          </Text>
+                        </TouchableOpacity>
+                      ))
+                    ) : (
+                      <View style={styles.emptyContainer}>
+                        <Text style={styles.emptyText}>No warehouses found</Text>
+                      </View>
+                    )}
+                  </View>
+                )}
               </View>
             </View>
 
@@ -303,16 +408,11 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                 <Text style={ModalStyles.inputLabel}>Current On-hand Qty</Text>
                 <TextInput
                   ref={getInputRef(3)}
-                  style={ModalStyles.textInput}
+                  style={[ModalStyles.textInput, styles.readOnlyInput]}
                   value={currentQuantity}
-                  onChangeText={setCurrentQuantity}
-                  placeholder="Enter current quantity"
+                  placeholder="Current quantity"
                   placeholderTextColor="#8F939E"
-                  keyboardType={getKeyboardType('numeric')}
-                  returnKeyType="next"
-                  blurOnSubmit={false}
-                  onSubmitEditing={() => handleSubmitEditing(3, 4, 'next')}
-                  onFocus={() => handleInputFocus(3)}
+                  editable={false}
                 />
               </View>
             </View>
@@ -321,55 +421,49 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
             <View style={ModalStyles.section}>
               {/* Adjustment Quantity and Reason in same row */}
               <View style={ModalStyles.rowGroup}>
-                <View style={ModalStyles.halfInputGroup}>
+                <View 
+                  style={ModalStyles.halfInputGroup}
+                  ref={getContainerRef(2)}
+                  onLayout={e => handleContainerLayout(2, e)}>
                   <Text style={ModalStyles.inputLabel}>
-                    Adjustment Quantity (required)
-                    {/* <Text style={ModalStyles.required}>(required)</Text> */}
+                    Adjustment Quantity <Text style={styles.required}>*</Text>
                   </Text>
-                  <View style={ModalStyles.quantityContainer}>
-                    <TouchableOpacity
-                      style={ModalStyles.quantityButton}
-                      onPress={decrementQuantity}
-                      activeOpacity={0.7}>
-                      <Feather name="minus" size={20} color="#666" />
-                    </TouchableOpacity>
-
-                    <View 
-                      style={ModalStyles.quantityInputContainer}
-                      ref={getContainerRef(4)}
-                      onLayout={e => handleContainerLayout(4, e)}>
-                      <TextInput
-                        ref={getInputRef(4)}
-                        style={ModalStyles.quantityInput}
-                        keyboardType={getKeyboardType('numeric')}
-                        value={adjustmentQuantity}
-                        onChangeText={handleQuantityInputChange}
-                        placeholder="0"
-                        placeholderTextColor="#8F939E"
-                        returnKeyType="next"
-                        blurOnSubmit={false}
-                        onSubmitEditing={() => handleSubmitEditing(4, 5, 'next')}
-                        onFocus={() => handleInputFocus(4)}
-                      />
-                    </View>
-
-                    <TouchableOpacity
-                      style={ModalStyles.quantityButton}
-                      onPress={incrementQuantity}
-                      activeOpacity={0.7}>
-                      <Feather name="plus" size={20} color="#666" />
-                    </TouchableOpacity>
-                  </View>
+                  <TextInput
+                    ref={getInputRef(2)}
+                    style={[
+                      ModalStyles.textInput,
+                      errors.adjustmentQuantity && styles.inputError
+                    ]}
+                    keyboardType={getKeyboardType('numeric')}
+                    value={adjustmentQuantity}
+                    onChangeText={handleQuantityInputChange}
+                    placeholder="Enter quantity"
+                    placeholderTextColor="#8F939E"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                    onFocus={() => handleInputFocus(2)}
+                  />
+                  {errors.adjustmentQuantity && (
+                    <Text style={styles.errorText}>{errors.adjustmentQuantity}</Text>
+                  )}
                 </View>
 
                 <View style={ModalStyles.halfInputGroup}>
                   <Text style={ModalStyles.inputLabel}>
-                    Adjustment Reason (required)
-                    {/* <Text style={ModalStyles.required}>(required)</Text> */}
+                    Adjustment Reason <Text style={styles.required}>*</Text>
                   </Text>
                   <TouchableOpacity
-                    style={ModalStyles.dropdownField}
-                    onPress={() => setShowReasonDropdown(!showReasonDropdown)}
+                    style={[
+                      ModalStyles.dropdownField,
+                      errors.adjustmentReason && styles.inputError
+                    ]}
+                    onPress={() => {
+                      setShowReasonDropdown(!showReasonDropdown);
+                      if (errors.adjustmentReason) {
+                        setErrors({...errors, adjustmentReason: ''});
+                      }
+                    }}
                     activeOpacity={0.7}>
                     <Text style={ModalStyles.dropdownText}>
                       {adjustmentReason}
@@ -380,6 +474,9 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                       color="#666"
                     />
                   </TouchableOpacity>
+                  {errors.adjustmentReason && (
+                    <Text style={styles.errorText}>{errors.adjustmentReason}</Text>
+                  )}
 
                   {showReasonDropdown && (
                     <View style={ModalStyles.dropdownList}>
@@ -393,6 +490,9 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                           onPress={() => {
                             setAdjustmentReason(reason);
                             setShowReasonDropdown(false);
+                            if (errors.adjustmentReason) {
+                              setErrors({...errors, adjustmentReason: ''});
+                            }
                           }}>
                           <Text style={ModalStyles.dropdownItemText}>
                             {reason}
@@ -408,11 +508,11 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
             {/* Reference/Note */}
             <View 
               style={ModalStyles.section}
-              ref={getContainerRef(5)}
-              onLayout={e => handleContainerLayout(5, e)}>
+              ref={getContainerRef(3)}
+              onLayout={e => handleContainerLayout(3, e)}>
               <Text style={ModalStyles.inputLabel}>Reference / Note</Text>
               <TextInput
-                ref={getInputRef(5)}
+                ref={getInputRef(3)}
                 style={[ModalStyles.textInput, ModalStyles.narrationInput]}
                 value={referenceNote}
                 onChangeText={setReferenceNote}
@@ -422,8 +522,8 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
                 numberOfLines={2}
                 returnKeyType="done"
                 blurOnSubmit={true}
-                onSubmitEditing={() => handleSubmitEditing(5, null, 'done')}
-                onFocus={() => handleInputFocus(5)}
+                onSubmitEditing={() => handleSubmitEditing(3, null, 'done')}
+                onFocus={() => handleInputFocus(3)}
               />
             </View>
       </ScrollView>
@@ -458,6 +558,36 @@ const EditStockModal = ({visible, onClose, product, onSave}) => {
 };
 
 const styles = StyleSheet.create({
+  required: {
+    color: '#EF4444',
+    fontWeight: '400',
+  },
+  readOnlyInput: {
+    backgroundColor: '#F9FAFB',
+    color: '#6B7280',
+  },
+  inputError: {
+    borderColor: '#EF4444',
+    borderWidth: 1.5,
+  },
+  errorText: {
+    fontSize: 12,
+    color: '#EF4444',
+    marginTop: 4,
+  },
+  loadingContainer: {
+    padding: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyContainer: {
+    padding: 14,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#666',
+  },
   buttonContainer: {
     flexDirection: 'column',
     gap: 8,
@@ -472,10 +602,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   savingButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   savedButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   saveButtonText: {
     color: Colors.white,

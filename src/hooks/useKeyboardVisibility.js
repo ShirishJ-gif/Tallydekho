@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import {Keyboard} from 'react-native';
+import {Keyboard, Platform} from 'react-native';
 
 /**
  * Custom hook to track keyboard visibility state
@@ -9,22 +9,27 @@ const useKeyboardVisibility = () => {
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
+    // Use keyboardWillShow/Hide on iOS to sync with animation start
+    // Use keyboardDidShow/Hide on Android for immediate response
+    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+
+    const keyboardShowListener = Keyboard.addListener(
+      showEvent,
       () => {
         setIsKeyboardVisible(true);
       },
     );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
+    const keyboardHideListener = Keyboard.addListener(
+      hideEvent,
       () => {
         setIsKeyboardVisible(false);
       },
     );
 
     return () => {
-      keyboardDidHideListener?.remove();
-      keyboardDidShowListener?.remove();
+      keyboardHideListener?.remove();
+      keyboardShowListener?.remove();
     };
   }, []);
 

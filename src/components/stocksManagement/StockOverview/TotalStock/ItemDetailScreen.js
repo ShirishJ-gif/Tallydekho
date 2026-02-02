@@ -16,6 +16,7 @@ import WarehouseAvailabilityModal from './WarehouseAvailabilityModal';
 import apiService from '../../../../services/api/apiService';
 import {Logger} from '../../../../services/utils/logger';
 import {useAuth} from '../../../../hooks/useAuth';
+import { Icons } from '../../../../utils/Icons';
 
 const ItemDetailScreen = () => {
   const navigation = useNavigation();
@@ -184,7 +185,8 @@ const ItemDetailScreen = () => {
           <View style={styles.card}>
             <View style={styles.itemHeader}>
               <View style={styles.itemIcon}>
-                <Feather name="box" size={20} color="#16C47F" />
+                {/* <Feather name="box" size={20} color="#16C47F" /> */}
+                <Icons.Box height={28} width={28}/>
               </View>
             </View>
 
@@ -414,7 +416,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: '#FFF',
     borderWidth: 1,
-    borderColor: '#16C47F',
+    borderColor: '#07624C',
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',

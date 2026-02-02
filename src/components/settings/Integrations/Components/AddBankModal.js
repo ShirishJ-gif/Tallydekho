@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect, useRef} from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,40 +8,69 @@ import {
   ScrollView,
   Keyboard,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
+import { useInputNavigation } from '../../../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
-const AddBankModal = ({visible, onClose, onSave}) => {
+const AddBankModal = ({ visible, onClose, onSave }) => {
   const [accountNumber, setAccountNumber] = useState('');
   const [ifsc, setIfsc] = useState('');
-  const [bankName, setBankName] = useState('Evergreen National');
-  const [branch, setBranch] = useState('Weston');
+  const [bankName, setBankName] = useState('');
+  const [branch, setBranch] = useState('');
   const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
   const [errors, setErrors] = useState({});
 
   // Keyboard state
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const scrollViewRef = useRef(null);
 
-  // Refs for input navigation
-  const accountNumberRef = useRef(null);
-  const ifscRef = useRef(null);
-  const bankNameRef = useRef(null);
-  const branchRef = useRef(null);
+  // Input navigation setup
+  const fieldNames = ['accountNumber', 'ifsc', 'bankName', 'branch'];
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
+
+  // Keyboard event listeners
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setIsKeyboardVisible(true);
+      },
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setIsKeyboardVisible(false);
+      },
+    );
+
+    return () => {
+      keyboardDidHideListener?.remove();
+      keyboardDidShowListener?.remove();
+    };
+  }, []);
 
   // Generate different gradient colors for new bank accounts
   const generateGradientColors = () => {
     const colorSchemes = [
-      {colors: ['#3B82F6', '#1D4ED8'], label: '#DBEAFE'}, // Blue
-      {colors: ['#8B5CF6', '#7C3AED'], label: '#EDE9FE'}, // Purple
-      {colors: ['#EC4899', '#BE185D'], label: '#FCE7F3'}, // Pink
-      {colors: ['#F59E0B', '#D97706'], label: '#FEF3C7'}, // Amber
-      {colors: ['#10B981', '#059669'], label: '#D1FAE5'}, // Green
-      {colors: ['#06B6D4', '#0891B2'], label: '#CFFAFE'}, // Cyan
-      {colors: ['#F97316', '#EA580C'], label: '#FED7AA'}, // Orange
-      {colors: ['#84CC16', '#65A30D'], label: '#F7FEE7'}, // Lime
+      { colors: ['#3B82F6', '#1D4ED8'], label: '#DBEAFE' }, // Blue
+      { colors: ['#8B5CF6', '#7C3AED'], label: '#EDE9FE' }, // Purple
+      { colors: ['#EC4899', '#BE185D'], label: '#FCE7F3' }, // Pink
+      { colors: ['#F59E0B', '#D97706'], label: '#FEF3C7' }, // Amber
+      { colors: ['#10B981', '#059669'], label: '#D1FAE5' }, // Green
+      { colors: ['#06B6D4', '#0891B2'], label: '#CFFAFE' }, // Cyan
+      { colors: ['#F97316', '#EA580C'], label: '#FED7AA' }, // Orange
+      { colors: ['#84CC16', '#65A30D'], label: '#F7FEE7' }, // Lime
     ];
 
     // Pick a random color scheme
@@ -49,37 +78,6 @@ const AddBankModal = ({visible, onClose, onSave}) => {
     return colorSchemes[randomIndex];
   };
 
-  // Keyboard event listeners
-  useEffect(() => {
-    let hideTimeout;
-    
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        if (hideTimeout) {
-          clearTimeout(hideTimeout);
-        }
-        setIsKeyboardVisible(true);
-      },
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        // Add small delay to prevent flicker when keyboard dismisses
-        hideTimeout = setTimeout(() => {
-          setIsKeyboardVisible(false);
-        }, 100);
-      },
-    );
-
-    return () => {
-      if (hideTimeout) {
-        clearTimeout(hideTimeout);
-      }
-      keyboardDidShowListener?.remove();
-      keyboardDidHideListener?.remove();
-    };
-  }, []);
 
   const validateForm = () => {
     // Temporarily removed validations for testing
@@ -124,8 +122,8 @@ const AddBankModal = ({visible, onClose, onSave}) => {
         // Reset form
         setAccountNumber('');
         setIfsc('');
-        setBankName('Evergreen National');
-        setBranch('Weston');
+        setBankName('');
+        setBranch('');
       }, 3000);
     }, 2000);
   };
@@ -136,8 +134,8 @@ const AddBankModal = ({visible, onClose, onSave}) => {
       // Reset form
       setAccountNumber('');
       setIfsc('');
-      setBankName('Evergreen National');
-      setBranch('Weston');
+      setBankName('');
+      setBranch('');
       setSaveState('save');
     }
   }, [onClose, saveState]);
@@ -147,124 +145,130 @@ const AddBankModal = ({visible, onClose, onSave}) => {
       visible={visible}
       onClose={handleClose}
       showCloseButton={false}
-      scrollable={true}
+      scrollable={false}
+      maxHeight={isKeyboardVisible ? (Platform.OS === 'ios' ? '94%' : '92%') : '82%'}
       statusBarTranslucent={true}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Add Bank</Text>
-        <TouchableOpacity
-          style={styles.closeButton}
-          onPress={handleClose}
-          disabled={saveState === 'saving'}>
-          <Ionicons name="close" size={24} color="#666" />
-        </TouchableOpacity>
-      </View>
-
-      {/* Input Fields */}
-      <ScrollView
-        style={styles.content}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="always"
-        keyboardDismissMode="interactive"
-        bounces={false}
-        scrollEventThrottle={16}
-        removeClippedSubviews={false}
-        nestedScrollEnabled={true}
-        overScrollMode="never"
-        decelerationRate="normal"
-        snapToAlignment="start">
-        <View style={styles.section}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.inputLabel}>Account Number</Text>
-            <TextInput
-              ref={accountNumberRef}
-              style={[styles.textInput, errors.accountNumber && styles.textInputError]}
-              value={accountNumber}
-              onChangeText={setAccountNumber}
-              placeholder="Enter account number"
-              placeholderTextColor="#8F939E"
-              editable={saveState !== 'saving'}
-              returnKeyType="next"
-              blurOnSubmit={false}
-              onSubmitEditing={() => {
-                ifscRef.current?.focus();
-              }}
-              keyboardType="numeric"
-            />
-            {errors.accountNumber && (
-              <Text style={styles.errorText}>{errors.accountNumber}</Text>
-            )}
-          </View>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+        style={{}}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Add Bank</Text>
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={handleClose}
+            disabled={saveState === 'saving'}>
+            <Ionicons name="close" size={24} color="#666" />
+          </TouchableOpacity>
         </View>
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>IFSC</Text>
-          <TextInput
-            ref={ifscRef}
-            style={[styles.textInput, errors.ifsc && styles.textInputError]}
-            value={ifsc}
-            onChangeText={setIfsc}
-            placeholder="Enter IFSC"
-            placeholderTextColor="#8F939E"
-            editable={saveState !== 'saving'}
-            autoCapitalize="characters"
-            returnKeyType="next"
-            blurOnSubmit={false}
-            onSubmitEditing={() => {
-              bankNameRef.current?.focus();
-            }}
-          />
-          {errors.ifsc && <Text style={styles.errorText}>{errors.ifsc}</Text>}
-        </View>
-
-        <View style={styles.rowContainer}>
-          <View style={[styles.inputGroup, styles.halfWidth]}>
-            <Text style={styles.inputLabel}>Bank Name</Text>
-            <TextInput
-              ref={bankNameRef}
-              style={[styles.textInput, errors.bankName && styles.textInputError]}
-              value={bankName}
-              onChangeText={setBankName}
-              placeholder="Enter bank name"
-              placeholderTextColor="#8F939E"
-              editable={saveState !== 'saving'}
-              returnKeyType="next"
-              blurOnSubmit={false}
-              onSubmitEditing={() => {
-                branchRef.current?.focus();
-              }}
-            />
-            {errors.bankName && <Text style={styles.errorText}>{errors.bankName}</Text>}
+        {/* Input Fields */}
+        <ScrollView
+          ref={scrollViewRef}
+          style={styles.content}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isKeyboardVisible && styles.keyboardPadding,
+            !isKeyboardVisible && styles.normalPadding,
+          ]}
+          showsVerticalScrollIndicator={false}
+          keyboardDismissMode="interactive"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled={true}
+          scrollEnabled={true}
+          bounces={true}>
+          <View
+            ref={getContainerRef(0)}
+            onLayout={e => handleContainerLayout(0, e)}>
+            <View style={styles.inputGroup}>
+              <Text style={styles.inputLabel}>Account Number</Text>
+              <TextInput
+                ref={getInputRef(0)}
+                style={[styles.textInput, errors.accountNumber && styles.textInputError]}
+                value={accountNumber}
+                onChangeText={setAccountNumber}
+                placeholder="Enter account number"
+                placeholderTextColor="#8F939E"
+                editable={saveState !== 'saving'}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(0, 1, 'next')}
+                onFocus={() => handleInputFocus(0)}
+              />
+              {errors.accountNumber && (
+                <Text style={styles.errorText}>{errors.accountNumber}</Text>
+              )}
+            </View>
           </View>
 
-          <View style={[styles.inputGroup, styles.halfWidth]}>
-            <Text style={styles.inputLabel}>Branch</Text>
-            <TextInput
-              ref={branchRef}
-              style={[styles.textInput, errors.branch && styles.textInputError]}
-              value={branch}
-              onChangeText={setBranch}
-              placeholder="Enter branch"
-              placeholderTextColor="#8F939E"
-              editable={saveState !== 'saving'}
-              returnKeyType="done"
-              blurOnSubmit={true}
-              onSubmitEditing={() => {
-                // Use a small delay to prevent flicker
-                setTimeout(() => {
-                  Keyboard.dismiss();
-                }, 50);
-              }}
-            />
-            {errors.branch && <Text style={styles.errorText}>{errors.branch}</Text>}
+          <View
+            ref={getContainerRef(1)}
+            onLayout={e => handleContainerLayout(1, e)}>
+            <View style={styles.inputGroup}>
+              <Text style={styles.inputLabel}>IFSC</Text>
+              <TextInput
+                ref={getInputRef(1)}
+                style={[styles.textInput, errors.ifsc && styles.textInputError]}
+                value={ifsc}
+                onChangeText={setIfsc}
+                placeholder="Enter IFSC"
+                placeholderTextColor="#8F939E"
+                editable={saveState !== 'saving'}
+                autoCapitalize="characters"
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
+                onFocus={() => handleInputFocus(1)}
+              />
+              {errors.ifsc && <Text style={styles.errorText}>{errors.ifsc}</Text>}
+            </View>
           </View>
-        </View>
-      </ScrollView>
 
-      {/* Action Buttons */}
-      {!isKeyboardVisible && (
-        <View style={styles.buttonContainer}>
+          <View
+            style={styles.rowContainer}
+            ref={getContainerRef(2)}
+            onLayout={e => handleContainerLayout(2, e)}>
+            <View style={[styles.inputGroup, styles.halfWidth]}>
+              <Text style={styles.inputLabel}>Bank Name</Text>
+              <TextInput
+                ref={getInputRef(2)}
+                style={[styles.textInput, errors.bankName && styles.textInputError]}
+                value={bankName}
+                onChangeText={setBankName}
+                placeholder="Enter bank name"
+                placeholderTextColor="#8F939E"
+                editable={saveState !== 'saving'}
+                returnKeyType="next"
+                blurOnSubmit={false}
+                onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                onFocus={() => handleInputFocus(2)}
+              />
+              {errors.bankName && <Text style={styles.errorText}>{errors.bankName}</Text>}
+            </View>
+
+            <View style={[styles.inputGroup, styles.halfWidth]}>
+              <Text style={styles.inputLabel}>Branch</Text>
+              <TextInput
+                ref={getInputRef(3)}
+                style={[styles.textInput, errors.branch && styles.textInputError]}
+                value={branch}
+                onChangeText={setBranch}
+                placeholder="Enter branch"
+                placeholderTextColor="#8F939E"
+                editable={saveState !== 'saving'}
+                returnKeyType="done"
+                blurOnSubmit={true}
+                onSubmitEditing={() => handleSubmitEditing(3, null, 'done')}
+                onFocus={() => handleInputFocus(3)}
+              />
+              {errors.branch && <Text style={styles.errorText}>{errors.branch}</Text>}
+            </View>
+          </View>
+          {isKeyboardVisible && <View style={styles.bottomSpacer} />}
+        </ScrollView>
+
+        {/* Action Buttons */}
+        <View style={[styles.buttonContainer, isKeyboardVisible && styles.buttonContainerWithKeyboard]}>
           <TouchableOpacity
             style={[
               styles.saveButton,
@@ -294,7 +298,7 @@ const AddBankModal = ({visible, onClose, onSave}) => {
             <Text style={styles.cancelButtonText}>Cancel</Text>
           </TouchableOpacity>
         </View>
-      )}
+      </KeyboardAvoidingView>
     </CustomAnimatedModal>
   );
 };
@@ -320,10 +324,13 @@ const styles = StyleSheet.create({
     paddingBottom: 2,
   },
   scrollContent: {
-    paddingBottom: 2, // Add padding to the bottom of the ScrollView content
+    paddingBottom: 20,
   },
-  section: {
-    marginBottom: 2,
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 40 : 10,
+  },
+  normalPadding: {
+    paddingBottom: 20,
   },
   inputGroup: {
     marginBottom: 10,
@@ -361,7 +368,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: 'column',
-    gap:8
+    gap: 8
   },
   saveButton: {
     flexDirection: 'row',
@@ -371,12 +378,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#07624C',
     gap: 8,
+    marginBottom: Platform.OS === 'ios' ? 16 : 0,
   },
   savingButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   savedButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   saveButtonText: {
     color: Colors.white,
@@ -395,6 +403,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#374151',
+  },
+  bottomSpacer: {
+    height: Platform.OS === 'ios' ? 40 : 1,
+  },
+  buttonContainerWithKeyboard: {
+    marginBottom: 4,
   },
 });
 

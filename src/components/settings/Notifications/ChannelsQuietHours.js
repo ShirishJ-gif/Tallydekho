@@ -15,13 +15,14 @@ import Colors from '../../../utils/Colors';
 import Header from '../../common/Header';
 import CustomBottomButtons from '../../common/CustomBottomButtons';
 import CustomTimePicker from '../../common/CustomTimePicker';
+import CustomSwitch from '../../common/CustomSwitch';
 import {Checkbox} from '../../Helper/HelperComponents';
 import DatePicker from 'react-native-date-picker';
 import BuyCreditModal from '../AccountAndOrganizations/Components/BuyCreditModal';
 
 const ChannelsQuietHours = () => {
   const navigation = useNavigation();
-  const [saveStatus, setSaveStatus] = useState('save'); // 'save', 'saving', 'saved'
+  const [saveStatus, setSaveStatus] = useState('save');
 
   const [deliveryChannels, setDeliveryChannels] = useState({
     email: false,
@@ -127,15 +128,6 @@ const ChannelsQuietHours = () => {
     closeBuyCreditModal();
   };
 
-  // Custom Switch Component
-  const renderCustomSwitch = (value, onToggle) => (
-    <TouchableOpacity
-      style={[styles.switch, value && styles.switchActive]}
-      onPress={onToggle}>
-      <View style={[styles.switchThumb, value && styles.switchThumbActive]} />
-    </TouchableOpacity>
-  );
-
   return (
     <>
       <Header
@@ -154,30 +146,34 @@ const ChannelsQuietHours = () => {
 
             <View style={styles.channelItem}>
               <Text style={styles.channelLabel}>Email</Text>
-              {renderCustomSwitch(deliveryChannels.email, () =>
-                toggleChannel('email'),
-              )}
+              <CustomSwitch
+                value={deliveryChannels.email}
+                onValueChange={() => toggleChannel('email')}
+              />
             </View>
 
             <View style={styles.channelItem}>
               <Text style={styles.channelLabel}>WhatsApp</Text>
-              {renderCustomSwitch(deliveryChannels.whatsapp, () =>
-                toggleChannel('whatsapp'),
-              )}
+              <CustomSwitch
+                value={deliveryChannels.whatsapp}
+                onValueChange={() => toggleChannel('whatsapp')}
+              />
             </View>
 
             <View style={styles.channelItem}>
               <Text style={styles.channelLabel}>SMS</Text>
-              {renderCustomSwitch(deliveryChannels.sms, () =>
-                toggleChannel('sms'),
-              )}
+              <CustomSwitch
+                value={deliveryChannels.sms}
+                onValueChange={() => toggleChannel('sms')}
+              />
             </View>
 
             <View style={styles.channelItem}>
               <Text style={styles.channelLabel}>Push Notification</Text>
-              {renderCustomSwitch(deliveryChannels.pushNotification, () =>
-                toggleChannel('pushNotification'),
-              )}
+              <CustomSwitch
+                value={deliveryChannels.pushNotification}
+                onValueChange={() => toggleChannel('pushNotification')}
+              />
             </View>
 
             <View style={styles.creditSection}>
@@ -199,7 +195,10 @@ const ChannelsQuietHours = () => {
 
             <View style={styles.quietHoursItem}>
               <Text style={styles.quietHoursLabel}>Do-not-disturb</Text>
-              {renderCustomSwitch(quietHours.doNotDisturb, toggleQuietHours)}
+              <CustomSwitch
+                value={quietHours.doNotDisturb}
+                onValueChange={toggleQuietHours}
+              />
             </View>
 
             <View style={styles.timeSection}>
@@ -341,29 +340,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
-  },
-
-  // Custom Switch styles
-  switch: {
-    width: 44,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#E5E7EB',
-    padding: 2,
-    justifyContent: 'center',
-  },
-  switchActive: {
-    backgroundColor: '#10B981',
-  },
-  switchThumb: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: Colors.white,
-    transform: [{translateX: 0}],
-  },
-  switchThumbActive: {
-    transform: [{translateX: 20}],
   },
 
   // Button styles

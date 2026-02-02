@@ -148,7 +148,7 @@ const SettingsScreen = () => {
           icon: Icons.Security,
           screen: 'DataSecurity',
         },
-        { id: '19', name: 'Support', icon: Icons.Support, screen: 'Support' },
+        { id: '19', name: 'Support', icon: Icons.Support, screen: 'SupportOld' },
       ],
     },
   ];

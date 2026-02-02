@@ -72,7 +72,7 @@ const Receivables = () => {
       name: 'ABC Traders',
       reference: 'RC-1578',
       date: '10 Nov',
-      fullDate: '2025-11-10',
+      fullDate: '10/11/2025',
       amount: '₹54,000',
     },
     {
@@ -80,15 +80,15 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1579',
       date: '12 Dec',
-      fullDate: '2025-12-12',
+      fullDate: '12/12/2025',
       amount: '₹54,000',
     },
     {
       id: 3,
       name: 'ABC Traders',
       reference: 'RC-1580',
-      date: '15 Dec',
-      fullDate: '2025-11-15',
+      date: '15 Nov',
+      fullDate: '15/11/2025',
       amount: '₹54,000',
     },
     {
@@ -96,7 +96,7 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1581',
       date: '18 Dec',
-      fullDate: '2025-12-18',
+      fullDate: '18/12/2025',
       amount: '₹54,000',
     },
     {
@@ -104,7 +104,7 @@ const Receivables = () => {
       name: 'ABC Traders',
       reference: 'RC-1582',
       date: '20 Sep',
-      fullDate: '2025-09-20',
+      fullDate: '20/09/2025',
       amount: '₹54,000',
     },
     {
@@ -112,7 +112,7 @@ const Receivables = () => {
       name: 'XYZ Retail',
       reference: 'RC-1583',
       date: '22 Jul',
-      fullDate: '2025-07-22',
+      fullDate: '22/07/2025',
       amount: '₹54,000',
     },
     {
@@ -120,7 +120,7 @@ const Receivables = () => {
       name: 'DEF Corp',
       reference: 'RC-1584',
       date: '25 Aug',
-      fullDate: '2025-08-25',
+      fullDate: '25/08/2025',
       amount: '₹32,000',
     },
     {
@@ -128,7 +128,7 @@ const Receivables = () => {
       name: 'GHI Ltd',
       reference: 'RC-1585',
       date: '25 Jul',
-      fullDate: '2025-07-25',
+      fullDate: '25/07/2025',
       amount: '₹28,000',
     },
   ];

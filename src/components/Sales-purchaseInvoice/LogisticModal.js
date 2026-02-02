@@ -15,6 +15,7 @@ import Colors from '../../utils/Colors';
 import CustomAnimatedModal from '../common/CustomAnimatedModal';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
+import { Icons } from '../../utils/Icons';
 
 const logisticTypes = ['Courier', 'Transport', 'Freight', 'Custom'];
 const taxOptions = [
@@ -164,12 +165,13 @@ const AddLogisticModal = ({
                     setSelectedLogisticType(item);
                     setShowTypeDropdown(false);
                   }}>
-                  <Icon
+                  {/* <Icon
                     name="cube-outline"
                     size={18}
                     color="#333"
                     style={{ marginRight: 10 }}
-                  />
+                  /> */}
+                  <Icons.Truck height={18} width={18} style={{marginRight:10}}/>
                   <Text style={InvoicesModalStyles.dropdownText}>{item}</Text>
                 </TouchableOpacity>
               ))}
@@ -210,8 +212,6 @@ const AddLogisticModal = ({
               onLayout={e => handleContainerLayout(1, e)}>
               <Text style={InvoicesModalStyles.label}>
                 Tracking Number{' '}
-                {/* <Text style={{ color: 'red' }}>*</Text>  */}
-                (Optional)
               </Text>
               <TextInput
                 ref={getInputRef(1)}
@@ -242,9 +242,6 @@ const AddLogisticModal = ({
             onLayout={e => handleContainerLayout(2, e)}>
             <Text style={InvoicesModalStyles.label}>
               Remarks{' '}
-               {/* <Text style={{ color: 'red' }}>*
-                </Text>  */}
-                (Optional)
             </Text>
             <TextInput
               ref={getInputRef(2)}

@@ -113,6 +113,7 @@ import AddItemScreen from '../pages/Stocks/AddItemScreen';
 import AddWarehouseScreen from '../pages/Stocks/AddWarehouseScreen';
 import StockAdjustmentScreen from '../pages/Stocks/StockAdjustmentScreen';
 import AddLedgerScreen from '../pages/Ledgers/AddLedgerScreen';
+import HelpCenterOld from '../components/settings/ContactAndInformations/HelpcenterOld';
 
 const Stack = createNativeStackNavigator();
 
@@ -241,6 +242,7 @@ export default function AppNavigator({initialRoute}) {
         component={CurrencyNumberFormat}
       />
       <Stack.Screen name="Support" component={HelpCenter} />
+      <Stack.Screen name="SupportOld" component={HelpCenterOld} />
       <Stack.Screen
         name="NotificationChannels"
         component={ChannelsQuietHours}

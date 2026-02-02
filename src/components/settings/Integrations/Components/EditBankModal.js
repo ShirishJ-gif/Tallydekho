@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -10,14 +10,16 @@ import {
   Platform,
   ScrollView,
   ActivityIndicator,
+  KeyboardAvoidingView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Icon from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import LinearGradient from 'react-native-linear-gradient';
 import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
+import { useInputNavigation } from '../../../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
 
-const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete, onDeleteClick}) => {
+const EditBankModal = ({ visible, onClose, bankAccount, onSave, onDelete, onDeleteClick }) => {
   const [formData, setFormData] = useState({
     accountNumber: '',
     ifsc: '',
@@ -26,6 +28,17 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete, onDelet
   });
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const [saveState, setSaveState] = useState('save'); // 'save', 'saving', 'saved'
+  const scrollViewRef = useRef(null);
+
+  // Input navigation setup
+  const fieldNames = ['accountNumber', 'ifsc', 'bankName', 'branch'];
+  const {
+    getInputRef,
+    getContainerRef,
+    handleInputFocus,
+    handleContainerLayout,
+    handleSubmitEditing,
+  } = useInputNavigation(fieldNames.length, scrollViewRef);
 
   useEffect(() => {
     if (bankAccount) {
@@ -120,164 +133,215 @@ const EditBankModal = ({visible, onClose, bankAccount, onSave, onDelete, onDelet
         visible={visible}
         onClose={handleClose}
         showCloseButton={false}
+        scrollable={false}
+        maxHeight={isKeyboardVisible ? (Platform.OS === 'ios' ? '94%' : '92%') : '82%'}
         statusBarTranslucent={true}>
-        {/* Header */}
-        <View style={styles.header}>
-          <Text style={styles.modalTitle}>Edit Bank</Text>
-          <View style={styles.headerActions}>
-            <TouchableOpacity
-              style={styles.deleteButton}
-              onPress={handleDelete}>
-              <Ionicons name="trash" size={20} color="#EF4444" />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={handleClose}
-              disabled={saveState === 'saving'}>
-              <Ionicons name="close" size={24} color="#666" />
-            </TouchableOpacity>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+          style={{}}>
+          {/* Header */}
+          <View style={styles.header}>
+            <Text style={styles.modalTitle}>Edit Bank</Text>
+            <View style={styles.headerActions}>
+              <TouchableOpacity
+                style={styles.deleteButton}
+                onPress={handleDelete}>
+                <Ionicons name="trash" size={20} color="#EF4444" />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={handleClose}
+                disabled={saveState === 'saving'}>
+                <Ionicons name="close" size={24} color="#666" />
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
 
-        {/* Bank Card Preview */}
-        <View style={styles.cardPreview}>
-          <LinearGradient
-            colors={bankAccount.gradientColors}
-            style={styles.previewCard}
-            start={{x: 0, y: 0}}
-            end={{x: 1, y: 1}}>
-            <View style={styles.cardContent}>
-              <View style={styles.cardHeader}>
-                <View style={styles.bankLabelContainer}>
-                  <Text
-                    style={[
-                      styles.bankLabel,
-                      {
-                        backgroundColor: bankAccount.labelColor,
-                        color: bankAccount.gradientColors[0],
-                      },
-                    ]}>
-                    {formData.bankName}
-                  </Text>
-                  <View style={styles.separator} />
-                  <Text style={styles.accountNumber}>
-                    {formData.accountNumber ? `A/c ${formData.accountNumber}` : ''}
-                  </Text>
+          {/* ScrollView for content */}
+          <ScrollView
+            ref={scrollViewRef}
+            style={styles.content}
+            contentContainerStyle={[
+              styles.scrollContent,
+              isKeyboardVisible && styles.keyboardPadding,
+              !isKeyboardVisible && styles.normalPadding,
+            ]}
+            showsVerticalScrollIndicator={false}
+            keyboardDismissMode="interactive"
+            keyboardShouldPersistTaps="handled"
+            nestedScrollEnabled={true}
+            scrollEnabled={true}
+            bounces={true}>
+            {/* Bank Card Preview */}
+            <View style={styles.cardPreview}>
+              <LinearGradient
+                colors={bankAccount.gradientColors}
+                style={styles.previewCard}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}>
+                <View style={styles.cardContent}>
+                  <View style={styles.cardHeader}>
+                    <View style={styles.bankLabelContainer}>
+                      <Text
+                        style={[
+                          styles.bankLabel,
+                          {
+                            backgroundColor: bankAccount.labelColor,
+                            color: bankAccount.gradientColors[0],
+                          },
+                        ]}>
+                        {formData.bankName}
+                      </Text>
+                      <View style={styles.separator} />
+                      <Text style={styles.accountNumber}>
+                        {formData.accountNumber ? `A/c ${formData.accountNumber}` : ''}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View style={styles.bottomSection}>
+                    <View style={styles.accountInfo}>
+                      <Text style={styles.identifier}>{formData.ifsc}</Text>
+                      <Text style={styles.branch}>{formData.branch}</Text>
+                    </View>
+
+                    <View style={styles.accountTypeContainer}>
+                      <Text style={styles.accountType}>
+                        {bankAccount.accountType}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              </LinearGradient>
+            </View>
+
+            {/* Form Fields */}
+            <View style={styles.formContainer}>
+              <View
+                ref={getContainerRef(0)}
+                onLayout={e => handleContainerLayout(0, e)}>
+                <View style={styles.inputGroup}>
+                  <Text style={styles.inputLabel}>Account Number</Text>
+                  <TextInput
+                    ref={getInputRef(0)}
+                    style={styles.textInput}
+                    value={formData.accountNumber}
+                    onChangeText={text => {
+                      // Only allow numbers
+                      const numericText = text.replace(/[^0-9]/g, '');
+                      setFormData({ ...formData, accountNumber: numericText });
+                    }}
+                    placeholder="Enter account number"
+                    placeholderTextColor="#9CA3AF"
+                    keyboardType={Platform.OS === 'ios' ? 'number-pad' : 'numeric'}
+                    returnKeyType={Platform.OS === 'android' ? 'next' : undefined}
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => Platform.OS === 'android' && handleSubmitEditing(0, 1, 'next')}
+                    onFocus={() => handleInputFocus(0)}
+                  />
                 </View>
               </View>
 
-              <View style={styles.bottomSection}>
-                <View style={styles.accountInfo}>
-                  <Text style={styles.identifier}>{formData.ifsc}</Text>
-                  <Text style={styles.branch}>{formData.branch}</Text>
+              <View
+                ref={getContainerRef(1)}
+                onLayout={e => handleContainerLayout(1, e)}>
+                <View style={styles.inputGroup}>
+                  <Text style={styles.inputLabel}>IFSC</Text>
+                  <TextInput
+                    ref={getInputRef(1)}
+                    style={styles.textInput}
+                    value={formData.ifsc}
+                    onChangeText={text =>
+                      setFormData({ ...formData, ifsc: text })
+                    }
+                    placeholder="Enter IFSC code"
+                    placeholderTextColor="#9CA3AF"
+                    autoCapitalize="characters"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(1, 2, 'next')}
+                    onFocus={() => handleInputFocus(1)}
+                  />
                 </View>
+              </View>
 
-                <View style={styles.accountTypeContainer}>
-                  <Text style={styles.accountType}>
-                    {bankAccount.accountType}
-                  </Text>
+              <View
+                style={styles.inputRow}
+                ref={getContainerRef(2)}
+                onLayout={e => handleContainerLayout(2, e)}>
+                <View style={styles.inputGroup}>
+                  <Text style={styles.inputLabel}>Bank Name</Text>
+                  <TextInput
+                    ref={getInputRef(2)}
+                    style={styles.textInput}
+                    value={formData.bankName}
+                    onChangeText={text =>
+                      setFormData({ ...formData, bankName: text })
+                    }
+                    placeholder="Enter bank name"
+                    placeholderTextColor="#9CA3AF"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
+                    onFocus={() => handleInputFocus(2)}
+                  />
+                </View>
+                <View style={styles.inputGroup}>
+                  <Text style={styles.inputLabel}>Branch</Text>
+                  <TextInput
+                    ref={getInputRef(3)}
+                    style={styles.textInput}
+                    value={formData.branch}
+                    onChangeText={text =>
+                      setFormData({ ...formData, branch: text })
+                    }
+                    placeholder="Enter branch"
+                    placeholderTextColor="#8F939E"
+                    returnKeyType="done"
+                    blurOnSubmit={true}
+                    onSubmitEditing={() => handleSubmitEditing(3, null, 'done')}
+                    onFocus={() => handleInputFocus(3)}
+                  />
                 </View>
               </View>
             </View>
-          </LinearGradient>
-        </View>
+            {isKeyboardVisible && <View style={styles.bottomSpacer} />}
+          </ScrollView>
 
-        {/* Form Fields */}
-        <View style={styles.formContainer}>
-          <View style={styles.inputRow}>
-            <View style={styles.inputGroup}>
-              <Text style={styles.inputLabel}>Account Number</Text>
-              <TextInput
-                style={styles.textInput}
-                value={formData.accountNumber}
-                onChangeText={text => {
-                  // Only allow numbers
-                  const numericText = text.replace(/[^0-9]/g, '');
-                  setFormData({...formData, accountNumber: numericText});
-                }}
-                placeholder="Enter account number"
-                placeholderTextColor="#9CA3AF"
-                keyboardType="numeric"
-              />
+          {/* Action Buttons - Hidden when keyboard is visible */}
+          {!isKeyboardVisible && (
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.saveButton,
+                  saveState === 'saving' && styles.savingButton,
+                  saveState === 'saved' && styles.savedButton,
+                ]}
+                onPress={handleSave}
+                disabled={saveState === 'saving'}>
+                {saveState === 'saving' ? (
+                  <>
+                    <ActivityIndicator size="small" color={Colors.white} />
+                    <Text style={styles.saveButtonText}>Saving...</Text>
+                  </>
+                ) : saveState === 'saved' ? (
+                  <>
+                    <Icon name="check" size={16} color={Colors.white} />
+                    <Text style={styles.saveButtonText}>Saved</Text>
+                  </>
+                ) : (
+                  <Text style={styles.saveButtonText}>Save</Text>
+                )}
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={handleClose}>
+                <Text style={styles.cancelButtonText}>Cancel</Text>
+              </TouchableOpacity>
             </View>
-          </View>
-
-          <View style={styles.inputRow}>
-            <View style={styles.inputGroup}>
-              <Text style={styles.inputLabel}>IFSC</Text>
-              <TextInput
-                style={styles.textInput}
-                value={formData.ifsc}
-                onChangeText={text =>
-                  setFormData({...formData, ifsc: text})
-                }
-                placeholder="Enter IFSC code"
-                placeholderTextColor="#9CA3AF"
-              />
-            </View>
-          </View>
-
-          <View style={styles.inputRow}>
-            <View style={styles.inputGroup}>
-              <Text style={styles.inputLabel}>Bank Name</Text>
-              <TextInput
-                style={styles.textInput}
-                value={formData.bankName}
-                onChangeText={text =>
-                  setFormData({...formData, bankName: text})
-                }
-                placeholder="Enter bank name"
-                placeholderTextColor="#9CA3AF"
-              />
-            </View>
-            <View style={styles.inputGroup}>
-              <Text style={styles.inputLabel}>Branch</Text>
-              <TextInput
-                style={styles.textInput}
-                value={formData.branch}
-                onChangeText={text =>
-                  setFormData({...formData, branch: text})
-                }
-                placeholder="Enter branch"
-                placeholderTextColor="#8F939E"
-              />
-            </View>
-          </View>
-        </View>
-
-        {/* Action Buttons */}
-        {!isKeyboardVisible && (
-          <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={[
-                styles.saveButton,
-                saveState === 'saving' && styles.savingButton,
-                saveState === 'saved' && styles.savedButton,
-              ]}
-              onPress={handleSave}
-              disabled={saveState === 'saving'}>
-              {saveState === 'saving' ? (
-                <>
-                  <ActivityIndicator size="small" color={Colors.white} />
-                  <Text style={styles.saveButtonText}>Saving...</Text>
-                </>
-              ) : saveState === 'saved' ? (
-                <>
-                  <Icon name="check" size={16} color={Colors.white} />
-                  <Text style={styles.saveButtonText}>Saved</Text>
-                </>
-              ) : (
-                <Text style={styles.saveButtonText}>Save</Text>
-              )}
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.cancelButton}
-              onPress={handleClose}>
-              <Text style={styles.cancelButtonText}>Cancel</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+          )}
+        </KeyboardAvoidingView>
       </CustomAnimatedModal>
     </>
   );
@@ -307,12 +371,23 @@ const styles = StyleSheet.create({
   closeButton: {
     padding: 8,
   },
+  content: {
+    paddingBottom: 2,
+  },
+  scrollContent: {
+    paddingBottom: 20,
+  },
+  keyboardPadding: {
+    paddingBottom: Platform.OS === 'ios' ? 40 : 10,
+  },
+  normalPadding: {
+    paddingBottom: 10,
+  },
   cardPreview: {
-    marginBottom: 20,
+    marginBottom: 10,
   },
   previewCard: {
     borderRadius: 16,
-    padding: 12,
     minHeight: 160,
   },
   cardContent: {
@@ -326,6 +401,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginTop: 12,
+    paddingHorizontal: 12
   },
   bankLabel: {
     paddingHorizontal: 12,
@@ -349,7 +426,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Platform.OS === 'ios' ? 20 : 0
+    marginBottom: 12,
+    paddingHorizontal: 12,
   },
   accountInfo: {
     flex: 1,
@@ -373,7 +451,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: Colors.white,
-     marginRight: Platform.OS === 'ios' ? 24 : 0,
     borderRadius: 12,
   },
   formContainer: {
@@ -391,14 +468,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     color: '#8F939E',
-    marginBottom: 8,
+    marginBottom: 6,
+    marginTop: 10
   },
   textInput: {
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     fontSize: 16,
     color: '#111827',
     backgroundColor: Colors.white,
@@ -406,6 +484,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'column',
     gap: 8,
+    marginBottom: Platform.OS === 'ios' ? 16 : 0,
   },
   saveButton: {
     flexDirection: 'row',
@@ -417,10 +496,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   savingButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   savedButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   saveButtonText: {
     color: Colors.white,
@@ -439,6 +518,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#374151',
+  },
+  bottomSpacer: {
+    height: Platform.OS === 'ios' ? 40 : 30,
+  },
+  buttonContainerWithKeyboard: {
+    marginBottom: 4,
   },
 });
 

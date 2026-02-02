@@ -37,7 +37,7 @@ const BankFeeds = () => {
       accountNumber: 'A/c 1234767680002253',
       identifier: 'HDFC090923',
       branch: 'Mumbai Branch',
-      accountType: 'SAVING',
+      accountType: 'CURRENT',
       gradientColors: ['#10B981', '#059669'],
       labelColor: '#D1FAE5',
     },
@@ -61,7 +61,7 @@ const BankFeeds = () => {
       accountNumber: 'A/c 1234767680002253',
       identifier: 'HDFC090923',
       branch: 'Mumbai Branch',
-      accountType: 'SAVING',
+      accountType: 'CURRENT',
       gradientColors: ['#06B6D4', '#0891B2'],
       labelColor: '#CFFAFE',
     },
@@ -300,11 +300,13 @@ const styles = StyleSheet.create({
   },
   /* FIXED — only this controls spacing */
   cardContainer: {
+    marginTop: 10
+
   },
   bankCard: {
-    marginTop: 10,
+    marginTop: 0,
     borderRadius: 16,
-    padding: 12,
+
     height: 160,   // unified height for iOS & Android
   },
   cardContent: {
@@ -315,6 +317,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginTop: 12,
+    paddingHorizontal: 12,
   },
   bankLabel: {
     paddingHorizontal: 12,
@@ -322,7 +326,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     fontSize: 12,
     fontWeight: '600',
-    includeFontPadding: false,    // FIX for iOS
     textAlignVertical: 'center',
   },
   separator: {
@@ -343,27 +346,28 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: 'rgba(255,255,255,0.9)',
     marginBottom: 4,
-    includeFontPadding: false,
+
   },
   branch: {
     fontSize: 13,
     fontWeight: '500',
     color: 'rgba(255,255,255,0.9)',
-    includeFontPadding: false,
+
   },
   accountType: {
     fontSize: 13,
     fontWeight: '600',
     color: Colors.white,
-    marginRight: Platform.OS === 'ios' ? 24 : 0,
     borderRadius: 12,
-    includeFontPadding: false,
+
   },
   bottomSection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Platform.OS === 'ios' ? 20 : 0
+    marginBottom: 12,
+    paddingHorizontal: 12,
+
   },
   rowBack: {
     flex: 1,

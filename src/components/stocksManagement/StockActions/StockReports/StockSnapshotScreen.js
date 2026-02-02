@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   viewDropdownOptions: {
     position: 'absolute',
     top: '100%',
-    left: 0,
+    left: 10,
     backgroundColor: Colors.white,
     borderWidth: 1,
     borderColor: Colors.border,

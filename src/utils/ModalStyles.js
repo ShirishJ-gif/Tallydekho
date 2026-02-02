@@ -489,10 +489,6 @@ export const ModalStyles = StyleSheet.create({
     fontSize: 14,
     color: '#666',
   },
-  dropdownOptionTextSelected: {
-    color: '#07624C',
-    fontWeight: '500',
-  },
 });
 
 export default ModalStyles;

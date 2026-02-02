@@ -121,6 +121,10 @@ import Upload from '../assets/icons/upload.svg';
 import ScanBarcode from '../assets/icons/scanbarcode.svg';
 import InvoiceUpload from '../assets/icons/invoiceupload.svg';
 import Truck from '../assets/icons/truck.svg';
+import RecentActivity1 from '../assets/icons/recentactivity1.svg';
+import RecentActivity2 from '../assets/icons/recentactivity2.svg';
+import RecentActivity3 from '../assets/icons/recentactivity3.svg';
+import RecentActivity4 from '../assets/icons/recentactivity4.svg';
 
 export const Icons = {
   BankNote,
@@ -246,4 +250,8 @@ export const Icons = {
   InvoiceUpload,
   ScanBarcode,
   Truck,
+  RecentActivity1,
+  RecentActivity2,
+  RecentActivity3,
+  RecentActivity4,
 };

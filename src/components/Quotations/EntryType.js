@@ -72,7 +72,7 @@ const EntryType = ({ scrollViewRef, products, setProducts }) => {
         </View>
         <CustomSwitch />
       </View>
-      
+
       <View style={QuotationStyles.marginTop10}>
         <View style={QuotationStyles.rowContainer}>
           <View style={QuotationStyles.halfField}>
@@ -144,7 +144,7 @@ const EntryType = ({ scrollViewRef, products, setProducts }) => {
       </View>
 
       <View style={QuotationStyles.field}>
-        <Text style={QuotationStyles.label}>Reference No. (Optional)</Text>
+        <Text style={QuotationStyles.label}>Reference No.</Text>
         <TextInput
           ref={referenceNoInputRef}
           style={QuotationStyles.input}
@@ -176,6 +176,7 @@ const EntryType = ({ scrollViewRef, products, setProducts }) => {
           initialDate={quotationDate || new Date()}
           onSelectDate={handleQuotationDateSelected}
           onClose={() => setShowQuotationDateCalendar(false)}
+          allowFutureDates={true}
         />
       )}
 

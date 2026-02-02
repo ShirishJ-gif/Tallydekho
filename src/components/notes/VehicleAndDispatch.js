@@ -160,7 +160,8 @@ const DispatchInfo = ({ scrollViewRef, previousInputRef, trackingNoRef: external
         setTrackingContainerY(y);
       }}>
         <Text style={styles.label}>
-          Tracking No. <Text style={styles.optionalText}>(Optional)</Text>
+          Tracking No.
+           {/* <Text style={styles.optionalText}>(Optional)</Text> */}
         </Text>
         <TextInput
           ref={trackingNoRef}

@@ -15,6 +15,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../../../utils/Colors';
 import Header from '../../../common/Header';
 import CustomCalendar from '../../../common/Calender';
+import { Icons } from '../../../../utils/Icons';
 
 const TotalStock = () => {
   const navigation = useNavigation();
@@ -77,7 +78,7 @@ const TotalStock = () => {
     <View style={styles.stockItem}>
       <View style={styles.itemLeft}>
         <View style={styles.itemIcon}>
-          <Feather name="box" size={20} color="#16C47F" />
+          <Icons.Box height={26} width={26} />
         </View>
         <View style={styles.itemInfo}>
           <Text style={styles.itemName}>{item.name}</Text>

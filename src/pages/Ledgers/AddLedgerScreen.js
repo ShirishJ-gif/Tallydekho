@@ -47,7 +47,6 @@ const AddLedgerScreen = () => {
   // Toggles
   const [enableMailingDetails, setEnableMailingDetails] = useState(false);
   const [provideBankDetails, setProvideBankDetails] = useState(false);
-  const [enableTaxRegistration, setEnableTaxRegistration] = useState(false);
 
   // Custom Groups - Group search
   const [groupSearchQuery, setGroupSearchQuery] = useState('');
@@ -121,7 +120,7 @@ const AddLedgerScreen = () => {
     if (provideBankDetails) {
       fields.push('beneficiaryName', 'bankName', 'ifscCode', 'accountNumber');
     }
-    if (ledgerType === 'Custom Groups' && enableTaxRegistration) {
+    if (ledgerType === 'Custom Groups') {
       if (gstRegistrationType === 'Regular') {
         fields.push('gstin');
       }
@@ -236,25 +235,22 @@ const AddLedgerScreen = () => {
     // Duties & Taxes specific validation
     if (ledgerType === 'Duties & Taxes') {
       if (!dutyTaxType.trim()) {
-        newErrors.dutyTaxType = 'Type of Duty / Tax is required';
+        newErrors.dutyTaxType = 'Fill Type of Duty / Tax';
       }
       if (!percentageOfCalculation.trim()) {
-        newErrors.percentageOfCalculation = 'Percentage of Calculation is required';
+        newErrors.percentageOfCalculation = 'Fill Percentage of Calculation';
       } else {
         const percentage = parseFloat(percentageOfCalculation);
         if (isNaN(percentage) || percentage < 0 || percentage > 100) {
-          newErrors.percentageOfCalculation = 'Please enter a valid percentage (0-100)';
+          if (percentage > 100) {
+            newErrors.percentageOfCalculation = 'Percentage should be less than or equal to 100';
+          } else if (percentage < 0) {
+            newErrors.percentageOfCalculation = 'Percentage should be greater than or equal to 0';
+          } else {
+            newErrors.percentageOfCalculation = 'Fill Percentage of Calculation';
+          }
         }
       }
-    }
-
-    // State is required when GST applies (Regular registration type) and mailing details are enabled
-    if (
-      enableMailingDetails &&
-      gstRegistrationType === 'Regular' &&
-      !state.trim()
-    ) {
-      newErrors.state = 'State is required when GST Registration Type is Regular';
     }
 
     // GSTIN is mandatory if Registration Type is Regular
@@ -314,7 +310,7 @@ const AddLedgerScreen = () => {
             : null,
           ...((ledgerType === 'Sundry Debtors' ||
             ledgerType === 'Sundry Creditors') ||
-            (ledgerType === 'Custom Groups' && enableTaxRegistration)
+            ledgerType === 'Custom Groups'
             ? {
               gstDetails: {
                 registrationType: gstRegistrationType,
@@ -344,7 +340,6 @@ const AddLedgerScreen = () => {
     setPercentageOfCalculation('');
     setEnableMailingDetails(false);
     setProvideBankDetails(false);
-    setEnableTaxRegistration(false);
     setGroupSearchQuery('');
     setShowGroupSearchDropdown(false);
     setMailingName('');
@@ -365,7 +360,7 @@ const AddLedgerScreen = () => {
   return (
     <View style={styles.container}>
       <Header
-        title={`Add ${ledgerType}`}
+        title={`${ledgerType}`}
         leftIcon="chevron-left"
         onLeftPress={() => navigation.goBack()}
       />
@@ -418,142 +413,82 @@ const AddLedgerScreen = () => {
             </View>
           </View>
 
-          {/* Under (Group) */}
-          <View style={ModalStyles.section}>
-            <View style={ModalStyles.inputGroup}>
-              <Text style={ModalStyles.inputLabel}>
-                Under (Group) <Text style={styles.required}>*</Text>
-              </Text>
-              {ledgerType === 'Custom Groups' ? (
-                <>
-                  <View style={styles.searchContainer}>
-                    <Feather
-                      name="search"
-                      size={16}
-                      color="#8F939E"
-                      style={styles.searchIcon}
-                    />
-                    <TextInput
-                      style={styles.searchInput}
-                      placeholder="Search or type group name..."
-                      placeholderTextColor="#8F939E"
-                      value={groupSearchQuery}
-                      onChangeText={text => {
-                        setGroupSearchQuery(text);
-                        // Close other dropdowns but keep group search dropdown open
-                        closeAllDropdowns();
-                        if (text.length > 0 || !underGroup) {
-                          setShowGroupSearchDropdown(true);
-                        } else {
-                          setShowGroupSearchDropdown(false);
-                        }
-                        if (!text.trim() && underGroup) {
-                          // If clearing search and group is selected, keep the group
-                        } else if (!text.trim()) {
-                          setUnderGroup('');
-                        }
-                      }}
-                      onFocus={() => {
-                        // Close other dropdowns but keep group search dropdown open
-                        closeAllDropdowns();
-                        setShowGroupSearchDropdown(true);
-                        if (!groupSearchQuery && !underGroup) {
-                          setGroupSearchQuery('');
-                        }
-                      }}
-                    />
-                    {groupSearchQuery.length > 0 && (
-                      <TouchableOpacity
-                        style={styles.clearButton}
-                        onPress={() => {
-                          setGroupSearchQuery('');
-                          setShowGroupSearchDropdown(false);
-                        }}>
-                        <Feather name="x" size={16} color="#666" />
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                  {showGroupSearchDropdown && (
-                    <View style={ModalStyles.dropdownList2}>
-                      <ScrollView
-                        nestedScrollEnabled={true}
-                        showsVerticalScrollIndicator={true}>
-                        {groupOptions.length > 0 ? (
-                          groupOptions.map((group, index) => (
-                            <TouchableOpacity
-                              key={index}
-                              style={[
-                                ModalStyles.dropdownItem,
-                                index === groupOptions.length - 1 &&
-                                ModalStyles.lastDropdownOption,
-                              ]}
-                              onPress={() => {
-                                // Set group immediately
-                                setUnderGroup(group);
-                                // Clear search query
-                                setGroupSearchQuery('');
-                                // Close dropdown immediately
-                                setShowGroupSearchDropdown(false);
-                                if (errors.underGroup) {
-                                  setErrors(prev => ({...prev, underGroup: ''}));
-                                }
-                              }}>
-                              <Text style={ModalStyles.dropdownItemText}>
-                                {group}
-                              </Text>
-                            </TouchableOpacity>
-                          ))
-                        ) : (
-                          <View style={styles.emptyContainer}>
-                            <Text style={styles.emptyText}>
-                              No groups found. Type to create new group.
-                            </Text>
-                          </View>
-                        )}
-                      </ScrollView>
-                    </View>
-                  )}
-                  {underGroup && !showGroupSearchDropdown && (
-                    <View style={styles.selectedGroupContainer}>
-                      <Text style={styles.selectedGroupText}>{underGroup}</Text>
-                    </View>
-                  )}
-                </>
-              ) : (
-                <>
-                  <TouchableOpacity
-                    style={[
-                      ModalStyles.dropdownField,
-                      errors.underGroup && styles.inputError,
-                    ]}
-                    onPress={() => {
-                      const newValue = !showUnderGroupDropdown;
+          {/* Under (Group) - Only for Custom Groups */}
+          {ledgerType === 'Custom Groups' && (
+            <View style={ModalStyles.section}>
+              <View style={ModalStyles.inputGroup}>
+                <Text style={ModalStyles.inputLabel}>
+                  Under (Group) <Text style={styles.required}>*</Text>
+                </Text>
+                <View style={styles.searchContainer}>
+                  <Feather
+                    name="search"
+                    size={16}
+                    color="#8F939E"
+                    style={styles.searchIcon}
+                  />
+                  <TextInput
+                    style={styles.searchInput}
+                    placeholder="Search or type group name..."
+                    placeholderTextColor="#8F939E"
+                    value={underGroup || groupSearchQuery}
+                    onChangeText={text => {
+                      setGroupSearchQuery(text);
+                      // Clear selected group when user starts typing
+                      if (text !== underGroup) {
+                        setUnderGroup('');
+                      }
+                      // Close other dropdowns but keep group search dropdown open
                       closeAllDropdowns();
-                      setShowUnderGroupDropdown(newValue);
-                      if (errors.underGroup) {
-                        setErrors(prev => ({...prev, underGroup: ''}));
+                      if (text.length > 0) {
+                        setShowGroupSearchDropdown(true);
+                      } else {
+                        setShowGroupSearchDropdown(false);
                       }
                     }}
-                    activeOpacity={0.7}>
-                    <Text style={ModalStyles.dropdownText}>
-                      {underGroup || 'Select group'}
-                    </Text>
-                    <Feather
-                      name={
-                        showUnderGroupDropdown ? 'chevron-up' : 'chevron-down'
+                    onFocus={() => {
+                      // Close other dropdowns but keep group search dropdown open
+                      closeAllDropdowns();
+                      // If group is selected, clear it to allow editing
+                      if (underGroup) {
+                        setUnderGroup('');
+                        setGroupSearchQuery('');
                       }
-                      size={16}
-                      color="#666"
-                    />
-                  </TouchableOpacity>
-
-                  {showUnderGroupDropdown && (
-                    <View style={ModalStyles.dropdownList}>
-                      <ScrollView
-                        nestedScrollEnabled={true}
-                        showsVerticalScrollIndicator={true}
-                        style={styles.dropdownScrollView}>
-                        {groupOptions.map((group, index) => (
+                      setShowGroupSearchDropdown(true);
+                    }}
+                  />
+                  {underGroup && (
+                    <TouchableOpacity
+                      style={styles.clearButton}
+                      onPress={() => {
+                        setUnderGroup('');
+                        setGroupSearchQuery('');
+                        setShowGroupSearchDropdown(false);
+                        if (errors.underGroup) {
+                          setErrors(prev => ({...prev, underGroup: ''}));
+                        }
+                      }}>
+                      <Feather name="x" size={16} color="#666" />
+                    </TouchableOpacity>
+                  )}
+                  {!underGroup && groupSearchQuery.length > 0 && (
+                    <TouchableOpacity
+                      style={styles.clearButton}
+                      onPress={() => {
+                        setGroupSearchQuery('');
+                        setShowGroupSearchDropdown(false);
+                      }}>
+                      <Feather name="x" size={16} color="#666" />
+                    </TouchableOpacity>
+                  )}
+                </View>
+                {showGroupSearchDropdown && (
+                  <View style={ModalStyles.dropdownList2}>
+                    <ScrollView
+                      nestedScrollEnabled={true}
+                      showsVerticalScrollIndicator={true}>
+                      {groupOptions.length > 0 ? (
+                        groupOptions.map((group, index) => (
                           <TouchableOpacity
                             key={index}
                             style={[
@@ -562,8 +497,12 @@ const AddLedgerScreen = () => {
                               ModalStyles.lastDropdownOption,
                             ]}
                             onPress={() => {
+                              // Set group immediately
                               setUnderGroup(group);
-                              setShowUnderGroupDropdown(false);
+                              // Clear search query so input shows only selected group
+                              setGroupSearchQuery('');
+                              // Close dropdown immediately
+                              setShowGroupSearchDropdown(false);
                               if (errors.underGroup) {
                                 setErrors(prev => ({...prev, underGroup: ''}));
                               }
@@ -572,17 +511,23 @@ const AddLedgerScreen = () => {
                               {group}
                             </Text>
                           </TouchableOpacity>
-                        ))}
-                      </ScrollView>
-                    </View>
-                  )}
-                </>
-              )}
-              {errors.underGroup && (
-                <Text style={styles.errorText}>{errors.underGroup}</Text>
-              )}
+                        ))
+                      ) : (
+                        <View style={styles.emptyContainer}>
+                          <Text style={styles.emptyText}>
+                            No groups found. Type to create new group.
+                          </Text>
+                        </View>
+                      )}
+                    </ScrollView>
+                  </View>
+                )}
+                {errors.underGroup && (
+                  <Text style={styles.errorText}>{errors.underGroup}</Text>
+                )}
+              </View>
             </View>
-          </View>
+          )}
 
           {/* Opening Balance */}
           <View style={ModalStyles.section}>
@@ -631,89 +576,145 @@ const AddLedgerScreen = () => {
           {/* Duties & Taxes Specific Fields */}
           {ledgerType === 'Duties & Taxes' && (
             <>
-              {/* Type of Duty / Tax */}
               <View style={ModalStyles.section}>
-                <View style={ModalStyles.inputGroup}>
-                  <Text style={ModalStyles.inputLabel}>
-                    Type of Duty / Tax <Text style={styles.required}>*</Text>
-                  </Text>
-                  <TouchableOpacity
-                    style={ModalStyles.dropdownField}
-                    onPress={() => {
-                      const newValue = !showDutyTaxTypeDropdown;
-                      closeAllDropdowns();
-                      setShowDutyTaxTypeDropdown(newValue);
-                    }}
-                    activeOpacity={0.7}>
-                    <Text
-                      style={[
-                        ModalStyles.dropdownText,
-                        !dutyTaxType && ModalStyles.placeholderText,
-                      ]}>
-                      {dutyTaxType || 'Select type'}
+                <View style={ModalStyles.rowGroup}>
+                  {/* Type of Duty / Tax */}
+                  <View style={ModalStyles.halfInputGroup}>
+                    <Text style={ModalStyles.inputLabel}>
+                      Type of Duty / Tax <Text style={styles.required}>*</Text>
                     </Text>
-                    <Feather
-                      name={
-                        showDutyTaxTypeDropdown ? 'chevron-up' : 'chevron-down'
-                      }
-                      size={16}
-                      color="#666"
-                    />
-                  </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        ModalStyles.dropdownField,
+                        errors.dutyTaxType && styles.inputError
+                      ]}
+                      onPress={() => {
+                        const newValue = !showDutyTaxTypeDropdown;
+                        closeAllDropdowns();
+                        setShowDutyTaxTypeDropdown(newValue);
+                        if (errors.dutyTaxType) {
+                          setErrors(prev => ({...prev, dutyTaxType: ''}));
+                        }
+                      }}
+                      activeOpacity={0.7}>
+                      <Text
+                        style={[
+                          ModalStyles.dropdownText,
+                          !dutyTaxType && ModalStyles.placeholderText,
+                        ]}>
+                        {dutyTaxType || 'Select type'}
+                      </Text>
+                      <Feather
+                        name={
+                          showDutyTaxTypeDropdown ? 'chevron-up' : 'chevron-down'
+                        }
+                        size={16}
+                        color="#666"
+                      />
+                    </TouchableOpacity>
 
-                  {showDutyTaxTypeDropdown && (
-                    <View style={ModalStyles.dropdownList}>
-                      <ScrollView
-                        nestedScrollEnabled={true}
-                        showsVerticalScrollIndicator={true}
-                        style={styles.dropdownScrollView}>
-                        {dutyTaxTypes.map((type, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={[
-                              ModalStyles.dropdownItem,
-                              index === dutyTaxTypes.length - 1 &&
-                              ModalStyles.lastDropdownOption,
-                            ]}
-                            onPress={() => {
-                              setDutyTaxType(type);
-                              setShowDutyTaxTypeDropdown(false);
-                            }}>
-                            <Text style={ModalStyles.dropdownItemText}>
-                              {type}
-                            </Text>
-                          </TouchableOpacity>
-                        ))}
-                      </ScrollView>
+                    {showDutyTaxTypeDropdown && (
+                      <View style={ModalStyles.dropdownList}>
+                        <ScrollView
+                          nestedScrollEnabled={true}
+                          showsVerticalScrollIndicator={true}
+                          style={styles.dropdownScrollView}>
+                          {dutyTaxTypes.map((type, index) => (
+                            <TouchableOpacity
+                              key={index}
+                              style={[
+                                ModalStyles.dropdownItem,
+                                index === dutyTaxTypes.length - 1 &&
+                                ModalStyles.lastDropdownOption,
+                              ]}
+                              onPress={() => {
+                                setDutyTaxType(type);
+                                setShowDutyTaxTypeDropdown(false);
+                                if (errors.dutyTaxType) {
+                                  setErrors(prev => ({...prev, dutyTaxType: ''}));
+                                }
+                              }}>
+                              <Text style={ModalStyles.dropdownItemText}>
+                                {type}
+                              </Text>
+                            </TouchableOpacity>
+                          ))}
+                        </ScrollView>
+                      </View>
+                    )}
+                    {errors.dutyTaxType && (
+                      <Text style={styles.errorText}>{errors.dutyTaxType}</Text>
+                    )}
+                  </View>
+
+                  {/* Percentage of Calculation */}
+                  <View
+                    style={ModalStyles.halfInputGroup}
+                    ref={getContainerRef(2)}
+                    onLayout={e => handleContainerLayout(2, e)}>
+                    <Text style={ModalStyles.inputLabel}>
+                      Percentage of Calculation <Text style={styles.required}>*</Text>
+                    </Text>
+                    <View style={[
+                      styles.percentageContainer,
+                      errors.percentageOfCalculation && styles.inputError
+                    ]}>
+                      <TextInput
+                        ref={getInputRef(2)}
+                        style={styles.percentageInput}
+                        value={percentageOfCalculation}
+                        onChangeText={text => {
+                          // Allow empty string, numbers, and decimal point
+                          if (text === '' || /^\d*\.?\d*$/.test(text)) {
+                            setPercentageOfCalculation(text);
+                            // Clear error if user is typing
+                            if (errors.percentageOfCalculation) {
+                              setErrors(prev => ({...prev, percentageOfCalculation: ''}));
+                            }
+                            // Validate if value exceeds 100
+                            if (text.trim() !== '') {
+                              const percentage = parseFloat(text);
+                              if (!isNaN(percentage) && percentage > 100) {
+                                setErrors(prev => ({
+                                  ...prev,
+                                  percentageOfCalculation: 'Percentage should be less than or equal to 100',
+                                }));
+                              }
+                            }
+                          }
+                        }}
+                        onBlur={() => {
+                          // Validate on blur
+                          if (percentageOfCalculation.trim() !== '') {
+                            const percentage = parseFloat(percentageOfCalculation);
+                            if (isNaN(percentage) || percentage < 0 || percentage > 100) {
+                              if (percentage > 100) {
+                                setErrors(prev => ({
+                                  ...prev,
+                                  percentageOfCalculation: 'Percentage should be less than or equal to 100',
+                                }));
+                              } else if (percentage < 0) {
+                                setErrors(prev => ({
+                                  ...prev,
+                                  percentageOfCalculation: 'Percentage should be greater than or equal to 0',
+                                }));
+                              }
+                            }
+                          }
+                        }}
+                        placeholder="0.00"
+                        placeholderTextColor="#8F939E"
+                        keyboardType={getKeyboardType('numeric')}
+                        returnKeyType="done"
+                        blurOnSubmit={true}
+                        onSubmitEditing={() => Keyboard.dismiss()}
+                        onFocus={() => handleInputFocus(2)}
+                      />
+                      <Text style={styles.percentageSymbol}>%</Text>
                     </View>
-                  )}
-                </View>
-              </View>
-
-              {/* Percentage of Calculation */}
-              <View style={ModalStyles.section}>
-                <View
-                  style={ModalStyles.inputGroup}
-                  ref={getContainerRef(2)}
-                  onLayout={e => handleContainerLayout(2, e)}>
-                  <Text style={ModalStyles.inputLabel}>
-                    Percentage of Calculation <Text style={styles.required}>*</Text>
-                  </Text>
-                  <View style={styles.percentageContainer}>
-                    <TextInput
-                      ref={getInputRef(2)}
-                      style={styles.percentageInput}
-                      value={percentageOfCalculation}
-                      onChangeText={setPercentageOfCalculation}
-                      placeholder="0.00"
-                      placeholderTextColor="#8F939E"
-                      keyboardType={getKeyboardType('numeric')}
-                      returnKeyType="done"
-                      blurOnSubmit={true}
-                      onSubmitEditing={() => Keyboard.dismiss()}
-                      onFocus={() => handleInputFocus(2)}
-                    />
-                    <Text style={styles.percentageSymbol}>%</Text>
+                    {errors.percentageOfCalculation && (
+                      <Text style={styles.errorText}>{errors.percentageOfCalculation}</Text>
+                    )}
                   </View>
                 </View>
               </View>
@@ -815,12 +816,7 @@ const AddLedgerScreen = () => {
 
                 <View style={ModalStyles.section}>
                   <View style={ModalStyles.inputGroup}>
-                    <Text style={ModalStyles.inputLabel}>
-                      State
-                      {gstRegistrationType === 'Regular' && (
-                        <Text style={styles.required}> *</Text>
-                      )}
-                    </Text>
+                    <Text style={ModalStyles.inputLabel}>State</Text>
                     <TouchableOpacity
                       style={[
                         ModalStyles.dropdownField,
@@ -886,28 +882,7 @@ const AddLedgerScreen = () => {
 
                 <View style={ModalStyles.section}>
                   <View style={ModalStyles.rowGroup}>
-                    <View
-                      style={styles.countryInputGroup}
-                      ref={getContainerRef(5)}
-                      onLayout={e => handleContainerLayout(5, e)}>
-                      <Text style={ModalStyles.inputLabel}>Country</Text>
-                      <TextInput
-                        ref={getInputRef(5)}
-                        style={ModalStyles.textInput}
-                        value={country}
-                        onChangeText={setCountry}
-                        placeholder="India"
-                        placeholderTextColor="#8F939E"
-                        returnKeyType="next"
-                        blurOnSubmit={false}
-                        onSubmitEditing={() =>
-                          handleSubmitEditing(5, 6, 'next')
-                        }
-                        onFocus={() => handleInputFocus(5)}
-                      />
-                    </View>
-
-                    <View
+                       <View
                       style={styles.pincodeInputGroup}
                       ref={getContainerRef(6)}
                       onLayout={e => handleContainerLayout(6, e)}>
@@ -936,6 +911,29 @@ const AddLedgerScreen = () => {
                         onFocus={() => handleInputFocus(6)}
                       />
                     </View>
+                    <View
+                      style={styles.countryInputGroup}
+                      ref={getContainerRef(5)}
+                      onLayout={e => handleContainerLayout(5, e)}>
+                      <Text style={ModalStyles.inputLabel}>Country</Text>
+                      <TextInput
+                        ref={getInputRef(5)}
+                        style={ModalStyles.textInput}
+                        value={country}
+                        onChangeText={setCountry}
+                        placeholder="India"
+                        placeholderTextColor="#8F939E"
+                        returnKeyType="next"
+                        blurOnSubmit={false}
+                        onSubmitEditing={() =>
+                          handleSubmitEditing(5, 6, 'next')
+                        }
+                        onFocus={() => handleInputFocus(5)}
+                      />
+                    </View>
+
+                 
+
                   </View>
                 </View>
               </>
@@ -1001,7 +999,7 @@ const AddLedgerScreen = () => {
                       returnKeyType="next"
                       blurOnSubmit={false}
                       onSubmitEditing={() =>
-                        handleSubmitEditing(8, 9, 'next')
+                        handleSubmitEditing(8, 10, 'next')
                       }
                       onFocus={() => handleInputFocus(8)}
                     />
@@ -1009,73 +1007,58 @@ const AddLedgerScreen = () => {
                 </View>
 
                 <View style={ModalStyles.section}>
-                  <View style={ModalStyles.rowGroup}>
-                    <View
-                      style={ModalStyles.halfInputGroup}
-                      ref={getContainerRef(9)}
-                      onLayout={e => handleContainerLayout(9, e)}>
-                      <Text style={ModalStyles.inputLabel}>IFSC Code</Text>
-                      <TextInput
-                        ref={getInputRef(9)}
-                        style={ModalStyles.textInput}
-                        value={ifscCode}
-                        onChangeText={setIfscCode}
-                        placeholder="Enter IFSC code"
-                        placeholderTextColor="#8F939E"
-                        returnKeyType="next"
-                        blurOnSubmit={false}
-                        onSubmitEditing={() =>
-                          handleSubmitEditing(9, 10, 'next')
-                        }
-                        onFocus={() => handleInputFocus(9)}
-                      />
-                    </View>
+                  <View
+                    style={ModalStyles.inputGroup}
+                    ref={getContainerRef(10)}
+                    onLayout={e => handleContainerLayout(10, e)}>
+                    <Text style={ModalStyles.inputLabel}>Account Number</Text>
+                    <TextInput
+                      ref={getInputRef(10)}
+                      style={ModalStyles.textInput}
+                      value={accountNumber}
+                      onChangeText={setAccountNumber}
+                      placeholder="Enter account number"
+                      placeholderTextColor="#8F939E"
+                      keyboardType={getKeyboardType('numeric')}
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onSubmitEditing={() =>
+                        handleSubmitEditing(10, 9, 'next')
+                      }
+                      onFocus={() => handleInputFocus(10)}
+                    />
+                  </View>
+                </View>
 
-                    <View
-                      style={ModalStyles.halfInputGroup}
-                      ref={getContainerRef(10)}
-                      onLayout={e => handleContainerLayout(10, e)}>
-                      <Text style={ModalStyles.inputLabel}>Account Number</Text>
-                      <TextInput
-                        ref={getInputRef(10)}
-                        style={ModalStyles.textInput}
-                        value={accountNumber}
-                        onChangeText={setAccountNumber}
-                        placeholder="Enter account number"
-                        placeholderTextColor="#8F939E"
-                        keyboardType={getKeyboardType('numeric')}
-                        returnKeyType="next"
-                        blurOnSubmit={false}
-                        onSubmitEditing={() =>
-                          handleSubmitEditing(10, 11, 'next')
-                        }
-                        onFocus={() => handleInputFocus(10)}
-                      />
-                    </View>
+                <View style={ModalStyles.section}>
+                  <View
+                    style={ModalStyles.inputGroup}
+                    ref={getContainerRef(9)}
+                    onLayout={e => handleContainerLayout(9, e)}>
+                    <Text style={ModalStyles.inputLabel}>IFSC Code</Text>
+                    <TextInput
+                      ref={getInputRef(9)}
+                      style={ModalStyles.textInput}
+                      value={ifscCode}
+                      onChangeText={setIfscCode}
+                      placeholder="Enter IFSC code"
+                      placeholderTextColor="#8F939E"
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onSubmitEditing={() =>
+                        handleSubmitEditing(9, 11, 'next')
+                      }
+                      onFocus={() => handleInputFocus(9)}
+                    />
                   </View>
                 </View>
               </>
             )}
 
-          {/* Enable Tax Registration Details Toggle - Custom Groups */}
-          {ledgerType === 'Custom Groups' && (
-            <View style={ModalStyles.section}>
-              <View style={styles.toggleContainer}>
-                <Text style={ModalStyles.inputLabel}>
-                  Tax Registration Details
-                </Text>
-                <CustomSwitch
-                  value={enableTaxRegistration}
-                  onValueChange={setEnableTaxRegistration}
-                />
-              </View>
-            </View>
-          )}
-
           {/* GST Registration Type */}
-          {((ledgerType === 'Sundry Debtors' ||
-            ledgerType === 'Sundry Creditors') ||
-            (ledgerType === 'Custom Groups' && enableTaxRegistration)) && (
+          {(ledgerType === 'Sundry Debtors' ||
+            ledgerType === 'Sundry Creditors' ||
+            ledgerType === 'Custom Groups') && (
               <View
                 style={ModalStyles.section}
                 ref={gstRegistrationRef}
@@ -1150,9 +1133,9 @@ const AddLedgerScreen = () => {
 
           {/* GSTIN - Conditional (Mandatory if Regular) */}
           {gstRegistrationType === 'Regular' &&
-            ((ledgerType === 'Sundry Debtors' ||
-              ledgerType === 'Sundry Creditors') ||
-              (ledgerType === 'Custom Groups' && enableTaxRegistration)) && (
+            (ledgerType === 'Sundry Debtors' ||
+              ledgerType === 'Sundry Creditors' ||
+              ledgerType === 'Custom Groups') && (
               <View style={ModalStyles.section}>
                 <View
                   style={ModalStyles.inputGroup}
@@ -1196,9 +1179,9 @@ const AddLedgerScreen = () => {
             )}
 
           {/* PAN/IT No. */}
-          {((ledgerType === 'Sundry Debtors' ||
-            ledgerType === 'Sundry Creditors') ||
-            (ledgerType === 'Custom Groups' && enableTaxRegistration)) && (
+          {(ledgerType === 'Sundry Debtors' ||
+            ledgerType === 'Sundry Creditors' ||
+            ledgerType === 'Custom Groups') && (
               <View style={ModalStyles.section}>
                 <View
                   style={ModalStyles.inputGroup}
@@ -1339,7 +1322,6 @@ const styles = StyleSheet.create({
     paddingLeft: 12,
     paddingRight: 8,
     height: 50,
-    width: '40%',
   },
   percentageInput: {
     flex: 1,
@@ -1350,9 +1332,10 @@ const styles = StyleSheet.create({
   },
   percentageSymbol: {
     fontSize: 16,
-    color: '#666',
+    color: '#111',
     fontWeight: '600',
     marginLeft: 4,
+    marginRight:10
   },
   searchContainer: {
     flexDirection: 'row',
@@ -1405,6 +1388,20 @@ const styles = StyleSheet.create({
   },
   dropdownScrollView: {
     maxHeight: 240,
+  },
+  readOnlyInputContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    minHeight: 50,
+    justifyContent: 'center',
+  },
+  readOnlyInputText: {
+    fontSize: 14,
+    color: '#666',
   },
   gstDropdownListExpanded: {
     backgroundColor: '#FFF',

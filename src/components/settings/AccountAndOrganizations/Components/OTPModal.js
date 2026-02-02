@@ -409,7 +409,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#D1D5DB',
   },
   primaryButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
   },
   secondaryButton: {
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonText: {
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   keypad: {
     paddingHorizontal: 8,

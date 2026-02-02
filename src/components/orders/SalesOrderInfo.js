@@ -76,7 +76,7 @@ const SalesOrderInfo = ({ scrollViewRef }) => {
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={OrderStyles.dropdownHeader}>
           {/* <Text>{ledger || 'Purchase'}</Text> */}
-          <Text style={{ color: '#8F939E' }}>{ledger || 'Purchase'}</Text>
+          <Text style={{ color: ledger ? '#000000' : '#8F939E' }}>{ledger || 'Purchase'}</Text>
           <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
         </TouchableOpacity>
 

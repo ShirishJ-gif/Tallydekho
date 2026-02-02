@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useRef} from 'react';
+import React, {useState, useCallback, useRef, useEffect} from 'react';
 import {
   View,
   Text,
@@ -17,8 +17,14 @@ import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
 import {useInputNavigation} from './Components/inputNavigation';
+import {useAuth} from '../../../../hooks/useAuth';
+import apiService from '../../../../services/api/apiService';
+import {Logger} from '../../../../services/utils/logger';
 
 const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
+  const {selectedGuid} = useAuth();
+  const [sourceWarehouse, setSourceWarehouse] = useState(null);
+  const [destinationWarehouse, setDestinationWarehouse] = useState(null);
   const [sourceRack, setSourceRack] = useState('');
   const [destinationRack, setDestinationRack] = useState('');
   const [onHandQty, setOnHandQty] = useState('');
@@ -26,6 +32,7 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
   const [transferQty, setTransferQty] = useState('');
   const [narration, setNarration] = useState('');
   const [transferState, setTransferState] = useState('transfer'); // 'transfer', 'transferring', 'transferred'
+  const [errors, setErrors] = useState({});
 
   // Keyboard and scroll management
   const isKeyboardVisible = useKeyboardVisibility();
@@ -61,16 +68,80 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
     setShowDestinationWarehouseDropdown,
   ] = useState(false);
 
+  // Warehouse data from API
+  const [warehouses, setWarehouses] = useState([]);
+  const [loadingWarehouses, setLoadingWarehouses] = useState(false);
+
   // Dummy data for dropdowns
   const rackOptions = ['Rack A-01', 'Rack A-02', 'Rack A-03', 'Rack A-04'];
-  const warehouseOptions = [
-    'Deltamas Logistics Center',
-    'Main Warehouse',
-    'Secondary Storage',
-    'Regional Hub',
-  ];
+
+  // Fetch warehouses from API
+  useEffect(() => {
+    const fetchWarehouses = async () => {
+      if (!selectedGuid) {
+        setWarehouses([]);
+        return;
+      }
+
+      try {
+        setLoadingWarehouses(true);
+        const res = await apiService.fetchStockFilters(selectedGuid);
+        const payload = res?.data || res;
+        const list =
+          payload?.warehouses ||
+          payload?.data?.warehouses ||
+          payload?.warehousesList ||
+          [];
+        if (Array.isArray(list)) {
+          setWarehouses(list);
+          // Set default warehouse if not already set
+          if (list.length > 0 && !sourceWarehouse) {
+            setSourceWarehouse(list[0]);
+          }
+          if (list.length > 0 && !destinationWarehouse) {
+            setDestinationWarehouse(list[0]);
+          }
+        } else {
+          setWarehouses([]);
+        }
+      } catch (error) {
+        Logger.error('Failed to fetch warehouses', error);
+        setWarehouses([]);
+      } finally {
+        setLoadingWarehouses(false);
+      }
+    };
+
+    if (visible) {
+      fetchWarehouses();
+    }
+  }, [selectedGuid, visible]);
+
+  const validateForm = () => {
+    const newErrors = {};
+    
+    if (!destinationWarehouse || !destinationWarehouse.name) {
+      newErrors.destinationWarehouse = 'Destination warehouse is required';
+    }
+
+    if (!transferQty || transferQty === '') {
+      newErrors.transferQty = 'Transfer quantity is required';
+    } else {
+      const qty = parseInt(transferQty);
+      if (isNaN(qty) || qty <= 0) {
+        newErrors.transferQty = 'Please enter a valid quantity greater than 0';
+      }
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleTransfer = useCallback(async () => {
+    if (!validateForm()) {
+      return;
+    }
+
     setTransferState('transferring');
 
     // Simulate API call
@@ -91,6 +162,8 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
         onTransfer(); // Parent will close modal, triggering animation
         
         // Clear all fields immediately
+        setSourceWarehouse(warehouses.length > 0 ? warehouses[0] : null);
+        setDestinationWarehouse(warehouses.length > 0 ? warehouses[0] : null);
         setSourceRack('');
         setDestinationRack('');
         setOnHandQty('');
@@ -101,6 +174,7 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
         setShowDestinationRackDropdown(false);
         setShowSourceWarehouseDropdown(false);
         setShowDestinationWarehouseDropdown(false);
+        setErrors({});
         
         // Clear all input refs
         clearInputRefs();
@@ -119,6 +193,7 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
     narration,
     onTransfer,
     onClose,
+    warehouses,
   ]);
 
   const handleClose = useCallback(() => {
@@ -132,7 +207,7 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
       setNarration('');
       onClose();
     }
-  }, [onClose, transferState]);
+  }, [onClose, transferState, warehouses]);
 
   // Dropdown handlers
   const handleRackSelect = useCallback((rack, isSource = true) => {
@@ -147,11 +222,17 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
 
   const handleWarehouseSelect = useCallback((warehouse, isSource = true) => {
     if (isSource) {
+      setSourceWarehouse(warehouse);
       setShowSourceWarehouseDropdown(false);
     } else {
+      setDestinationWarehouse(warehouse);
       setShowDestinationWarehouseDropdown(false);
+      // Clear error when warehouse is selected
+      if (errors.destinationWarehouse) {
+        setErrors({...errors, destinationWarehouse: ''});
+      }
     }
-  }, []);
+  }, [errors]);
 
   // Don't render modal if no item (prevents flash of empty content)
   if (!item && !visible) return null;
@@ -201,14 +282,14 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                   </View>
                   <View style={ModalStyles.itemDetails}>
                     <Text style={ModalStyles.itemName}>{item.name}</Text>
-                    <Text style={ModalStyles.itemId}>{item.productId}</Text>
+                    {/* <Text style={ModalStyles.itemId}>{item.productId}</Text> */}
                   </View>
                 </View>
                 <View style={ModalStyles.itemStatus}>
-                  <Text
+                  {/* <Text
                     style={[ModalStyles.statusText, {color: item.statusColor}]}>
                     ▲ {item.status}
-                  </Text>
+                  </Text> */}
                   <Text style={ModalStyles.stockQty}>12 Stock</Text>
                 </View>
               </View>
@@ -231,7 +312,7 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                       style={styles.fieldIcon}
                     />
                     <Text style={ModalStyles.dropdownText}>
-                      Deltamas Logistics Center
+                      {sourceWarehouse?.name || sourceWarehouse?.displayName || 'Select warehouse'}
                     </Text>
                   </View>
                   <Feather name="chevron-down" size={16} color="#666" />
@@ -239,19 +320,29 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
 
                 {showSourceWarehouseDropdown && (
                   <View style={ModalStyles.dropdownList}>
-                    {warehouseOptions.map((warehouse, index) => (
-                      <TouchableOpacity
-                        key={index}
-                        style={[
-                          ModalStyles.dropdownItem,
-                          index === warehouseOptions.length - 1 && ModalStyles.lastDropdownOption,
-                        ]}
-                        onPress={() => handleWarehouseSelect(warehouse, true)}>
-                        <Text style={ModalStyles.dropdownItemText}>
-                          {warehouse}
-                        </Text>
-                      </TouchableOpacity>
-                    ))}
+                    {loadingWarehouses ? (
+                      <View style={styles.loadingContainer}>
+                        <ActivityIndicator size="small" color="#16C47F" />
+                      </View>
+                    ) : warehouses.length > 0 ? (
+                      warehouses.map((warehouse, index) => (
+                        <TouchableOpacity
+                          key={warehouse.guid || warehouse.id || index}
+                          style={[
+                            ModalStyles.dropdownItem,
+                            index === warehouses.length - 1 && ModalStyles.lastDropdownOption,
+                          ]}
+                          onPress={() => handleWarehouseSelect(warehouse, true)}>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {warehouse.name || warehouse.displayName || 'Unnamed Warehouse'}
+                          </Text>
+                        </TouchableOpacity>
+                      ))
+                    ) : (
+                      <View style={styles.emptyContainer}>
+                        <Text style={styles.emptyText}>No warehouses found</Text>
+                      </View>
+                    )}
                   </View>
                 )}
               </View>
@@ -338,36 +429,66 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
             <View style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
                 <Text style={ModalStyles.inputLabel}>
-                  Destination Warehouse (required)
+                  Destination Warehouse <Text style={styles.required}>*</Text>
                 </Text>
                 <TouchableOpacity
-                  style={ModalStyles.dropdownField}
-                  onPress={() =>
+                  style={[
+                    ModalStyles.dropdownField,
+                    errors.destinationWarehouse && styles.inputError
+                  ]}
+                  onPress={() => {
                     setShowDestinationWarehouseDropdown(
                       !showDestinationWarehouseDropdown,
-                    )
-                  }>
-                  <Text style={ModalStyles.dropdownText}>
-                    Deltamas Logistics Center
-                  </Text>
+                    );
+                    if (errors.destinationWarehouse) {
+                      setErrors({...errors, destinationWarehouse: ''});
+                    }
+                  }}>
+                  <View style={{flexDirection:'row'}}>
+                    <Feather
+                      name="home"
+                      size={16}
+                      color="#666"
+                      style={styles.fieldIcon}
+                    />
+                    <Text style={[
+                      ModalStyles.dropdownText,
+                      !destinationWarehouse && ModalStyles.placeholderText
+                    ]}>
+                      {destinationWarehouse?.name || destinationWarehouse?.displayName || 'Select warehouse'}
+                    </Text>
+                  </View>
                   <Feather name="chevron-down" size={16} color="#666" />
                 </TouchableOpacity>
+                {errors.destinationWarehouse && (
+                  <Text style={styles.errorText}>{errors.destinationWarehouse}</Text>
+                )}
 
                 {showDestinationWarehouseDropdown && (
                   <View style={ModalStyles.dropdownList}>
-                    {warehouseOptions.map((warehouse, index) => (
-                      <TouchableOpacity
-                        key={index}
-                        style={[
-                          ModalStyles.dropdownItem,
-                          index === warehouseOptions.length - 1 && ModalStyles.lastDropdownOption,
-                        ]}
-                        onPress={() => handleWarehouseSelect(warehouse, false)}>
-                        <Text style={ModalStyles.dropdownItemText}>
-                          {warehouse}
-                        </Text>
-                      </TouchableOpacity>
-                    ))}
+                    {loadingWarehouses ? (
+                      <View style={styles.loadingContainer}>
+                        <ActivityIndicator size="small" color="#16C47F" />
+                      </View>
+                    ) : warehouses.length > 0 ? (
+                      warehouses.map((warehouse, index) => (
+                        <TouchableOpacity
+                          key={warehouse.guid || warehouse.id || index}
+                          style={[
+                            ModalStyles.dropdownItem,
+                            index === warehouses.length - 1 && ModalStyles.lastDropdownOption,
+                          ]}
+                          onPress={() => handleWarehouseSelect(warehouse, false)}>
+                          <Text style={ModalStyles.dropdownItemText}>
+                            {warehouse.name || warehouse.displayName || 'Unnamed Warehouse'}
+                          </Text>
+                        </TouchableOpacity>
+                      ))
+                    ) : (
+                      <View style={styles.emptyContainer}>
+                        <Text style={styles.emptyText}>No warehouses found</Text>
+                      </View>
+                    )}
                   </View>
                 )}
               </View>
@@ -416,13 +537,21 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                   ref={getContainerRef(2)}
                   onLayout={e => handleContainerLayout(2, e)}>
                   <Text style={ModalStyles.inputLabel}>
-                    Quantity to Transfer (required)
+                    Quantity to Transfer <Text style={styles.required}>*</Text>
                   </Text>
                   <TextInput
                     ref={getInputRef(2)}
-                    style={ModalStyles.textInput}
+                    style={[
+                      ModalStyles.textInput,
+                      errors.transferQty && styles.inputError
+                    ]}
                     value={transferQty}
-                    onChangeText={setTransferQty}
+                    onChangeText={(text) => {
+                      setTransferQty(text);
+                      if (errors.transferQty) {
+                        setErrors({...errors, transferQty: ''});
+                      }
+                    }}
                     keyboardType={getKeyboardType('numeric')}
                     placeholder="Enter quantity"
                     placeholderTextColor="#8F939E"
@@ -431,6 +560,9 @@ const StockMovementModal = ({visible, onClose, onTransfer, item}) => {
                     onSubmitEditing={() => handleSubmitEditing(2, 3, 'next')}
                     onFocus={() => handleInputFocus(2)}
                   />
+                  {errors.transferQty && (
+                    <Text style={styles.errorText}>{errors.transferQty}</Text>
+                  )}
                 </View>
               </View>
             </View>
@@ -491,9 +623,35 @@ const styles = StyleSheet.create({
   fieldIcon: {
     marginRight: 8,
   },
+  inputError: {
+    borderColor: '#EF4444',
+    borderWidth: 1.5,
+  },
+  errorText: {
+    fontSize: 12,
+    color: '#EF4444',
+    marginTop: 4,
+  },
+  loadingContainer: {
+    padding: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyContainer: {
+    padding: 14,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#666',
+  },
   buttonContainer: {
     flexDirection: 'column',
     gap: 8,
+  },
+  required: {
+    color: '#EF4444',
+    fontWeight: '400',
   },
   transferButton: {
     flexDirection: 'row',
@@ -505,10 +663,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   transferringButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   transferredButton: {
-    backgroundColor: '#059669',
+    backgroundColor: '#07624C',
   },
   transferButtonText: {
     color: Colors.white,

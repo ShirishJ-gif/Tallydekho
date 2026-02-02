@@ -320,8 +320,8 @@ const styles = StyleSheet.create({
   },
   modalContent: {
     backgroundColor: '#FFFFFF',
-    // borderTopLeftRadius: 20,
-    // borderTopRightRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
     padding: 12,
   },
   header: {
@@ -366,7 +366,6 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     marginBottom: 16,
   },
-
   continueButton: {
     backgroundColor: '#07624C',
     paddingVertical: 16,

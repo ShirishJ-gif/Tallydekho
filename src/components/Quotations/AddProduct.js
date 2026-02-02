@@ -8,6 +8,7 @@ import QuotationStyles from './css/QuotationStyles';
 
 const AddProductSection = ({
   stockButtonText = 'Add Quote Items ＋',
+  modalHeaderText = 'Add Quote Items',
   products,
   setProducts,
 }) => {
@@ -138,7 +139,7 @@ const AddProductSection = ({
         onClose={handleProductModalClose}
         showBarcodeAbove={false}
         showBarcodeBelow={false}
-        header={editingProductIndex !== null ? 'Edit Quote Items' : 'Add Quote Items'}
+        header={editingProductIndex !== null ? modalHeaderText.replace('Add', 'Edit') : modalHeaderText}
         onSave={handleProductSave}
         editingItem={editingProductIndex !== null ? stocks[editingProductIndex] : null}
         editingIndex={editingProductIndex}

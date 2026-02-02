@@ -1,14 +1,15 @@
 import React from 'react';
-import {View, Text, StyleSheet, ScrollView} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
+import { Icons } from '../../../../utils/Icons';
 
 const OnHandStockItemDetail = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {itemName, productId} = route.params;
+  const { itemName, productId } = route.params;
 
   // Dummy data for the item
   const itemData = {
@@ -34,25 +35,25 @@ const OnHandStockItemDetail = () => {
         type: 'Purchase +100',
         reference: 'PO-789',
         date: '23 Jun',
-        icon: 'shopping-cart',
+        icon: Icons.RecentActivity4
       },
       {
         type: 'Sale -20',
         reference: 'INV-112',
         date: '19 Jun',
-        icon: 'percent',
+        icon: Icons.RecentActivity2
       },
       {
         type: 'Transfer -30',
         reference: 'WH-B',
         date: '14 Jun',
-        icon: 'repeat',
+        icon: Icons.RecentActivity1
       },
       {
         type: 'Transfer -30',
         reference: 'WH-B',
         date: '14 Jun',
-        icon: 'repeat',
+        icon: Icons.RecentActivity1
       },
     ],
   };
@@ -67,9 +68,10 @@ const OnHandStockItemDetail = () => {
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Item Identification Section */}
-     <View style={[styles.section, {alignItems: 'center'}]}>
+        <View style={[styles.section, { alignItems: 'center' }]}>
           <View style={styles.itemIconContainer}>
-            <Feather name="box" size={24} color="#16C47F" />
+            <Icons.Box height={32} width={32} />
+            {/* <Feather name="box" size={24} color="#16C47F" /> */}
           </View>
           <Text style={styles.itemName}>{itemData.name}</Text>
           <Text style={styles.productId}>{itemData.productId}</Text>
@@ -167,26 +169,29 @@ const OnHandStockItemDetail = () => {
             </Text>
             <Feather name="calendar" size={20} color="#666" />
           </View>
-          {itemData.movementHistory.map((movement, index) => (
-            <View
-              key={index}
-              style={[
-                styles.movementItem,
-                index === itemData.movementHistory.length - 1 &&
+          {itemData.movementHistory.map((movement, index) => {
+            const IconComponent = movement.icon;
+            return (
+              <View
+                key={index}
+                style={[
+                  styles.movementItem,
+                  index === itemData.movementHistory.length - 1 &&
                   styles.lastMovementItem,
-              ]}>
-              <View style={styles.movementIcon}>
-                <Feather name={movement.icon} size={16} color="#666" />
+                ]}>
+                <View style={styles.movementIcon}>
+                  {IconComponent && <IconComponent height={16} width={16} />}
+                </View>
+                <View style={styles.movementInfo}>
+                  <Text style={styles.movementType}>{movement.type}</Text>
+                  <Text style={styles.movementReference}>
+                    {movement.reference}
+                  </Text>
+                </View>
+                <Text style={styles.movementDate}>{movement.date}</Text>
               </View>
-              <View style={styles.movementInfo}>
-                <Text style={styles.movementType}>{movement.type}</Text>
-                <Text style={styles.movementReference}>
-                  {movement.reference}
-                </Text>
-              </View>
-              <Text style={styles.movementDate}>{movement.date}</Text>
-            </View>
-          ))}
+            );
+          })}
         </View>
       </ScrollView>
     </View>
@@ -204,9 +209,9 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   itemIconContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 50,
+    height: 50,
+    borderRadius: 25,
     backgroundColor: '#F8F9FA',
     justifyContent: 'center',
     alignItems: 'center',
@@ -226,7 +231,7 @@ const styles = StyleSheet.create({
   barcodeContainer: {
     width: '100%',
     alignItems: 'center',
-    
+
   },
   barcodeText: {
     fontSize: 16,
@@ -238,8 +243,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
-    borderWidth:1,
-    borderColor:Colors.border
+    borderWidth: 1,
+    borderColor: Colors.border
   },
   sectionTitle: {
     fontSize: 16,

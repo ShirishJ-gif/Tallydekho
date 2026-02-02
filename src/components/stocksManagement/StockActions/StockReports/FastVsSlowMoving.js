@@ -285,6 +285,13 @@ const FastVsSlowMovingScreen = () => {
               onSelect: handlePeriodSelect,
               onDeselect: handlePeriodDeselect,
               onDeselectAll: handlePeriodDeselect,
+              // Add custom input field below period options when 'custom' is selected
+              customInput: tempPeriod === 'custom' ? {
+                type: 'textInput',
+                value: tempCustomDay,
+                onChange: setTempCustomDay,
+                placeholder: 'Enter custom day',
+              } : null,
             },
             warehouse: {
               label: 'Warehouse',
@@ -303,17 +310,6 @@ const FastVsSlowMovingScreen = () => {
               onDeselectAll: handleCategoryDeselectAll,
             },
           };
-          
-          // Add custom day input if period is 'custom'
-          if (tempPeriod === 'custom') {
-            filters.customDay = {
-              label: 'Custom Day',
-              type: 'textInput',
-              value: tempCustomDay,
-              onChange: setTempCustomDay,
-              placeholder: 'Enter custom day',
-            };
-          }
           
           return filters;
         }, [tempPeriod, tempWarehouses, tempCategory, tempCustomDay, warehouseOptions, categoryOptions, handlePeriodSelect, handlePeriodDeselect, handleWarehouseSelect, handleWarehouseDeselect, handleWarehouseDeselectAll, handleCategorySelect, handleCategoryDeselect, handleCategoryDeselectAll])}

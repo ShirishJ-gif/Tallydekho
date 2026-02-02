@@ -17,6 +17,7 @@ import { Checkbox } from '../Helper/HelperComponents';
 import InvoicesModalStyles from '../../utils/InvoicesModalStyles';
 import ModalStyles from '../../utils/ModalStyles';
 import { useInputNavigation } from '../stocksManagement/StockOverview/TotalStock/Components/inputNavigation';
+import { validatePhoneNumber, validateEmail } from '../../utils/Validations';
 
 const AddVendorModal = ({
   visible,
@@ -30,10 +31,10 @@ const AddVendorModal = ({
   subText = 'Fill the Form For information',
   vendorNameLabel = 'Vendor Name',
   contactNumberLabel = 'Contact Number',
-  emailLabel = 'Email (Optional)',
+  emailLabel = 'Email',
   billingAddressLabel = 'Billing Address',
   shippingAddressLabel = 'Shipping Address',
-  gstinLabel = 'GSTIN (Optional , with Validation)',
+  gstinLabel = 'GSTIN',
   placeholderName = 'Vendor Name',
 }) => {
   // Keyboard state
@@ -69,35 +70,6 @@ const AddVendorModal = ({
     handleSubmitEditing,
   } = useInputNavigation(fieldNames.length, scrollViewRef);
 
-  // Validation functions
-  const validatePhoneNumber = (phone) => {
-    if (!phone.trim()) {
-      return ''; // Allow empty if optional
-    }
-    // Remove spaces, dashes, parentheses for validation
-    const cleanedPhone = phone.replace(/[\s\-\(\)]/g, '');
-
-    // Check if it contains only digits and optional + at start
-    const phoneRegex = /^\+?\d{10,15}$/;
-
-    if (!phoneRegex.test(cleanedPhone)) {
-      return 'Please enter a valid phone number (10-15 digits)';
-    }
-    return '';
-  };
-
-  const validateEmail = (emailValue) => {
-    if (!emailValue.trim()) {
-      return ''; // Allow empty if optional
-    }
-    // Standard email regex pattern
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(emailValue)) {
-      return 'Please enter a valid email address';
-    }
-    return '';
-  };
 
   useEffect(() => {
     if (sameAsBilling) {
@@ -149,36 +121,13 @@ const AddVendorModal = ({
 
   const handleSave = () => {
     // Clear previous errors
-    const newErrors = {};
+    setNameError('');
+    setPhoneError('');
+    setEmailError('');
 
     // Validate mandatory name field
     if (!vendorName.trim()) {
-      newErrors.name = 'Name is required';
-      setNameError('Name is required');
-    } else {
-      setNameError('');
-    }
-
-    // Validate phone and email
-    const phoneValidationError = validatePhoneNumber(contactNumber);
-    const emailValidationError = validateEmail(email);
-
-    if (phoneValidationError) {
-      newErrors.phone = phoneValidationError;
-      setPhoneError(phoneValidationError);
-    } else {
-      setPhoneError('');
-    }
-
-    if (emailValidationError) {
-      newErrors.email = emailValidationError;
-      setEmailError(emailValidationError);
-    } else {
-      setEmailError('');
-    }
-
-    // If there are validation errors, don't save
-    if (Object.keys(newErrors).length > 0) {
+      setNameError('Fill Vendor Name');
       // Scroll to first error
       setTimeout(() => {
         scrollViewRef.current?.scrollTo({y: 0, animated: true});
@@ -186,42 +135,41 @@ const AddVendorModal = ({
       return;
     }
 
-    // onClose();
-    
+    // Validate phone and email
+    const phoneValidationError = validatePhoneNumber(contactNumber);
+    const emailValidationError = validateEmail(email);
+
+    if (phoneValidationError) {
+      setPhoneError(phoneValidationError);
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    if (emailValidationError) {
+      setEmailError(emailValidationError);
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    // All validations passed, proceed with save
+    onClose();
   };
 
   const handleSaveAndUse = () => {
     // Clear previous errors
-    const newErrors = {};
+    setNameError('');
+    setPhoneError('');
+    setEmailError('');
 
     // Validate mandatory name field
     if (!vendorName.trim()) {
-      newErrors.name = 'Name is required';
-      setNameError('Name is required');
-    } else {
-      setNameError('');
-    }
-
-    // Validate phone and email
-    const phoneValidationError = validatePhoneNumber(contactNumber);
-    const emailValidationError = validateEmail(email);
-
-    if (phoneValidationError) {
-      newErrors.phone = phoneValidationError;
-      setPhoneError(phoneValidationError);
-    } else {
-      setPhoneError('');
-    }
-
-    if (emailValidationError) {
-      newErrors.email = emailValidationError;
-      setEmailError(emailValidationError);
-    } else {
-      setEmailError('');
-    }
-
-    // If there are validation errors, don't save
-    if (Object.keys(newErrors).length > 0) {
+      setNameError('Fill Vendor Name');
       // Scroll to first error
       setTimeout(() => {
         scrollViewRef.current?.scrollTo({y: 0, animated: true});
@@ -229,6 +177,29 @@ const AddVendorModal = ({
       return;
     }
 
+    // Validate phone and email
+    const phoneValidationError = validatePhoneNumber(contactNumber);
+    const emailValidationError = validateEmail(email);
+
+    if (phoneValidationError) {
+      setPhoneError(phoneValidationError);
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    if (emailValidationError) {
+      setEmailError(emailValidationError);
+      // Scroll to first error
+      setTimeout(() => {
+        scrollViewRef.current?.scrollTo({y: 0, animated: true});
+      }, 100);
+      return;
+    }
+
+    // All validations passed, proceed with save and use
     console.log('Saving and using vendor:', vendorName);
     onClose();
     onSaveAndUse?.(vendorName.trim());

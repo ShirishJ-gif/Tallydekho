@@ -396,13 +396,13 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: Platform.OS === 'ios' ? 16 : 14,
+    fontSize: 14,
     color: '#111111',
-    paddingVertical: Platform.OS === 'ios' ? 4 : 0,
+    paddingVertical: 0
   },
   filterIconButton: {
     width: 50,
-    height: Platform.OS === 'ios' ? 50 : 50,
+    height: 50,
     borderRadius: 8,
     backgroundColor: Colors.white,
     borderWidth: 1,

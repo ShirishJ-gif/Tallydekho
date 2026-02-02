@@ -17,6 +17,7 @@ import CustomAnimatedModal from '../../../common/CustomAnimatedModal';
 import ModalStyles from '../../../../utils/ModalStyles';
 import useKeyboardVisibility from '../../../../hooks/useKeyboardVisibility';
 import { useInputNavigation } from './Components/inputNavigation';
+import { CustomSwitch } from '../../../common';
 
 const AddNewItemModal = ({visible, onClose, onSave}) => {
   const [group, setGroup] = useState('');
@@ -501,20 +502,15 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
             {/* Generate Barcode Toggle */}
             <View style={ModalStyles.section}>
               <View style={ModalStyles.inputGroup}>
-                <Text style={ModalStyles.inputLabel}>Generate Barcode</Text>
-                <TouchableOpacity
-                  style={[
-                    ModalStyles.toggleSwitch,
-                    generateBarcode && ModalStyles.toggleActive,
-                  ]}
-                  onPress={() => setGenerateBarcode(!generateBarcode)}>
-                  <View
-                    style={[
-                      ModalStyles.toggleHandle,
-                      generateBarcode && ModalStyles.toggleHandleActive,
-                    ]}
+                <View style={styles.barcodeRow}>
+                  <Text style={[ModalStyles.inputLabel, styles.barcodeText]}>
+                    Generate Barcode
+                  </Text>
+                  <CustomSwitch
+                    value={generateBarcode}
+                    onValueChange={setGenerateBarcode}
                   />
-                </TouchableOpacity>
+                </View>
               </View>
             </View>
 
@@ -601,6 +597,14 @@ const AddNewItemModal = ({visible, onClose, onSave}) => {
 };
 
 const styles = StyleSheet.create({
+  barcodeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  barcodeText: {
+    marginBottom: 0,
+  },
   buttonContainer: {
     flexDirection: 'column',
     gap: 8,

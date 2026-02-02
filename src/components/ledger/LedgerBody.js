@@ -23,10 +23,13 @@ import { useAuth } from '../../hooks/useAuth';
 import apiService from '../../services/api/apiService';
 import { Logger } from '../../services/utils/logger';
 import { useDebounce } from './helper';
+import { CustomSwitch } from '../common';
 
 const LedgerBody = ({ filterData, filterType }) => {
   const [searchText, setSearchText] = useState('');
-  const [selectedType, setSelectedType] = useState('');
+  const [selectedType, setSelectedType] = useState('All');
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const [hideZero, setHideZero] = useState(false);
   const [sortType, setSortType] = useState(null);
   const [sortValue, setSortValue] = useState(1);
   const [ledgerList, setLedgerList] = useState([]);
@@ -58,8 +61,9 @@ const LedgerBody = ({ filterData, filterType }) => {
       const fromDate = selectedFY?.yearStart;
       const toDate = selectedFY?.yearEnd;
       let isCreditFilter = null;
-      if (selectedType === 'Credit') isCreditFilter = true;
-      else if (selectedType === 'Debit') isCreditFilter = false;
+      const apiType = getApiType();
+      if (apiType === 'Credit') isCreditFilter = true;
+      else if (apiType === 'Debit') isCreditFilter = false;
 
       const body = {
         companyGuid: selectedGuid,
@@ -70,21 +74,18 @@ const LedgerBody = ({ filterData, filterType }) => {
         isCredit: isCreditFilter,
         sortBy,
         sortValue,
-        hideZero: filterData?.hideZero || false,
+        hideZero: hideZero,
         groupText: filterData?.group || '',
         nature: filterData?.nature || '',
       };
-
-      // While filtering Credit/Debit, exclude zero balance ledgers
-      if (selectedType === 'Credit' || selectedType === 'Debit') {
-        body.hideZero = true;
-      }
 
       Logger.debug('Fetching ledgers', {
         companyGuid: body.companyGuid,
         page: pageNum,
         searchText: body.searchText?.substring(0, 20),
+        hideZero: body.hideZero, // Log the value being sent
       });
+
 
       try {
         const response = await apiService.fetchLedgers(body);
@@ -123,9 +124,10 @@ const LedgerBody = ({ filterData, filterType }) => {
       selectedFY,
       selectedGuid,
       debouncedSearchText,
-      selectedType,
+      selectedType, // This will trigger re-fetch when changed
       sortBy,
       sortValue,
+      hideZero,
       filterData,
       hasMore,
     ],
@@ -163,7 +165,7 @@ const LedgerBody = ({ filterData, filterType }) => {
     sortBy,
     sortValue,
     filterType,
-    filterData?.hideZero,
+    hideZero,
     filterData?.nature,
   ]);
 
@@ -199,13 +201,20 @@ const LedgerBody = ({ filterData, filterType }) => {
   };
 
   const handleSelectType = type => {
-    // For Credit and Debit, don't toggle off - keep them selected
-    if (type === 'Credit' || type === 'Debit') {
-      setSelectedType(type);
-    } else {
-      // For 'All' (empty string), allow toggle
-      setSelectedType(prev => (prev === type ? '' : type));
-    }
+    setSelectedType(type);
+    setShowTypeDropdown(false);
+  };
+
+  const typeOptions = [
+    { label: 'All', value: 'All' },
+    { label: 'Credit', value: 'Credit' },
+    { label: 'Debit', value: 'Debit' },
+  ];
+
+  // Convert 'All' to empty string for API calls
+  const getApiType = () => {
+    if (selectedType === 'All') return '';
+    return selectedType;
   };
 
   const handleLoadMore = () => {
@@ -329,82 +338,90 @@ const LedgerBody = ({ filterData, filterType }) => {
 
       {/* 🔘 Filter & Sort */}
       <View style={styles.toggleRow}>
-        <TouchableOpacity
-          style={[
-            styles.toggleButton,
-            (selectedType === '' || selectedType === 'All') && styles.selectedToggle,
-          ]}
-          onPress={() => handleSelectType('')}>
-          {(selectedType === '' || selectedType === 'All') ? (
-            <Icons.ListIconDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
-          ) : (
-            <Icons.ListIconLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
+        {/* Type Dropdown */}
+        <View style={styles.dropdownContainer}>
+          <TouchableOpacity
+            style={styles.dropdownField}
+            onPress={() => setShowTypeDropdown(!showTypeDropdown)}>
+            <View style={styles.dropdownContent}>
+              {selectedType === 'All' && (
+                <Icons.ListIconDark width={18} height={18} style={{ marginRight: 8 }} />
+              )}
+              {selectedType === 'Credit' && (
+                <Icons.CreditDark width={18} height={18} style={{ marginRight: 8 }} />
+              )}
+              {selectedType === 'Debit' && (
+                <Icons.DebitDark width={18} height={18} style={{ marginRight: 8 }} />
+              )}
+              <Text style={styles.dropdownText}>{selectedType}</Text>
+            </View>
+            <Feather
+              name={showTypeDropdown ? 'chevron-up' : 'chevron-down'}
+              size={18}
+              color="#666"
+            />
+          </TouchableOpacity>
+          {showTypeDropdown && (
+            <View style={styles.dropdownList}>
+              <ScrollView nestedScrollEnabled={true} showsVerticalScrollIndicator={false}>
+                {typeOptions.map((option, index) => (
+                  <TouchableOpacity
+                    key={option.value}
+                    style={[
+                      styles.dropdownItem,
+                      index === typeOptions.length - 1 && styles.lastDropdownItem,
+                    ]}
+                    onPress={() => handleSelectType(option.value)}>
+                    <View style={styles.dropdownContent}>
+                      {option.value === 'All' && (
+                        <Icons.ListIconDark width={18} height={18} style={{ marginRight: 8 }} />
+                      )}
+                      {option.value === 'Credit' && (
+                        <Icons.CreditDark width={18} height={18} style={{ marginRight: 8 }} />
+                      )}
+                      {option.value === 'Debit' && (
+                        <Icons.DebitDark width={18} height={18} style={{ marginRight: 8 }} />
+                      )}
+                      <Text
+                        style={[
+                          styles.dropdownItemText,
+                          selectedType === option.value && styles.dropdownItemTextSelected,
+                        ]}>
+                        {option.label}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
           )}
-          <Text
-            style={[
-              styles.toggleText,
-              (selectedType === '' || selectedType === 'All') && styles.selectedText,
-            ]}>
-            All
-          </Text>
-        </TouchableOpacity>
+        </View>
 
-        <TouchableOpacity
-          style={[
-            styles.toggleButton,
-            selectedType === 'Credit' && styles.selectedToggle,
-          ]}
-          onPress={() => handleSelectType('Credit')}>
-          {selectedType === 'Credit' ? (
-            <Icons.CreditDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
-          ) : (
-            <Icons.CreditLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
-          )}
-          <Text
-            style={[
-              styles.toggleText,
-              selectedType === 'Credit' && styles.selectedText,
-            ]}>
-            Credit
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[
-            styles.toggleButton,
-            selectedType === 'Debit' && styles.selectedToggle,
-          ]}
-          onPress={() => handleSelectType('Debit')}>
-          {selectedType === 'Debit' ? (
-            <Icons.DebitDark width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
-          ) : (
-            <Icons.DebitLight width={18} height={18} style={{ marginRight: 5, marginTop: 1 }} />
-          )}
-          <Text
-            style={[
-              styles.toggleText,
-              selectedType === 'Debit' && styles.selectedText,
-            ]}>
-            Debit
-          </Text>
-        </TouchableOpacity>
+        {/* Hide Zero Switch */}
+        <View style={styles.hideZeroContainer}>
+          <Text style={styles.hideZeroText}>Hide Zero</Text>
+          <CustomSwitch
+            value={hideZero}
+            onValueChange={setHideZero}
+          />
+        </View>
 
         {/* Sort Controls */}
         <TouchableOpacity
-          onPress={handleSortAlpha}
+          onPress={handleSortAmount}
           style={{ marginLeft: 'auto', marginRight: 12 }}>
-          {sortType === 'alpha' ? (
-            <Icons.AToZDark width={32} height={32} />
-          ) : (
-            <Icons.AToZLight width={32} height={32} />
-          )}
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={handleSortAmount} style={{ marginRight: 12 }}>
           {sortType === 'amount' ? (
             <Icons.OnetoNineDark width={32} height={32} />
           ) : (
             <Icons.OnetoNineLight width={32} height={32} />
+          )}
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={handleSortAlpha} style={{ marginRight: 12 }}>
+          {sortType === 'alpha' ? (
+            <Icons.AToZDark width={32} height={32} />
+          ) : (
+            <Icons.AToZLight width={32} height={32} />
           )}
         </TouchableOpacity>
       </View>
@@ -466,18 +483,78 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     marginTop: 8,
   },
-  toggleButton: {
+  dropdownContainer: {
+    position: 'relative',
+    marginRight: 10,
+  },
+  dropdownField: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 20,
     paddingVertical: 6,
     paddingHorizontal: 12,
-    borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.border,
-    marginRight: 10,
-    flexDirection: 'row',
+    minWidth: 120,
   },
-  selectedToggle: { backgroundColor: '#fff', borderColor: Colors.border },
-  toggleText: { fontSize: 14, color: '#666' },
-  selectedText: { color: 'black', fontWeight: '400' },
+  dropdownContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  dropdownText: {
+    fontSize: 14,
+    color: '#000',
+    fontWeight: '400',
+  },
+  dropdownList: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginTop: 4,
+    maxHeight: 150,
+    zIndex: 1000,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  dropdownItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  lastDropdownItem: {
+    borderBottomWidth: 0,
+  },
+  dropdownItemText: {
+    fontSize: 14,
+    color: '#666',
+  },
+  dropdownItemTextSelected: {
+    color: '#000',
+    fontWeight: '500',
+  },
+  hideZeroContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft:8
+  },
+  hideZeroText: {
+    fontSize: 12,
+    color: '#666',
+    marginRight: 8,
+    fontWeight:'500'
+  },
   card: {
     flexDirection: 'row',
     alignItems: 'center',

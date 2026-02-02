@@ -89,6 +89,12 @@ const LicenseScreen = () => {
     setIsMultiUserAccessModalVisible(false);
   };
 
+  const purchaseHistoryData = [
+    { invoice: 'INV-2025-0710-001', date: '23 July 20', amount: 0, description: 'Single User' },
+    { invoice: 'INV-2025-0710-002', date: '22 July 20', amount: 2000, description: '100 Credits' },
+    { invoice: 'INV-2025-0710-003', date: '21 July 20', amount: 0, description: 'Single User' },
+  ];
+
   return (
     <View style={styles.container}>
       <Header title="License" leftIcon="chevron-left" />
@@ -237,6 +243,24 @@ const LicenseScreen = () => {
                 style={styles.preferenceCheckbox}
               />
             </View>
+          </View>
+
+          {/* Purchase History - at bottom of License screen */}
+          <View style={styles.purchaseHistorySection}>
+            <Text style={styles.purchaseHistoryTitle}>Purchase History</Text>
+            {purchaseHistoryData.map(item => (
+              <View key={item.invoice} style={styles.purchaseItem}>
+                <Icon name="file-text" size={20} color="#9CA3AF" />
+                <View style={styles.purchaseInfo}>
+                  <Text style={styles.invoiceNumber}>{item.invoice}</Text>
+                  <Text style={styles.purchaseDate}>{item.date}</Text>
+                </View>
+                <View style={styles.purchaseAmount}>
+                  <Text style={styles.amount}>₹{item.amount.toFixed(2)}</Text>
+                  <Text style={styles.purchaseDescription}>{item.description}</Text>
+                </View>
+              </View>
+            ))}
           </View>
         </View>
       </ScrollView>
@@ -412,6 +436,55 @@ const styles = StyleSheet.create({
   },
   preferenceCheckbox: {
     marginBottom: 0,
+  },
+  purchaseHistorySection: {
+    marginTop: 20,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+  },
+  purchaseHistoryTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 12,
+  },
+  purchaseItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    marginBottom: 8,
+    backgroundColor: '#fff',
+  },
+  purchaseInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  invoiceNumber: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#111111',
+    marginBottom: 2,
+  },
+  purchaseDate: {
+    fontSize: 10,
+    color: '#8F939E',
+  },
+  purchaseAmount: {
+    alignItems: 'flex-end',
+  },
+  amount: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111111',
+    marginBottom: 2,
+  },
+  purchaseDescription: {
+    fontSize: 10,
+    color: '#8F939E',
   },
 });
 

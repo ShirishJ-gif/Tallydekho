@@ -549,16 +549,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#111827',
-    marginBottom: 16,
+    marginBottom: 10,
   },
   inputGroup: {
-    marginBottom: 20,
+    marginBottom: 14,
   },
   label: {
     fontSize: 12,
     fontWeight: '400',
     color: '#8F939E',
-    marginBottom: 8,
+    marginBottom: 10,
   },
   textInput: {
     borderWidth: 1,

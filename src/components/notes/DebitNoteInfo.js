@@ -165,6 +165,7 @@ const DebitNoteInfo = ({scrollViewRef, products, setProducts, logistics, setLogi
 
       <AddProductSection 
         stockButtonText="Add Return Items ＋"
+        modalHeaderText="Add Return Items"
         products={products}
         setProducts={setProducts}
       />

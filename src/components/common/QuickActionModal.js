@@ -161,7 +161,7 @@ const QuickActionsModal = ({visible, onClose}) => {
                       borderColor: item.iconBorderColor,
                     },
                   ]}>
-                  <Icon name={item.icon} size={20} color="#fff" />
+                  <Icon name={item.icon} size={20} color="green" />
                 </View>
                 <Text style={modalStyles.actionText}>{item.name}</Text>
                 <Icon
@@ -237,6 +237,7 @@ const modalStyles = StyleSheet.create({
   subOptionItem: {
     paddingVertical: 12,
     paddingHorizontal: 30,
+    // marginLeft:30
   },
   subOptionText: {fontSize: 14, color: Colors.secondaryText},
   closeButton: {

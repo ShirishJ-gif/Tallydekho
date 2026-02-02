@@ -96,7 +96,7 @@ const PurchaseInvoiceInfo = ({ scrollViewRef }) => {
         <TouchableOpacity
           onPress={() => setLedgerDropdownVisible(!ledgerDropdownVisible)}
           style={styles.dropdownHeader}>
-          <Text style={{color:"#8F939E"}}>{ledger || 'Select Ledger'}</Text>
+          <Text style={{color: ledger ? '#000000' : '#8F939E'}}>{ledger || 'Select Ledger'}</Text>
           <Icon name="chevron-down-outline" size={18} color="#6F7C97" />
         </TouchableOpacity>
 

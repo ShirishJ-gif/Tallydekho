@@ -325,7 +325,26 @@ const FilterContent = ({
               }
               
               // Handle regular options (checkboxes)
-              return filteredOptions.map(option => renderCustomFilterOption(option));
+              return (
+                <View>
+                  {filteredOptions.map(option => renderCustomFilterOption(option))}
+                  {/* Render custom input field below options if it exists */}
+                  {customFilter.customInput && (
+                    <View style={styles.customInputContainer}>
+                      <TextInput
+                        style={styles.textInput}
+                        placeholder={customFilter.customInput.placeholder || 'Enter value...'}
+                        placeholderTextColor="#64748B"
+                        value={customFilter.customInput.value || ''}
+                        onChangeText={customFilter.customInput.onChange}
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        keyboardType="numeric"
+                      />
+                    </View>
+                  )}
+                </View>
+              );
             })()
           ) : (
             filteredOptions.map(option => renderFilterOption(option))
@@ -501,6 +520,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1A1A1A',
     marginBottom: 8,
+  },
+  customInputContainer: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 8,
   },
   searchInputContainer: {
     flexDirection: 'row',

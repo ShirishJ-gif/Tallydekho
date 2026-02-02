@@ -1,14 +1,15 @@
 import React from 'react';
-import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Feather from 'react-native-vector-icons/Feather';
 import Header from '../../../common/Header';
 import Colors from '../../../../utils/Colors';
+import { Icons } from '../../../../utils/Icons';
 
 const WarehouseDetailScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const {warehouse} = route.params;
+  const { warehouse } = route.params;
 
   // Dummy data for stock summary
   const stockSummary = {
@@ -33,28 +34,28 @@ const WarehouseDetailScreen = () => {
       type: 'Stock Transfer',
       reference: 'SI-1024',
       date: '23 Jun',
-      icon: 'repeat',
+      icon: Icons.RecentActivity1
     },
     {
       id: '2',
       type: 'Sales Invoice',
       reference: 'INV-112',
       date: '19 Jun',
-      icon: 'settings',
+      icon: Icons.RecentActivity2,
     },
     {
       id: '3',
       type: 'Stock adjustment',
       reference: 'WH-B',
       date: '14 Jun',
-      icon: 'sliders',
+      icon: Icons.RecentActivity3,
     },
     {
       id: '4',
       type: 'Purchase Invoice',
       reference: 'WH-B',
       date: '14 Jun',
-      icon: 'shopping-cart',
+      icon: Icons.RecentActivity4,
     },
   ];
 
@@ -92,7 +93,7 @@ const WarehouseDetailScreen = () => {
 
       {/* Scrollable Content */}
       <FlatList
-        data={[{id: 'warehouse-content'}]}
+        data={[{ id: 'warehouse-content' }]}
         renderItem={() => (
           <>
             {/* Warehouse Information Card */}
@@ -113,13 +114,13 @@ const WarehouseDetailScreen = () => {
             {/* Stock Summary Cards */}
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('warehouseTotalStock', {warehouse})
+                navigation.navigate('warehouseTotalStock', { warehouse })
               }>
               {renderStockSummaryCard('Total Stock', stockSummary.totalStock)}
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('warehouseOnHandStock', {warehouse})
+                navigation.navigate('warehouseOnHandStock', { warehouse })
               }>
               {renderStockSummaryCard(
                 'On Hand Stock',
@@ -133,20 +134,23 @@ const WarehouseDetailScreen = () => {
                 <Text style={styles.activityTitle}>Recent Activity</Text>
                 <Feather name="calendar" size={20} color="#FFF" />
               </View>
-              {recentActivities.map(item => (
-                <View key={item.id} style={styles.activityItem}>
-                  <View style={styles.activityIcon}>
-                    <Feather name={item.icon} size={16} color="#666" />
+              {recentActivities.map(item => {
+                const IconComponent = item.icon;
+                return (
+                  <View key={item.id} style={styles.activityItem}>
+                    <View style={styles.activityIcon}>
+                      {IconComponent && <IconComponent height={16} width={16} />}
+                    </View>
+                    <View style={styles.activityInfo}>
+                      <Text style={styles.activityType}>{item.type}</Text>
+                      <Text style={styles.activityReference}>
+                        {item.reference}
+                      </Text>
+                    </View>
+                    <Text style={styles.activityDate}>{item.date}</Text>
                   </View>
-                  <View style={styles.activityInfo}>
-                    <Text style={styles.activityType}>{item.type}</Text>
-                    <Text style={styles.activityReference}>
-                      {item.reference}
-                    </Text>
-                  </View>
-                  <Text style={styles.activityDate}>{item.date}</Text>
-                </View>
-              ))}
+                );
+              })}
             </View>
           </>
         )}

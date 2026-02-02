@@ -12,7 +12,7 @@ import Header from '../../common/Header';
 import Colors from '../../../utils/Colors';
 import { Icons } from '../../../utils/Icons';
 
-const HelpCenter = ({ navigation }) => {
+const HelpCenterOld = ({ navigation }) => {
   const [expandedSections, setExpandedSections] = useState({
     pairTally: false,
     purchaseCredits: false,
@@ -393,4 +393,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HelpCenter;
+export default HelpCenterOld;
